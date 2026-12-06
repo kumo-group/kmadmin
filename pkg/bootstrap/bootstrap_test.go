@@ -18,7 +18,7 @@ package bootstrap
 import (
 	"testing"
 
-	"github.com/kumo-group/kmdadmin/pkg/status"
+	"github.com/kumo-group/kmadmin/pkg/status"
 )
 
 // resetBootstrapState resets global bootstrap state before each test.

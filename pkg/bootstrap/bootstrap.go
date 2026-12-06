@@ -18,7 +18,7 @@ package bootstrap
 import (
 	"sync"
 
-	"github.com/kumo-group/kmdadmin/pkg/status"
+	"github.com/kumo-group/kmadmin/pkg/status"
 )
 
 var (
