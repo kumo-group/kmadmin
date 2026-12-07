@@ -62,13 +62,13 @@
 </template>
 
 <script setup>
-  import GvaAside from '@/view/layout/aside/index.vue'
+  import KmaAside from '@/view/layout/aside/index.vue'
   import MobileMenuDrawer from '@/view/layout/aside/MobileMenuDrawer.vue'
-  import GvaHeader from '@/view/layout/header/index.vue'
+  import KmaHeader from '@/view/layout/header/index.vue'
   import { useLayoutMode } from '@/hooks/useLayoutMode'
   import { useSideWidth } from '@/hooks/useSideWidth'
   import useResponsive from '@/hooks/responsive'
-  import GvaTabs from './tabs/index.vue'
+  import KmaTabs from './tabs/index.vue'
   import BottomInfo from '@/components/bottomInfo/bottomInfo.vue'
   import { emitter } from '@/utils/bus.js'
   import { computed, ref, onMounted, nextTick, reactive, watchEffect } from 'vue'
@@ -87,7 +87,7 @@
   const { sideWidth: verticalSideWidth } = useSideWidth()
 
   defineOptions({
-    name: 'GvaLayout'
+    name: 'KmaLayout'
   })
 
   useResponsive(true)

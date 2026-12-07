@@ -75,7 +75,7 @@
   import GeneralSettings from './modules/general/index.vue'
 
   defineOptions({
-    name: 'GvaSetting'
+    name: 'KmaSetting'
   })
 
   const appStore = useAppStore()

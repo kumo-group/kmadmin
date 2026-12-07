@@ -97,7 +97,7 @@ getDataSourceFunc()
   {{- if not .IsTree }}
     <div class="kma-search-box">
       <el-form ref="elSearchFormRef" :inline="true" :model="searchInfo" class="demo-form-inline" @keyup.enter="onSubmit">
-      {{- if .GvaModel }}
+      {{- if .KmaModel }}
       <el-form-item label="创建日期" prop="createdAtRange">
       <template #label>
         <span>
@@ -160,7 +160,7 @@ getDataSourceFunc()
         {{- end}}
         >
         <el-table-column type="selection" width="55" />
-        {{ if .GvaModel }}
+        {{ if .KmaModel }}
         <el-table-column sortable align="left" label="日期" prop="CreatedAt" {{ if .IsTree -}} min-{{- end -}}width="180">
             <template #default="scope">{{ "{{ formatDate(scope.row.CreatedAt) }}" }}</template>
         </el-table-column>

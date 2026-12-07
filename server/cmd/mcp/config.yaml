@@ -1,5 +1,5 @@
 mcp:
-  name: GVA_MCP
+  name: KMA_MCP
   version: v1.0.0
   path: /mcp
   addr: 8889

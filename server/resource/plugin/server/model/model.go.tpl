@@ -9,7 +9,7 @@ package model
 
 {{- if not .OnlyTemplate}}
 import (
-	{{- if .GvaModel }}
+	{{- if .KmaModel }}
 	"{{.Module}}/global"
 	{{- end }}
 	{{- if or .HasTimer }}
@@ -24,7 +24,7 @@ import (
 // {{.StructName}} {{.Description}} 结构体
 type {{.StructName}} struct {
 {{- if not .OnlyTemplate}}
-{{- if .GvaModel }}
+{{- if .KmaModel }}
     gorm.KMA_MODEL
 {{- end }}
 {{- range .Fields}}
@@ -64,7 +64,7 @@ func (s *{{.StructName}}) SetChildren(children *{{.StructName}}) {
 
 // GetID 实现TreeNode接口
 func (s *{{.StructName}}) GetID() int {
-    return int({{if not .GvaModel}}*{{- end }}s.{{.PrimaryField.FieldName}})
+    return int({{if not .KmaModel}}*{{- end }}s.{{.PrimaryField.FieldName}})
 }
 
 // GetParentID 实现TreeNode接口

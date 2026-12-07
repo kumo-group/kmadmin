@@ -37,7 +37,7 @@ func (l LimitConfig) LimitWithTime() gin.HandlerFunc {
 
 // DefaultGenerationKey 默认生成key
 func DefaultGenerationKey(c *gin.Context) string {
-	return "GVA_Limit" + c.ClientIP()
+	return "KMA_Limit" + c.ClientIP()
 }
 
 func DefaultCheckOrMark(key string, expire int, limit int) (err error) {
@@ -98,7 +98,7 @@ func SecurityLimit() gin.HandlerFunc {
 			c.Next()
 			return
 		}
-		key := "GVA_SecLimit" + c.ClientIP() + c.FullPath()
+		key := "KMA_SecLimit" + c.ClientIP() + c.FullPath()
 		if err := CacheCheckOrMark(key, window, count); err != nil {
 			c.JSON(http.StatusOK, gin.H{"code": common.ERROR, "msg": err.Error()})
 			c.Abort()

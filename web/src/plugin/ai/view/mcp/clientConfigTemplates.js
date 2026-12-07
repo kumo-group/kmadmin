@@ -5,7 +5,7 @@ export const buildClientConfigs = ({ serverName, url, authHeader, token } = {}) 
   const name = serverName || 'kma'
   const serverUrl = url || 'http://127.0.0.1:8889/mcp'
   const header = authHeader || 'x-token'
-  const tokenValue = token || 'YOUR_GVA_TOKEN'
+  const tokenValue = token || 'YOUR_KMA_TOKEN'
 
   return [
     {

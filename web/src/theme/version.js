@@ -9,7 +9,7 @@ import { version as pkgVersion } from '../../package.json'
  * - 预设的 `minMainVersion`：该预设适配的最低 KMA 主版本，用来判断它能否被当前
  *   KMA 应用——这才是跨版本兼容的判据。
  */
-export const GVA_MAIN_VERSION = pkgVersion
+export const KMA_MAIN_VERSION = pkgVersion
 
 /** 旧预设未声明 minMainVersion 时的兜底：视为始终兼容，避免误伤历史导出文件。 */
 export const PRESET_FALLBACK_MIN_VERSION = '0.0.0'
@@ -36,5 +36,5 @@ export const compareMainVersion = (a, b) => {
 /** 预设是否适配当前 KMA：当前主版本 >= 预设要求的最低主版本。 */
 export const isPresetCompatible = (preset) => {
   const required = preset?.minMainVersion || PRESET_FALLBACK_MIN_VERSION
-  return compareMainVersion(GVA_MAIN_VERSION, required) >= 0
+  return compareMainVersion(KMA_MAIN_VERSION, required) >= 0
 }

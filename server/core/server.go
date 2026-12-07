@@ -22,7 +22,7 @@ func RunServer() {
 	}
 
 	// 初始化通用缓存（必须在 Redis 之后：有 Redis 用 Redis，否则用内存）
-	initialize.InitGvaCache()
+	initialize.InitKmaCache()
 
 	if global.KMA_CONFIG.System.UseMongo {
 		if err := initialize.Mongo.Initialization(); err != nil {

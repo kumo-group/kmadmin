@@ -4,7 +4,7 @@ import { cn } from '../utils'
 import { menuIndent, visibleItems } from './shared'
 import MenuBadge from './MenuBadge.vue'
 
-defineOptions({ name: 'GvaNavMenuPanel' })
+defineOptions({ name: 'KmaNavMenuPanel' })
 
 const props = defineProps({
   items: { type: Array, default: () => [] },

@@ -45,11 +45,11 @@ func (s *autoCodePlugin) Install(file *multipart.FileHeader, parentPlugin string
 
 // Install 插件安装
 func (s *autoCodePlugin) installTopLevel(file *multipart.FileHeader) (web, server int, err error) {
-	const GVAPLUGPINATH = "./kma-plug-temp/"
-	defer os.RemoveAll(GVAPLUGPINATH)
-	_, err = os.Stat(GVAPLUGPINATH)
+	const KMAPLUGPINATH = "./kma-plug-temp/"
+	defer os.RemoveAll(KMAPLUGPINATH)
+	_, err = os.Stat(KMAPLUGPINATH)
 	if os.IsNotExist(err) {
-		os.Mkdir(GVAPLUGPINATH, os.ModePerm)
+		os.Mkdir(KMAPLUGPINATH, os.ModePerm)
 	}
 
 	src, err := file.Open()
@@ -60,7 +60,7 @@ func (s *autoCodePlugin) installTopLevel(file *multipart.FileHeader) (web, serve
 
 	// 在临时目录创建目标文件
 	// 使用完整路径拼接的好处：明确文件位置，避免路径混乱
-	out, err := os.Create(GVAPLUGPINATH + file.Filename)
+	out, err := os.Create(KMAPLUGPINATH + file.Filename)
 	if err != nil {
 		return -1, -1, err
 	}
@@ -80,7 +80,7 @@ func (s *autoCodePlugin) installTopLevel(file *multipart.FileHeader) (web, serve
 		return -1, -1, err
 	}
 
-	paths, err := compress.Unzip(GVAPLUGPINATH+file.Filename, GVAPLUGPINATH)
+	paths, err := compress.Unzip(KMAPLUGPINATH+file.Filename, KMAPLUGPINATH)
 	paths = filterFile(paths)
 	var webIndex = -1
 	var serverIndex = -1

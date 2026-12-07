@@ -24,7 +24,7 @@
 
 
   defineOptions({
-    name: 'GvaLayoutIframe'
+    name: 'KmaLayoutIframe'
   })
 
   useResponsive(true)

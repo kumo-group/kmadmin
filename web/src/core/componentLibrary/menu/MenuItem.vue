@@ -7,7 +7,7 @@ import { menuIndent, visibleItems } from './shared'
 import MenuFlyout from './MenuFlyout.vue'
 import MenuBadge from './MenuBadge.vue'
 
-defineOptions({ name: 'GvaMenuItem' })
+defineOptions({ name: 'KmaMenuItem' })
 
 const props = defineProps({
   node: { type: Object, required: true },

@@ -161,7 +161,7 @@ func (s *{{.Abbreviation}}) Get{{.StructName}}InfoList(ctx context.Context, info
 	db := {{$db}}.WithContext(ctx).Model(&model.{{.StructName}}{})
     var {{.Abbreviation}}s []model.{{.StructName}}
     // 如果有条件搜索 下方会自动创建搜索语句
-{{- if .GvaModel }}
+{{- if .KmaModel }}
     if len(info.CreatedAtRange) == 2 {
      db = db.Where("created_at BETWEEN ? AND ?", info.CreatedAtRange[0], info.CreatedAtRange[1])
     }
@@ -173,7 +173,7 @@ func (s *{{.Abbreviation}}) Get{{.StructName}}InfoList(ctx context.Context, info
     }
     {{- if .NeedSort}}
         orderMap := make(map[string]bool)
-      {{- if .GvaModel }}
+      {{- if .KmaModel }}
         orderMap["id"] = true
         orderMap["created_at"] = true
       {{- end }}

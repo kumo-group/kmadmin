@@ -20,7 +20,7 @@ func TestPluginInitialize_Injection(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name: "测试 Gva插件 注册注入",
+			name: "测试 Kma插件 注册注入",
 			fields: fields{
 				Type:       TypePluginInitializeV2,
 				Path:       filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "plugin", "kma", "plugin.go"),
@@ -67,7 +67,7 @@ func TestPluginInitialize_Rollback(t *testing.T) {
 		wantErr bool
 	}{
 		{
-			name: "测试 Gva插件 回滚",
+			name: "测试 Kma插件 回滚",
 			fields: fields{
 				Type:       TypePluginInitializeV2,
 				Path:       filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "plugin", "kma", "plugin.go"),

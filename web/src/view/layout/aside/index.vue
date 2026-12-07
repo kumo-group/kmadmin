@@ -20,7 +20,7 @@
   import { useLayoutMode } from '@/hooks/useLayoutMode'
 
   defineOptions({
-    name: 'GvaAside'
+    name: 'KmaAside'
   })
 
   defineProps({

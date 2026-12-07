@@ -59,7 +59,7 @@ func TestUserServiceChangePasswordClearsMustChangePassword(t *testing.T) {
 
 	err := UserServiceApp.ChangePassword(
 		context.Background(),
-		&model.SysUser{GVA_MODEL: user.GVA_MODEL, Password: "old-password"},
+		&model.SysUser{KMA_MODEL: user.KMA_MODEL, Password: "old-password"},
 		"new-password",
 	)
 	if err != nil {

@@ -217,7 +217,7 @@ func buildMCPServerConfig() map[string]interface{} {
 			serverName: map[string]interface{}{
 				"url": baseURL,
 				"headers": map[string]string{
-					authHeader: "${YOUR_GVA_TOKEN}",
+					authHeader: "${YOUR_KMA_TOKEN}",
 				},
 			},
 		},

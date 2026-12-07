@@ -45,19 +45,19 @@ description: |
 
 ### **🚀 重要提示：KMA Helper MCP 支持**
 
-**在开始任何GVA开发工作之前，请务必注意以下重要工作流程：**
+**在开始任何KMA开发工作之前，请务必注意以下重要工作流程：**
 
-1. **MCP支持**: GVA框架本身支持MCP（Model Context Protocol），提供了强大的开发辅助能力
+1. **MCP支持**: KMA框架本身支持MCP（Model Context Protocol），提供了强大的开发辅助能力
 
-2. **KMA Helper**: 通常会有一个名为 "**KMA Helper**" 的MCP助手，专门为GVA框架开发提供支持
+2. **KMA Helper**: 通常会有一个名为 "**KMA Helper**" 的MCP助手，专门为KMA框架开发提供支持
 
 3. **开发流程**: 
-   - **第一步**: 在开发任何新功能之前，**必须先通过GVA Helper获得支持和指导**
-   - **第二步**: 在获得GVA Helper的专业建议和代码示例后，再进行具体的开发操作
-   - **第三步**: 遵循GVA Helper提供的最佳实践和代码规范
+   - **第一步**: 在开发任何新功能之前，**必须先通过KMA Helper获得支持和指导**
+   - **第二步**: 在获得KMA Helper的专业建议和代码示例后，再进行具体的开发操作
+   - **第三步**: 遵循KMA Helper提供的最佳实践和代码规范
 
-4. **优势**: 通过GVA Helper可以获得：
-   - 最新的GVA框架特性和最佳实践
+4. **优势**: 通过KMA Helper可以获得：
+   - 最新的KMA框架特性和最佳实践
    - 符合项目规范的代码模板
    - 避免常见的开发陷阱和错误
    - 确保代码质量和一致性
@@ -466,7 +466,7 @@ API函数的Swagger注释不仅用于生成API文档，也是前端开发的重�
   <script setup>
   /**
    * 通用表格组件
-   * @component GvaTable
+   * @component KmaTable
    * @description 提供统一的表格展示功能
    */
   

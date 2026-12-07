@@ -314,8 +314,8 @@
                       placement="top"
                       effect="light"
                   >
-                    <el-form-item label="使用GVA结构">
-                      <el-checkbox v-model="form.kmaModel" @change="useGva" />
+                    <el-form-item label="使用KMA结构">
+                      <el-checkbox v-model="form.kmaModel" @change="useKma" />
                     </el-form-item>
                   </el-tooltip>
                 </el-col>
@@ -1125,10 +1125,10 @@
   const dialogFlag = ref(false)
   const previewFlag = ref(false)
 
-  const useGva = (e) => {
+  const useKma = (e) => {
     if (e && form.value.fields.length) {
       ElMessageBox.confirm(
-        '如果您开启GVA默认结构，会自动添加ID,CreatedAt,UpdatedAt,DeletedAt字段，此行为将自动清除您目前在下方创建的重名字段，是否继续？',
+        '如果您开启KMA默认结构，会自动添加ID,CreatedAt,UpdatedAt,DeletedAt字段，此行为将自动清除您目前在下方创建的重名字段，是否继续？',
         '注意',
         {
           confirmButtonText: '继续',

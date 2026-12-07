@@ -440,8 +440,8 @@ func TestSelectRestrictedUpdateStillStamps(t *testing.T) {
 	}
 }
 
-// TestEmbeddedGVAModelStamps 生产真实形态(嵌入 gorm.KMA_MODEL)全链路盖章
-func TestEmbeddedGVAModelStamps(t *testing.T) {
+// TestEmbeddedKMAModelStamps 生产真实形态(嵌入 gorm.KMA_MODEL)全链路盖章
+func TestEmbeddedKMAModelStamps(t *testing.T) {
 	db := newTestDB(t)
 	ctx := ctxAs(5, 3, ScopeAll)
 	doc := embDoc{Title: "e"}

@@ -4,7 +4,7 @@ import { cn } from '../utils'
 import { menuBadgeVariants } from './variants'
 import { MENU_BADGE_TYPES, hasMenuBadge } from './shared'
 
-defineOptions({ name: 'GvaMenuBadge' })
+defineOptions({ name: 'KmaMenuBadge' })
 
 const props = defineProps({
   // 菜单节点的 meta：读 badge（文本）/ badgeType（配色）/ badgeDot（圆点模式）

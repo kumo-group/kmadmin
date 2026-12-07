@@ -16,11 +16,11 @@ import (
 
 // 注册工具
 func init() {
-	RegisterTool(&GVAAnalyzer{})
+	RegisterTool(&KMAAnalyzer{})
 }
 
-// GVAAnalyzer GVA分析器 - 用于分析当前功能是否需要创建独立的package和module
-type GVAAnalyzer struct{}
+// KMAAnalyzer KMA分析器 - 用于分析当前功能是否需要创建独立的package和module
+type KMAAnalyzer struct{}
 
 // AnalyzeRequest 分析请求结构体
 type AnalyzeRequest struct {
@@ -61,8 +61,8 @@ type CleanupInfo struct {
 	CleanupMessage  string   `json:"cleanupMessage"`  // 清理消息
 }
 
-// New 创建GVA分析器工具
-func (g *GVAAnalyzer) New() mcp.Tool {
+// New 创建KMA分析器工具
+func (g *KMAAnalyzer) New() mcp.Tool {
 	return mcp.NewTool("kma_analyze",
 		mcp.WithDescription("返回当前系统中有效的包、模块与字典清单（快照），供调用方对照 requirement 自行判断需要新建哪些包/模块/字典；同时检查并清理空包，保持系统整洁。注意：本工具只提供现状快照，不对 requirement 内容做过滤或匹配，返回结果与 requirement 文本无关。"),
 		mcp.WithString("requirement",
@@ -72,7 +72,7 @@ func (g *GVAAnalyzer) New() mcp.Tool {
 }
 
 // Handle 处理分析请求
-func (g *GVAAnalyzer) Handle(ctx context.Context, request mcp.CallToolRequest) (*mcp.CallToolResult, error) {
+func (g *KMAAnalyzer) Handle(ctx context.Context, request mcp.CallToolRequest) (*mcp.CallToolResult, error) {
 	// 解析请求参数：requirement 为可选上下文，工具返回全量快照，不依赖其内容
 	requirementStr, _ := request.GetArguments()["requirement"].(string)
 
@@ -92,7 +92,7 @@ func (g *GVAAnalyzer) Handle(ctx context.Context, request mcp.CallToolRequest) (
 }
 
 // performAnalysis 执行分析逻辑
-func (g *GVAAnalyzer) performAnalysis(ctx context.Context, req AnalyzeRequest) (*AnalyzeResponse, error) {
+func (g *KMAAnalyzer) performAnalysis(ctx context.Context, req AnalyzeRequest) (*AnalyzeResponse, error) {
 	_ = req
 
 	packages, err := fetchAutoCodePackages(ctx)
@@ -231,7 +231,7 @@ func (g *GVAAnalyzer) performAnalysis(ctx context.Context, req AnalyzeRequest) (
 }
 
 // isPackageFolderEmpty 检查包文件夹是否为空
-func (g *GVAAnalyzer) isPackageFolderEmpty(packageName, template string) (bool, error) {
+func (g *KMAAnalyzer) isPackageFolderEmpty(packageName, template string) (bool, error) {
 	root := filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server)
 
 	// package 模板的代码散落在 api/v1、model、router、service 四处(与 removeEmptyPackageFolder 删除的目录一致);
@@ -266,7 +266,7 @@ func (g *GVAAnalyzer) isPackageFolderEmpty(packageName, template string) (bool, 
 }
 
 // dirHasNoGoFiles 递归检查目录及其子目录：无 .go 文件（含读取失败）时返回 true，发现 .go 文件时返回 false
-func (g *GVAAnalyzer) dirHasNoGoFiles(dirPath string) (bool, error) {
+func (g *KMAAnalyzer) dirHasNoGoFiles(dirPath string) (bool, error) {
 	entries, err := os.ReadDir(dirPath)
 	if err != nil {
 		return true, err // 读取失败，视作无 .go 文件
@@ -297,7 +297,7 @@ func (g *GVAAnalyzer) dirHasNoGoFiles(dirPath string) (bool, error) {
 }
 
 // removeEmptyPackageFolder 删除空包文件夹
-func (g *GVAAnalyzer) removeEmptyPackageFolder(packageName, template string) error {
+func (g *KMAAnalyzer) removeEmptyPackageFolder(packageName, template string) error {
 	var basePath string
 	if template == "plugin" {
 		basePath = filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "plugin", packageName)
@@ -321,7 +321,7 @@ func (g *GVAAnalyzer) removeEmptyPackageFolder(packageName, template string) err
 }
 
 // removeDirectoryIfExists 删除目录（如果存在）
-func (g *GVAAnalyzer) removeDirectoryIfExists(dirPath string) error {
+func (g *KMAAnalyzer) removeDirectoryIfExists(dirPath string) error {
 	if _, err := os.Stat(dirPath); os.IsNotExist(err) {
 		return nil // 目录不存在，无需删除
 	} else if err != nil {
@@ -340,7 +340,7 @@ func (g *GVAAnalyzer) removeDirectoryIfExists(dirPath string) error {
 }
 
 // cleanupRelatedApiAndMenus 清理相关的API和菜单记录
-func (g *GVAAnalyzer) cleanupRelatedApiAndMenus(ctx context.Context, historyIDs []uint) error {
+func (g *KMAAnalyzer) cleanupRelatedApiAndMenus(ctx context.Context, historyIDs []uint) error {
 	if len(historyIDs) == 0 {
 		return nil
 	}
@@ -357,7 +357,7 @@ func (g *GVAAnalyzer) cleanupRelatedApiAndMenus(ctx context.Context, historyIDs 
 }
 
 // scanPredesignedModules 扫描预设计模块
-func (g *GVAAnalyzer) scanPredesignedModules(ctx context.Context) ([]PredesignedModuleInfo, error) {
+func (g *KMAAnalyzer) scanPredesignedModules(ctx context.Context) ([]PredesignedModuleInfo, error) {
 	// 获取autocode配置路径
 	autocodeRoot := global.KMA_CONFIG.AutoCode.Root
 	if autocodeRoot == "" {
@@ -386,7 +386,7 @@ func (g *GVAAnalyzer) scanPredesignedModules(ctx context.Context) ([]Predesigned
 }
 
 // scanPluginModules 扫描插件模块
-func (g *GVAAnalyzer) scanPluginModules(ctx context.Context, pluginDir string) ([]PredesignedModuleInfo, error) {
+func (g *KMAAnalyzer) scanPluginModules(ctx context.Context, pluginDir string) ([]PredesignedModuleInfo, error) {
 	var modules []PredesignedModuleInfo
 
 	if _, err := os.Stat(pluginDir); os.IsNotExist(err) {
@@ -421,7 +421,7 @@ func (g *GVAAnalyzer) scanPluginModules(ctx context.Context, pluginDir string) (
 }
 
 // scanModelModules 扫描模型模块
-func (g *GVAAnalyzer) scanModelModules(ctx context.Context, modelDir string) ([]PredesignedModuleInfo, error) {
+func (g *KMAAnalyzer) scanModelModules(ctx context.Context, modelDir string) ([]PredesignedModuleInfo, error) {
 	var modules []PredesignedModuleInfo
 
 	if _, err := os.Stat(modelDir); os.IsNotExist(err) {
@@ -452,7 +452,7 @@ func (g *GVAAnalyzer) scanModelModules(ctx context.Context, modelDir string) ([]
 }
 
 // scanModulesInDirectory 扫描目录中的模块
-func (g *GVAAnalyzer) scanModulesInDirectory(dir, packageName, template string) ([]PredesignedModuleInfo, error) {
+func (g *KMAAnalyzer) scanModulesInDirectory(dir, packageName, template string) ([]PredesignedModuleInfo, error) {
 	var modules []PredesignedModuleInfo
 
 	entries, err := os.ReadDir(dir)

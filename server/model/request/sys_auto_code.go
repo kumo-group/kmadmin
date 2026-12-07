@@ -21,7 +21,7 @@ type AutoCode struct {
 	Description         string                 `json:"description" example:"Struct中文名称"`    // Struct中文名称
 	Abbreviation        string                 `json:"abbreviation" example:"Struct简称"`     // Struct简称
 	HumpPackageName     string                 `json:"humpPackageName" example:"go文件名称"`    // go文件名称
-	GvaModel            bool                   `json:"kmaModel" example:"false"`            // 是否使用kma默认Model
+	KmaModel            bool                   `json:"kmaModel" example:"false"`            // 是否使用kma默认Model
 	AutoMigrate         bool                   `json:"autoMigrate" example:"false"`         // 是否自动迁移表结构
 	AutoCreateResource  bool                   `json:"autoCreateResource" example:"false"`  // 是否自动创建资源标识
 	AutoCreateApiToSql  bool                   `json:"autoCreateApiToSql" example:"false"`  // 是否自动创建api
@@ -170,7 +170,7 @@ func (r *AutoCode) Pretreatment() error {
 				r.DataSourceMap[r.Fields[i].FieldJson] = r.Fields[i].DataSource
 			}
 		}
-		if !r.GvaModel && r.PrimaryField == nil && r.Fields[i].PrimaryKey {
+		if !r.KmaModel && r.PrimaryField == nil && r.Fields[i].PrimaryKey {
 			r.PrimaryField = r.Fields[i]
 		} // 自定义主键
 	}
@@ -180,7 +180,7 @@ func (r *AutoCode) Pretreatment() error {
 		}
 	} // DictTypes => 字典
 	{
-		if r.GvaModel {
+		if r.KmaModel {
 			r.PrimaryField = &AutoCodeField{
 				FieldName:    "ID",
 				FieldType:    "uint",
@@ -191,7 +191,7 @@ func (r *AutoCode) Pretreatment() error {
 				ColumnName:   "id",
 			}
 		}
-	} // GvaModel
+	} // KmaModel
 	{
 		if r.IsAdd && r.PrimaryField == nil {
 			r.PrimaryField = new(AutoCodeField)

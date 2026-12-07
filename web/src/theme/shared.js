@@ -1,6 +1,6 @@
 import { colorToRgbChannels } from './color'
 import { cloneThemeSettings, themeSettings, THEME_SETTINGS_VERSION } from './settings'
-import { GVA_MAIN_VERSION, PRESET_FALLBACK_MIN_VERSION } from './version'
+import { KMA_MAIN_VERSION, PRESET_FALLBACK_MIN_VERSION } from './version'
 import { themeVars } from './vars'
 import { defu, isObject, liteClone } from 'arcdash'
 
@@ -122,7 +122,7 @@ export const buildThemePreset = (settings, name) => ({
   // 用户导出当前配置 = 一个全新预设，发布号从 1 起；
   // minMainVersion 记为导出时的运行版本，即「能用该预设的最低 KMA 版本」。
   version: 1,
-  minMainVersion: GVA_MAIN_VERSION,
+  minMainVersion: KMA_MAIN_VERSION,
   name,
   builtin: false,
   theme: liteClone(settings)

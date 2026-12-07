@@ -9,7 +9,7 @@ import {
 import { visibleItems } from './shared'
 import MenuBadge from './MenuBadge.vue'
 
-defineOptions({ name: 'GvaHorizontalMoreNode' })
+defineOptions({ name: 'KmaHorizontalMoreNode' })
 
 const props = defineProps({
   node: { type: Object, required: true }

@@ -39,7 +39,7 @@
 <script setup>
   import { useThemeStore } from '@/pinia'
   import { storeToRefs } from 'pinia'
-  import GvaSetting from '@/view/layout/setting/index.vue'
+  import KmaSetting from '@/view/layout/setting/index.vue'
   import { ref } from 'vue'
   import { emitter } from '@/utils/bus.js'
   import CommandMenu from '@/components/commandMenu/index.vue'

@@ -3,7 +3,7 @@
 
 ### 使用步骤
 
-#### 1. 前往GVA主程序下的initialize/router.go 在Routers 方法最末尾按照你需要的及安全模式添加本插件
+#### 1. 前往KMA主程序下的initialize/router.go 在Routers 方法最末尾按照你需要的及安全模式添加本插件
     例：
     本插件可以采用 kma 的配置文件 也可以直接写死内容作为配置 建议为 kma 添加配置文件结构 然后将配置传入
 	PluginInit(PrivateGroup, email.CreateEmailPlug(

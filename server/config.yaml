@@ -116,7 +116,7 @@ local:
     path: uploads/file
     store-path: uploads/file
 mcp:
-    name: GVA_MCP
+    name: KMA_MCP
     version: v1.0.0
     path: ""
     addr: 8889
@@ -174,7 +174,7 @@ mysql:
     password: ""
     path: ""
     engine: ""
-    log-mode: error
+    log-mode: ""
     max-idle-conns: 10
     max-open-conns: 100
     conn-max-lifetime: 0

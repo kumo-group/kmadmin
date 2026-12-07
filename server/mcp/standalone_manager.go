@@ -171,7 +171,7 @@ func StartManagedStandalone(ctx context.Context) (ManagedStandaloneStatus, error
 	cmd.Dir = workDir
 	cmd.Stdout = logFile
 	cmd.Stderr = logFile
-	cmd.Env = append(os.Environ(), "GVA_MCP_CONFIG="+configPath)
+	cmd.Env = append(os.Environ(), "KMA_MCP_CONFIG="+configPath)
 	prepareDetachedProcess(cmd)
 
 	if err := cmd.Start(); err != nil {
@@ -301,9 +301,9 @@ func resolveManagedStartCommand() (string, []string, string, string, error) {
 		return "", nil, "", "", err
 	}
 
-	if explicit := strings.TrimSpace(os.Getenv("GVA_MCP_BIN")); explicit != "" {
+	if explicit := strings.TrimSpace(os.Getenv("KMA_MCP_BIN")); explicit != "" {
 		if !fileExists(explicit) {
-			return "", nil, "", "", fmt.Errorf("GVA_MCP_BIN 指向的文件不存在: %s", explicit)
+			return "", nil, "", "", fmt.Errorf("KMA_MCP_BIN 指向的文件不存在: %s", explicit)
 		}
 		return explicit, []string{"-config", configPath}, filepath.Dir(explicit), configPath, nil
 	}

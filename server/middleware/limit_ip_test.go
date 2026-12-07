@@ -18,7 +18,7 @@ func init() {
 func TestDefaultCheckOrMark_LimitWithMemoryCache(t *testing.T) {
 	// 注入内存后端，模拟无 Redis 也能限流
 	global.KMA_CACHE = kma_cache.NewMemoryCache(time.Minute)
-	key := "GVA_Limit_test_ip"
+	key := "KMA_Limit_test_ip"
 	global.KMA_CACHE.Delete(key)
 
 	limit := 3
@@ -44,7 +44,7 @@ func TestDefaultCheckOrMark_FailOpenWhenCacheNil(t *testing.T) {
 
 func TestCacheCheckOrMark(t *testing.T) {
 	global.KMA_CACHE = kma_cache.NewMemoryCache(time.Hour)
-	key := "GVA_Limit_test_1.2.3.4"
+	key := "KMA_Limit_test_1.2.3.4"
 	// limit=2 前两次放行 第三次拒绝
 	if err := CacheCheckOrMark(key, 60, 2); err != nil {
 		t.Fatalf("1st should pass, got %v", err)

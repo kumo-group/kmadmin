@@ -38,7 +38,7 @@ func baseData() map[string]any {
 		"IsTree":             false,
 		"AutoCreateResource": false,
 		"HasDataSource":      false,
-		"GvaModel":           true,
+		"KmaModel":           true,
 		"NeedSort":           false,
 		"Fields":             []*request.AutoCodeField{&primaryPtr},
 		"PrimaryField":       primary,

@@ -18,11 +18,11 @@ import (
 
 // 注册工具
 func init() {
-	RegisterTool(&GVAExecutor{})
+	RegisterTool(&KMAExecutor{})
 }
 
-// GVAExecutor GVA代码生成器
-type GVAExecutor struct{}
+// KMAExecutor KMA代码生成器
+type KMAExecutor struct{}
 
 // ExecuteResponse 执行响应结构体
 type ExecuteResponse struct {
@@ -48,10 +48,10 @@ type ExecutionPlan struct {
 	DictionariesInfo        []*DictionaryGenerateRequest      `json:"dictionariesInfo,omitempty"`
 }
 
-// New 创建GVA代码生成执行器工具
-func (g *GVAExecutor) New() mcp.Tool {
+// New 创建KMA代码生成执行器工具
+func (g *KMAExecutor) New() mcp.Tool {
 	return mcp.NewTool("kma_execute",
-		mcp.WithDescription(`**GVA代码生成执行器：直接执行代码生成，无需确认步骤**
+		mcp.WithDescription(`**KMA代码生成执行器：直接执行代码生成，无需确认步骤**
 
 **核心功能：**
 根据需求分析和当前的包信息判断是否调用，直接生成代码。支持批量创建多个模块、自动创建包、模块、字典等。
@@ -113,7 +113,7 @@ func (g *GVAExecutor) New() mcp.Tool {
 							"description":         map[string]interface{}{"type": "string", "description": "中文描述"},
 							"abbreviation":        map[string]interface{}{"type": "string", "description": "简称"},
 							"humpPackageName":     map[string]interface{}{"type": "string", "description": "文件名称（小驼峰），一般是结构体名的小驼峰示例:userInfo"},
-							"kmaModel":            map[string]interface{}{"type": "boolean", "description": "是否使用GVA模型（固定为true），自动包含ID、CreatedAt、UpdatedAt、DeletedAt字段"},
+							"kmaModel":            map[string]interface{}{"type": "boolean", "description": "是否使用KMA模型（固定为true），自动包含ID、CreatedAt、UpdatedAt、DeletedAt字段"},
 							"autoMigrate":         map[string]interface{}{"type": "boolean", "description": "是否自动迁移数据库"},
 							"autoCreateResource":  map[string]interface{}{"type": "boolean", "description": "是否创建资源（默认为false）"},
 							"autoCreateApiToSql":  map[string]interface{}{"type": "boolean", "description": "是否创建API（默认为true）"},
@@ -212,7 +212,7 @@ func (g *GVAExecutor) New() mcp.Tool {
 }
 
 // Handle 处理执行请求（移除确认步骤）
-func (g *GVAExecutor) Handle(ctx context.Context, request mcp.CallToolRequest) (*mcp.CallToolResult, error) {
+func (g *KMAExecutor) Handle(ctx context.Context, request mcp.CallToolRequest) (*mcp.CallToolResult, error) {
 	executionPlanData, ok := request.GetArguments()["executionPlan"]
 	if !ok {
 		return nil, errors.New("参数错误：executionPlan 必须提供")
@@ -286,7 +286,7 @@ func (g *GVAExecutor) Handle(ctx context.Context, request mcp.CallToolRequest) (
 }
 
 // validateExecutionPlan 验证执行计划的完整性
-func (g *GVAExecutor) validateExecutionPlan(ctx context.Context, plan *ExecutionPlan) error {
+func (g *KMAExecutor) validateExecutionPlan(ctx context.Context, plan *ExecutionPlan) error {
 	if plan.PackageName == "" {
 		return errors.New("packageName 不能为空")
 	}
@@ -394,7 +394,7 @@ func (g *GVAExecutor) validateExecutionPlan(ctx context.Context, plan *Execution
 				}
 			}
 
-			if !moduleInfo.GvaModel {
+			if !moduleInfo.KmaModel {
 				primaryKeyCount := 0
 				for _, field := range moduleInfo.Fields {
 					if field.PrimaryKey {
@@ -421,7 +421,7 @@ func (g *GVAExecutor) validateExecutionPlan(ctx context.Context, plan *Execution
 }
 
 // executeCreation 执行创建操作
-func (g *GVAExecutor) executeCreation(ctx context.Context, plan *ExecutionPlan) *ExecuteResponse {
+func (g *KMAExecutor) executeCreation(ctx context.Context, plan *ExecutionPlan) *ExecuteResponse {
 	result := &ExecuteResponse{
 		Success:        false,
 		Paths:          make(map[string]string),
@@ -496,7 +496,7 @@ func (g *GVAExecutor) executeCreation(ctx context.Context, plan *ExecutionPlan) 
 }
 
 // buildDirectoryStructure 构建目录结构信息
-func (g *GVAExecutor) buildDirectoryStructure(plan *ExecutionPlan) map[string]string {
+func (g *KMAExecutor) buildDirectoryStructure(plan *ExecutionPlan) map[string]string {
 	paths := make(map[string]string)
 
 	// 获取配置信息
@@ -614,12 +614,12 @@ func (g *GVAExecutor) buildDirectoryStructure(plan *ExecutionPlan) map[string]st
 }
 
 // collectExpectedFilePaths 收集预期生成的文件路径
-func (g *GVAExecutor) collectExpectedFilePaths(plan *ExecutionPlan) []string {
+func (g *KMAExecutor) collectExpectedFilePaths(plan *ExecutionPlan) []string {
 	return g.collectExpectedFilePathsFromDir(plan, g.buildDirectoryStructure(plan))
 }
 
 // collectExpectedFilePathsFromDir 基于已构建的目录结构收集预期生成的文件路径，避免重复构建目录结构
-func (g *GVAExecutor) collectExpectedFilePathsFromDir(plan *ExecutionPlan, dirPaths map[string]string) []string {
+func (g *KMAExecutor) collectExpectedFilePathsFromDir(plan *ExecutionPlan, dirPaths map[string]string) []string {
 	var paths []string
 
 	// 如果需要创建模块，添加预期的文件路径
@@ -662,7 +662,7 @@ func (g *GVAExecutor) collectExpectedFilePathsFromDir(plan *ExecutionPlan, dirPa
 
 // checkDictionaryExists 检查字典是否存在。必须透传请求 ctx:鉴权 token 只存在于请求 ctx 中,
 // 用 context.Background() 会丢 token 致上游报"缺少鉴权头",使字典存在性检查恒失败、指定字典永远建不出
-func (g *GVAExecutor) checkDictionaryExists(ctx context.Context, dictType string) (bool, error) {
+func (g *KMAExecutor) checkDictionaryExists(ctx context.Context, dictType string) (bool, error) {
 	dictionary, err := findDictionaryByType(ctx, dictType)
 	if err != nil {
 		return false, err
@@ -671,7 +671,7 @@ func (g *GVAExecutor) checkDictionaryExists(ctx context.Context, dictType string
 }
 
 // createDictionariesFromInfo 根据 DictionariesInfo 创建字典
-func (g *GVAExecutor) createDictionariesFromInfo(ctx context.Context, dictionariesInfo []*DictionaryGenerateRequest) string {
+func (g *KMAExecutor) createDictionariesFromInfo(ctx context.Context, dictionariesInfo []*DictionaryGenerateRequest) string {
 	var messages []string
 
 	messages = append(messages, fmt.Sprintf("开始创建 %d 个指定字典: ", len(dictionariesInfo)))

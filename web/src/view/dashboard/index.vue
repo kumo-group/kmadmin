@@ -64,12 +64,12 @@
 <script setup>
   import { computed } from 'vue'
   import {
-    GvaTable,
-    GvaChart,
-    GvaWiki,
-    GvaNotice,
-    GvaQuickLink,
-    GvaCard
+    KmaTable,
+    KmaChart,
+    KmaWiki,
+    KmaNotice,
+    KmaQuickLink,
+    KmaCard
   } from './components'
   import { toDoc } from '@/utils/doc'
 

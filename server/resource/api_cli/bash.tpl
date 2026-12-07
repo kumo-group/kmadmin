@@ -3,7 +3,7 @@ set -euo pipefail
 
 BASE_URL="${{{.BaseUrlEnvName}:-}}"
 TOKEN="${{{.TokenEnvName}:-}}"
-TIMEOUT="${GVA_TIMEOUT:-30}"
+TIMEOUT="${KMA_TIMEOUT:-30}"
 DATA=""
 DATA_FILE=""
 SHOW_HELP=0
@@ -42,7 +42,7 @@ Options:
 Environment:
   {{.BaseUrlEnvName}}     Base server URL, e.g. http://127.0.0.1:8888
   {{.TokenEnvName}}       API token sent as x-token header
-  GVA_TIMEOUT             curl timeout in seconds (default 30)
+  KMA_TIMEOUT             curl timeout in seconds (default 30)
 
 Example:
   {{.Example}}

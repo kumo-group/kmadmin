@@ -9,7 +9,7 @@ import (
 )
 
 // DefaultCacheExpire 是 InitMemoryCache 的默认过期时间。
-// 与生产 InitGvaCache 语义对齐（取自 kma_cache 的常用默认值）。
+// 与生产 InitKmaCache 语义对齐（取自 kma_cache 的常用默认值）。
 const DefaultCacheExpire = time.Hour
 
 // InitMemoryCache 用纯内存后端初始化 global.KMA_CACHE，

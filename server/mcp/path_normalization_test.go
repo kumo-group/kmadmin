@@ -26,7 +26,7 @@ func TestBuildDirectoryStructureReturnsRootRelativePaths(t *testing.T) {
 		Module: "demo-module",
 	}
 
-	paths := (&GVAExecutor{}).buildDirectoryStructure(&ExecutionPlan{
+	paths := (&KMAExecutor{}).buildDirectoryStructure(&ExecutionPlan{
 		PackageName: "demo",
 		PackageType: "package",
 	})
@@ -52,7 +52,7 @@ func TestCollectExpectedFilePathsReturnsRootRelativePaths(t *testing.T) {
 		Web:    "web",
 	}
 
-	paths := (&GVAExecutor{}).collectExpectedFilePaths(&ExecutionPlan{
+	paths := (&KMAExecutor{}).collectExpectedFilePaths(&ExecutionPlan{
 		PackageName:        "demo",
 		PackageType:        "package",
 		NeedCreatedModules: true,
@@ -84,7 +84,7 @@ func TestScanModulesInDirectoryReturnsRootRelativeFilePaths(t *testing.T) {
 	require.NoError(t, os.MkdirAll(modelDir, 0o755))
 	require.NoError(t, os.WriteFile(filepath.Join(modelDir, "demo_item.go"), []byte("package demo\n"), 0o644))
 
-	modules, err := (&GVAAnalyzer{}).scanModulesInDirectory(modelDir, "demo", "package")
+	modules, err := (&KMAAnalyzer{}).scanModulesInDirectory(modelDir, "demo", "package")
 	require.NoError(t, err)
 	require.Len(t, modules, 1)
 	require.Equal(t, []string{"server/model/demo/demo_item.go"}, modules[0].FilePaths)

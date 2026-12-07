@@ -14,13 +14,13 @@ package request
 {{- if not .OnlyTemplate}}
 import (
 	"{{.Module}}/model/common/request"
-	{{ if or .HasSearchTimer .GvaModel }}"time"{{ end }}
+	{{ if or .HasSearchTimer .KmaModel }}"time"{{ end }}
 )
 {{- end}}
 type {{.StructName}}Search struct{
 {{- if not .OnlyTemplate}}
 
-{{- if .GvaModel }}
+{{- if .KmaModel }}
     CreatedAtRange []time.Time `json:"createdAtRange" form:"createdAtRange[]"`
 {{- end }}
 {{- range .Fields}}

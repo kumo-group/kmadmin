@@ -74,7 +74,7 @@ core/componentLibrary/
 `NON_GLOBAL_EXPORTS` 名单显式排除——新增此类 re-export 时同步登记。
 
 > **命名三层关系**（刻意分层，勿混用）：组件内 `defineOptions({ name })` = devtools 显示名
-> （六个基础控件为 `UiXxx`；Menu 系为 `Gva*`、PageTab 系为 `PageTab*`）/
+> （六个基础控件为 `UiXxx`；Menu 系为 `Kma*`、PageTab 系为 `PageTab*`）/
 > barrel 导出 `Xxx`（PascalCase）= 显式 import 名 / 全局标签 `g-xxx`（kebab-case）= 模板里用。
 
 ### 2. 显式 import（仍受支持）

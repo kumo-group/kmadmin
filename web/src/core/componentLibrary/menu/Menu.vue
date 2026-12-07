@@ -5,7 +5,7 @@ import MenuItem from './MenuItem.vue'
 import { MENU_THEMES, findMenuPath, visibleItems } from './shared'
 import { menuNavPad } from './variants'
 
-defineOptions({ name: 'GvaMenu' })
+defineOptions({ name: 'KmaMenu' })
 
 const props = defineProps({
   items: { type: Array, default: () => [] },

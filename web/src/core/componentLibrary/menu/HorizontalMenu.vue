@@ -18,7 +18,7 @@ import NavMenuPanel from './NavMenuPanel.vue'
 import HorizontalMoreNode from './HorizontalMoreNode.vue'
 import MenuBadge from './MenuBadge.vue'
 
-defineOptions({ name: 'GvaHorizontalMenu' })
+defineOptions({ name: 'KmaHorizontalMenu' })
 
 const props = defineProps({
   items: { type: Array, default: () => [] },

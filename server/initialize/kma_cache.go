@@ -7,9 +7,9 @@ import (
 	"github.com/kumo-group/kmadmin/pkg/timeutil"
 )
 
-// InitGvaCache 初始化通用缓存句柄 global.KMA_CACHE。
+// InitKmaCache 初始化通用缓存句柄 global.KMA_CACHE。
 // 必须在 Redis 初始化之后调用：有 Redis 用 Redis 后端，否则用内存后端。
-func InitGvaCache() {
+func InitKmaCache() {
 	if global.KMA_REDIS != nil {
 		global.KMA_CACHE = kma_cache.NewRedisCache(global.KMA_REDIS)
 		logger.Bg().Mod("system").Info("KMA_CACHE 使用 Redis 后端")

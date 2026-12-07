@@ -40,13 +40,13 @@ func TestVerify(t *testing.T) {
 	}
 }
 
-// InnerID 模拟内嵌 gorm.KMA_MODEL 提供的 ID 字段(导出,与 GVA_MODEL 一致,
+// InnerID 模拟内嵌 gorm.KMA_MODEL 提供的 ID 字段(导出,与 KMA_MODEL 一致,
 // 否则 reflect 对未导出匿名字段取 Interface() 会 panic)
 type InnerID struct {
 	ID uint
 }
 
-// IDCarrier 匿名内嵌 InnerID,ID 被提升为自身字段(等价于业务模型内嵌 GVA_MODEL)
+// IDCarrier 匿名内嵌 InnerID,ID 被提升为自身字段(等价于业务模型内嵌 KMA_MODEL)
 type IDCarrier struct {
 	InnerID
 }

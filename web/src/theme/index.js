@@ -20,7 +20,7 @@ export {
   resolveElementPlusConfig
 } from './adapters/element-plus'
 export {
-  GVA_MAIN_VERSION,
+  KMA_MAIN_VERSION,
   compareMainVersion,
   isPresetCompatible
 } from './version'
