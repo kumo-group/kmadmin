@@ -10,10 +10,10 @@ import (
 	"text/template"
 
 	"github.com/kumo-group/kmadmin/global"
-	common "github.com/kumo-group/kmadmin/model/common/request"
+	"github.com/kumo-group/kmadmin/model/common"
+	comReq "github.com/kumo-group/kmadmin/model/common/request"
 	model "github.com/kumo-group/kmadmin/model/system"
 	"github.com/kumo-group/kmadmin/model/system/request"
-	"github.com/kumo-group/kmadmin/utils"
 	"github.com/kumo-group/kmadmin/utils/ast"
 	"github.com/kumo-group/kmadmin/utils/autocode"
 	"github.com/pkg/errors"
@@ -107,7 +107,7 @@ func (s *autoCodePackage) Create(ctx context.Context, info *request.SysAutoCodeP
 // Delete 删除包记录
 // @author: [piexlmax](https://github.com/piexlmax)
 // @author: [SliverHorn](https://github.com/SliverHorn)
-func (s *autoCodePackage) Delete(ctx context.Context, info common.GetById) error {
+func (s *autoCodePackage) Delete(ctx context.Context, info comReq.GetById) error {
 	err := global.GVA_DB.WithContext(ctx).Delete(&model.SysAutoCodePackage{}, info.Uint()).Error
 	if err != nil {
 		return errors.Wrap(err, "删除失败!")
@@ -385,7 +385,7 @@ func (s *autoCodePackage) templates(ctx context.Context, entity model.SysAutoCod
 										Type:              ast.TypePackageApiEnter,
 										Path:              filepath.Join(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Server, secondDirs[j].Name(), "v1", "enter.go"),
 										ImportPath:        fmt.Sprintf(`"%s/%s/%s/%s"`, global.GVA_CONFIG.AutoCode.Module, "api", "v1", entity.PackageName),
-										StructName:        utils.FirstUpper(entity.PackageName) + "ApiGroup",
+										StructName:        common.FirstUpper(entity.PackageName) + "ApiGroup",
 										PackageName:       entity.PackageName,
 										PackageStructName: "ApiGroup",
 									}
@@ -396,7 +396,7 @@ func (s *autoCodePackage) templates(ctx context.Context, entity model.SysAutoCod
 										ImportPath:  fmt.Sprintf(`"%s/service"`, global.GVA_CONFIG.AutoCode.Module),
 										StructName:  info.StructName + "Api",
 										AppName:     "ServiceGroupApp",
-										GroupName:   utils.FirstUpper(entity.PackageName) + "ServiceGroup",
+										GroupName:   common.FirstUpper(entity.PackageName) + "ServiceGroup",
 										ModuleName:  info.Abbreviation + "Service",
 										PackageName: "service",
 										ServiceName: info.StructName + "Service",
@@ -409,7 +409,7 @@ func (s *autoCodePackage) templates(ctx context.Context, entity model.SysAutoCod
 										Type:              ast.TypePackageRouterEnter,
 										Path:              filepath.Join(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Server, secondDirs[j].Name(), "enter.go"),
 										ImportPath:        fmt.Sprintf(`"%s/%s/%s"`, global.GVA_CONFIG.AutoCode.Module, secondDirs[j].Name(), entity.PackageName),
-										StructName:        utils.FirstUpper(entity.PackageName),
+										StructName:        common.FirstUpper(entity.PackageName),
 										PackageName:       entity.PackageName,
 										PackageStructName: "RouterGroup",
 									}
@@ -420,7 +420,7 @@ func (s *autoCodePackage) templates(ctx context.Context, entity model.SysAutoCod
 										ImportPath:  fmt.Sprintf(`api "%s/api/v1"`, global.GVA_CONFIG.AutoCode.Module),
 										StructName:  info.StructName + "Router",
 										AppName:     "ApiGroupApp",
-										GroupName:   utils.FirstUpper(entity.PackageName) + "ApiGroup",
+										GroupName:   common.FirstUpper(entity.PackageName) + "ApiGroup",
 										ModuleName:  info.Abbreviation + "Api",
 										PackageName: "api",
 										ServiceName: info.StructName + "Api",
@@ -432,7 +432,7 @@ func (s *autoCodePackage) templates(ctx context.Context, entity model.SysAutoCod
 										Path:                 filepath.Join(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Server, "initialize", "router_biz.go"),
 										ImportPath:           fmt.Sprintf(`"%s/router"`, global.GVA_CONFIG.AutoCode.Module),
 										AppName:              "RouterGroupApp",
-										GroupName:            utils.FirstUpper(entity.PackageName),
+										GroupName:            common.FirstUpper(entity.PackageName),
 										ModuleName:           entity.PackageName + "Router",
 										PackageName:          "router",
 										FunctionName:         "Init" + info.StructName + "Router",
@@ -448,7 +448,7 @@ func (s *autoCodePackage) templates(ctx context.Context, entity model.SysAutoCod
 										Type:              ast.TypePackageServiceEnter,
 										Path:              path,
 										ImportPath:        importPath,
-										StructName:        utils.FirstUpper(entity.PackageName) + "ServiceGroup",
+										StructName:        common.FirstUpper(entity.PackageName) + "ServiceGroup",
 										PackageName:       entity.PackageName,
 										PackageStructName: "ServiceGroup",
 									}

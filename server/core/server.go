@@ -8,8 +8,8 @@ import (
 	"github.com/kumo-group/kmadmin/global"
 	"github.com/kumo-group/kmadmin/initialize"
 	mcpTool "github.com/kumo-group/kmadmin/mcp"
+	model "github.com/kumo-group/kmadmin/model/system"
 	"github.com/kumo-group/kmadmin/service/system"
-	"github.com/kumo-group/kmadmin/utils"
 	"go.uber.org/zap"
 )
 
@@ -48,7 +48,7 @@ func RunServer() {
 	}
 
 	// 插件注册直接写入权限目录，注册完成后重建一次策略，避免进程内策略过期。
-	if err := utils.ReloadPermissionPolicy(); err != nil {
+	if err := model.ReloadPermissionPolicy(); err != nil {
 		zap.L().Error("重载权限策略失败", zap.Error(err))
 	}
 

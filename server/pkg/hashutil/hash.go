@@ -1,4 +1,4 @@
-package utils
+package hashutil
 
 import (
 	"crypto/md5"

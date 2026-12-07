@@ -14,7 +14,7 @@ import (
 
 	"github.com/kumo-group/kmadmin/global"
 	"github.com/kumo-group/kmadmin/global/logger"
-	"github.com/kumo-group/kmadmin/utils"
+	"github.com/kumo-group/kmadmin/pkg/hashutil"
 )
 
 var mu sync.Mutex
@@ -35,7 +35,7 @@ func (*Local) UploadFile(ctx context.Context, file *multipart.FileHeader) (strin
 	ext := filepath.Ext(file.Filename)
 	// 读取文件名并加密
 	name := strings.TrimSuffix(file.Filename, ext)
-	name = utils.MD5V([]byte(name))
+	name = hashutil.MD5V([]byte(name))
 	// 拼接新文件名
 	filename := name + "_" + time.Now().Format("20060102150405") + ext
 	// 尝试创建此路径

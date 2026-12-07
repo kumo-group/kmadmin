@@ -9,13 +9,13 @@ import (
 	"github.com/kumo-group/kmadmin/global/logger"
 	"github.com/kumo-group/kmadmin/model/common"
 	"github.com/kumo-group/kmadmin/model/common/request"
+	comReq "github.com/kumo-group/kmadmin/model/common/request"
 	"github.com/kumo-group/kmadmin/model/common/response"
 	"github.com/kumo-group/kmadmin/model/system"
 	systemReq "github.com/kumo-group/kmadmin/model/system/request"
 	systemRes "github.com/kumo-group/kmadmin/model/system/response"
 	"github.com/kumo-group/kmadmin/pkg/gorm"
 	systemSvc "github.com/kumo-group/kmadmin/service/system"
-	"github.com/kumo-group/kmadmin/utils"
 	"github.com/redis/go-redis/v9"
 )
 
@@ -33,7 +33,7 @@ func (b *BaseApi) Login(c *gin.Context) {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	err = utils.Verify(l, utils.LoginVerify)
+	err = comReq.Verify(l, comReq.LoginVerify)
 	if err != nil {
 		response.FailWithMessage(err.Error(), c)
 		return
@@ -105,7 +105,7 @@ func (b *BaseApi) Login(c *gin.Context) {
 
 // TokenNext 登录以后签发 jwt
 func (b *BaseApi) TokenNext(c *gin.Context, user system.SysUser, mustChangePwd bool) {
-	token, claims, err := utils.LoginTokenWithExpire(&user, mustChangePwd)
+	token, claims, err := systemReq.LoginTokenWithExpire(&user, mustChangePwd)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("获取token失败!")
 		response.FailWithMessage("获取token失败", c)
@@ -117,7 +117,7 @@ func (b *BaseApi) TokenNext(c *gin.Context, user system.SysUser, mustChangePwd b
 		Status: true, UserID: user.ID, ErrorMessage: "登录成功",
 	})
 	if !global.GVA_CONFIG.System.UseMultipoint {
-		utils.SetToken(c, token, int(claims.RegisteredClaims.ExpiresAt.Unix()-time.Now().Unix()))
+		systemReq.SetToken(c, token, int(claims.RegisteredClaims.ExpiresAt.Unix()-time.Now().Unix()))
 		response.OkWithDetailed(systemRes.LoginResponse{
 			User:               user,
 			Token:              token,
@@ -128,12 +128,12 @@ func (b *BaseApi) TokenNext(c *gin.Context, user system.SysUser, mustChangePwd b
 	}
 
 	if jwtStr, err := jwtService.GetRedisJWT(c.Request.Context(), user.Username); err == redis.Nil {
-		if err := utils.SetRedisJWT(token, user.Username); err != nil {
+		if err := systemReq.SetRedisJWT(token, user.Username); err != nil {
 			logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("设置登录状态失败!")
 			response.FailWithMessage("设置登录状态失败", c)
 			return
 		}
-		utils.SetToken(c, token, int(claims.RegisteredClaims.ExpiresAt.Unix()-time.Now().Unix()))
+		systemReq.SetToken(c, token, int(claims.RegisteredClaims.ExpiresAt.Unix()-time.Now().Unix()))
 		response.OkWithDetailed(systemRes.LoginResponse{
 			User: user, Token: token,
 			ExpiresAt:          claims.RegisteredClaims.ExpiresAt.Unix() * 1000,
@@ -149,11 +149,11 @@ func (b *BaseApi) TokenNext(c *gin.Context, user system.SysUser, mustChangePwd b
 			response.FailWithMessage("jwt作废失败", c)
 			return
 		}
-		if err := utils.SetRedisJWT(token, user.GetUsername()); err != nil {
+		if err := systemReq.SetRedisJWT(token, user.GetUsername()); err != nil {
 			response.FailWithMessage("设置登录状态失败", c)
 			return
 		}
-		utils.SetToken(c, token, int(claims.RegisteredClaims.ExpiresAt.Unix()-time.Now().Unix()))
+		systemReq.SetToken(c, token, int(claims.RegisteredClaims.ExpiresAt.Unix()-time.Now().Unix()))
 		response.OkWithDetailed(systemRes.LoginResponse{
 			User: user, Token: token,
 			ExpiresAt:          claims.RegisteredClaims.ExpiresAt.Unix() * 1000,
@@ -176,12 +176,12 @@ func (b *BaseApi) Register(c *gin.Context) {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	err = utils.Verify(r, utils.RegisterVerify)
+	err = comReq.Verify(r, comReq.RegisterVerify)
 	if err != nil {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	if err = utils.ValidatePasswordComplexity(r.Password, securityConfigService.Current(c.Request.Context())); err != nil {
+	if err = system.ValidatePasswordComplexity(r.Password, securityConfigService.Current(c.Request.Context())); err != nil {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
@@ -216,16 +216,16 @@ func (b *BaseApi) ChangePassword(c *gin.Context) {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	err = utils.Verify(req, utils.ChangePasswordVerify)
+	err = comReq.Verify(req, comReq.ChangePasswordVerify)
 	if err != nil {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	if err = utils.ValidatePasswordComplexity(req.NewPassword, securityConfigService.Current(c.Request.Context())); err != nil {
+	if err = system.ValidatePasswordComplexity(req.NewPassword, securityConfigService.Current(c.Request.Context())); err != nil {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	uid := utils.GetUserID(c)
+	uid := systemReq.GetUserID(c)
 	u := &system.SysUser{KMA_MODEL: gorm.KMA_MODEL{ID: uid}, Password: req.Password}
 	err = userService.ChangePassword(c.Request.Context(), u, req.NewPassword)
 	if err != nil {
@@ -252,7 +252,7 @@ func (b *BaseApi) GetUserList(c *gin.Context) {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	err = utils.Verify(pageInfo, utils.PageInfoVerify)
+	err = comReq.Verify(pageInfo, comReq.PageInfoVerify)
 	if err != nil {
 		response.FailWithMessage(err.Error(), c)
 		return
@@ -287,20 +287,20 @@ func (b *BaseApi) SetUserAuthority(c *gin.Context) {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	if UserVerifyErr := utils.Verify(sua, utils.SetUserAuthorityVerify); UserVerifyErr != nil {
+	if UserVerifyErr := comReq.Verify(sua, comReq.SetUserAuthorityVerify); UserVerifyErr != nil {
 		response.FailWithMessage(UserVerifyErr.Error(), c)
 		return
 	}
-	userID := utils.GetUserID(c)
+	userID := systemReq.GetUserID(c)
 	err = userService.SetUserAuthority(c.Request.Context(), userID, sua.AuthorityId)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("修改失败!")
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	claims := utils.GetUserInfo(c)
+	claims := systemReq.GetUserInfo(c)
 	claims.AuthorityId = sua.AuthorityId
-	token, err := utils.NewJWT().CreateToken(*claims)
+	token, err := systemReq.NewJWT().CreateToken(*claims)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("修改失败!")
 		response.FailWithMessage(err.Error(), c)
@@ -308,7 +308,7 @@ func (b *BaseApi) SetUserAuthority(c *gin.Context) {
 	}
 	c.Header("new-token", token)
 	c.Header("new-expires-at", strconv.FormatInt(claims.ExpiresAt.Unix(), 10))
-	utils.SetToken(c, token, int(claims.ExpiresAt.Unix()-time.Now().Unix()))
+	systemReq.SetToken(c, token, int(claims.ExpiresAt.Unix()-time.Now().Unix()))
 	response.OkWithMessage("修改成功", c)
 }
 
@@ -328,7 +328,7 @@ func (b *BaseApi) SetUserAuthorities(c *gin.Context) {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	authorityID := utils.GetUserAuthorityId(c)
+	authorityID := systemReq.GetUserAuthorityId(c)
 	err = userService.SetUserAuthorities(c.Request.Context(), authorityID, sua.ID, sua.AuthorityIds)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("修改失败!")
@@ -408,12 +408,12 @@ func (b *BaseApi) DeleteUser(c *gin.Context) {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	err = utils.Verify(reqId, utils.IdVerify)
+	err = comReq.Verify(reqId, comReq.IdVerify)
 	if err != nil {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	jwtId := utils.GetUserID(c)
+	jwtId := systemReq.GetUserID(c)
 	if jwtId == uint(reqId.ID) {
 		response.FailWithMessage("删除失败, 无法删除自己。", c)
 		return
@@ -443,13 +443,13 @@ func (b *BaseApi) SetUserInfo(c *gin.Context) {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	err = utils.Verify(user, utils.IdVerify)
+	err = comReq.Verify(user, comReq.IdVerify)
 	if err != nil {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
 	if len(user.AuthorityIds) != 0 {
-		authorityID := utils.GetUserAuthorityId(c)
+		authorityID := systemReq.GetUserAuthorityId(c)
 		err = userService.SetUserAuthorities(c.Request.Context(), authorityID, user.ID, user.AuthorityIds)
 		if err != nil {
 			logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("设置失败!")
@@ -491,7 +491,7 @@ func (b *BaseApi) SetSelfInfo(c *gin.Context) {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	user.ID = utils.GetUserID(c)
+	user.ID = systemReq.GetUserID(c)
 	err = userService.SetSelfInfo(c.Request.Context(), system.SysUser{
 		KMA_MODEL: gorm.KMA_MODEL{
 			ID: user.ID,
@@ -527,7 +527,7 @@ func (b *BaseApi) SetSelfSetting(c *gin.Context) {
 		return
 	}
 
-	err = userService.SetSelfSetting(c.Request.Context(), req, utils.GetUserID(c))
+	err = userService.SetSelfSetting(c.Request.Context(), req, systemReq.GetUserID(c))
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("设置失败!")
 		response.FailWithMessage("设置失败", c)
@@ -545,7 +545,7 @@ func (b *BaseApi) SetSelfSetting(c *gin.Context) {
 // @Success   200  {object}  response.Response{data=map[string]interface{},msg=string}  "获取用户信息"
 // @Router    /user/getUserInfo [get]
 func (b *BaseApi) GetUserInfo(c *gin.Context) {
-	uuid := utils.GetUserUuid(c)
+	uuid := systemReq.GetUserUuid(c)
 	ReqUser, err := userService.GetUserInfo(c.Request.Context(), uuid)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("获取失败!")
@@ -570,7 +570,7 @@ func (b *BaseApi) ResetPassword(c *gin.Context) {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	if err = utils.ValidatePasswordComplexity(rps.Password, securityConfigService.Current(c.Request.Context())); err != nil {
+	if err = system.ValidatePasswordComplexity(rps.Password, securityConfigService.Current(c.Request.Context())); err != nil {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}

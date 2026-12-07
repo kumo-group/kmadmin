@@ -5,10 +5,10 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/kumo-group/kmadmin/model/common/response"
+	"github.com/kumo-group/kmadmin/model/system/request"
 	"github.com/kumo-group/kmadmin/plugin/notify/model"
 	notifyReq "github.com/kumo-group/kmadmin/plugin/notify/model/request"
 	notifyRes "github.com/kumo-group/kmadmin/plugin/notify/model/response"
-	"github.com/kumo-group/kmadmin/utils"
 )
 
 type channelAPI struct{}
@@ -120,7 +120,7 @@ type preferenceAPI struct{}
 // @Success 200 {object} response.Response{data=notifyRes.PreferenceView,msg=string} "获取成功"
 // @Router /notify/preference/getMy [get]
 func (a *preferenceAPI) GetMy(c *gin.Context) {
-	view, err := servicePreference.GetMy(c.Request.Context(), utils.GetUserID(c))
+	view, err := servicePreference.GetMy(c.Request.Context(), request.GetUserID(c))
 	respond(c, view, "获取成功", err)
 }
 
@@ -139,7 +139,7 @@ func (a *preferenceAPI) UpdateMy(c *gin.Context) {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	respond(c, nil, "保存成功", servicePreference.UpdateMy(c.Request.Context(), utils.GetUserID(c), input))
+	respond(c, nil, "保存成功", servicePreference.UpdateMy(c.Request.Context(), request.GetUserID(c), input))
 }
 
 var (

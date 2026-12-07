@@ -5,11 +5,12 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
-	"github.com/kumo-group/kmadmin/global"
-	"github.com/kumo-group/kmadmin/model/system/request"
-	"github.com/kumo-group/kmadmin/utils"
-	"gorm.io/gorm"
 	"sort"
+
+	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/model/system"
+	"github.com/kumo-group/kmadmin/model/system/request"
+	"gorm.io/gorm"
 )
 
 // dbReadyCallback 数据库就绪回调函数，由 initialize 包注入
@@ -156,7 +157,7 @@ func (initDBService *InitDBService) InitDB(conf request.InitDB) (err error) {
 	}
 
 	// 初始化过程直接写入旧三表，完成后立即重建策略，无需重启进程。
-	return utils.ReloadPermissionPolicy()
+	return system.ReloadPermissionPolicy()
 }
 
 // createDatabase 创建数据库（ EnsureDB() 中调用 ）

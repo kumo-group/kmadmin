@@ -5,7 +5,6 @@ import (
 	"github.com/kumo-group/kmadmin/model/common/response"
 	"github.com/kumo-group/kmadmin/model/system/request"
 	systemRes "github.com/kumo-group/kmadmin/model/system/response"
-	"github.com/kumo-group/kmadmin/utils"
 )
 
 type AuthorityPermissionApi struct{}
@@ -18,7 +17,7 @@ type AuthorityPermissionApi struct{}
 // @Success 200 {object} response.Response{data=systemRes.PermissionCatalog,msg=string}
 // @Router /authorityPermission/catalog [post]
 func (a *AuthorityPermissionApi) Catalog(c *gin.Context) {
-	catalog, err := authorityPermissionService.Catalog(c.Request.Context(), utils.GetUserAuthorityId(c))
+	catalog, err := authorityPermissionService.Catalog(c.Request.Context(), request.GetUserAuthorityId(c))
 	if err != nil {
 		permissionAPIError(c, err)
 		return
@@ -41,7 +40,7 @@ func (a *AuthorityPermissionApi) Get(c *gin.Context) {
 		return
 	}
 	var config systemRes.AuthorityPermissionConfig
-	config, err := authorityPermissionService.Get(c.Request.Context(), utils.GetUserAuthorityId(c), req.AuthorityId)
+	config, err := authorityPermissionService.Get(c.Request.Context(), request.GetUserAuthorityId(c), req.AuthorityId)
 	if err != nil {
 		permissionAPIError(c, err)
 		return
@@ -63,7 +62,7 @@ func (a *AuthorityPermissionApi) Preview(c *gin.Context) {
 	if !bindPermissionAuthorityID(c, &req) {
 		return
 	}
-	config, err := authorityPermissionService.Preview(c.Request.Context(), utils.GetUserAuthorityId(c), req)
+	config, err := authorityPermissionService.Preview(c.Request.Context(), request.GetUserAuthorityId(c), req)
 	if err != nil {
 		permissionAPIError(c, err)
 		return
@@ -85,7 +84,7 @@ func (a *AuthorityPermissionApi) Save(c *gin.Context) {
 	if !bindPermissionAuthorityID(c, &req) {
 		return
 	}
-	config, err := authorityPermissionService.Save(c.Request.Context(), utils.GetUserAuthorityId(c), req)
+	config, err := authorityPermissionService.Save(c.Request.Context(), request.GetUserAuthorityId(c), req)
 	if err != nil {
 		permissionAPIError(c, err)
 		return

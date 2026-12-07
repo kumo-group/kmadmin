@@ -5,7 +5,6 @@ import (
 	"github.com/kumo-group/kmadmin/global/logger"
 	"github.com/kumo-group/kmadmin/model/common/response"
 	"github.com/kumo-group/kmadmin/model/system/request"
-	"github.com/kumo-group/kmadmin/utils"
 )
 
 type AuthorityBtnApi struct{}
@@ -51,7 +50,7 @@ func (a *AuthorityBtnApi) SetAuthorityBtn(c *gin.Context) {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	err = authorityBtnService.SetAuthorityBtn(c.Request.Context(), utils.GetUserAuthorityId(c), req)
+	err = authorityBtnService.SetAuthorityBtn(c.Request.Context(), request.GetUserAuthorityId(c), req)
 	if err != nil {
 		permissionAPIError(c, err)
 		return

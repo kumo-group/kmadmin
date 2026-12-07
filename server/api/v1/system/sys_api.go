@@ -1,15 +1,14 @@
 package system
 
 import (
+	"github.com/gin-gonic/gin"
 	"github.com/kumo-group/kmadmin/global/logger"
 	"github.com/kumo-group/kmadmin/model/common/request"
+	comReq "github.com/kumo-group/kmadmin/model/common/request"
 	"github.com/kumo-group/kmadmin/model/common/response"
 	"github.com/kumo-group/kmadmin/model/system"
 	systemReq "github.com/kumo-group/kmadmin/model/system/request"
 	systemRes "github.com/kumo-group/kmadmin/model/system/response"
-	"github.com/kumo-group/kmadmin/utils"
-
-	"github.com/gin-gonic/gin"
 )
 
 type SystemApiApi struct{}
@@ -30,7 +29,7 @@ func (s *SystemApiApi) CreateApi(c *gin.Context) {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	err = utils.Verify(api, utils.ApiVerify)
+	err = comReq.Verify(api, comReq.ApiVerify)
 	if err != nil {
 		response.FailWithMessage(err.Error(), c)
 		return
@@ -151,7 +150,7 @@ func (s *SystemApiApi) DeleteApi(c *gin.Context) {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	err = utils.Verify(api.KMA_MODEL, utils.IdVerify)
+	err = comReq.Verify(api.KMA_MODEL, comReq.IdVerify)
 	if err != nil {
 		response.FailWithMessage(err.Error(), c)
 		return
@@ -181,7 +180,7 @@ func (s *SystemApiApi) GetApiList(c *gin.Context) {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	err = utils.Verify(pageInfo.PageInfo, utils.PageInfoVerify)
+	err = comReq.Verify(pageInfo.PageInfo, comReq.PageInfoVerify)
 	if err != nil {
 		response.FailWithMessage(err.Error(), c)
 		return
@@ -216,7 +215,7 @@ func (s *SystemApiApi) GetApiById(c *gin.Context) {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	err = utils.Verify(idInfo, utils.IdVerify)
+	err = comReq.Verify(idInfo, comReq.IdVerify)
 	if err != nil {
 		response.FailWithMessage(err.Error(), c)
 		return
@@ -246,7 +245,7 @@ func (s *SystemApiApi) UpdateApi(c *gin.Context) {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	err = utils.Verify(api, utils.ApiVerify)
+	err = comReq.Verify(api, comReq.ApiVerify)
 	if err != nil {
 		response.FailWithMessage(err.Error(), c)
 		return
@@ -269,7 +268,7 @@ func (s *SystemApiApi) UpdateApi(c *gin.Context) {
 // @Success   200  {object}  response.Response{data=systemRes.SysAPIListResponse,msg=string}  "获取所有的Api 不分页,返回包括api列表"
 // @Router    /api/getAllApis [post]
 func (s *SystemApiApi) GetAllApis(c *gin.Context) {
-	authorityID := utils.GetUserAuthorityId(c)
+	authorityID := systemReq.GetUserAuthorityId(c)
 	apis, err := apiService.GetAllApis(c.Request.Context(), authorityID)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("获取失败!")
@@ -338,7 +337,7 @@ func (s *SystemApiApi) GetApiRoles(c *gin.Context) {
 		response.FailWithMessage("API路径和请求方法不能为空", c)
 		return
 	}
-	roles, err := authorityPermissionService.GetDirectApiRoles(c.Request.Context(), utils.GetUserAuthorityId(c), path, method)
+	roles, err := authorityPermissionService.GetDirectApiRoles(c.Request.Context(), systemReq.GetUserAuthorityId(c), path, method)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("获取失败!")
 		response.FailWithMessage("获取失败"+err.Error(), c)
@@ -370,7 +369,7 @@ func (s *SystemApiApi) SetApiRoles(c *gin.Context) {
 		response.FailWithMessage("资源目录版本不能为空，请重新读取后保存", c)
 		return
 	}
-	if err := casbinService.SetApiAuthorities(c.Request.Context(), utils.GetUserAuthorityId(c), req.Path, req.Method, req.AuthorityIds, req.Revisions, req.ResourceRevision); err != nil {
+	if err := casbinService.SetApiAuthorities(c.Request.Context(), systemReq.GetUserAuthorityId(c), req.Path, req.Method, req.AuthorityIds, req.Revisions, req.ResourceRevision); err != nil {
 		permissionAPIError(c, err)
 		return
 	}

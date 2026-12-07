@@ -6,7 +6,6 @@ import (
 	"github.com/kumo-group/kmadmin/model/common/response"
 	"github.com/kumo-group/kmadmin/model/system/request"
 	systemRes "github.com/kumo-group/kmadmin/model/system/response"
-	"github.com/kumo-group/kmadmin/utils"
 )
 
 type PermissionGroupApi struct{}
@@ -35,7 +34,7 @@ func (a *PermissionGroupApi) List(c *gin.Context) {
 	}
 	req.PageSize = limit
 	var list []systemRes.PermissionGroupDetail
-	list, total, err := permissionGroupService.List(c.Request.Context(), utils.GetUserAuthorityId(c), req)
+	list, total, err := permissionGroupService.List(c.Request.Context(), request.GetUserAuthorityId(c), req)
 	if err != nil {
 		permissionAPIError(c, err)
 		return
@@ -57,7 +56,7 @@ func (a *PermissionGroupApi) Get(c *gin.Context) {
 	if !bindPermissionGroupID(c, &req) {
 		return
 	}
-	detail, err := permissionGroupService.Get(c.Request.Context(), utils.GetUserAuthorityId(c), req.ID)
+	detail, err := permissionGroupService.Get(c.Request.Context(), request.GetUserAuthorityId(c), req.ID)
 	if err != nil {
 		permissionAPIError(c, err)
 		return
@@ -80,7 +79,7 @@ func (a *PermissionGroupApi) Create(c *gin.Context) {
 		permissionAPIError(c, err)
 		return
 	}
-	detail, err := permissionGroupService.Create(c.Request.Context(), utils.GetUserAuthorityId(c), req)
+	detail, err := permissionGroupService.Create(c.Request.Context(), request.GetUserAuthorityId(c), req)
 	if err != nil {
 		permissionAPIError(c, err)
 		return
@@ -103,7 +102,7 @@ func (a *PermissionGroupApi) Update(c *gin.Context) {
 		permissionAPIError(c, err)
 		return
 	}
-	detail, err := permissionGroupService.Update(c.Request.Context(), utils.GetUserAuthorityId(c), req)
+	detail, err := permissionGroupService.Update(c.Request.Context(), request.GetUserAuthorityId(c), req)
 	if err != nil {
 		permissionAPIError(c, err)
 		return
@@ -126,7 +125,7 @@ func (a *PermissionGroupApi) Preview(c *gin.Context) {
 		permissionAPIError(c, err)
 		return
 	}
-	preview, err := permissionGroupService.Preview(c.Request.Context(), utils.GetUserAuthorityId(c), req)
+	preview, err := permissionGroupService.Preview(c.Request.Context(), request.GetUserAuthorityId(c), req)
 	if err != nil {
 		permissionAPIError(c, err)
 		return
@@ -149,7 +148,7 @@ func (a *PermissionGroupApi) Copy(c *gin.Context) {
 		permissionAPIError(c, err)
 		return
 	}
-	detail, err := permissionGroupService.Copy(c.Request.Context(), utils.GetUserAuthorityId(c), req)
+	detail, err := permissionGroupService.Copy(c.Request.Context(), request.GetUserAuthorityId(c), req)
 	if err != nil {
 		permissionAPIError(c, err)
 		return
@@ -171,7 +170,7 @@ func (a *PermissionGroupApi) Delete(c *gin.Context) {
 	if !bindPermissionGroupID(c, &req) {
 		return
 	}
-	if err := permissionGroupService.Delete(c.Request.Context(), utils.GetUserAuthorityId(c), req); err != nil {
+	if err := permissionGroupService.Delete(c.Request.Context(), request.GetUserAuthorityId(c), req); err != nil {
 		permissionAPIError(c, err)
 		return
 	}
@@ -192,7 +191,7 @@ func (a *PermissionGroupApi) References(c *gin.Context) {
 	if !bindPermissionGroupID(c, &req) {
 		return
 	}
-	roles, err := permissionGroupService.References(c.Request.Context(), utils.GetUserAuthorityId(c), req.ID)
+	roles, err := permissionGroupService.References(c.Request.Context(), request.GetUserAuthorityId(c), req.ID)
 	if err != nil {
 		permissionAPIError(c, err)
 		return

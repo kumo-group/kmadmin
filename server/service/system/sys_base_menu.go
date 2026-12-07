@@ -7,7 +7,6 @@ import (
 
 	"github.com/kumo-group/kmadmin/global"
 	"github.com/kumo-group/kmadmin/model/system"
-	"github.com/kumo-group/kmadmin/utils"
 	"gorm.io/gorm"
 )
 
@@ -29,7 +28,7 @@ func (baseMenuService *BaseMenuService) DeleteBaseMenu(ctx context.Context, id i
 	if err != nil {
 		return err
 	}
-	return utils.WithPermissionPublication(roles, func() error {
+	return system.WithPermissionPublication(roles, func() error {
 		return global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 			if err := LockPermissionSourceMutation(ctx, tx); err != nil {
 				return err
@@ -107,7 +106,7 @@ func (baseMenuService *BaseMenuService) UpdateBaseMenu(ctx context.Context, menu
 		}
 		roles = uniquePermissionIDs(append(roles, parentRoles...))
 	}
-	return utils.WithPermissionPublication(roles, func() error {
+	return system.WithPermissionPublication(roles, func() error {
 		return global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 			if err := LockPermissionSourceMutation(ctx, tx); err != nil {
 				return err

@@ -8,12 +8,12 @@ import (
 
 	"github.com/kumo-group/kmadmin/model/common"
 	systemReq "github.com/kumo-group/kmadmin/model/system/request"
+	"github.com/kumo-group/kmadmin/pkg/hashutil"
 
 	"github.com/google/uuid"
 	"github.com/kumo-group/kmadmin/global"
 	"github.com/kumo-group/kmadmin/global/logger"
 	"github.com/kumo-group/kmadmin/model/system"
-	"github.com/kumo-group/kmadmin/utils"
 	"gorm.io/gorm"
 )
 
@@ -35,7 +35,7 @@ func (userService *UserService) Register(ctx context.Context, u system.SysUser) 
 	// 否则 附加uuid 密码hash加密 注册
 	cfg := (&SecurityConfigService{}).Current(ctx)
 	u.MustChangePassword = cfg.ForceNewUserChangePassword
-	u.Password = utils.BcryptHash(u.Password)
+	u.Password = hashutil.BcryptHash(u.Password)
 	u.UUID = uuid.New()
 	now := time.Now()
 	u.PasswordUpdatedAt = &now
@@ -58,7 +58,7 @@ func (userService *UserService) Login(ctx context.Context, u *system.SysUser) (u
 	var user system.SysUser
 	err = global.GVA_DB.WithContext(ctx).Where("username = ?", u.Username).Preload("Authorities").Preload("Authority").Preload("Departments").Preload("Positions").Preload("Dept").First(&user).Error
 	if err == nil {
-		if ok := utils.BcryptCheck(u.Password, user.Password); !ok {
+		if ok := hashutil.BcryptCheck(u.Password, user.Password); !ok {
 			return nil, errors.New("密码错误")
 		}
 		MenuServiceApp.UserAuthorityDefaultRouter(ctx, &user)
@@ -78,10 +78,10 @@ func (userService *UserService) ChangePassword(ctx context.Context, u *system.Sy
 	if err != nil {
 		return err
 	}
-	if ok := utils.BcryptCheck(u.Password, user.Password); !ok {
+	if ok := hashutil.BcryptCheck(u.Password, user.Password); !ok {
 		return errors.New("原密码错误")
 	}
-	pwd := utils.BcryptHash(newPassword)
+	pwd := hashutil.BcryptHash(newPassword)
 	now := time.Now()
 	err = global.GVA_DB.WithContext(ctx).Model(&user).Updates(map[string]interface{}{
 		"password":             pwd,
@@ -404,7 +404,7 @@ func (userService *UserService) FindUserByUuid(ctx context.Context, uuid string)
 func (userService *UserService) ResetPassword(ctx context.Context, ID uint, password string) (err error) {
 	now := time.Now()
 	err = global.GVA_DB.WithContext(ctx).Model(&system.SysUser{}).Where("id = ?", ID).Updates(map[string]interface{}{
-		"password":            utils.BcryptHash(password),
+		"password":            hashutil.BcryptHash(password),
 		"password_updated_at": now,
 	}).Error
 	return err

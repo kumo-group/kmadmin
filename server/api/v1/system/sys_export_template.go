@@ -9,12 +9,13 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/kumo-group/kmadmin/global/logger"
+	"github.com/kumo-group/kmadmin/model/common"
 	"github.com/kumo-group/kmadmin/model/common/request"
+	comReq "github.com/kumo-group/kmadmin/model/common/request"
 	"github.com/kumo-group/kmadmin/model/common/response"
 	"github.com/kumo-group/kmadmin/model/system"
 	systemReq "github.com/kumo-group/kmadmin/model/system/request"
 	"github.com/kumo-group/kmadmin/service"
-	"github.com/kumo-group/kmadmin/utils"
 )
 
 // 用于token一次性存储
@@ -93,10 +94,10 @@ func (sysExportTemplateApi *SysExportTemplateApi) CreateSysExportTemplate(c *gin
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	verify := utils.Rules{
-		"Name": {utils.NotEmpty()},
+	verify := comReq.Rules{
+		"Name": {comReq.NotEmpty()},
 	}
-	if err := utils.Verify(sysExportTemplate, verify); err != nil {
+	if err := comReq.Verify(sysExportTemplate, verify); err != nil {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
@@ -172,10 +173,10 @@ func (sysExportTemplateApi *SysExportTemplateApi) UpdateSysExportTemplate(c *gin
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	verify := utils.Rules{
-		"Name": {utils.NotEmpty()},
+	verify := comReq.Rules{
+		"Name": {comReq.NotEmpty()},
 	}
-	if err := utils.Verify(sysExportTemplate, verify); err != nil {
+	if err := comReq.Verify(sysExportTemplate, verify); err != nil {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
@@ -259,7 +260,7 @@ func (sysExportTemplateApi *SysExportTemplateApi) ExportExcel(c *gin.Context) {
 	queryParams := c.Request.URL.Query()
 
 	//创造一次性token
-	token := utils.RandomString(32) // 随机32位
+	token := common.RandomString(32) // 随机32位
 
 	// 记录本次请求参数
 	exportParams := map[string]interface{}{
@@ -329,7 +330,7 @@ func (sysExportTemplateApi *SysExportTemplateApi) ExportExcelByToken(c *gin.Cont
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("获取失败!")
 		response.FailWithMessage("获取失败", c)
 	} else {
-		c.Header("Content-Disposition", fmt.Sprintf("attachment; filename=%s", name+utils.RandomString(6)+".xlsx"))
+		c.Header("Content-Disposition", fmt.Sprintf("attachment; filename=%s", name+common.RandomString(6)+".xlsx"))
 		c.Header("success", "true")
 		c.Data(http.StatusOK, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", file.Bytes())
 	}
@@ -352,7 +353,7 @@ func (sysExportTemplateApi *SysExportTemplateApi) ExportTemplate(c *gin.Context)
 	}
 
 	// 创造一次性token
-	token := utils.RandomString(32) // 随机32位
+	token := common.RandomString(32) // 随机32位
 
 	// 记录本次请求参数
 	exportParams := map[string]interface{}{

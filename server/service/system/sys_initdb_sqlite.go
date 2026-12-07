@@ -8,12 +8,12 @@ import (
 	"github.com/glebarez/sqlite"
 	"github.com/google/uuid"
 	"github.com/gookit/color"
+	"github.com/kumo-group/kmadmin/model/common"
 	"gorm.io/gorm"
 
 	"github.com/kumo-group/kmadmin/config"
 	"github.com/kumo-group/kmadmin/global"
 	"github.com/kumo-group/kmadmin/model/system/request"
-	"github.com/kumo-group/kmadmin/utils"
 )
 
 type SqliteInitHandler struct{}
@@ -31,7 +31,7 @@ func (h SqliteInitHandler) WriteConfig(ctx context.Context) error {
 	global.GVA_CONFIG.System.DbType = "sqlite"
 	global.GVA_CONFIG.Sqlite = c
 	global.GVA_CONFIG.JWT.SigningKey = uuid.New().String()
-	cs := utils.StructToMap(global.GVA_CONFIG)
+	cs := common.StructToMap(global.GVA_CONFIG)
 	for k, v := range cs {
 		global.GVA_VP.Set(k, v)
 	}

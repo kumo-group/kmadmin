@@ -6,8 +6,8 @@ import (
 	"github.com/kumo-group/kmadmin/config"
 	"github.com/kumo-group/kmadmin/global"
 	"github.com/kumo-group/kmadmin/global/logger"
+	"github.com/kumo-group/kmadmin/model/common"
 	"github.com/kumo-group/kmadmin/model/system"
-	"github.com/kumo-group/kmadmin/utils"
 )
 
 //@author: [piexlmax](https://github.com/piexlmax)
@@ -31,7 +31,7 @@ func (systemConfigService *SystemConfigService) GetSystemConfig(ctx context.Cont
 //@return: err error
 
 func (systemConfigService *SystemConfigService) SetSystemConfig(ctx context.Context, system system.System) (err error) {
-	cs := utils.StructToMap(system.Config)
+	cs := common.StructToMap(system.Config)
 	for k, v := range cs {
 		global.GVA_VP.Set(k, v)
 	}
@@ -44,18 +44,18 @@ func (systemConfigService *SystemConfigService) SetSystemConfig(ctx context.Cont
 //@description: 获取服务器信息
 //@return: server *utils.Server, err error
 
-func (systemConfigService *SystemConfigService) GetServerInfo(ctx context.Context) (server *utils.Server, err error) {
-	var s utils.Server
-	s.Os = utils.InitOS()
-	if s.Cpu, err = utils.InitCPU(); err != nil {
+func (systemConfigService *SystemConfigService) GetServerInfo(ctx context.Context) (server *global.Server, err error) {
+	var s global.Server
+	s.Os = global.InitOS()
+	if s.Cpu, err = global.InitCPU(); err != nil {
 		logger.WithCtx(ctx).Mod("biz").Field("err", err.Error()).Error("func utils.InitCPU() Failed")
 		return &s, err
 	}
-	if s.Ram, err = utils.InitRAM(); err != nil {
+	if s.Ram, err = global.InitRAM(); err != nil {
 		logger.WithCtx(ctx).Mod("biz").Field("err", err.Error()).Error("func utils.InitRAM() Failed")
 		return &s, err
 	}
-	if s.Disk, err = utils.InitDisk(); err != nil {
+	if s.Disk, err = global.InitDisk(); err != nil {
 		logger.WithCtx(ctx).Mod("biz").Field("err", err.Error()).Error("func utils.InitDisk() Failed")
 		return &s, err
 	}

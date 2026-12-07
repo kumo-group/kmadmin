@@ -9,7 +9,7 @@ import (
 	"github.com/kumo-group/kmadmin/model/media"
 	"github.com/kumo-group/kmadmin/model/media/request"
 	exampleRes "github.com/kumo-group/kmadmin/model/media/response"
-	"github.com/kumo-group/kmadmin/utils"
+	sysReq "github.com/kumo-group/kmadmin/model/system/request"
 )
 
 type FileUploadAndDownloadApi struct{}
@@ -33,7 +33,7 @@ func (b *FileUploadAndDownloadApi) UploadFile(c *gin.Context) {
 		response.FailWithMessage("接收文件失败", c)
 		return
 	}
-	file, err = fileUploadAndDownloadService.UploadFile(c.Request.Context(), header, noSave, classId, utils.GetUserID(c)) // 文件上传后拿到文件路径
+	file, err = fileUploadAndDownloadService.UploadFile(c.Request.Context(), header, noSave, classId, sysReq.GetUserID(c)) // 文件上传后拿到文件路径
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("上传文件失败!")
 		response.FailWithMessage("上传文件失败", c)

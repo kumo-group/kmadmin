@@ -3,10 +3,10 @@ package api
 import (
 	"github.com/gin-gonic/gin"
 	commonRes "github.com/kumo-group/kmadmin/model/common/response"
+	"github.com/kumo-group/kmadmin/model/system/request"
 	"github.com/kumo-group/kmadmin/plugin/flow/model"
 	flowReq "github.com/kumo-group/kmadmin/plugin/flow/model/request"
 	flowResp "github.com/kumo-group/kmadmin/plugin/flow/model/response"
-	"github.com/kumo-group/kmadmin/utils"
 )
 
 var _ = commonRes.Response{}
@@ -25,7 +25,7 @@ func (a *AdminApi) PublishVersion(c *gin.Context) {
 	if !bindJSON(c, &req) {
 		return
 	}
-	result, err := versionService.Publish(c.Request.Context(), req.FlowUUID, utils.GetUserID(c))
+	result, err := versionService.Publish(c.Request.Context(), req.FlowUUID, request.GetUserID(c))
 	respondResult(c, result, err, "发布成功")
 }
 

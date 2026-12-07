@@ -7,6 +7,7 @@ import (
 
 	"github.com/glebarez/sqlite"
 	"github.com/kumo-group/kmadmin/global"
+	pgorm "github.com/kumo-group/kmadmin/pkg/gorm"
 	"go.uber.org/zap"
 	"gorm.io/gorm"
 )
@@ -46,7 +47,7 @@ func (sysFake) TableName() string { return "sys_fakes" }
 
 // embDoc 生产真实形态: 嵌入 gorm.KMA_MODEL + 生成器四列
 type embDoc struct {
-	gorm.KMA_MODEL
+	pgorm.KMA_MODEL
 	Title     string
 	CreatedBy uint `gorm:"column:created_by"`
 	UpdatedBy uint `gorm:"column:updated_by"`

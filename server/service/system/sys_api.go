@@ -13,7 +13,6 @@ import (
 	"github.com/kumo-group/kmadmin/model/system"
 	systemReq "github.com/kumo-group/kmadmin/model/system/request"
 	systemRes "github.com/kumo-group/kmadmin/model/system/response"
-	"github.com/kumo-group/kmadmin/utils"
 	"gorm.io/gorm"
 )
 
@@ -275,7 +274,7 @@ func (apiService *ApiService) UpdateApi(ctx context.Context, api system.SysApi) 
 	if err != nil {
 		return err
 	}
-	return utils.WithPermissionPublication(roles, func() error {
+	return system.WithPermissionPublication(roles, func() error {
 		return global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 			if err := LockPermissionSourceMutation(ctx, tx); err != nil {
 				return err
@@ -355,7 +354,7 @@ func (apiService *ApiService) deleteAPIsAndCreate(ctx context.Context, ids []uin
 		roles = append(roles, affected...)
 	}
 	roles = uniquePermissionIDs(roles)
-	return utils.WithPermissionPublication(roles, func() error {
+	return system.WithPermissionPublication(roles, func() error {
 		return global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 			if err := LockPermissionSourceMutation(ctx, tx); err != nil {
 				return err

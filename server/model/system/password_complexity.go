@@ -1,16 +1,14 @@
-package utils
+package system
 
 import (
 	"fmt"
 	"strings"
 	"unicode"
 	"unicode/utf8"
-
-	"github.com/kumo-group/kmadmin/model/system"
 )
 
 // ValidatePasswordComplexity 按安全配置校验密码复杂度 不满足返回可读错误
-func ValidatePasswordComplexity(pwd string, cfg system.SysSecurityConfig) error {
+func ValidatePasswordComplexity(pwd string, cfg SysSecurityConfig) error {
 	if cfg.PwdMinLength > 0 && utf8.RuneCountInString(pwd) < cfg.PwdMinLength {
 		return fmt.Errorf("密码长度不能少于 %d 位", cfg.PwdMinLength)
 	}

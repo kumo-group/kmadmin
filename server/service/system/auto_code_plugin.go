@@ -19,8 +19,9 @@ import (
 	"github.com/kumo-group/kmadmin/global"
 	"github.com/kumo-group/kmadmin/model/system"
 	"github.com/kumo-group/kmadmin/model/system/request"
+	"github.com/kumo-group/kmadmin/pkg/compress"
+	"github.com/kumo-group/kmadmin/pkg/plugin"
 	pluginUtils "github.com/kumo-group/kmadmin/plugin/plugin-tool/utils"
-	"github.com/kumo-group/kmadmin/utils"
 	ast "github.com/kumo-group/kmadmin/utils/ast"
 	"github.com/mholt/archives"
 	cp "github.com/otiai10/copy"
@@ -36,7 +37,7 @@ func (s *autoCodePlugin) Install(file *multipart.FileHeader, parentPlugin string
 	if parentPlugin == "" {
 		return s.installTopLevel(file)
 	}
-	if err = utils.ValidatePluginName(parentPlugin); err != nil {
+	if err = plugin.ValidatePluginName(parentPlugin); err != nil {
 		return -1, -1, err
 	}
 	return s.installSubPlugin(file, parentPlugin)
@@ -79,7 +80,7 @@ func (s *autoCodePlugin) installTopLevel(file *multipart.FileHeader) (web, serve
 		return -1, -1, err
 	}
 
-	paths, err := utils.Unzip(GVAPLUGPINATH+file.Filename, GVAPLUGPINATH)
+	paths, err := compress.Unzip(GVAPLUGPINATH+file.Filename, GVAPLUGPINATH)
 	paths = filterFile(paths)
 	var webIndex = -1
 	var serverIndex = -1
@@ -159,7 +160,7 @@ func installation(path string, formPath string, toPath string) error {
 }
 
 func (s *autoCodePlugin) installSubPlugin(file *multipart.FileHeader, parentPlugin string) (web, server int, err error) {
-	serverRoot, err := utils.JoinWithinRoot(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Server)
+	serverRoot, err := plugin.JoinWithinRoot(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Server)
 	if err != nil {
 		return -1, -1, err
 	}
@@ -182,7 +183,7 @@ func (s *autoCodePlugin) installSubPlugin(file *multipart.FileHeader, parentPlug
 	if archiveName == "." || archiveName == string(filepath.Separator) {
 		return -1, -1, errors.New("invalid plugin archive name")
 	}
-	archivePath, err := utils.JoinWithinRoot(tempDir, archiveName)
+	archivePath, err := plugin.JoinWithinRoot(tempDir, archiveName)
 	if err != nil {
 		return -1, -1, err
 	}
@@ -198,7 +199,7 @@ func (s *autoCodePlugin) installSubPlugin(file *multipart.FileHeader, parentPlug
 		return -1, -1, err
 	}
 
-	paths, err := utils.Unzip(archivePath, tempDir)
+	paths, err := compress.Unzip(archivePath, tempDir)
 	if err != nil {
 		return -1, -1, err
 	}
@@ -281,7 +282,7 @@ func findPluginArchive(tempDir string, paths []string) (pluginArchive, error) {
 				continue
 			}
 			name := parts[index+2]
-			if err := utils.ValidatePluginName(name); err != nil {
+			if err := plugin.ValidatePluginName(name); err != nil {
 				return pluginArchive{}, err
 			}
 			part := &pluginArchivePart{
@@ -309,11 +310,11 @@ func findPluginArchive(tempDir string, paths []string) (pluginArchive, error) {
 }
 
 func pluginInstallRoot(component, parentPlugin string) (string, error) {
-	root, err := utils.JoinWithinRoot(global.GVA_CONFIG.AutoCode.Root, component, "plugin")
+	root, err := plugin.JoinWithinRoot(global.GVA_CONFIG.AutoCode.Root, component, "plugin")
 	if err != nil || parentPlugin == "" {
 		return root, err
 	}
-	parentPath, err := utils.JoinWithinRoot(root, parentPlugin)
+	parentPath, err := plugin.JoinWithinRoot(root, parentPlugin)
 	if err != nil {
 		return "", err
 	}
@@ -324,11 +325,11 @@ func pluginInstallRoot(component, parentPlugin string) (string, error) {
 	if !info.IsDir() {
 		return "", errors.New("parent plugin is not a directory")
 	}
-	return utils.JoinWithinRoot(parentPath, "subPlugin")
+	return plugin.JoinWithinRoot(parentPath, "subPlugin")
 }
 
 func ensurePluginTargetAvailable(root, pluginName string) error {
-	target, err := utils.JoinWithinRoot(root, pluginName)
+	target, err := plugin.JoinWithinRoot(root, pluginName)
 	if err != nil {
 		return err
 	}
@@ -691,18 +692,18 @@ func writeGoFile(path string, fileSet *token.FileSet, astFile *goast.File) error
 }
 
 func ensurePluginRegisterImport(packageName string) error {
-	if err := utils.ValidatePluginName(packageName); err != nil {
+	if err := plugin.ValidatePluginName(packageName); err != nil {
 		return err
 	}
 	module := strings.TrimSpace(global.GVA_CONFIG.AutoCode.Module)
 	if module == "" {
 		return errors.New("autocode module is empty")
 	}
-	serverPluginRoot, err := utils.JoinWithinRoot(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Server, "plugin")
+	serverPluginRoot, err := plugin.JoinWithinRoot(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Server, "plugin")
 	if err != nil {
 		return err
 	}
-	registerPath, err := utils.JoinWithinRoot(serverPluginRoot, "register.go")
+	registerPath, err := plugin.JoinWithinRoot(serverPluginRoot, "register.go")
 	if err != nil {
 		return err
 	}
@@ -775,7 +776,7 @@ func skipMacSpecialDocument(_ os.FileInfo, src, _ string) (bool, error) {
 }
 
 func (s *autoCodePlugin) PubPlug(plugName string) (zipPath string, err error) {
-	if err = utils.ValidatePluginName(plugName); err != nil {
+	if err = plugin.ValidatePluginName(plugName); err != nil {
 		return "", err
 	}
 	webPath, err := pluginPath(global.GVA_CONFIG.AutoCode.Web, plugName)
@@ -895,7 +896,7 @@ func (s *autoCodePlugin) InitDictionary(ctx context.Context, dictInfo request.In
 }
 
 func (s *autoCodePlugin) Remove(ctx context.Context, pluginName string, pluginType string) (err error) {
-	if err = utils.ValidatePluginName(pluginName); err != nil {
+	if err = plugin.ValidatePluginName(pluginName); err != nil {
 		return err
 	}
 	if pluginType != "web" && pluginType != "server" && pluginType != "full" {
@@ -1005,18 +1006,18 @@ func GetMenuIds(ctx context.Context, menu system.SysBaseMenu, ids *[]int) {
 }
 
 func removePluginRegisterImport(packageName string) error {
-	if err := utils.ValidatePluginName(packageName); err != nil {
+	if err := plugin.ValidatePluginName(packageName); err != nil {
 		return err
 	}
 	module := strings.TrimSpace(global.GVA_CONFIG.AutoCode.Module)
 	if module == "" {
 		return errors.New("autocode module is empty")
 	}
-	serverPluginRoot, err := utils.JoinWithinRoot(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Server, "plugin")
+	serverPluginRoot, err := plugin.JoinWithinRoot(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Server, "plugin")
 	if err != nil {
 		return err
 	}
-	registerPath, err := utils.JoinWithinRoot(serverPluginRoot, "register.go")
+	registerPath, err := plugin.JoinWithinRoot(serverPluginRoot, "register.go")
 	if err != nil {
 		return err
 	}
@@ -1074,15 +1075,15 @@ func removePluginRegisterImport(packageName string) error {
 }
 
 func pluginPath(component, pluginName string, elems ...string) (string, error) {
-	if err := utils.ValidatePluginName(pluginName); err != nil {
+	if err := plugin.ValidatePluginName(pluginName); err != nil {
 		return "", err
 	}
-	root, err := utils.JoinWithinRoot(global.GVA_CONFIG.AutoCode.Root, component, "plugin")
+	root, err := plugin.JoinWithinRoot(global.GVA_CONFIG.AutoCode.Root, component, "plugin")
 	if err != nil {
 		return "", err
 	}
 	parts := append([]string{pluginName}, elems...)
-	return utils.JoinWithinRoot(root, parts...)
+	return plugin.JoinWithinRoot(root, parts...)
 }
 
 func loadPluginInitializeArray(pluginName, fileName, selectorName string) (string, *token.FileSet, *goast.File, *goast.CompositeLit, error) {

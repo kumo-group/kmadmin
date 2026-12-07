@@ -16,7 +16,7 @@ import (
 	"github.com/kumo-group/kmadmin/model/common/request"
 	"github.com/kumo-group/kmadmin/model/system"
 	systemReq "github.com/kumo-group/kmadmin/model/system/request"
-	"github.com/kumo-group/kmadmin/utils"
+	"github.com/kumo-group/kmadmin/pkg/jsonutil"
 	"github.com/xuri/excelize/v2"
 	"gorm.io/gorm"
 )
@@ -152,7 +152,7 @@ func (sysExportTemplateService *SysExportTemplateService) ExportExcel(ctx contex
 		return
 	}
 	var templateInfoMap = make(map[string]string)
-	columns, err := utils.GetJSONKeys(template.TemplateInfo)
+	columns, err := jsonutil.GetJSONKeys(template.TemplateInfo)
 	if err != nil {
 		return nil, "", err
 	}
@@ -385,7 +385,7 @@ func (sysExportTemplateService *SysExportTemplateService) PreviewSQL(ctx context
 
 	// 解析模板列
 	var templateInfoMap = make(map[string]string)
-	columns, err := utils.GetJSONKeys(template.TemplateInfo)
+	columns, err := jsonutil.GetJSONKeys(template.TemplateInfo)
 	if err != nil {
 		return "", err
 	}
@@ -576,7 +576,7 @@ func (sysExportTemplateService *SysExportTemplateService) ExportTemplate(ctx con
 	}
 	var templateInfoMap = make(map[string]string)
 
-	columns, err := utils.GetJSONKeys(template.TemplateInfo)
+	columns, err := jsonutil.GetJSONKeys(template.TemplateInfo)
 
 	err = json.Unmarshal([]byte(template.TemplateInfo), &templateInfoMap)
 	if err != nil {

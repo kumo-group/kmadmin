@@ -8,7 +8,6 @@ import (
 	"github.com/kumo-group/kmadmin/model/system"
 	systemReq "github.com/kumo-group/kmadmin/model/system/request"
 	"github.com/kumo-group/kmadmin/pkg/sse"
-	"github.com/kumo-group/kmadmin/utils"
 )
 
 type TimedTaskApi struct{}
@@ -207,7 +206,7 @@ func (a *TimedTaskApi) GetRegisteredMethods(c *gin.Context) {
 // @Success   200  {string}  string  "SSE 流"
 // @Router    /timedTask/alertStream [get]
 func (a *TimedTaskApi) AlertStream(c *gin.Context) {
-	userID := utils.GetUserID(c)
+	userID := systemReq.GetUserID(c)
 	if userID == 0 {
 		response.FailWithMessage("未获取到用户身份", c)
 		return

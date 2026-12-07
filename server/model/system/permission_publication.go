@@ -1,4 +1,4 @@
-package utils
+package system
 
 import (
 	"context"
@@ -7,7 +7,6 @@ import (
 	"sync"
 
 	"github.com/kumo-group/kmadmin/global"
-	"github.com/kumo-group/kmadmin/model/system"
 	"go.uber.org/zap"
 )
 
@@ -29,7 +28,7 @@ func permissionVersions(ctx context.Context) (map[uint]uint64, error) {
 	if global.GVA_DB == nil {
 		return nil, errors.New("权限数据库未初始化")
 	}
-	var roles []system.SysAuthority
+	var roles []SysAuthority
 	if err := global.GVA_DB.WithContext(ctx).Select("authority_id", "permission_revision").Find(&roles).Error; err != nil {
 		return nil, err
 	}
@@ -88,7 +87,7 @@ func permissionRoleVersion(ctx context.Context, authorityID uint) (uint64, error
 	if global.GVA_DB == nil {
 		return 0, errors.New("权限数据库未初始化")
 	}
-	var role system.SysAuthority
+	var role SysAuthority
 	if err := global.GVA_DB.WithContext(ctx).Select("authority_id", "permission_revision").
 		First(&role, "authority_id = ?", authorityID).Error; err != nil {
 		return 0, err

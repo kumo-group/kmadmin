@@ -1,15 +1,13 @@
-package utils
+package request
 
 import (
 	"testing"
-
-	"github.com/kumo-group/kmadmin/model/common/request"
 )
 
 // GetListTest 复刻真实请求结构的形状:匿名内嵌 request.PageInfo,
 // 分页字段(Page/PageSize)靠匿名内嵌提升上来,由 Verify 的匿名递归够到。
 type GetListTest struct {
-	request.PageInfo
+	PageInfo
 	Name string
 }
 

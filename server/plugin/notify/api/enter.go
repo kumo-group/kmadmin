@@ -4,8 +4,8 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/kumo-group/kmadmin/global/logger"
 	"github.com/kumo-group/kmadmin/model/common/response"
+	"github.com/kumo-group/kmadmin/model/system/request"
 	"github.com/kumo-group/kmadmin/plugin/notify/service"
-	"github.com/kumo-group/kmadmin/utils"
 )
 
 var (
@@ -32,7 +32,7 @@ type apiGroup struct {
 const superAdminAuthorityID uint = 888
 
 func isAdmin(c *gin.Context) bool {
-	return utils.GetUserAuthorityId(c) == superAdminAuthorityID
+	return request.GetUserAuthorityId(c) == superAdminAuthorityID
 }
 
 func respond(c *gin.Context, data any, message string, err error) {

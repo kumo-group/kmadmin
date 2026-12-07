@@ -5,8 +5,8 @@ import (
 
 	"github.com/google/uuid"
 	sysModel "github.com/kumo-group/kmadmin/model/system"
+	"github.com/kumo-group/kmadmin/pkg/hashutil"
 	"github.com/kumo-group/kmadmin/service/system"
-	"github.com/kumo-group/kmadmin/utils"
 	"github.com/pkg/errors"
 	"gorm.io/gorm"
 )
@@ -52,8 +52,8 @@ func (i *initUser) InitializeData(ctx context.Context) (next context.Context, er
 		apStr = "123456"
 	}
 
-	password := utils.BcryptHash(apStr)
-	adminPassword := utils.BcryptHash(apStr)
+	password := hashutil.BcryptHash(apStr)
+	adminPassword := hashutil.BcryptHash(apStr)
 
 	entities := []sysModel.SysUser{
 		{

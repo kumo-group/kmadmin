@@ -9,8 +9,9 @@ import (
 	"github.com/kumo-group/kmadmin/global"
 	"github.com/kumo-group/kmadmin/model/media"
 	"github.com/kumo-group/kmadmin/model/media/request"
+	"github.com/kumo-group/kmadmin/pkg/fileutil"
 	pgorm "github.com/kumo-group/kmadmin/pkg/gorm"
-	"github.com/kumo-group/kmadmin/utils"
+	"github.com/kumo-group/kmadmin/pkg/hashutil"
 	"github.com/kumo-group/kmadmin/utils/upload"
 	"gorm.io/gorm"
 )
@@ -169,7 +170,7 @@ func (e *FileUploadAndDownloadService) UploadFile(ctx context.Context, header *m
 	}
 	s := strings.Split(header.Filename, ".")
 	// 计算文件 MD5（读取文件内容），用于去重校验
-	md5sum, _ := utils.MD5VFile(header)
+	md5sum, _ := hashutil.MD5VFile(header)
 	f := media.FileUploadAndDownload{
 		Url:     filePath,
 		Name:    header.Filename,
@@ -177,7 +178,7 @@ func (e *FileUploadAndDownloadService) UploadFile(ctx context.Context, header *m
 		Tag:     s[len(s)-1],
 		Key:     key,
 		Size:    header.Size,
-		Mime:    utils.DetectMIME(header),
+		Mime:    fileutil.DetectMIME(header),
 		Md5:     md5sum,
 		UserID:  userID,
 	}

@@ -10,11 +10,11 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/kumo-group/kmadmin/global/logger"
+	"github.com/kumo-group/kmadmin/model/common"
 	"github.com/kumo-group/kmadmin/model/common/response"
 	"github.com/kumo-group/kmadmin/model/system"
 	systemReq "github.com/kumo-group/kmadmin/model/system/request"
 	systemRes "github.com/kumo-group/kmadmin/model/system/response"
-	"github.com/kumo-group/kmadmin/utils"
 )
 
 type SysVersionApi struct{}
@@ -343,10 +343,10 @@ func (sysVersionApi *SysVersionApi) ExportVersion(c *gin.Context) {
 
 	// 保存版本记录
 	version := system.SysVersion{
-		VersionName: utils.Pointer(req.VersionName),
-		VersionCode: utils.Pointer(req.VersionCode),
-		Description: utils.Pointer(req.Description),
-		VersionData: utils.Pointer(string(jsonData)),
+		VersionName: common.Pointer(req.VersionName),
+		VersionCode: common.Pointer(req.VersionCode),
+		Description: common.Pointer(req.Description),
+		VersionData: common.Pointer(string(jsonData)),
 	}
 
 	err = sysVersionService.CreateSysVersion(ctx, &version)
@@ -469,10 +469,10 @@ func (sysVersionApi *SysVersionApi) ImportVersion(c *gin.Context) {
 	// 创建导入记录
 	jsonData, _ := json.Marshal(importData)
 	version := system.SysVersion{
-		VersionName: utils.Pointer(importData.VersionInfo.Name),
-		VersionCode: utils.Pointer(fmt.Sprintf("%s_imported_%s", importData.VersionInfo.Code, time.Now().Format("20060102150405"))),
-		Description: utils.Pointer(fmt.Sprintf("导入版本: %s", importData.VersionInfo.Description)),
-		VersionData: utils.Pointer(string(jsonData)),
+		VersionName: common.Pointer(importData.VersionInfo.Name),
+		VersionCode: common.Pointer(fmt.Sprintf("%s_imported_%s", importData.VersionInfo.Code, time.Now().Format("20060102150405"))),
+		Description: common.Pointer(fmt.Sprintf("导入版本: %s", importData.VersionInfo.Description)),
+		VersionData: common.Pointer(string(jsonData)),
 	}
 
 	err = sysVersionService.CreateSysVersion(ctx, &version)

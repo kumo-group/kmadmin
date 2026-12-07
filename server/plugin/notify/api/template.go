@@ -5,10 +5,10 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/kumo-group/kmadmin/model/common/response"
+	"github.com/kumo-group/kmadmin/model/system/request"
 	"github.com/kumo-group/kmadmin/plugin/notify/model"
 	notifyReq "github.com/kumo-group/kmadmin/plugin/notify/model/request"
 	notifyRes "github.com/kumo-group/kmadmin/plugin/notify/model/response"
-	"github.com/kumo-group/kmadmin/utils"
 )
 
 type templateAPI struct{}
@@ -162,7 +162,7 @@ func (a *templateAPI) Test(c *gin.Context) {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	result, err := serviceTemplate.Test(c.Request.Context(), input, utils.GetUserID(c))
+	result, err := serviceTemplate.Test(c.Request.Context(), input, request.GetUserID(c))
 	respond(c, result, "测试消息已提交", err)
 }
 

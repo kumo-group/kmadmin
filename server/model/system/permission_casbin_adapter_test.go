@@ -1,11 +1,10 @@
-package utils
+package system
 
 import (
 	"testing"
 
 	adapter "github.com/casbin/gorm-adapter/v3"
 	"github.com/kumo-group/kmadmin/internal/testutil"
-	"github.com/kumo-group/kmadmin/model/system"
 	"github.com/stretchr/testify/require"
 	"gorm.io/gorm"
 )
@@ -13,25 +12,25 @@ import (
 func newCasbinAdapterTestDB(t *testing.T) *gorm.DB {
 	t.Helper()
 	return testutil.NewMemoryDB(t,
-		&system.SysApi{},
-		&system.SysPermissionGroup{},
-		&system.SysPermissionGroupAPI{},
-		&system.SysPermissionGroupMenu{},
-		&system.SysPermissionGroupButton{},
-		&system.SysAuthorityPermissionGroup{},
+		&SysApi{},
+		&SysPermissionGroup{},
+		&SysPermissionGroupAPI{},
+		&SysPermissionGroupMenu{},
+		&SysPermissionGroupButton{},
+		&SysAuthorityPermissionGroup{},
 		&adapter.CasbinRule{},
 	)
 }
 
 func TestPermissionPolicyAdapterMergesEnabledGroupPolicies(t *testing.T) {
 	db := newCasbinAdapterTestDB(t)
-	api := system.SysApi{Path: "/report/list", Method: "GET", ApiGroup: "报表中心"}
+	api := SysApi{Path: "/report/list", Method: "GET", ApiGroup: "报表中心"}
 	require.NoError(t, db.Create(&api).Error)
 
-	group := system.SysPermissionGroup{Name: "报表只读", Code: "report-read", Enabled: true, Revision: 1, BindingRevision: 1}
+	group := SysPermissionGroup{Name: "报表只读", Code: "report-read", Enabled: true, Revision: 1, BindingRevision: 1}
 	require.NoError(t, db.Create(&group).Error)
-	require.NoError(t, db.Create(&system.SysPermissionGroupAPI{PermissionGroupID: group.ID, APIID: api.ID}).Error)
-	require.NoError(t, db.Create(&system.SysAuthorityPermissionGroup{AuthorityId: 5, PermissionGroupID: group.ID}).Error)
+	require.NoError(t, db.Create(&SysPermissionGroupAPI{PermissionGroupID: group.ID, APIID: api.ID}).Error)
+	require.NoError(t, db.Create(&SysAuthorityPermissionGroup{AuthorityId: 5, PermissionGroupID: group.ID}).Error)
 
 	e, err := newCasbinEnforcer()
 	require.NoError(t, err)

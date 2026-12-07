@@ -11,7 +11,6 @@ import (
 	"github.com/kumo-group/kmadmin/model/system"
 	pluginUtils "github.com/kumo-group/kmadmin/plugin/plugin-tool/utils"
 	systemService "github.com/kumo-group/kmadmin/service/system"
-	"github.com/kumo-group/kmadmin/utils"
 	"github.com/kumo-group/kmadmin/utils/datascope"
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
@@ -38,7 +37,7 @@ func EnsurePluginDefaultPermissions() error {
 		return nil
 	}
 	ctx := datascope.WithSystem(context.Background())
-	return utils.WithPermissionPublication([]uint{pluginDefaultAuthorityID}, func() error {
+	return system.WithPermissionPublication([]uint{pluginDefaultAuthorityID}, func() error {
 		return global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 			return seedPluginDefaultPermissions(ctx, tx, resources)
 		})

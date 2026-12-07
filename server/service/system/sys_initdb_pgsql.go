@@ -8,8 +8,7 @@ import (
 
 	"github.com/gookit/color"
 	"github.com/kumo-group/kmadmin/config"
-
-	"github.com/kumo-group/kmadmin/utils"
+	"github.com/kumo-group/kmadmin/model/common"
 
 	"github.com/google/uuid"
 	"github.com/kumo-group/kmadmin/global"
@@ -33,7 +32,7 @@ func (h PgsqlInitHandler) WriteConfig(ctx context.Context) error {
 	global.GVA_CONFIG.System.DbType = "pgsql"
 	global.GVA_CONFIG.Pgsql = c
 	global.GVA_CONFIG.JWT.SigningKey = uuid.New().String()
-	cs := utils.StructToMap(global.GVA_CONFIG)
+	cs := common.StructToMap(global.GVA_CONFIG)
 	for k, v := range cs {
 		global.GVA_VP.Set(k, v)
 	}

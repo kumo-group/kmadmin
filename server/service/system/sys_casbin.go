@@ -9,7 +9,6 @@ import (
 	"github.com/kumo-group/kmadmin/global"
 	model "github.com/kumo-group/kmadmin/model/system"
 	"github.com/kumo-group/kmadmin/model/system/request"
-	"github.com/kumo-group/kmadmin/utils"
 	"gorm.io/gorm"
 )
 
@@ -67,7 +66,7 @@ func (casbinService *CasbinService) GetPolicyPathByAuthorityId(AuthorityID uint)
 //@return: bool
 
 func (casbinService *CasbinService) ClearCasbin(v int, p ...string) bool {
-	e := utils.GetCasbin()
+	e := model.GetCasbin()
 	if e == nil {
 		return false
 	}
@@ -122,7 +121,7 @@ func (casbinService *CasbinService) AddPolicies(db *gorm.DB, rules [][]string) e
 }
 
 func (casbinService *CasbinService) FreshCasbin() error {
-	return utils.ReloadPermissionPolicy()
+	return model.ReloadPermissionPolicy()
 }
 
 // GetAuthoritiesByApi 获取拥有指定API权限的所有角色ID

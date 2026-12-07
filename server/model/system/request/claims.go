@@ -1,4 +1,4 @@
-package utils
+package request
 
 import (
 	"net/http"
@@ -9,7 +9,6 @@ import (
 	"github.com/google/uuid"
 	"github.com/kumo-group/kmadmin/global/logger"
 	"github.com/kumo-group/kmadmin/model/system"
-	systemReq "github.com/kumo-group/kmadmin/model/system/request"
 )
 
 func ClearToken(c *gin.Context) {
@@ -50,7 +49,7 @@ func requestUsesHTTPS(r *http.Request) bool {
 	return strings.EqualFold(strings.TrimSpace(forwardedProto), "https")
 }
 
-func GetClaims(c *gin.Context) (*systemReq.CustomClaims, error) {
+func GetClaims(c *gin.Context) (*CustomClaims, error) {
 	token := GetToken(c)
 	j := NewJWT()
 	claims, err := j.ParseToken(token)
@@ -69,7 +68,7 @@ func GetUserID(c *gin.Context) uint {
 			return cl.BaseClaims.ID
 		}
 	} else {
-		waitUse := claims.(*systemReq.CustomClaims)
+		waitUse := claims.(*CustomClaims)
 		return waitUse.BaseClaims.ID
 	}
 }
@@ -83,7 +82,7 @@ func GetUserUuid(c *gin.Context) uuid.UUID {
 			return cl.UUID
 		}
 	} else {
-		waitUse := claims.(*systemReq.CustomClaims)
+		waitUse := claims.(*CustomClaims)
 		return waitUse.UUID
 	}
 }
@@ -97,13 +96,13 @@ func GetUserAuthorityId(c *gin.Context) uint {
 			return cl.AuthorityId
 		}
 	} else {
-		waitUse := claims.(*systemReq.CustomClaims)
+		waitUse := claims.(*CustomClaims)
 		return waitUse.AuthorityId
 	}
 }
 
 // GetUserInfo 从Gin的Context中获取从jwt解析出来的用户角色id
-func GetUserInfo(c *gin.Context) *systemReq.CustomClaims {
+func GetUserInfo(c *gin.Context) *CustomClaims {
 	if claims, exists := c.Get("claims"); !exists {
 		if cl, err := GetClaims(c); err != nil {
 			return nil
@@ -111,7 +110,7 @@ func GetUserInfo(c *gin.Context) *systemReq.CustomClaims {
 			return cl
 		}
 	} else {
-		waitUse := claims.(*systemReq.CustomClaims)
+		waitUse := claims.(*CustomClaims)
 		return waitUse
 	}
 }
@@ -125,7 +124,7 @@ func GetUserName(c *gin.Context) string {
 			return cl.Username
 		}
 	} else {
-		waitUse := claims.(*systemReq.CustomClaims)
+		waitUse := claims.(*CustomClaims)
 		return waitUse.Username
 	}
 }
@@ -139,14 +138,14 @@ func GetUserType(c *gin.Context) system.UserType {
 			return cl.UserType
 		}
 	} else {
-		waitUse := claims.(*systemReq.CustomClaims)
+		waitUse := claims.(*CustomClaims)
 		return waitUse.UserType
 	}
 }
 
-func LoginToken(user system.Login) (token string, claims systemReq.CustomClaims, err error) {
+func LoginToken(user system.Login) (token string, claims CustomClaims, err error) {
 	j := NewJWT()
-	claims = j.CreateClaims(systemReq.BaseClaims{
+	claims = j.CreateClaims(BaseClaims{
 		UUID:        user.GetUUID(),
 		ID:          user.GetUserId(),
 		NickName:    user.GetNickname(),
@@ -159,9 +158,9 @@ func LoginToken(user system.Login) (token string, claims systemReq.CustomClaims,
 }
 
 // LoginTokenWithExpire 签发登录 token 可携带 MustChangePwd 强制改密标记
-func LoginTokenWithExpire(user system.Login, mustChangePwd bool) (token string, claims systemReq.CustomClaims, err error) {
+func LoginTokenWithExpire(user system.Login, mustChangePwd bool) (token string, claims CustomClaims, err error) {
 	j := NewJWT()
-	claims = j.CreateClaims(systemReq.BaseClaims{
+	claims = j.CreateClaims(BaseClaims{
 		UUID:        user.GetUUID(),
 		ID:          user.GetUserId(),
 		NickName:    user.GetNickname(),

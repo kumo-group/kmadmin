@@ -5,6 +5,7 @@ import (
 	"errors"
 	"path/filepath"
 
+	"github.com/kumo-group/kmadmin/model/common"
 	dm "github.com/nfjBill/gorm-driver-dm"
 
 	"github.com/google/uuid"
@@ -12,7 +13,6 @@ import (
 	"github.com/kumo-group/kmadmin/config"
 	"github.com/kumo-group/kmadmin/global"
 	"github.com/kumo-group/kmadmin/model/system/request"
-	"github.com/kumo-group/kmadmin/utils"
 	"gorm.io/gorm"
 )
 
@@ -30,7 +30,7 @@ func (h DmInitHandler) WriteConfig(ctx context.Context) error {
 	global.GVA_CONFIG.System.DbType = Dm
 	global.GVA_CONFIG.Dm = c
 	global.GVA_CONFIG.JWT.SigningKey = uuid.New().String()
-	for key, value := range utils.StructToMap(global.GVA_CONFIG) {
+	for key, value := range common.StructToMap(global.GVA_CONFIG) {
 		global.GVA_VP.Set(key, value)
 	}
 	global.GVA_ACTIVE_DBNAME = &c.Dbname

@@ -7,8 +7,8 @@ import (
 	"text/template"
 
 	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/model/common"
 	"github.com/kumo-group/kmadmin/model/system/request"
-	"github.com/kumo-group/kmadmin/utils"
 	"github.com/kumo-group/kmadmin/utils/autocode"
 )
 
@@ -25,7 +25,7 @@ func (s *autoCodeTemplate) CreateMcp(ctx context.Context, info request.AutoMcpTo
 		return
 	}
 
-	fileName := utils.HumpToUnderscore(info.Name)
+	fileName := common.HumpToUnderscore(info.Name)
 
 	toolFilePath = filepath.Join(mcpToolPath, fileName+".go")
 

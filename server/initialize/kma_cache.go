@@ -4,7 +4,7 @@ import (
 	"github.com/kumo-group/kmadmin/global"
 	"github.com/kumo-group/kmadmin/global/logger"
 	"github.com/kumo-group/kmadmin/pkg/kma_cache"
-	"github.com/kumo-group/kmadmin/utils"
+	"github.com/kumo-group/kmadmin/pkg/timeutil"
 )
 
 // InitGvaCache 初始化通用缓存句柄 global.GVA_CACHE。
@@ -15,7 +15,7 @@ func InitGvaCache() {
 		logger.Bg().Mod("system").Info("GVA_CACHE 使用 Redis 后端")
 		return
 	}
-	dr, err := utils.ParseDuration(global.GVA_CONFIG.JWT.ExpiresTime)
+	dr, err := timeutil.ParseDuration(global.GVA_CONFIG.JWT.ExpiresTime)
 	if err != nil {
 		// JWT 过期配置非法应在启动期暴露
 		panic(err)

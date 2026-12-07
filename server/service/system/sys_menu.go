@@ -9,7 +9,6 @@ import (
 	"github.com/kumo-group/kmadmin/model/common/request"
 	"github.com/kumo-group/kmadmin/model/system"
 	systemReq "github.com/kumo-group/kmadmin/model/system/request"
-	"github.com/kumo-group/kmadmin/utils"
 	"gorm.io/gorm"
 )
 
@@ -141,7 +140,7 @@ func (menuService *MenuService) AddBaseMenu(ctx context.Context, menu system.Sys
 			return err
 		}
 	}
-	return utils.WithPermissionPublication(roles, func() error {
+	return system.WithPermissionPublication(roles, func() error {
 		return global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 			if err := LockPermissionSourceMutation(ctx, tx); err != nil {
 				return err

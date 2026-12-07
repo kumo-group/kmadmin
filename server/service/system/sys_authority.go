@@ -10,7 +10,6 @@ import (
 	"github.com/kumo-group/kmadmin/model/system"
 	systemReq "github.com/kumo-group/kmadmin/model/system/request"
 	"github.com/kumo-group/kmadmin/model/system/response"
-	"github.com/kumo-group/kmadmin/utils"
 	"github.com/kumo-group/kmadmin/utils/datascope"
 	"gorm.io/gorm"
 )
@@ -35,7 +34,7 @@ func (authorityService *AuthorityService) CreateAuthority(ctx context.Context, a
 	auth.SysBaseMenus = nil
 	auth.Users = nil
 	auth.Children = nil
-	err = utils.WithPermissionPublication([]uint{auth.AuthorityId}, func() error {
+	err = system.WithPermissionPublication([]uint{auth.AuthorityId}, func() error {
 		return global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 			if err := LockPermissionSourceMutation(ctx, tx); err != nil {
 				return err
@@ -91,7 +90,7 @@ func (authorityService *AuthorityService) CopyAuthority(ctx context.Context, act
 	auth.Users = nil
 	auth.Children = nil
 	auth.PermissionRevision = 0
-	err = utils.WithPermissionPublication([]uint{auth.AuthorityId}, func() error {
+	err = system.WithPermissionPublication([]uint{auth.AuthorityId}, func() error {
 		return global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 			if err := LockPermissionSourceMutation(ctx, tx); err != nil {
 				return err
@@ -143,7 +142,7 @@ func (authorityService *AuthorityService) UpdateAuthority(ctx context.Context, a
 			return authority, err
 		}
 	}
-	err = utils.WithPermissionPublication([]uint{auth.AuthorityId}, func() error {
+	err = system.WithPermissionPublication([]uint{auth.AuthorityId}, func() error {
 		return global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 			if err := LockPermissionSourceMutation(ctx, tx); err != nil {
 				return err
@@ -201,7 +200,7 @@ func (authorityService *AuthorityService) DeleteAuthority(ctx context.Context, a
 	if err := authorityService.CheckAuthorityIDAuth(ctx, actorID, auth.AuthorityId); err != nil {
 		return err
 	}
-	return utils.WithPermissionPublication([]uint{auth.AuthorityId}, func() error {
+	return system.WithPermissionPublication([]uint{auth.AuthorityId}, func() error {
 		return global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 			if err := LockPermissionSourceMutation(ctx, tx); err != nil {
 				return err

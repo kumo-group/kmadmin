@@ -13,14 +13,13 @@ import (
 	model "github.com/kumo-group/kmadmin/model/system"
 	req "github.com/kumo-group/kmadmin/model/system/request"
 	res "github.com/kumo-group/kmadmin/model/system/response"
-	"github.com/kumo-group/kmadmin/utils"
 	"gorm.io/gorm"
 )
 
 var (
 	ErrPermissionRevisionConflict = errors.New("权限配置已变化，请刷新后重新预览")
 	permissionConfigMu            sync.Mutex
-	permissionPublish             = utils.WithPermissionPublication
+	permissionPublish             = model.WithPermissionPublication
 )
 
 func permissionDB(ctx context.Context) *gorm.DB { return global.GVA_DB.WithContext(ctx) }

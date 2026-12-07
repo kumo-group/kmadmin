@@ -5,7 +5,7 @@ import (
 	"github.com/kumo-group/kmadmin/global/logger"
 	"github.com/kumo-group/kmadmin/model/common/response"
 	"github.com/kumo-group/kmadmin/model/system"
-	"github.com/kumo-group/kmadmin/utils"
+	systemReq "github.com/kumo-group/kmadmin/model/system/request"
 )
 
 type JwtApi struct{}
@@ -19,7 +19,7 @@ type JwtApi struct{}
 // @Success   200  {object}  response.Response{msg=string}  "jwt加入黑名单"
 // @Router    /jwt/jsonInBlacklist [post]
 func (j *JwtApi) JsonInBlacklist(c *gin.Context) {
-	token := utils.GetToken(c)
+	token := systemReq.GetToken(c)
 	jwt := system.JwtBlacklist{Jwt: token}
 	err := jwtService.JsonInBlacklist(c.Request.Context(), jwt)
 	if err != nil {
@@ -27,6 +27,6 @@ func (j *JwtApi) JsonInBlacklist(c *gin.Context) {
 		response.FailWithMessage("jwt作废失败", c)
 		return
 	}
-	utils.ClearToken(c)
+	systemReq.ClearToken(c)
 	response.OkWithMessage("jwt作废成功", c)
 }

@@ -1,15 +1,14 @@
 package system
 
 import (
+	"github.com/gin-gonic/gin"
 	"github.com/kumo-group/kmadmin/global/logger"
 	"github.com/kumo-group/kmadmin/model/common/request"
+	comReq "github.com/kumo-group/kmadmin/model/common/request"
 	"github.com/kumo-group/kmadmin/model/common/response"
 	"github.com/kumo-group/kmadmin/model/system"
 	systemReq "github.com/kumo-group/kmadmin/model/system/request"
 	systemRes "github.com/kumo-group/kmadmin/model/system/response"
-	"github.com/kumo-group/kmadmin/utils"
-
-	"github.com/gin-gonic/gin"
 )
 
 type AuthorityMenuApi struct{}
@@ -23,7 +22,7 @@ type AuthorityMenuApi struct{}
 // @Success   200   {object}  response.Response{data=systemRes.SysMenusResponse,msg=string}  "获取用户动态路由,返回包括系统菜单详情列表"
 // @Router    /menu/getMenu [post]
 func (a *AuthorityMenuApi) GetMenu(c *gin.Context) {
-	menus, err := menuService.GetMenuTree(c.Request.Context(), utils.GetUserAuthorityId(c))
+	menus, err := menuService.GetMenuTree(c.Request.Context(), systemReq.GetUserAuthorityId(c))
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("获取失败!")
 		response.FailWithMessage("获取失败", c)
@@ -44,7 +43,7 @@ func (a *AuthorityMenuApi) GetMenu(c *gin.Context) {
 // @Success   200   {object}  response.Response{data=systemRes.SysBaseMenusResponse,msg=string}  "获取用户动态路由,返回包括系统菜单列表"
 // @Router    /menu/getBaseMenuTree [post]
 func (a *AuthorityMenuApi) GetBaseMenuTree(c *gin.Context) {
-	authority := utils.GetUserAuthorityId(c)
+	authority := systemReq.GetUserAuthorityId(c)
 	menus, err := menuService.GetBaseMenuTree(c.Request.Context(), authority)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("获取失败!")
@@ -70,11 +69,11 @@ func (a *AuthorityMenuApi) AddMenuAuthority(c *gin.Context) {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	if err := utils.Verify(authorityMenu, utils.AuthorityIdVerify); err != nil {
+	if err := comReq.Verify(authorityMenu, comReq.AuthorityIdVerify); err != nil {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	adminAuthorityID := utils.GetUserAuthorityId(c)
+	adminAuthorityID := systemReq.GetUserAuthorityId(c)
 	if err := menuService.AddMenuAuthority(c.Request.Context(), authorityMenu.Menus, adminAuthorityID, authorityMenu.AuthorityId); err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("添加失败!")
 		response.FailWithMessage("添加失败", c)
@@ -99,7 +98,7 @@ func (a *AuthorityMenuApi) GetMenuAuthority(c *gin.Context) {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	err = utils.Verify(param, utils.AuthorityIdVerify)
+	err = comReq.Verify(param, comReq.AuthorityIdVerify)
 	if err != nil {
 		response.FailWithMessage(err.Error(), c)
 		return
@@ -129,12 +128,12 @@ func (a *AuthorityMenuApi) AddBaseMenu(c *gin.Context) {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	err = utils.Verify(menu, utils.MenuVerify)
+	err = comReq.Verify(menu, comReq.MenuVerify)
 	if err != nil {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	err = utils.Verify(menu.Meta, utils.MenuMetaVerify)
+	err = comReq.Verify(menu.Meta, comReq.MenuMetaVerify)
 	if err != nil {
 		response.FailWithMessage(err.Error(), c)
 		return
@@ -164,7 +163,7 @@ func (a *AuthorityMenuApi) DeleteBaseMenu(c *gin.Context) {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	err = utils.Verify(menu, utils.IdVerify)
+	err = comReq.Verify(menu, comReq.IdVerify)
 	if err != nil {
 		response.FailWithMessage(err.Error(), c)
 		return
@@ -194,12 +193,12 @@ func (a *AuthorityMenuApi) UpdateBaseMenu(c *gin.Context) {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	err = utils.Verify(menu, utils.MenuVerify)
+	err = comReq.Verify(menu, comReq.MenuVerify)
 	if err != nil {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	err = utils.Verify(menu.Meta, utils.MenuMetaVerify)
+	err = comReq.Verify(menu.Meta, comReq.MenuMetaVerify)
 	if err != nil {
 		response.FailWithMessage(err.Error(), c)
 		return
@@ -229,7 +228,7 @@ func (a *AuthorityMenuApi) GetBaseMenuById(c *gin.Context) {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	err = utils.Verify(idInfo, utils.IdVerify)
+	err = comReq.Verify(idInfo, comReq.IdVerify)
 	if err != nil {
 		response.FailWithMessage(err.Error(), c)
 		return
@@ -262,7 +261,7 @@ func (a *AuthorityMenuApi) GetMenuRoles(c *gin.Context) {
 		response.FailWithMessage("菜单ID不能为空", c)
 		return
 	}
-	roles, err := authorityPermissionService.GetDirectMenuRoles(c.Request.Context(), utils.GetUserAuthorityId(c), req.MenuId)
+	roles, err := authorityPermissionService.GetDirectMenuRoles(c.Request.Context(), systemReq.GetUserAuthorityId(c), req.MenuId)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("获取失败!")
 		response.FailWithMessage("获取失败"+err.Error(), c)
@@ -306,7 +305,7 @@ func (a *AuthorityMenuApi) SetMenuRoles(c *gin.Context) {
 		response.FailWithMessage("资源目录版本不能为空，请重新读取后保存", c)
 		return
 	}
-	if err := menuService.SetMenuAuthorities(c.Request.Context(), utils.GetUserAuthorityId(c), req.MenuId, req.AuthorityIds, req.Revisions, req.ResourceRevision); err != nil {
+	if err := menuService.SetMenuAuthorities(c.Request.Context(), systemReq.GetUserAuthorityId(c), req.MenuId, req.AuthorityIds, req.Revisions, req.ResourceRevision); err != nil {
 		permissionAPIError(c, err)
 		return
 	}
@@ -323,7 +322,7 @@ func (a *AuthorityMenuApi) SetMenuRoles(c *gin.Context) {
 // @Success   200   {object}  response.Response{data=response.PageResult,msg=string}  "分页获取基础menu列表,返回包括列表,总数,页码,每页数量"
 // @Router    /menu/getMenuList [post]
 func (a *AuthorityMenuApi) GetMenuList(c *gin.Context) {
-	authorityID := utils.GetUserAuthorityId(c)
+	authorityID := systemReq.GetUserAuthorityId(c)
 	menuList, err := menuService.GetInfoList(c.Request.Context(), authorityID)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("获取失败!")

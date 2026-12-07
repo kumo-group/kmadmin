@@ -1,13 +1,13 @@
 package system
 
 import (
+	"strings"
+
 	"github.com/gin-gonic/gin"
 	"github.com/kumo-group/kmadmin/global/logger"
-	common "github.com/kumo-group/kmadmin/model/common/request"
+	comReq "github.com/kumo-group/kmadmin/model/common/request"
 	"github.com/kumo-group/kmadmin/model/common/response"
 	"github.com/kumo-group/kmadmin/model/system/request"
-	"github.com/kumo-group/kmadmin/utils"
-	"strings"
 )
 
 type AutoCodePackageApi struct{}
@@ -24,7 +24,7 @@ type AutoCodePackageApi struct{}
 func (a *AutoCodePackageApi) Create(c *gin.Context) {
 	var info request.SysAutoCodePackageCreate
 	_ = c.ShouldBindJSON(&info)
-	if err := utils.Verify(info, utils.AutoPackageVerify); err != nil {
+	if err := comReq.Verify(info, comReq.AutoPackageVerify); err != nil {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
@@ -51,7 +51,7 @@ func (a *AutoCodePackageApi) Create(c *gin.Context) {
 // @Success   200   {object}  response.Response{data=map[string]interface{},msg=string}  "删除package成功"
 // @Router    /autoCode/delPackage [post]
 func (a *AutoCodePackageApi) Delete(c *gin.Context) {
-	var info common.GetById
+	var info comReq.GetById
 	_ = c.ShouldBindJSON(&info)
 	err := autoCodePackageService.Delete(c.Request.Context(), info)
 	if err != nil {

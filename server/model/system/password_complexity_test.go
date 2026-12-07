@@ -1,14 +1,12 @@
-package utils
+package system
 
 import (
 	"testing"
-
-	"github.com/kumo-group/kmadmin/model/system"
 )
 
 func TestValidatePasswordComplexity(t *testing.T) {
-	base := system.SysSecurityConfig{PwdMinLength: 8}
-	all := system.SysSecurityConfig{
+	base := SysSecurityConfig{PwdMinLength: 8}
+	all := SysSecurityConfig{
 		PwdMinLength:      8,
 		PwdRequireUpper:   true,
 		PwdRequireLower:   true,
@@ -18,7 +16,7 @@ func TestValidatePasswordComplexity(t *testing.T) {
 	cases := []struct {
 		name    string
 		pwd     string
-		cfg     system.SysSecurityConfig
+		cfg     SysSecurityConfig
 		wantErr bool
 	}{
 		{"too short", "Ab1!", base, true},

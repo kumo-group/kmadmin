@@ -5,8 +5,8 @@ import (
 
 	"github.com/kumo-group/kmadmin/global"
 	"github.com/kumo-group/kmadmin/global/logger"
+	"github.com/kumo-group/kmadmin/model/system"
 	systemService "github.com/kumo-group/kmadmin/service/system"
-	"github.com/kumo-group/kmadmin/utils"
 	"github.com/kumo-group/kmadmin/utils/datascope"
 	"gorm.io/gorm"
 )
@@ -50,7 +50,7 @@ func EnsurePermissionCatalog() error {
 			"removed": removed,
 			"deduped": deduped,
 		})
-		if err := utils.ReloadPermissionPolicy(); err != nil {
+		if err := system.ReloadPermissionPolicy(); err != nil {
 			return err
 		}
 	}

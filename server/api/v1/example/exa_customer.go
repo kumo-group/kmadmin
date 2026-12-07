@@ -4,10 +4,11 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/kumo-group/kmadmin/global/logger"
 	"github.com/kumo-group/kmadmin/model/common/request"
+	comReq "github.com/kumo-group/kmadmin/model/common/request"
 	"github.com/kumo-group/kmadmin/model/common/response"
 	"github.com/kumo-group/kmadmin/model/example"
 	exampleRes "github.com/kumo-group/kmadmin/model/example/response"
-	"github.com/kumo-group/kmadmin/utils"
+	sysReq "github.com/kumo-group/kmadmin/model/system/request"
 )
 
 type CustomerApi struct{}
@@ -28,13 +29,13 @@ func (e *CustomerApi) CreateExaCustomer(c *gin.Context) {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	err = utils.Verify(customer, utils.CustomerVerify)
+	err = comReq.Verify(customer, comReq.CustomerVerify)
 	if err != nil {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	customer.SysUserID = utils.GetUserID(c)
-	customer.SysUserAuthorityID = utils.GetUserAuthorityId(c)
+	customer.SysUserID = sysReq.GetUserID(c)
+	customer.SysUserAuthorityID = sysReq.GetUserAuthorityId(c)
 	err = customerService.CreateExaCustomer(c.Request.Context(), customer)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("创建失败!")
@@ -60,7 +61,7 @@ func (e *CustomerApi) DeleteExaCustomer(c *gin.Context) {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	err = utils.Verify(customer.KMA_MODEL, utils.IdVerify)
+	err = comReq.Verify(customer.KMA_MODEL, comReq.IdVerify)
 	if err != nil {
 		response.FailWithMessage(err.Error(), c)
 		return
@@ -90,12 +91,12 @@ func (e *CustomerApi) UpdateExaCustomer(c *gin.Context) {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	err = utils.Verify(customer.KMA_MODEL, utils.IdVerify)
+	err = comReq.Verify(customer.KMA_MODEL, comReq.IdVerify)
 	if err != nil {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	err = utils.Verify(customer, utils.CustomerVerify)
+	err = comReq.Verify(customer, comReq.CustomerVerify)
 	if err != nil {
 		response.FailWithMessage(err.Error(), c)
 		return
@@ -125,7 +126,7 @@ func (e *CustomerApi) GetExaCustomer(c *gin.Context) {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	err = utils.Verify(customer.KMA_MODEL, utils.IdVerify)
+	err = comReq.Verify(customer.KMA_MODEL, comReq.IdVerify)
 	if err != nil {
 		response.FailWithMessage(err.Error(), c)
 		return
@@ -155,12 +156,12 @@ func (e *CustomerApi) GetExaCustomerList(c *gin.Context) {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	err = utils.Verify(pageInfo, utils.PageInfoVerify)
+	err = comReq.Verify(pageInfo, comReq.PageInfoVerify)
 	if err != nil {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	customerList, total, err := customerService.GetCustomerInfoList(c.Request.Context(), utils.GetUserAuthorityId(c), pageInfo)
+	customerList, total, err := customerService.GetCustomerInfoList(c.Request.Context(), sysReq.GetUserAuthorityId(c), pageInfo)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("获取失败!")
 		response.FailWithMessage("获取失败"+err.Error(), c)

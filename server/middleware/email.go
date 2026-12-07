@@ -6,19 +6,18 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/kumo-group/kmadmin/plugin/email/utils"
-	utils2 "github.com/kumo-group/kmadmin/utils"
-
 	"github.com/gin-gonic/gin"
 	"github.com/kumo-group/kmadmin/global"
 	"github.com/kumo-group/kmadmin/global/logger"
 	"github.com/kumo-group/kmadmin/model/system"
+	sysReq "github.com/kumo-group/kmadmin/model/system/request"
+	"github.com/kumo-group/kmadmin/plugin/email/utils"
 )
 
 func ErrorToEmail() gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var username string
-		claims, _ := utils2.GetClaims(c)
+		claims, _ := sysReq.GetClaims(c)
 		if claims.Username != "" {
 			username = claims.Username
 		} else {

@@ -8,7 +8,7 @@ import (
 
 	"github.com/kumo-group/kmadmin/global"
 	"github.com/kumo-group/kmadmin/initialize/internal"
-	"github.com/kumo-group/kmadmin/utils"
+	"github.com/kumo-group/kmadmin/pkg/hashutil"
 	"github.com/pkg/errors"
 	"github.com/qiniu/qmgo"
 	"github.com/qiniu/qmgo/options"
@@ -135,7 +135,7 @@ func (m *mongo) CreateIndexes(ctx context.Context, name string, indexes [][]stri
 		if len(fmt.Sprintf("%s.%s.$%s", collection.Name(), name, v1)) > 127 {
 			err = global.GVA_MONGO.Database.Collection(name).CreateOneIndex(ctx, options.IndexModel{
 				Key:          v1,
-				IndexOptions: option.Index().SetName(utils.MD5V([]byte(k1))),
+				IndexOptions: option.Index().SetName(hashutil.MD5V([]byte(k1))),
 				// IndexOptions: option.Index().SetName(utils.MD5V([]byte(k1))).SetExpireAfterSeconds(86400), // SetExpireAfterSeconds(86400) 设置索引过期时间, 86400 = 1天
 			})
 			if err != nil {

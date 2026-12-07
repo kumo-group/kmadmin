@@ -1,15 +1,15 @@
 package system
 
 import (
+	"github.com/gin-gonic/gin"
 	"github.com/kumo-group/kmadmin/global"
 	"github.com/kumo-group/kmadmin/global/logger"
+	"github.com/kumo-group/kmadmin/model/common"
+	comReq "github.com/kumo-group/kmadmin/model/common/request"
 	"github.com/kumo-group/kmadmin/model/common/response"
 	"github.com/kumo-group/kmadmin/model/system"
 	systemReq "github.com/kumo-group/kmadmin/model/system/request"
 	systemRes "github.com/kumo-group/kmadmin/model/system/response"
-	"github.com/kumo-group/kmadmin/utils"
-
-	"github.com/gin-gonic/gin"
 )
 
 type AuthorityApi struct{}
@@ -32,16 +32,16 @@ func (a *AuthorityApi) CreateAuthority(c *gin.Context) {
 		return
 	}
 
-	if err = utils.Verify(authority, utils.AuthorityVerify); err != nil {
+	if err = comReq.Verify(authority, comReq.AuthorityVerify); err != nil {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
 
 	if *authority.ParentId == 0 && global.GVA_CONFIG.System.UseStrictAuth {
-		authority.ParentId = utils.Pointer(utils.GetUserAuthorityId(c))
+		authority.ParentId = common.Pointer(systemReq.GetUserAuthorityId(c))
 	}
 
-	if authBack, err = authorityService.CreateAuthority(c.Request.Context(), utils.GetUserAuthorityId(c), authority); err != nil {
+	if authBack, err = authorityService.CreateAuthority(c.Request.Context(), systemReq.GetUserAuthorityId(c), authority); err != nil {
 		permissionAPIError(c, err)
 		return
 	}
@@ -64,17 +64,17 @@ func (a *AuthorityApi) CopyAuthority(c *gin.Context) {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	err = utils.Verify(copyInfo, utils.OldAuthorityVerify)
+	err = comReq.Verify(copyInfo, comReq.OldAuthorityVerify)
 	if err != nil {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	err = utils.Verify(copyInfo.Authority, utils.AuthorityVerify)
+	err = comReq.Verify(copyInfo.Authority, comReq.AuthorityVerify)
 	if err != nil {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	adminAuthorityID := utils.GetUserAuthorityId(c)
+	adminAuthorityID := systemReq.GetUserAuthorityId(c)
 	authBack, err := authorityService.CopyAuthority(c.Request.Context(), adminAuthorityID, copyInfo)
 	if err != nil {
 		permissionAPIError(c, err)
@@ -99,12 +99,12 @@ func (a *AuthorityApi) DeleteAuthority(c *gin.Context) {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	if err = utils.Verify(authority, utils.AuthorityIdVerify); err != nil {
+	if err = comReq.Verify(authority, comReq.AuthorityIdVerify); err != nil {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
 	// 删除角色之前需要判断是否有用户正在使用此角色
-	if err = authorityService.DeleteAuthority(c.Request.Context(), utils.GetUserAuthorityId(c), &authority); err != nil {
+	if err = authorityService.DeleteAuthority(c.Request.Context(), systemReq.GetUserAuthorityId(c), &authority); err != nil {
 		permissionAPIError(c, err)
 		return
 	}
@@ -127,12 +127,12 @@ func (a *AuthorityApi) UpdateAuthority(c *gin.Context) {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	err = utils.Verify(auth, utils.AuthorityVerify)
+	err = comReq.Verify(auth, comReq.AuthorityVerify)
 	if err != nil {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	authority, err := authorityService.UpdateAuthority(c.Request.Context(), utils.GetUserAuthorityId(c), auth)
+	authority, err := authorityService.UpdateAuthority(c.Request.Context(), systemReq.GetUserAuthorityId(c), auth)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("更新失败!")
 		response.FailWithMessage("更新失败"+err.Error(), c)
@@ -151,7 +151,7 @@ func (a *AuthorityApi) UpdateAuthority(c *gin.Context) {
 // @Success   200   {object}  response.Response{data=response.PageResult,msg=string}  "分页获取角色列表,返回包括列表,总数,页码,每页数量"
 // @Router    /authority/getAuthorityList [post]
 func (a *AuthorityApi) GetAuthorityList(c *gin.Context) {
-	authorityID := utils.GetUserAuthorityId(c)
+	authorityID := systemReq.GetUserAuthorityId(c)
 	list, err := authorityService.GetAuthorityInfoList(c.Request.Context(), authorityID)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("获取失败!")

@@ -14,7 +14,7 @@ import (
 
 	"github.com/kumo-group/kmadmin/global"
 	"github.com/kumo-group/kmadmin/global/logger"
-	"github.com/kumo-group/kmadmin/utils"
+	"github.com/kumo-group/kmadmin/pkg/hashutil"
 	"github.com/minio/minio-go/v7"
 	"github.com/minio/minio-go/v7/pkg/credentials"
 )
@@ -63,7 +63,7 @@ func (m *Minio) UploadFile(ctx context.Context, file *multipart.FileHeader) (fil
 
 	// 对文件名进行加密存储
 	ext := filepath.Ext(file.Filename)
-	filename := utils.MD5V([]byte(strings.TrimSuffix(file.Filename, ext))) + ext
+	filename := hashutil.MD5V([]byte(strings.TrimSuffix(file.Filename, ext))) + ext
 	if global.GVA_CONFIG.Minio.BasePath == "" {
 		filePathres = "uploads" + "/" + time.Now().Format("2006-01-02") + "/" + filename
 	} else {

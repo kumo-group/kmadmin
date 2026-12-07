@@ -9,7 +9,7 @@ import (
 	"github.com/kumo-group/kmadmin/global"
 	"github.com/kumo-group/kmadmin/model/system"
 	sysReq "github.com/kumo-group/kmadmin/model/system/request"
-	"github.com/kumo-group/kmadmin/utils"
+	"github.com/kumo-group/kmadmin/pkg/timeutil"
 )
 
 type ApiTokenService struct{}
@@ -31,14 +31,14 @@ func (apiVersion *ApiTokenService) CreateApiToken(ctx context.Context, apiToken 
 		return "", errors.New("用户不具备该角色权限")
 	}
 
-	j := &utils.JWT{SigningKey: []byte(global.GVA_CONFIG.JWT.SigningKey)} // 唯一不同的部分是过期时间
+	j := &sysReq.JWT{SigningKey: []byte(global.GVA_CONFIG.JWT.SigningKey)} // 唯一不同的部分是过期时间
 
 	expireTime := time.Duration(days) * 24 * time.Hour
 	if days == -1 {
 		expireTime = 100 * 365 * 24 * time.Hour
 	}
 
-	bf, _ := utils.ParseDuration(global.GVA_CONFIG.JWT.BufferTime)
+	bf, _ := timeutil.ParseDuration(global.GVA_CONFIG.JWT.BufferTime)
 
 	claims := sysReq.CustomClaims{
 		BaseClaims: sysReq.BaseClaims{

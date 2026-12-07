@@ -3,11 +3,11 @@ package api
 import (
 	"github.com/gin-gonic/gin"
 	"github.com/kumo-group/kmadmin/model/common/response"
+	"github.com/kumo-group/kmadmin/model/system/request"
 	"github.com/kumo-group/kmadmin/pkg/sse"
 	notifyReq "github.com/kumo-group/kmadmin/plugin/notify/model/request"
 	notifyRes "github.com/kumo-group/kmadmin/plugin/notify/model/response"
 	"github.com/kumo-group/kmadmin/plugin/notify/service"
-	"github.com/kumo-group/kmadmin/utils"
 )
 
 type inboxAPI struct{}
@@ -26,7 +26,7 @@ func (a *inboxAPI) GetMyList(c *gin.Context) {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	list, total, err := serviceInbox.List(c.Request.Context(), utils.GetUserID(c), search)
+	list, total, err := serviceInbox.List(c.Request.Context(), request.GetUserID(c), search)
 	if err != nil {
 		fail(c, err)
 		return
@@ -44,7 +44,7 @@ func (a *inboxAPI) GetMyList(c *gin.Context) {
 // @Success 200 {object} response.Response{data=notifyRes.UnreadCount,msg=string} "获取成功"
 // @Router /notify/inbox/getMyUnreadCount [get]
 func (a *inboxAPI) GetMyUnreadCount(c *gin.Context) {
-	count, err := serviceInbox.UnreadCount(c.Request.Context(), utils.GetUserID(c))
+	count, err := serviceInbox.UnreadCount(c.Request.Context(), request.GetUserID(c))
 	respond(c, count, "获取成功", err)
 }
 
@@ -63,7 +63,7 @@ func (a *inboxAPI) MarkRead(c *gin.Context) {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	affected, err := serviceInbox.MarkRead(c.Request.Context(), utils.GetUserID(c), input.IDs)
+	affected, err := serviceInbox.MarkRead(c.Request.Context(), request.GetUserID(c), input.IDs)
 	respond(c, gin.H{"affected": affected}, "标记成功", err)
 }
 
@@ -82,7 +82,7 @@ func (a *inboxAPI) MarkAllRead(c *gin.Context) {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	affected, err := serviceInbox.MarkAllRead(c.Request.Context(), utils.GetUserID(c), input.Category)
+	affected, err := serviceInbox.MarkAllRead(c.Request.Context(), request.GetUserID(c), input.Category)
 	respond(c, gin.H{"affected": affected}, "标记成功", err)
 }
 
@@ -101,7 +101,7 @@ func (a *inboxAPI) Remove(c *gin.Context) {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	affected, err := serviceInbox.Remove(c.Request.Context(), utils.GetUserID(c), input.IDs)
+	affected, err := serviceInbox.Remove(c.Request.Context(), request.GetUserID(c), input.IDs)
 	respond(c, gin.H{"affected": affected}, "移除成功", err)
 }
 
@@ -120,7 +120,7 @@ func (a *inboxAPI) Recall(c *gin.Context) {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	result, err := service.Recall(c.Request.Context(), input.MessageID, utils.GetUserID(c), isAdmin(c), input.Reason)
+	result, err := service.Recall(c.Request.Context(), input.MessageID, request.GetUserID(c), isAdmin(c), input.Reason)
 	respond(c, result, "撤回完成", err)
 }
 
@@ -135,7 +135,7 @@ func (a *inboxAPI) Recall(c *gin.Context) {
 // @Success 200 {string} string "SSE 流"
 // @Router /notify/stream [get]
 func (a *inboxAPI) Stream(c *gin.Context) {
-	userID := utils.GetUserID(c)
+	userID := request.GetUserID(c)
 	if userID == 0 {
 		response.FailWithMessage("未获取到用户身份", c)
 		return

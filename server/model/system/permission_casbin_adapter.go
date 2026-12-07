@@ -1,4 +1,4 @@
-package utils
+package system
 
 import (
 	"errors"
@@ -6,7 +6,6 @@ import (
 
 	"github.com/casbin/casbin/v3/model"
 	gormadapter "github.com/casbin/gorm-adapter/v3"
-	"github.com/kumo-group/kmadmin/model/system"
 	"gorm.io/gorm"
 )
 
@@ -48,10 +47,10 @@ type permissionGroupPolicyRow struct {
 
 func (a *permissionPolicyAdapter) loadGroupPolicies(m model.Model) error {
 	for _, table := range []any{
-		&system.SysPermissionGroup{},
-		&system.SysPermissionGroupAPI{},
-		&system.SysAuthorityPermissionGroup{},
-		&system.SysApi{},
+		&SysPermissionGroup{},
+		&SysPermissionGroupAPI{},
+		&SysAuthorityPermissionGroup{},
+		&SysApi{},
 	} {
 		if !a.db.Migrator().HasTable(table) {
 			return nil

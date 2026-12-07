@@ -3,9 +3,10 @@ package system
 import (
 	"github.com/gin-gonic/gin"
 	"github.com/kumo-group/kmadmin/global/logger"
+	"github.com/kumo-group/kmadmin/model/common"
+	comReq "github.com/kumo-group/kmadmin/model/common/request"
 	"github.com/kumo-group/kmadmin/model/common/response"
 	"github.com/kumo-group/kmadmin/model/system/request"
-	"github.com/kumo-group/kmadmin/utils"
 )
 
 type AutoCodeTemplateApi struct{}
@@ -26,7 +27,7 @@ func (a *AutoCodeTemplateApi) Preview(c *gin.Context) {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	err = utils.Verify(info, utils.AutoCodeVerify)
+	err = comReq.Verify(info, comReq.AutoCodeVerify)
 	if err != nil {
 		response.FailWithMessage(err.Error(), c)
 		return
@@ -36,7 +37,7 @@ func (a *AutoCodeTemplateApi) Preview(c *gin.Context) {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	info.PackageT = utils.FirstUpper(info.Package)
+	info.PackageT = common.FirstUpper(info.Package)
 	autoCode, err := autoCodeTemplateService.Preview(c.Request.Context(), info)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error(err.Error())
@@ -62,7 +63,7 @@ func (a *AutoCodeTemplateApi) Create(c *gin.Context) {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	err = utils.Verify(info, utils.AutoCodeVerify)
+	err = comReq.Verify(info, comReq.AutoCodeVerify)
 	if err != nil {
 		response.FailWithMessage(err.Error(), c)
 		return

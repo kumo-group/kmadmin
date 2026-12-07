@@ -9,12 +9,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/kumo-group/kmadmin/global/logger"
-	"github.com/kumo-group/kmadmin/utils"
-
 	"github.com/gin-gonic/gin"
 	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/global/logger"
 	"github.com/kumo-group/kmadmin/model/system"
+	"github.com/kumo-group/kmadmin/model/system/request"
 )
 
 func OperationRecord() gin.HandlerFunc {
@@ -37,7 +36,7 @@ func OperationRecord() gin.HandlerFunc {
 			}
 			body, _ = json.Marshal(&m)
 		}
-		claims, _ := utils.GetClaims(c)
+		claims, _ := request.GetClaims(c)
 		if claims != nil && claims.BaseClaims.ID != 0 {
 			userId = int(claims.BaseClaims.ID)
 		} else {

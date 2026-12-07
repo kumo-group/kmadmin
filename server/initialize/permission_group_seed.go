@@ -9,7 +9,6 @@ import (
 	"github.com/kumo-group/kmadmin/global"
 	"github.com/kumo-group/kmadmin/model/system"
 	systemService "github.com/kumo-group/kmadmin/service/system"
-	"github.com/kumo-group/kmadmin/utils"
 	"github.com/kumo-group/kmadmin/utils/datascope"
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
@@ -34,7 +33,7 @@ func EnsurePermissionGroupData() error {
 	if global.GVA_DB == nil {
 		return nil
 	}
-	return utils.WithPermissionPublication([]uint{888}, func() error {
+	return system.WithPermissionPublication([]uint{888}, func() error {
 		return ensurePermissionGroupData(global.GVA_DB)
 	})
 }

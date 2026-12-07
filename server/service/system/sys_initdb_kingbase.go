@@ -6,13 +6,13 @@ import (
 	"path/filepath"
 
 	kingbase "github.com/heqiang6/gorm-kingbase-driver"
+	"github.com/kumo-group/kmadmin/model/common"
 
 	"github.com/google/uuid"
 	"github.com/gookit/color"
 	"github.com/kumo-group/kmadmin/config"
 	"github.com/kumo-group/kmadmin/global"
 	"github.com/kumo-group/kmadmin/model/system/request"
-	"github.com/kumo-group/kmadmin/utils"
 	"gorm.io/gorm"
 )
 
@@ -30,7 +30,7 @@ func (h KingbaseInitHandler) WriteConfig(ctx context.Context) error {
 	global.GVA_CONFIG.System.DbType = Kingbase
 	global.GVA_CONFIG.Kingbase = c
 	global.GVA_CONFIG.JWT.SigningKey = uuid.New().String()
-	for key, value := range utils.StructToMap(global.GVA_CONFIG) {
+	for key, value := range common.StructToMap(global.GVA_CONFIG) {
 		global.GVA_VP.Set(key, value)
 	}
 	global.GVA_ACTIVE_DBNAME = &c.Dbname

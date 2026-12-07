@@ -6,7 +6,7 @@ import (
 	"github.com/kumo-group/kmadmin/model/common/response"
 	"github.com/kumo-group/kmadmin/model/system"
 	systemRes "github.com/kumo-group/kmadmin/model/system/response"
-	"github.com/kumo-group/kmadmin/utils"
+	"github.com/kumo-group/kmadmin/pkg/eventutil"
 )
 
 type SystemApi struct{}
@@ -61,7 +61,7 @@ func (s *SystemApi) SetSystemConfig(c *gin.Context) {
 // @Router    /system/reloadSystem [post]
 func (s *SystemApi) ReloadSystem(c *gin.Context) {
 	// 触发系统重载事件
-	err := utils.GlobalSystemEvents.TriggerReload()
+	err := eventutil.GlobalSystemEvents.TriggerReload()
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("重载系统失败!")
 		response.FailWithMessage("重载系统失败:"+err.Error(), c)

@@ -2,10 +2,10 @@ package system
 
 import (
 	"github.com/gin-gonic/gin"
+	comReq "github.com/kumo-group/kmadmin/model/common/request"
 	"github.com/kumo-group/kmadmin/model/common/response"
 	"github.com/kumo-group/kmadmin/model/system/request"
 	systemRes "github.com/kumo-group/kmadmin/model/system/response"
-	"github.com/kumo-group/kmadmin/utils"
 )
 
 type CasbinApi struct{}
@@ -26,12 +26,12 @@ func (cas *CasbinApi) UpdateCasbin(c *gin.Context) {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	err = utils.Verify(cmr, utils.AuthorityIdVerify)
+	err = comReq.Verify(cmr, comReq.AuthorityIdVerify)
 	if err != nil {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	adminAuthorityID := utils.GetUserAuthorityId(c)
+	adminAuthorityID := request.GetUserAuthorityId(c)
 	err = casbinService.UpdateCasbin(c.Request.Context(), adminAuthorityID, cmr.AuthorityId, cmr.CasbinInfos)
 	if err != nil {
 		permissionAPIError(c, err)
@@ -56,12 +56,12 @@ func (cas *CasbinApi) GetPolicyPathByAuthorityId(c *gin.Context) {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	err = utils.Verify(casbin, utils.AuthorityIdVerify)
+	err = comReq.Verify(casbin, comReq.AuthorityIdVerify)
 	if err != nil {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	if err := authorityService.CheckAuthorityIDAuth(c.Request.Context(), utils.GetUserAuthorityId(c), casbin.AuthorityId); err != nil {
+	if err := authorityService.CheckAuthorityIDAuth(c.Request.Context(), request.GetUserAuthorityId(c), casbin.AuthorityId); err != nil {
 		permissionAPIError(c, err)
 		return
 	}

@@ -1,4 +1,4 @@
-package utils
+package request
 
 var (
 	IdVerify               = Rules{"ID": []string{NotEmpty()}}

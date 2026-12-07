@@ -7,7 +7,8 @@ import (
 	"github.com/kumo-group/kmadmin/model/common/response"
 	"github.com/kumo-group/kmadmin/model/system"
 	systemReq "github.com/kumo-group/kmadmin/model/system/request"
-	"github.com/kumo-group/kmadmin/utils"
+	comReq "github.com/kumo-group/kmadmin/model/common/request"
+
 )
 
 type OperationRecordApi struct{}
@@ -78,7 +79,7 @@ func (s *OperationRecordApi) FindSysOperationRecord(c *gin.Context) {
 		response.FailWithMessage(err.Error(), c)
 		return
 	}
-	err = utils.Verify(sysOperationRecord, utils.IdVerify)
+	err = comReq.Verify(sysOperationRecord, comReq.IdVerify)
 	if err != nil {
 		response.FailWithMessage(err.Error(), c)
 		return

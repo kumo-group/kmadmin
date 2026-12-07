@@ -10,7 +10,6 @@ import (
 	"github.com/kumo-group/kmadmin/model/media"
 	"github.com/kumo-group/kmadmin/model/system"
 	systemService "github.com/kumo-group/kmadmin/service/system"
-	"github.com/kumo-group/kmadmin/utils"
 	"gorm.io/gorm"
 )
 
@@ -122,7 +121,7 @@ func ensurePermissionMetadata() {
 		logger.Bg().Mod("permission").Err(err).Error("permission group metadata initialization failed; startup blocked")
 		os.Exit(1)
 	}
-	if _, err := utils.ReloadCasbinPolicyIfInitialized(); err != nil {
+	if _, err := system.ReloadCasbinPolicyIfInitialized(); err != nil {
 		logger.Bg().Mod("permission").Err(err).Error("casbin reload after metadata initialization failed")
 	}
 }

@@ -1,22 +1,24 @@
 package initialize
 
-import "github.com/kumo-group/kmadmin/utils"
+import (
+	comReq "github.com/kumo-group/kmadmin/model/common/request"
+)
 
 func init() {
-	_ = utils.RegisterRule("PageVerify",
-		utils.Rules{
-			"Page":     {utils.NotEmpty()},
-			"PageSize": {utils.NotEmpty()},
+	_ = comReq.RegisterRule("PageVerify",
+		comReq.Rules{
+			"Page":     {comReq.NotEmpty()},
+			"PageSize": {comReq.NotEmpty()},
 		},
 	)
-	_ = utils.RegisterRule("IdVerify",
-		utils.Rules{
-			"Id": {utils.NotEmpty()},
+	_ = comReq.RegisterRule("IdVerify",
+		comReq.Rules{
+			"Id": {comReq.NotEmpty()},
 		},
 	)
-	_ = utils.RegisterRule("AuthorityIdVerify",
-		utils.Rules{
-			"AuthorityId": {utils.NotEmpty()},
+	_ = comReq.RegisterRule("AuthorityIdVerify",
+		comReq.Rules{
+			"AuthorityId": {comReq.NotEmpty()},
 		},
 	)
 }
