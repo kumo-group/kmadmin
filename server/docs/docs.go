@@ -28598,11 +28598,6 @@ const docTemplate = `{
                     "type": "boolean",
                     "example": true
                 },
-                "kmaModel": {
-                    "description": "是否使用kma默认Model",
-                    "type": "boolean",
-                    "example": false
-                },
                 "humpPackageName": {
                     "description": "go文件名称",
                     "type": "string",
@@ -28615,6 +28610,11 @@ const docTemplate = `{
                 },
                 "isTree": {
                     "description": "是否树形结构",
+                    "type": "boolean",
+                    "example": false
+                },
+                "kmaModel": {
+                    "description": "是否使用kma默认Model",
                     "type": "boolean",
                     "example": false
                 },

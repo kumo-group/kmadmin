@@ -4798,10 +4798,6 @@ definitions:
         description: 是否生成web
         example: true
         type: boolean
-      kmaModel:
-        description: 是否使用kma默认Model
-        example: false
-        type: boolean
       humpPackageName:
         description: go文件名称
         example: go文件名称
@@ -4812,6 +4808,10 @@ definitions:
         type: boolean
       isTree:
         description: 是否树形结构
+        example: false
+        type: boolean
+      kmaModel:
+        description: 是否使用kma默认Model
         example: false
         type: boolean
       onlyTemplate:
