@@ -14,42 +14,42 @@ import (
 )
 
 func Gorm() *gorm.DB {
-	switch global.GVA_CONFIG.System.DbType {
+	switch global.KMA_CONFIG.System.DbType {
 	case "mysql":
-		global.GVA_ACTIVE_DBNAME = &global.GVA_CONFIG.Mysql.Dbname
+		global.KMA_ACTIVE_DBNAME = &global.KMA_CONFIG.Mysql.Dbname
 		return GormMysql()
 	case "pgsql":
-		global.GVA_ACTIVE_DBNAME = &global.GVA_CONFIG.Pgsql.Dbname
+		global.KMA_ACTIVE_DBNAME = &global.KMA_CONFIG.Pgsql.Dbname
 		return GormPgSql()
 	case "oracle":
-		global.GVA_ACTIVE_DBNAME = &global.GVA_CONFIG.Oracle.Dbname
+		global.KMA_ACTIVE_DBNAME = &global.KMA_CONFIG.Oracle.Dbname
 		return GormOracle()
 	case "mssql":
-		global.GVA_ACTIVE_DBNAME = &global.GVA_CONFIG.Mssql.Dbname
+		global.KMA_ACTIVE_DBNAME = &global.KMA_CONFIG.Mssql.Dbname
 		return GormMssql()
 	case "sqlite":
-		global.GVA_ACTIVE_DBNAME = &global.GVA_CONFIG.Sqlite.Dbname
+		global.KMA_ACTIVE_DBNAME = &global.KMA_CONFIG.Sqlite.Dbname
 		return GormSqlite()
 	case "dm":
-		global.GVA_ACTIVE_DBNAME = &global.GVA_CONFIG.Dm.Dbname
+		global.KMA_ACTIVE_DBNAME = &global.KMA_CONFIG.Dm.Dbname
 		return GormDm()
 	case "kingbase":
-		global.GVA_ACTIVE_DBNAME = &global.GVA_CONFIG.Kingbase.Dbname
+		global.KMA_ACTIVE_DBNAME = &global.KMA_CONFIG.Kingbase.Dbname
 		return GormKingbase()
 	default:
-		global.GVA_ACTIVE_DBNAME = &global.GVA_CONFIG.Mysql.Dbname
+		global.KMA_ACTIVE_DBNAME = &global.KMA_CONFIG.Mysql.Dbname
 		return GormMysql()
 	}
 }
 
 func RegisterTables() {
-	if global.GVA_CONFIG.System.DisableAutoMigrate {
+	if global.KMA_CONFIG.System.DisableAutoMigrate {
 		logger.Bg().Mod("system").Info("auto-migrate is disabled, skipping table registration")
 		ensurePermissionMetadata()
 		return
 	}
 
-	db := global.GVA_DB
+	db := global.KMA_DB
 	tables := []interface{}{
 		adapter.CasbinRule{},
 
@@ -113,7 +113,7 @@ func ensureLogViewerMetadata() {
 }
 
 func ensurePermissionMetadata() {
-	if global.GVA_DB == nil {
+	if global.KMA_DB == nil {
 		return
 	}
 	ensureLogViewerMetadata()

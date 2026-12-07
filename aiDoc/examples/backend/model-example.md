@@ -15,10 +15,10 @@ Model 负责定义数据库实体与持久化字段，是 Service 和数据库�
 ```go
 package system
 
-import "github.com/kumo-group/kmadmin/global"
+import "github.com/kumo-group/kmadmin/core/global"
 
 type Order struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	Name      string `json:"name" gorm:"comment:订单名称"`
 	Status    int    `json:"status" gorm:"default:1;comment:订单状态"`
 	Remark    string `json:"remark" gorm:"comment:备注"`
@@ -32,7 +32,7 @@ type Order struct {
 
 ## 为什么这样写
 
-- 继承 `global.GVA_MODEL`，保持主键和时间字段风格一致
+- 继承 `gorm.KMA_MODEL`，保持主键和时间字段风格一致
 - `json` 标签用于接口输出
 - `gorm` 标签用于约束字段类型、默认值和注释
 - 字段命名尽量清晰、稳定，便于前后端保持一致

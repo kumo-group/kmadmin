@@ -111,10 +111,10 @@ func performLogViewerRequest(t *testing.T, router *gin.Engine, path string) map[
 func useAPILogRoot(t *testing.T) string {
 	t.Helper()
 	root := t.TempDir()
-	previous := global.GVA_CONFIG.Zap.Director
-	global.GVA_CONFIG.Zap.Director = root
+	previous := global.KMA_CONFIG.Zap.Director
+	global.KMA_CONFIG.Zap.Director = root
 	t.Cleanup(func() {
-		global.GVA_CONFIG.Zap.Director = previous
+		global.KMA_CONFIG.Zap.Director = previous
 	})
 	return root
 }

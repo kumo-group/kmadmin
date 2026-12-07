@@ -18,7 +18,7 @@ const secretPrefix = "enc:v1:"
 // secretKey 从 JWT 签名密钥派生 AES-256 密钥。签名密钥本就是部署级机密，
 // 不再额外引入一份需要单独管理的密钥。
 func secretKey() []byte {
-	sum := sha256.Sum256([]byte("notify-channel-secret:" + global.GVA_CONFIG.JWT.SigningKey))
+	sum := sha256.Sum256([]byte("notify-channel-secret:" + global.KMA_CONFIG.JWT.SigningKey))
 	return sum[:]
 }
 

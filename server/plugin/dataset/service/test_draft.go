@@ -17,12 +17,12 @@ func (s DatasetService) TestDraft(ctx context.Context, input model.TestDataset) 
 		return model.DatasetResult{}, ErrDatasetForbidden
 	}
 	var dataset model.Dataset
-	if err := global.GVA_DB.WithContext(ctx).First(&dataset, input.DatasetID).Error; err != nil {
+	if err := global.KMA_DB.WithContext(ctx).First(&dataset, input.DatasetID).Error; err != nil {
 		return model.DatasetResult{}, err
 	}
 	if !identity.IsSystem {
 		var count int64
-		if err := global.GVA_DB.WithContext(ctx).Model(&model.DatasetGrant{}).
+		if err := global.KMA_DB.WithContext(ctx).Model(&model.DatasetGrant{}).
 			Where("dataset_id = ? AND authority_id = ? AND can_execute = ?", dataset.ID, identity.AuthorityID, true).
 			Count(&count).Error; err != nil {
 			return model.DatasetResult{}, err
@@ -35,7 +35,7 @@ func (s DatasetService) TestDraft(ctx context.Context, input model.TestDataset) 
 		return model.DatasetResult{}, fmt.Errorf("数据集没有可测试草稿")
 	}
 	var revision model.DatasetRevision
-	if err := global.GVA_DB.WithContext(ctx).Preload("Fields").Preload("Parameters").Preload("Joins", func(db *gorm.DB) *gorm.DB {
+	if err := global.KMA_DB.WithContext(ctx).Preload("Fields").Preload("Parameters").Preload("Joins", func(db *gorm.DB) *gorm.DB {
 		return db.Order("sort ASC, id ASC")
 	}).First(&revision, *dataset.DraftRevisionID).Error; err != nil {
 		return model.DatasetResult{}, err

@@ -25,12 +25,12 @@ var removedFlowAPIs = []systemService.APIIdentity{
 // 并递增受影响角色的权限版本。该步骤必须在 initialize.Routers() 之后执行，
 // 此时插件接口才已登记进目录。
 func EnsurePermissionCatalog() error {
-	if global.GVA_DB == nil {
+	if global.KMA_DB == nil {
 		return nil
 	}
 	ctx := datascope.WithSystem(context.Background())
 	removed, deduped := 0, 0
-	err := global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	err := global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		if err := systemService.LockPermissionSourceMutation(ctx, tx); err != nil {
 			return err
 		}

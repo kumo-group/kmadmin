@@ -103,7 +103,7 @@ func templateTestChannelConfigs(ctx context.Context, allowed []string) ([]model.
 		return []model.ChannelConfig{}, nil
 	}
 	var configs []model.ChannelConfig
-	err := global.GVA_DB.WithContext(ctx).
+	err := global.KMA_DB.WithContext(ctx).
 		Where("enabled = ?", true).
 		Where("type IN ?", allowed).
 		Order("id ASC").

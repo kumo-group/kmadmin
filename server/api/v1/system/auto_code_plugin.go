@@ -157,8 +157,8 @@ func (a *AutoCodePluginApi) InitDictionary(c *gin.Context) {
 // @Success   200   {object}  common.Response{data=[]systemRes.PluginInfo}  "获取插件列表成功"
 // @Router    /autoCode/getPluginList [get]
 func (a *AutoCodePluginApi) GetPluginList(c *gin.Context) {
-	serverDir := filepath.Join(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Server, "plugin")
-	webDir := filepath.Join(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Web, "plugin")
+	serverDir := filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "plugin")
+	webDir := filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Web, "plugin")
 
 	serverEntries, _ := os.ReadDir(serverDir)
 	webEntries, _ := os.ReadDir(webDir)

@@ -19,14 +19,14 @@ func main() {
 		panic(err)
 	}
 
-	addr := fmt.Sprintf(":%d", global.GVA_CONFIG.MCP.Addr)
+	addr := fmt.Sprintf(":%d", global.KMA_CONFIG.MCP.Addr)
 	server := mcpTool.NewStreamableHTTPServer()
 
 	logger.Bg().Mod("cli").
 		Field("config", configPath).
 		Field("addr", addr).
-		Field("path", global.GVA_CONFIG.MCP.Path).
-		Field("upstream", global.GVA_CONFIG.MCP.UpstreamBaseURL).
+		Field("path", global.KMA_CONFIG.MCP.Path).
+		Field("upstream", global.KMA_CONFIG.MCP.UpstreamBaseURL).
 		Info("mcp独立服务启动")
 
 	if err := server.Start(addr); err != nil {

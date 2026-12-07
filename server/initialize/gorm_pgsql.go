@@ -15,7 +15,7 @@ import (
 // Author [piexlmax](https://github.com/piexlmax)
 // Author [SliverHorn](https://github.com/SliverHorn)
 func GormPgSql() *gorm.DB {
-	p := global.GVA_CONFIG.Pgsql
+	p := global.KMA_CONFIG.Pgsql
 	return initPgSqlDatabase(p)
 }
 

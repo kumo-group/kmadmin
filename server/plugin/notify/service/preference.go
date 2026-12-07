@@ -19,7 +19,7 @@ type preferenceService struct{}
 // GetMy 读取当前用户的偏好与免打扰设置
 func (s *preferenceService) GetMy(ctx context.Context, userID uint) (model.PreferenceView, error) {
 	view := model.PreferenceView{Items: []model.Preference{}}
-	db := global.GVA_DB.WithContext(ctx)
+	db := global.KMA_DB.WithContext(ctx)
 	if err := db.Where("user_id = ?", userID).Order("category asc, channel asc").Find(&view.Items).Error; err != nil {
 		return view, err
 	}
@@ -79,7 +79,7 @@ func (s *preferenceService) UpdateMy(ctx context.Context, userID uint, input mod
 		return fmt.Errorf("时区[%s]无效: %w", timezone, err)
 	}
 
-	return global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	return global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		for _, item := range input.Items {
 			record := model.Preference{UserID: userID, Category: item.Category, Channel: item.Channel, Enabled: item.Enabled}
 			if err := tx.Clauses(clause.OnConflict{
@@ -114,7 +114,7 @@ func loadPreferences(ctx context.Context, userIDs []uint, category string) (pref
 	if len(userIDs) == 0 {
 		return matrix, nil
 	}
-	db := global.GVA_DB.WithContext(ctx)
+	db := global.KMA_DB.WithContext(ctx)
 	var items []model.Preference
 	if err := db.Where("user_id IN ? AND category = ?", userIDs, category).Find(&items).Error; err != nil {
 		return matrix, err

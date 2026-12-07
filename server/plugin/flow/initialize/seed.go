@@ -58,7 +58,7 @@ func SeedDefaultFlows(ctx context.Context) error {
 }
 
 func ensureDefaultFlow(ctx context.Context, spec defaultFlowSpec) error {
-	db := global.GVA_DB.WithContext(ctx)
+	db := global.KMA_DB.WithContext(ctx)
 	flowQuery := db.Model(new(model.Flow)).Where("uuid = ?", spec.UUID)
 	var flowCount int64
 	if err := flowQuery.Count(&flowCount).Error; err != nil {

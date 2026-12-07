@@ -500,7 +500,7 @@ func (g *GVAExecutor) buildDirectoryStructure(plan *ExecutionPlan) map[string]st
 	paths := make(map[string]string)
 
 	// 获取配置信息
-	autoCodeConfig := global.GVA_CONFIG.AutoCode
+	autoCodeConfig := global.KMA_CONFIG.AutoCode
 
 	// 构建基础路径
 	rootPath := autoCodeConfig.Root

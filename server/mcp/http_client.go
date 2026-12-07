@@ -53,17 +53,17 @@ func truncateUpstreamBody(b []byte) string {
 }
 
 func ResolveMCPServiceURL() string {
-	baseURL := strings.TrimSpace(global.GVA_CONFIG.MCP.BaseURL)
+	baseURL := strings.TrimSpace(global.KMA_CONFIG.MCP.BaseURL)
 	if baseURL != "" {
 		return strings.TrimRight(baseURL, "/")
 	}
 
-	addr := global.GVA_CONFIG.MCP.Addr
+	addr := global.KMA_CONFIG.MCP.Addr
 	if addr <= 0 {
 		addr = 8889
 	}
 
-	path := strings.TrimSpace(global.GVA_CONFIG.MCP.Path)
+	path := strings.TrimSpace(global.KMA_CONFIG.MCP.Path)
 	if path == "" {
 		path = "/mcp"
 	}
@@ -75,7 +75,7 @@ func ResolveMCPServiceURL() string {
 }
 
 func upstreamBaseURL() string {
-	baseURL := strings.TrimSpace(global.GVA_CONFIG.MCP.UpstreamBaseURL)
+	baseURL := strings.TrimSpace(global.KMA_CONFIG.MCP.UpstreamBaseURL)
 	if baseURL != "" {
 		return strings.TrimRight(baseURL, "/")
 	}
@@ -93,7 +93,7 @@ func upstreamURL(path string) string {
 }
 
 func requestTimeout() time.Duration {
-	timeout := global.GVA_CONFIG.MCP.RequestTimeout
+	timeout := global.KMA_CONFIG.MCP.RequestTimeout
 	if timeout <= 0 {
 		timeout = 15
 	}
@@ -195,7 +195,7 @@ func doUpstream[T any](ctx context.Context, method, endpoint string, query url.V
 	if body != nil {
 		req.Header.Set("Content-Type", "application/json")
 	}
-	// 链路传播:外部 AI → MCP 进程 → GVA 主服务串成同一条 trace
+	// 链路传播:外部 AI → MCP 进程 → KMA 主服务串成同一条 trace
 	logger.InjectTraceHeaders(timeoutCtx, req)
 
 	resp, err := http.DefaultClient.Do(req)
@@ -284,7 +284,7 @@ func doUpstreamRaw(ctx context.Context, method, path string, query url.Values, b
 	if body != nil {
 		req.Header.Set("Content-Type", "application/json")
 	}
-	// 链路传播:外部 AI → MCP 进程 → GVA 主服务串成同一条 trace
+	// 链路传播:外部 AI → MCP 进程 → KMA 主服务串成同一条 trace
 	logger.InjectTraceHeaders(timeoutCtx, req)
 
 	resp, err := http.DefaultClient.Do(req)

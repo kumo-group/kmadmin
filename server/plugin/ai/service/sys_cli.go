@@ -36,7 +36,7 @@ func (s *cliService) CreateCli(ctx context.Context, req autoModel.CreateSysCliRe
 		ScenariosJSON:    req.ScenariosJSON, // JSON 原文不裁剪
 	}
 	applySysCliDefaults(&entity)
-	if err := global.GVA_DB.WithContext(ctx).Create(&entity).Error; err != nil {
+	if err := global.KMA_DB.WithContext(ctx).Create(&entity).Error; err != nil {
 		return autoModel.SysCli{}, err
 	}
 	return entity, nil
@@ -66,7 +66,7 @@ func (s *cliService) UpdateCli(ctx context.Context, req autoModel.UpdateSysCliRe
 	entity.SkillDescription = strings.TrimSpace(req.SkillDescription)
 	entity.ScenariosJSON = req.ScenariosJSON // JSON 原文不裁剪
 	applySysCliDefaults(&entity)
-	if err := global.GVA_DB.WithContext(ctx).Save(&entity).Error; err != nil {
+	if err := global.KMA_DB.WithContext(ctx).Save(&entity).Error; err != nil {
 		return autoModel.SysCli{}, err
 	}
 	return entity, nil
@@ -76,7 +76,7 @@ func (s *cliService) DeleteCli(ctx context.Context, req autoModel.DeleteSysCliRe
 	if _, err := s.getSysCliByID(ctx, req.ID); err != nil {
 		return err
 	}
-	return global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	return global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		if err := tx.Delete(&autoModel.SysCliApi{}, "cli_id = ?", req.ID).Error; err != nil {
 			return err
 		}
@@ -86,7 +86,7 @@ func (s *cliService) DeleteCli(ctx context.Context, req autoModel.DeleteSysCliRe
 
 func (s *cliService) GetCliList(ctx context.Context, req autoModel.SysCliSearch) (autoModel.SysCliListResponse, error) {
 	res := autoModel.SysCliListResponse{List: []autoModel.SysCliListItem{}, Page: req.Page, PageSize: req.PageSize}
-	base := global.GVA_DB.WithContext(ctx).Model(&autoModel.SysCli{})
+	base := global.KMA_DB.WithContext(ctx).Model(&autoModel.SysCli{})
 	if name := strings.TrimSpace(req.Name); name != "" {
 		base = base.Where("name LIKE ? OR display_name LIKE ?", "%"+name+"%", "%"+name+"%")
 	}
@@ -144,7 +144,7 @@ func (s *cliService) AddCliApis(ctx context.Context, req autoModel.AddSysCliApis
 	if err := s.ensureApisExist(ctx, apiIDs); err != nil {
 		return autoModel.SysCliDetailResponse{}, err
 	}
-	if err := global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	if err := global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		for _, item := range req.Bindings {
 			var existing autoModel.SysCliApi
 			err := tx.Unscoped().Where("cli_id = ? AND api_id = ?", req.CliID, item.ApiID).First(&existing).Error
@@ -176,7 +176,7 @@ func (s *cliService) RemoveCliApis(ctx context.Context, req autoModel.RemoveSysC
 	if len(req.ApiIDs) == 0 {
 		return s.getCliDetailByID(ctx, req.CliID)
 	}
-	if err := global.GVA_DB.WithContext(ctx).Unscoped().Delete(&autoModel.SysCliApi{}, "cli_id = ? AND api_id IN ?", req.CliID, req.ApiIDs).Error; err != nil {
+	if err := global.KMA_DB.WithContext(ctx).Unscoped().Delete(&autoModel.SysCliApi{}, "cli_id = ? AND api_id IN ?", req.CliID, req.ApiIDs).Error; err != nil {
 		return autoModel.SysCliDetailResponse{}, err
 	}
 	return s.getCliDetailByID(ctx, req.CliID)
@@ -215,7 +215,7 @@ func (s *cliService) getSysApiByID(ctx context.Context, id uint) (sysModel.SysAp
 	if id == 0 {
 		return api, errors.New("apiId不能为空")
 	}
-	if err := global.GVA_DB.WithContext(ctx).First(&api, "id = ?", id).Error; err != nil {
+	if err := global.KMA_DB.WithContext(ctx).First(&api, "id = ?", id).Error; err != nil {
 		return api, err
 	}
 	return api, nil
@@ -266,7 +266,7 @@ func (s *cliService) getSysCliByID(ctx context.Context, id uint) (autoModel.SysC
 	if id == 0 {
 		return cli, errors.New("cliId不能为空")
 	}
-	if err := global.GVA_DB.WithContext(ctx).First(&cli, "id = ?", id).Error; err != nil {
+	if err := global.KMA_DB.WithContext(ctx).First(&cli, "id = ?", id).Error; err != nil {
 		return cli, err
 	}
 	return cli, nil
@@ -274,7 +274,7 @@ func (s *cliService) getSysCliByID(ctx context.Context, id uint) (autoModel.SysC
 
 func (s *cliService) sysCliNameExists(ctx context.Context, name string, excludeID uint) (bool, error) {
 	var existing autoModel.SysCli
-	query := global.GVA_DB.WithContext(ctx).Where("name = ?", name)
+	query := global.KMA_DB.WithContext(ctx).Where("name = ?", name)
 	if excludeID > 0 {
 		query = query.Where("id <> ?", excludeID)
 	}
@@ -289,7 +289,7 @@ func (s *cliService) sysCliNameExists(ctx context.Context, name string, excludeI
 
 func (s *cliService) ensureApisExist(ctx context.Context, apiIDs []uint) error {
 	var count int64
-	if err := global.GVA_DB.WithContext(ctx).Model(&sysModel.SysApi{}).Where("id IN ?", apiIDs).Count(&count).Error; err != nil {
+	if err := global.KMA_DB.WithContext(ctx).Model(&sysModel.SysApi{}).Where("id IN ?", apiIDs).Count(&count).Error; err != nil {
 		return err
 	}
 	if count != int64(len(apiIDs)) {
@@ -300,7 +300,7 @@ func (s *cliService) ensureApisExist(ctx context.Context, apiIDs []uint) error {
 
 func (s *cliService) listCliBindings(ctx context.Context, cliID uint) ([]sysCliManifestBinding, error) {
 	var bindings []autoModel.SysCliApi
-	if err := global.GVA_DB.WithContext(ctx).Where("cli_id = ?", cliID).Order("sort ASC, id ASC, api_id ASC").Find(&bindings).Error; err != nil {
+	if err := global.KMA_DB.WithContext(ctx).Where("cli_id = ?", cliID).Order("sort ASC, id ASC, api_id ASC").Find(&bindings).Error; err != nil {
 		return nil, err
 	}
 	if len(bindings) == 0 {
@@ -311,7 +311,7 @@ func (s *cliService) listCliBindings(ctx context.Context, cliID uint) ([]sysCliM
 		apiIDs = append(apiIDs, binding.ApiID)
 	}
 	var apis []sysModel.SysApi
-	if err := global.GVA_DB.WithContext(ctx).Where("id IN ?", apiIDs).Find(&apis).Error; err != nil {
+	if err := global.KMA_DB.WithContext(ctx).Where("id IN ?", apiIDs).Find(&apis).Error; err != nil {
 		return nil, err
 	}
 	apiMap := make(map[uint]sysModel.SysApi, len(apis))

@@ -62,7 +62,7 @@ func TestLogViewerListRejectsInvalidDatesAndHandlesMissingRoot(t *testing.T) {
 	_, err = service.ListFiles(context.Background(), "2026-02-30")
 	require.ErrorIs(t, err, ErrInvalidLogDate)
 
-	global.GVA_CONFIG.Zap.Director = filepath.Join(root, "missing")
+	global.KMA_CONFIG.Zap.Director = filepath.Join(root, "missing")
 	dates, err := service.ListDates(context.Background(), "2026-07")
 	require.NoError(t, err)
 	require.Empty(t, dates.Dates)
@@ -261,10 +261,10 @@ func TestLogViewerRejectsSymlinkedDateDirectory(t *testing.T) {
 func useLogRoot(t *testing.T) string {
 	t.Helper()
 	root := t.TempDir()
-	previous := global.GVA_CONFIG.Zap.Director
-	global.GVA_CONFIG.Zap.Director = root
+	previous := global.KMA_CONFIG.Zap.Director
+	global.KMA_CONFIG.Zap.Director = root
 	t.Cleanup(func() {
-		global.GVA_CONFIG.Zap.Director = previous
+		global.KMA_CONFIG.Zap.Director = previous
 	})
 	return root
 }

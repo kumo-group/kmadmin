@@ -13,7 +13,7 @@ func outputPath(path string) string {
 		return ""
 	}
 
-	root := strings.TrimSpace(global.GVA_CONFIG.AutoCode.Root)
+	root := strings.TrimSpace(global.KMA_CONFIG.AutoCode.Root)
 	if root != "" {
 		normalizedRoot := normalizeFilesystemPath(root)
 		normalizedPath := normalizeFilesystemPath(path)

@@ -114,7 +114,7 @@ const uploadRef = ref()
 
 const handleApply = (preset) => {
   if (!isPresetCompatible(preset)) {
-    ElMessage.warning(`该预设需要 GVA ≥ ${preset.minMainVersion}，当前版本不支持`)
+    ElMessage.warning(`该预设需要 KMA ≥ ${preset.minMainVersion}，当前版本不支持`)
     return
   }
   themeStore.applyPreset(preset)
@@ -181,7 +181,7 @@ const handleImport = (file) => {
       return
     }
     if (!isPresetCompatible(preset)) {
-      ElMessage.warning(`该配置需要 GVA ≥ ${preset.minMainVersion}，当前版本不支持`)
+      ElMessage.warning(`该配置需要 KMA ≥ ${preset.minMainVersion}，当前版本不支持`)
       return
     }
     themeStore.applyPreset(preset)

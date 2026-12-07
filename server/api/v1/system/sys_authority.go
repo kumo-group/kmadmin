@@ -35,7 +35,7 @@ func (a *AuthorityApi) CreateAuthority(c *gin.Context) {
 		return
 	}
 
-	if *authority.ParentId == 0 && global.GVA_CONFIG.System.UseStrictAuth {
+	if *authority.ParentId == 0 && global.KMA_CONFIG.System.UseStrictAuth {
 		authority.ParentId = common.Pointer(systemReq.GetUserAuthorityId(c))
 	}
 

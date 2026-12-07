@@ -26,7 +26,7 @@ var MenuServiceApp = new(MenuService)
 // 生效菜单已包含祖先目录与按钮所属菜单，按钮同样取两者的并集。
 func (menuService *MenuService) getMenuTreeMap(ctx context.Context, authorityId uint) (treeMap map[uint][]system.SysMenu, err error) {
 	treeMap = make(map[uint][]system.SysMenu)
-	db := global.GVA_DB.WithContext(ctx)
+	db := global.KMA_DB.WithContext(ctx)
 	effective, err := loadRoleEffective(db, authorityId)
 	if err != nil {
 		return nil, err
@@ -141,7 +141,7 @@ func (menuService *MenuService) AddBaseMenu(ctx context.Context, menu system.Sys
 		}
 	}
 	return system.WithPermissionPublication(roles, func() error {
-		return global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		return global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 			if err := LockPermissionSourceMutation(ctx, tx); err != nil {
 				return err
 			}
@@ -183,12 +183,12 @@ func (menuService *MenuService) getBaseMenuTreeMap(ctx context.Context, authorit
 
 	var allMenus []system.SysBaseMenu
 	treeMap = make(map[uint][]system.SysBaseMenu)
-	db := global.GVA_DB.WithContext(ctx).Order("sort").Preload("MenuBtn").Preload("Parameters")
+	db := global.KMA_DB.WithContext(ctx).Order("sort").Preload("MenuBtn").Preload("Parameters")
 
 	// 当开启了严格的树角色并且父角色不为0时需要进行菜单筛选。
 	// 筛选依据是角色生效菜单，操作者通过权限组获得的菜单同样可以继续下放。
-	if global.GVA_CONFIG.System.UseStrictAuth && parentAuthorityID != 0 {
-		effective, effectiveErr := loadRoleEffective(global.GVA_DB.WithContext(ctx), authorityID)
+	if global.KMA_CONFIG.System.UseStrictAuth && parentAuthorityID != 0 {
+		effective, effectiveErr := loadRoleEffective(global.KMA_DB.WithContext(ctx), authorityID)
 		if effectiveErr != nil {
 			return nil, effectiveErr
 		}
@@ -239,7 +239,7 @@ func (menuService *MenuService) AddMenuAuthority(ctx context.Context, menus []sy
 func (menuService *MenuService) GetMenuAuthority(ctx context.Context, info *common.GetAuthorityId) (menus []system.SysMenu, err error) {
 	var baseMenu []system.SysBaseMenu
 	var SysAuthorityMenus []system.SysAuthorityMenu
-	err = global.GVA_DB.WithContext(ctx).Where("sys_authority_authority_id = ?", info.AuthorityId).Find(&SysAuthorityMenus).Error
+	err = global.KMA_DB.WithContext(ctx).Where("sys_authority_authority_id = ?", info.AuthorityId).Find(&SysAuthorityMenus).Error
 	if err != nil {
 		return
 	}
@@ -250,7 +250,7 @@ func (menuService *MenuService) GetMenuAuthority(ctx context.Context, info *comm
 		MenuIds = append(MenuIds, SysAuthorityMenus[i].MenuId)
 	}
 
-	err = global.GVA_DB.WithContext(ctx).Where("id in (?) ", MenuIds).Order("sort").Find(&baseMenu).Error
+	err = global.KMA_DB.WithContext(ctx).Where("id in (?) ", MenuIds).Order("sort").Find(&baseMenu).Error
 
 	for i := range baseMenu {
 		menus = append(menus, system.SysMenu{
@@ -266,7 +266,7 @@ func (menuService *MenuService) GetMenuAuthority(ctx context.Context, info *comm
 // GetAuthoritiesByMenuId 获取拥有指定菜单的所有角色ID
 func (menuService *MenuService) GetAuthoritiesByMenuId(ctx context.Context, menuId uint) (authorityIds []uint, err error) {
 	var records []system.SysAuthorityMenu
-	err = global.GVA_DB.WithContext(ctx).Where("sys_base_menu_id = ?", menuId).Find(&records).Error
+	err = global.KMA_DB.WithContext(ctx).Where("sys_base_menu_id = ?", menuId).Find(&records).Error
 	if err != nil {
 		return nil, err
 	}
@@ -282,12 +282,12 @@ func (menuService *MenuService) GetAuthoritiesByMenuId(ctx context.Context, menu
 // GetDefaultRouterAuthorityIds 获取将指定菜单设为首页的角色ID列表
 func (menuService *MenuService) GetDefaultRouterAuthorityIds(ctx context.Context, menuId uint) (authorityIds []uint, err error) {
 	var menu system.SysBaseMenu
-	err = global.GVA_DB.WithContext(ctx).First(&menu, menuId).Error
+	err = global.KMA_DB.WithContext(ctx).First(&menu, menuId).Error
 	if err != nil {
 		return nil, err
 	}
 	var authorities []system.SysAuthority
-	err = global.GVA_DB.WithContext(ctx).Where("default_router = ?", menu.Name).Find(&authorities).Error
+	err = global.KMA_DB.WithContext(ctx).Where("default_router = ?", menu.Name).Find(&authorities).Error
 	if err != nil {
 		return nil, err
 	}
@@ -306,12 +306,12 @@ func (menuService *MenuService) SetMenuAuthorities(ctx context.Context, actorID,
 //
 //	Author [SliverHorn](https://github.com/SliverHorn)
 func (menuService *MenuService) UserAuthorityDefaultRouter(ctx context.Context, user *system.SysUser) {
-	effective, err := loadRoleEffective(global.GVA_DB.WithContext(ctx), user.AuthorityId)
+	effective, err := loadRoleEffective(global.KMA_DB.WithContext(ctx), user.AuthorityId)
 	if err != nil {
 		return
 	}
 	var am system.SysBaseMenu
-	err = global.GVA_DB.WithContext(ctx).First(&am, "name = ? and id in (?)", user.Authority.DefaultRouter, effective.MenuIDs).Error
+	err = global.KMA_DB.WithContext(ctx).First(&am, "name = ? and id in (?)", user.Authority.DefaultRouter, effective.MenuIDs).Error
 	if errors.Is(err, gorm.ErrRecordNotFound) {
 		user.Authority.DefaultRouter = "404"
 	}

@@ -22,9 +22,9 @@ func TestGormMigratesDashboardTables(t *testing.T) {
 
 func TestGormHonorsDisabledAutoMigrate(t *testing.T) {
 	testutil.NewMemoryDB(t, testutil.WithoutAutoMigrate())
-	oldValue := global.GVA_CONFIG.System.DisableAutoMigrate
-	global.GVA_CONFIG.System.DisableAutoMigrate = true
-	t.Cleanup(func() { global.GVA_CONFIG.System.DisableAutoMigrate = oldValue })
+	oldValue := global.KMA_CONFIG.System.DisableAutoMigrate
+	global.KMA_CONFIG.System.DisableAutoMigrate = true
+	t.Cleanup(func() { global.KMA_CONFIG.System.DisableAutoMigrate = oldValue })
 
 	require.Panics(t, func() { Gorm(context.Background()) })
 }
@@ -34,9 +34,9 @@ func TestGormAcceptsPreparedSchemaWhenAutoMigrateDisabled(t *testing.T) {
 	for _, entity := range model.AllModels() {
 		require.NoError(t, db.Migrator().CreateTable(entity))
 	}
-	oldValue := global.GVA_CONFIG.System.DisableAutoMigrate
-	global.GVA_CONFIG.System.DisableAutoMigrate = true
-	t.Cleanup(func() { global.GVA_CONFIG.System.DisableAutoMigrate = oldValue })
+	oldValue := global.KMA_CONFIG.System.DisableAutoMigrate
+	global.KMA_CONFIG.System.DisableAutoMigrate = true
+	t.Cleanup(func() { global.KMA_CONFIG.System.DisableAutoMigrate = oldValue })
 
 	require.NotPanics(t, func() { Gorm(context.Background()) })
 }

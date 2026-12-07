@@ -25,7 +25,7 @@ func (s ReportService) CreateExport(ctx context.Context, input model.CreateExpor
 	if !isSupportedExportFormat(input.Format) {
 		return model.Run{}, validationError("导出格式仅支持 csv、xlsx、xlsx_sheets 和 pdf")
 	}
-	permission, err := reportPermissionFor(ctx, global.GVA_DB, input.ReportID)
+	permission, err := reportPermissionFor(ctx, global.KMA_DB, input.ReportID)
 	if err != nil {
 		return model.Run{}, err
 	}
@@ -33,14 +33,14 @@ func (s ReportService) CreateExport(ctx context.Context, input model.CreateExpor
 		return model.Run{}, ErrReportForbidden
 	}
 	var report model.Report
-	if err = global.GVA_DB.WithContext(ctx).First(&report, input.ReportID).Error; err != nil {
+	if err = global.KMA_DB.WithContext(ctx).First(&report, input.ReportID).Error; err != nil {
 		return model.Run{}, normalizeNotFound(err)
 	}
 	if report.Status != model.ReportStatusEnabled || report.PublishedRevisionID == nil {
 		return model.Run{}, validationError("报表尚未发布或已停用")
 	}
 	var revision model.Revision
-	if err = global.GVA_DB.WithContext(ctx).First(&revision, *report.PublishedRevisionID).Error; err != nil {
+	if err = global.KMA_DB.WithContext(ctx).First(&revision, *report.PublishedRevisionID).Error; err != nil {
 		return model.Run{}, normalizeNotFound(err)
 	}
 	var definition model.Definition
@@ -55,7 +55,7 @@ func (s ReportService) CreateExport(ctx context.Context, input model.CreateExpor
 		return model.Run{}, ErrReportForbidden
 	}
 	var active int64
-	if err = global.GVA_DB.WithContext(ctx).Model(&model.Run{}).
+	if err = global.KMA_DB.WithContext(ctx).Model(&model.Run{}).
 		Where("requested_by = ? AND status IN ?", identity.UserID, []string{model.RunStatusQueued, model.RunStatusRunning}).Count(&active).Error; err != nil {
 		return model.Run{}, err
 	}
@@ -63,7 +63,7 @@ func (s ReportService) CreateExport(ctx context.Context, input model.CreateExpor
 		return model.Run{}, ErrReportBusy
 	}
 	var queued int64
-	if err = global.GVA_DB.WithContext(ctx).Model(&model.Run{}).Where("status = ?", model.RunStatusQueued).Count(&queued).Error; err != nil {
+	if err = global.KMA_DB.WithContext(ctx).Model(&model.Run{}).Where("status = ?", model.RunStatusQueued).Count(&queued).Error; err != nil {
 		return model.Run{}, err
 	}
 	if queued >= int64(plugin.GetConfig().MaxQueuedExports) {
@@ -87,10 +87,10 @@ func (s ReportService) CreateExport(ctx context.Context, input model.CreateExpor
 		ParametersJSON: datatypes.JSON(payload), RequestedBy: identity.UserID,
 		RequestedAuthority: identity.AuthorityID, IdempotencyKey: idempotency,
 	}
-	err = global.GVA_DB.WithContext(ctx).Create(&run).Error
+	err = global.KMA_DB.WithContext(ctx).Create(&run).Error
 	if err != nil {
 		var existing model.Run
-		if findErr := global.GVA_DB.WithContext(ctx).Where("idempotency_key = ?", idempotency).First(&existing).Error; findErr == nil {
+		if findErr := global.KMA_DB.WithContext(ctx).Where("idempotency_key = ?", idempotency).First(&existing).Error; findErr == nil {
 			if existing.Status == model.RunStatusQueued {
 				wakeExportWorkers(1)
 			}
@@ -108,9 +108,9 @@ func (s ReportService) ListRuns(ctx context.Context, input model.RunSearch) ([]m
 	if !ok || identity == nil {
 		return nil, 0, ErrReportForbidden
 	}
-	db := global.GVA_DB.WithContext(ctx).Model(&model.Run{}).Preload("Artifact").Preload("Deliveries", func(db *gorm.DB) *gorm.DB { return db.Order("id ASC") })
+	db := global.KMA_DB.WithContext(ctx).Model(&model.Run{}).Preload("Artifact").Preload("Deliveries", func(db *gorm.DB) *gorm.DB { return db.Order("id ASC") })
 	if input.ReportID != 0 {
-		permission, err := reportPermissionFor(ctx, global.GVA_DB, input.ReportID)
+		permission, err := reportPermissionFor(ctx, global.KMA_DB, input.ReportID)
 		if err != nil {
 			return nil, 0, err
 		}
@@ -141,13 +141,13 @@ func (s ReportService) ListRuns(ctx context.Context, input model.RunSearch) ([]m
 
 func (s ReportService) GetRun(ctx context.Context, runID uint) (model.Run, error) {
 	var run model.Run
-	if err := global.GVA_DB.WithContext(ctx).Preload("Artifact").Preload("Deliveries", func(db *gorm.DB) *gorm.DB { return db.Order("id ASC") }).First(&run, runID).Error; err != nil {
+	if err := global.KMA_DB.WithContext(ctx).Preload("Artifact").Preload("Deliveries", func(db *gorm.DB) *gorm.DB { return db.Order("id ASC") }).First(&run, runID).Error; err != nil {
 		if errors.Is(err, gorm.ErrRecordNotFound) {
 			return run, ErrRunNotFound
 		}
 		return run, err
 	}
-	permission, err := reportPermissionFor(ctx, global.GVA_DB, run.ReportID)
+	permission, err := reportPermissionFor(ctx, global.KMA_DB, run.ReportID)
 	if err != nil {
 		return run, err
 	}
@@ -166,13 +166,13 @@ func (s ReportService) CancelRun(ctx context.Context, runID uint) error {
 	if run.Status == model.RunStatusSuccess || run.Status == model.RunStatusFailed || run.Status == model.RunStatusCanceled {
 		return nil
 	}
-	result := global.GVA_DB.WithContext(ctx).Model(&model.Run{}).Where("id = ? AND status IN ?", runID, []string{model.RunStatusQueued, model.RunStatusRunning}).Update("cancel_requested", true)
+	result := global.KMA_DB.WithContext(ctx).Model(&model.Run{}).Where("id = ? AND status IN ?", runID, []string{model.RunStatusQueued, model.RunStatusRunning}).Update("cancel_requested", true)
 	if result.Error != nil {
 		return result.Error
 	}
 	if run.Status == model.RunStatusQueued {
 		now := time.Now().UTC()
-		return global.GVA_DB.WithContext(ctx).Model(&model.Run{}).Where("id = ? AND status = ?", runID, model.RunStatusQueued).
+		return global.KMA_DB.WithContext(ctx).Model(&model.Run{}).Where("id = ? AND status = ?", runID, model.RunStatusQueued).
 			Updates(map[string]any{"status": model.RunStatusCanceled, "finished_at": now, "error_reason": "canceled"}).Error
 	}
 	return nil

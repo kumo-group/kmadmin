@@ -35,14 +35,14 @@ func (s *SysAutoCodeHistory) BeforeCreate(db *gorm.DB) error {
 	_ = db
 	templates := make(map[string]string, len(s.Templates))
 	for key, value := range s.Templates {
-		server := filepath.Join(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Server)
+		server := filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server)
 		if hasServer := strings.Index(key, server); hasServer != -1 {
 			key = strings.TrimPrefix(key, server)
 			keys := strings.Split(key, string(os.PathSeparator))
 			key = path.Join(keys...)
 		}
 
-		web := filepath.Join(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.WebRoot())
+		web := filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.WebRoot())
 		if hasWeb := strings.Index(value, web); hasWeb != -1 {
 			value = strings.TrimPrefix(value, web)
 			values := strings.Split(value, string(os.PathSeparator))

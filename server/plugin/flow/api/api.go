@@ -33,7 +33,7 @@ func (flowApi *FlowApi) CreateFlow(c *gin.Context) {
 	}
 
 	if err := flowService.CreateFlow(c.Request.Context(), &flow); err != nil {
-		global.GVA_LOG.Error("创建失败!", zap.Error(err))
+		global.KMA_LOG.Error("创建失败!", zap.Error(err))
 		common.FailWithMessage("创建失败", c)
 	} else {
 		common.OkWithDetailed(flow, "创建成功", c)
@@ -52,7 +52,7 @@ func (flowApi *FlowApi) CreateFlow(c *gin.Context) {
 func (flowApi *FlowApi) DeleteFlow(c *gin.Context) {
 	ID := c.Query("ID")
 	if err := flowService.DeleteFlow(c.Request.Context(), ID); err != nil {
-		global.GVA_LOG.Error("删除失败!", zap.Error(err))
+		global.KMA_LOG.Error("删除失败!", zap.Error(err))
 		common.FailWithMessage("删除失败", c)
 	} else {
 		common.OkWithMessage("删除成功", c)
@@ -71,7 +71,7 @@ func (flowApi *FlowApi) DeleteFlow(c *gin.Context) {
 func (flowApi *FlowApi) DeleteFlowByIds(c *gin.Context) {
 	IDs := c.QueryArray("IDs[]")
 	if err := flowService.DeleteFlowByIds(c.Request.Context(), IDs); err != nil {
-		global.GVA_LOG.Error("批量删除失败!", zap.Error(err))
+		global.KMA_LOG.Error("批量删除失败!", zap.Error(err))
 		common.FailWithMessage("批量删除失败", c)
 	} else {
 		common.OkWithMessage("批量删除成功", c)
@@ -96,7 +96,7 @@ func (flowApi *FlowApi) UpdateFlow(c *gin.Context) {
 	}
 
 	if err := flowService.UpdateFlow(c.Request.Context(), flow); err != nil {
-		global.GVA_LOG.Error("更新失败!", zap.Error(err))
+		global.KMA_LOG.Error("更新失败!", zap.Error(err))
 		common.FailWithMessage("更新失败", c)
 	} else {
 		common.OkWithMessage("更新成功", c)
@@ -120,7 +120,7 @@ func (flowApi *FlowApi) SaveGraph(c *gin.Context) {
 		return
 	}
 	if err := flowService.SaveGraph(c.Request.Context(), graph); err != nil {
-		global.GVA_LOG.Error("创建失败!", zap.Error(err))
+		global.KMA_LOG.Error("创建失败!", zap.Error(err))
 		common.FailWithMessage("保存流程图失败: "+err.Error(), c)
 	} else {
 		common.Ok(c)
@@ -141,7 +141,7 @@ func (flowApi *FlowApi) FindFlow(c *gin.Context) {
 	ID := c.Query("ID")
 	uuid := c.Query("uuid")
 	if detail, err := flowService.GetFlowDefinitionDetail(c.Request.Context(), ID, uuid); err != nil {
-		global.GVA_LOG.Error("查询失败!", zap.Error(err))
+		global.KMA_LOG.Error("查询失败!", zap.Error(err))
 		common.FailWithMessage("查询失败", c)
 	} else {
 		common.OkWithData(detail, c)
@@ -160,7 +160,7 @@ func (flowApi *FlowApi) FindFlow(c *gin.Context) {
 func (flowApi *FlowApi) FindGraph(c *gin.Context) {
 	uuid := c.Query("uuid")
 	if reflow, err := flowService.FindGraph(c.Request.Context(), uuid); err != nil {
-		global.GVA_LOG.Error("查询失败!", zap.Error(err))
+		global.KMA_LOG.Error("查询失败!", zap.Error(err))
 		common.FailWithMessage("查询失败", c)
 	} else {
 		common.OkWithData(gin.H{"reflow": reflow}, c)
@@ -184,7 +184,7 @@ func (flowApi *FlowApi) GetFlowList(c *gin.Context) {
 		return
 	}
 	if list, total, err := flowService.GetFlowInfoList(c.Request.Context(), pageInfo); err != nil {
-		global.GVA_LOG.Error("获取失败!", zap.Error(err))
+		global.KMA_LOG.Error("获取失败!", zap.Error(err))
 		common.FailWithMessage("获取失败", c)
 	} else {
 		common.OkWithDetailed(common.PageResult{

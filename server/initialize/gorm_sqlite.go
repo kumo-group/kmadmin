@@ -13,7 +13,7 @@ import (
 
 // GormSqlite 初始化Sqlite数据库
 func GormSqlite() *gorm.DB {
-	s := global.GVA_CONFIG.Sqlite
+	s := global.KMA_CONFIG.Sqlite
 	return initSqliteDatabase(s)
 }
 

@@ -10,7 +10,7 @@ import (
 
 func (s DatasetService) ListQueryLogs(ctx context.Context, info model.QueryLogSearch) (list []model.DatasetQueryLog, total int64, err error) {
 	limit, offset := info.LimitOffset()
-	db := global.GVA_DB.WithContext(ctx).Model(&model.DatasetQueryLog{})
+	db := global.KMA_DB.WithContext(ctx).Model(&model.DatasetQueryLog{})
 	if code := strings.TrimSpace(info.DatasetCode); code != "" {
 		db = db.Where("dataset_code = ?", code)
 	}

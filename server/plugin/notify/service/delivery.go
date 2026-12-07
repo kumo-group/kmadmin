@@ -15,7 +15,7 @@ type deliveryService struct{}
 // List 投递审计，联表带出消息标题便于定位
 func (s *deliveryService) List(ctx context.Context, search model.DeliverySearch) ([]model.DeliveryItem, int64, error) {
 	limit, offset := search.LimitOffset()
-	db := global.GVA_DB.WithContext(ctx).
+	db := global.KMA_DB.WithContext(ctx).
 		Model(new(model.Delivery)).
 		Joins("JOIN gva_notify_messages ON gva_notify_messages.id = gva_notify_deliveries.message_id AND gva_notify_messages.deleted_at IS NULL").
 		Joins("LEFT JOIN sys_users AS receiver_user ON gva_notify_deliveries.channel = ? AND receiver_user.id = gva_notify_deliveries.receiver_id AND receiver_user.deleted_at IS NULL", model.ChannelInApp)
@@ -69,7 +69,7 @@ func (s *deliveryService) Resend(ctx context.Context, ids []uint) (int64, error)
 		return 0, errors.New("请选择要重发的投递记录")
 	}
 	now := time.Now().UTC()
-	result := global.GVA_DB.WithContext(ctx).Model(new(model.Delivery)).
+	result := global.KMA_DB.WithContext(ctx).Model(new(model.Delivery)).
 		Where("id IN ?", ids).
 		Where("status IN ?", []string{model.DeliveryFailed, model.DeliverySuppressed}).
 		Where("channel <> ?", model.ChannelInApp).
@@ -95,7 +95,7 @@ func PurgeExpiredInbox(ctx context.Context) (int64, error) {
 		return 0, nil
 	}
 	deadline := time.Now().UTC().AddDate(0, 0, -days)
-	result := global.GVA_DB.WithContext(ctx).
+	result := global.KMA_DB.WithContext(ctx).
 		Where("channel = ? AND created_at < ?", model.ChannelInApp, deadline).
 		Delete(new(model.Delivery))
 	return result.RowsAffected, result.Error

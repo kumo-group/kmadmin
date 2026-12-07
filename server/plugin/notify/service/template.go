@@ -22,7 +22,7 @@ func (s *templateService) Create(ctx context.Context, input model.TemplateInput)
 	if err != nil {
 		return record, err
 	}
-	db := global.GVA_DB.WithContext(ctx)
+	db := global.KMA_DB.WithContext(ctx)
 	var count int64
 	if err = db.Model(new(model.Template)).Where("code = ?", normalized.Code).Count(&count).Error; err != nil {
 		return record, err
@@ -46,7 +46,7 @@ func (s *templateService) Update(ctx context.Context, input model.TemplateInput)
 	if err != nil {
 		return record, err
 	}
-	db := global.GVA_DB.WithContext(ctx)
+	db := global.KMA_DB.WithContext(ctx)
 	if err = db.First(&record, input.ID).Error; err != nil {
 		if errors.Is(err, gorm.ErrRecordNotFound) {
 			return record, ErrTemplateNotFound
@@ -95,13 +95,13 @@ func (s *templateService) Delete(ctx context.Context, id uint) error {
 	if id == 0 {
 		return errors.New("缺少模板ID")
 	}
-	return global.GVA_DB.WithContext(ctx).Where("id = ?", id).Delete(new(model.Template)).Error
+	return global.KMA_DB.WithContext(ctx).Where("id = ?", id).Delete(new(model.Template)).Error
 }
 
 // Get 模板详情
 func (s *templateService) Get(ctx context.Context, id uint) (model.Template, error) {
 	var record model.Template
-	err := global.GVA_DB.WithContext(ctx).First(&record, id).Error
+	err := global.KMA_DB.WithContext(ctx).First(&record, id).Error
 	if errors.Is(err, gorm.ErrRecordNotFound) {
 		return record, ErrTemplateNotFound
 	}
@@ -111,7 +111,7 @@ func (s *templateService) Get(ctx context.Context, id uint) (model.Template, err
 // List 分页查询模板
 func (s *templateService) List(ctx context.Context, search model.TemplateSearch) ([]model.Template, int64, error) {
 	limit, offset := search.LimitOffset()
-	db := global.GVA_DB.WithContext(ctx).Model(new(model.Template))
+	db := global.KMA_DB.WithContext(ctx).Model(new(model.Template))
 	if search.Category != "" {
 		db = db.Where("category = ?", search.Category)
 	}

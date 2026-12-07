@@ -90,7 +90,7 @@ func findNotifyConfig(db *gorm.DB) (record model.NotifyConfig, exists bool, err 
 // EnsureConfig 保证单行配置存在并载入内存，插件启动时调用。
 func EnsureConfig(ctx context.Context) error {
 	systemCtx := datascope.WithSystem(ctx)
-	db := global.GVA_DB.WithContext(systemCtx)
+	db := global.KMA_DB.WithContext(systemCtx)
 	record, exists, err := findNotifyConfig(db)
 	if err != nil {
 		return err
@@ -127,10 +127,10 @@ func StartConfigReloader(ctx context.Context) {
 				case <-ctx.Done():
 					return
 				case <-ticker.C:
-					if global.GVA_DB == nil {
+					if global.KMA_DB == nil {
 						continue
 					}
-					record, exists, err := findNotifyConfig(global.GVA_DB.WithContext(datascope.WithSystem(ctx)))
+					record, exists, err := findNotifyConfig(global.KMA_DB.WithContext(datascope.WithSystem(ctx)))
 					if err != nil || !exists {
 						continue
 					}
@@ -145,7 +145,7 @@ func StartConfigReloader(ctx context.Context) {
 
 // GetConfig 读取运行配置
 func (s *configService) GetConfig(ctx context.Context) (record model.NotifyConfig, err error) {
-	record, exists, err := findNotifyConfig(global.GVA_DB.WithContext(ctx))
+	record, exists, err := findNotifyConfig(global.KMA_DB.WithContext(ctx))
 	if err != nil {
 		return record, err
 	}
@@ -173,7 +173,7 @@ func (s *configService) UpdateConfig(ctx context.Context, input model.ConfigInpu
 		WebhookDenyPrivateNetwork: input.WebhookDenyPrivateNetwork,
 	}.WithDefaults()
 
-	db := global.GVA_DB.WithContext(ctx)
+	db := global.KMA_DB.WithContext(ctx)
 	record, exists, err := findNotifyConfig(db)
 	if err != nil {
 		return record, err

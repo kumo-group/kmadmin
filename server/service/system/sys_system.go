@@ -20,7 +20,7 @@ type SystemConfigService struct{}
 var SystemConfigServiceApp = new(SystemConfigService)
 
 func (systemConfigService *SystemConfigService) GetSystemConfig(ctx context.Context) (conf config.Server, err error) {
-	return global.GVA_CONFIG, nil
+	return global.KMA_CONFIG, nil
 }
 
 // @description   set system config,
@@ -33,9 +33,9 @@ func (systemConfigService *SystemConfigService) GetSystemConfig(ctx context.Cont
 func (systemConfigService *SystemConfigService) SetSystemConfig(ctx context.Context, system system.System) (err error) {
 	cs := common.StructToMap(system.Config)
 	for k, v := range cs {
-		global.GVA_VP.Set(k, v)
+		global.KMA_VP.Set(k, v)
 	}
-	err = global.GVA_VP.WriteConfig()
+	err = global.KMA_VP.WriteConfig()
 	return err
 }
 

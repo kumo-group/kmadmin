@@ -10,7 +10,7 @@ import (
 
 func TestRouterRegistersReportEndpoints(t *testing.T) {
 	gin.SetMode(gin.TestMode)
-	global.GVA_CONFIG.System.RouterPrefix = "/api"
+	global.KMA_CONFIG.System.RouterPrefix = "/api"
 	engine := gin.New()
 	Router(engine)
 	routes := make(map[string]struct{})

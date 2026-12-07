@@ -69,11 +69,11 @@ func dashboardConfigInput(value model.DashboardConfig) model.UpdateDashboardConf
 }
 
 func (s ConfigService) Get(ctx context.Context) (model.DashboardConfig, error) {
-	if global.GVA_DB == nil {
+	if global.KMA_DB == nil {
 		return model.DashboardConfig{}, errors.New("数据库尚未初始化")
 	}
 	value := defaultDashboardConfig()
-	if err := global.GVA_DB.WithContext(ctx).Where("id = ?", dashboardConfigID).FirstOrCreate(&value).Error; err != nil {
+	if err := global.KMA_DB.WithContext(ctx).Where("id = ?", dashboardConfigID).FirstOrCreate(&value).Error; err != nil {
 		return model.DashboardConfig{}, err
 	}
 	if err := validateDashboardConfig(dashboardConfigInput(value)); err != nil {
@@ -84,7 +84,7 @@ func (s ConfigService) Get(ctx context.Context) (model.DashboardConfig, error) {
 }
 
 func (s ConfigService) Update(ctx context.Context, input model.UpdateDashboardConfig) (model.DashboardConfig, error) {
-	if global.GVA_DB == nil {
+	if global.KMA_DB == nil {
 		return model.DashboardConfig{}, errors.New("数据库尚未初始化")
 	}
 	if err := validateDashboardConfig(input); err != nil {
@@ -102,7 +102,7 @@ func (s ConfigService) Update(ctx context.Context, input model.UpdateDashboardCo
 		"max_panel_result_rows":        input.MaxPanelResultRows,
 		"version":                      gorm.Expr("version + 1"),
 	}
-	result := global.GVA_DB.WithContext(ctx).Model(&model.DashboardConfig{}).
+	result := global.KMA_DB.WithContext(ctx).Model(&model.DashboardConfig{}).
 		Where("id = ? AND version = ?", dashboardConfigID, input.Version).
 		Updates(updates)
 	if result.Error != nil {

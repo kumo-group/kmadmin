@@ -28,7 +28,7 @@ func TestPackageModuleEnter_Rollback(t *testing.T) {
 			name: "测试 FileUploadAndDownloadRouter 回滚",
 			fields: fields{
 				Type:        TypePackageRouterModuleEnter,
-				Path:        filepath.Join(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Server, "router", "example", "enter.go"),
+				Path:        filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "router", "example", "enter.go"),
 				ImportPath:  `api "github.com/kumo-group/kmadmin/api/v1"`,
 				StructName:  "FileUploadAndDownloadRouter",
 				AppName:     "ApiGroupApp",
@@ -43,7 +43,7 @@ func TestPackageModuleEnter_Rollback(t *testing.T) {
 			name: "测试 FileUploadAndDownloadApi 回滚",
 			fields: fields{
 				Type:        TypePackageApiModuleEnter,
-				Path:        filepath.Join(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Server, "api", "v1", "example", "enter.go"),
+				Path:        filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "api", "v1", "example", "enter.go"),
 				ImportPath:  `"github.com/kumo-group/kmadmin/service"`,
 				StructName:  "FileUploadAndDownloadApi",
 				AppName:     "ServiceGroupApp",
@@ -58,7 +58,7 @@ func TestPackageModuleEnter_Rollback(t *testing.T) {
 			name: "测试 FileUploadAndDownloadService 回滚",
 			fields: fields{
 				Type:        TypePackageServiceModuleEnter,
-				Path:        filepath.Join(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Server, "service", "example", "enter.go"),
+				Path:        filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "service", "example", "enter.go"),
 				ImportPath:  ``,
 				StructName:  "FileUploadAndDownloadService",
 				AppName:     "",
@@ -117,7 +117,7 @@ func TestPackageModuleEnter_Injection(t *testing.T) {
 			name: "测试 FileUploadAndDownloadRouter 注入",
 			fields: fields{
 				Type:        TypePackageRouterModuleEnter,
-				Path:        filepath.Join(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Server, "router", "example", "enter.go"),
+				Path:        filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "router", "example", "enter.go"),
 				ImportPath:  `api "github.com/kumo-group/kmadmin/api/v1"`,
 				StructName:  "FileUploadAndDownloadRouter",
 				AppName:     "ApiGroupApp",
@@ -132,7 +132,7 @@ func TestPackageModuleEnter_Injection(t *testing.T) {
 			name: "测试 FileUploadAndDownloadApi 注入",
 			fields: fields{
 				Type:        TypePackageApiModuleEnter,
-				Path:        filepath.Join(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Server, "api", "v1", "example", "enter.go"),
+				Path:        filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "api", "v1", "example", "enter.go"),
 				ImportPath:  `"github.com/kumo-group/kmadmin/service"`,
 				StructName:  "FileUploadAndDownloadApi",
 				AppName:     "ServiceGroupApp",
@@ -147,7 +147,7 @@ func TestPackageModuleEnter_Injection(t *testing.T) {
 			name: "测试 FileUploadAndDownloadService 注入",
 			fields: fields{
 				Type:        TypePackageServiceModuleEnter,
-				Path:        filepath.Join(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Server, "service", "example", "enter.go"),
+				Path:        filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "service", "example", "enter.go"),
 				ImportPath:  ``,
 				StructName:  "FileUploadAndDownloadService",
 				AppName:     "",

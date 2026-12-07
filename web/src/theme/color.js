@@ -132,7 +132,7 @@ const generateDarkColor = (color, amount) => mixColor(color, '#000000', amount)
 const generateLightColor = (color, amount) => mixColor(color, '#ffffff', amount)
 
 /**
- * Keep the current GVA/Element Plus palette behavior while moving ownership
+ * Keep the current KMA/Element Plus palette behavior while moving ownership
  * into the theme package. The adapter can later swap this implementation for
  * a richer 50-950 color palette without touching callers.
  */

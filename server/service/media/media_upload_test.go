@@ -26,7 +26,7 @@ func TestInitNewAndResume(t *testing.T) {
 		t.Fatalf("init new: %+v err=%v", r1, err)
 	}
 	// 模拟收到分片 0
-	global.GVA_DB.Create(&media.MediaUploadChunk{UploadID: r1.UploadID, ChunkIndex: 0})
+	global.KMA_DB.Create(&media.MediaUploadChunk{UploadID: r1.UploadID, ChunkIndex: 0})
 	r2, _ := s.Init(context.Background(), 1, req)
 	if r2.UploadID != r1.UploadID || len(r2.UploadedChunks) != 1 || r2.UploadedChunks[0] != 0 {
 		t.Fatalf("resume should report chunk 0: %+v", r2)
@@ -35,7 +35,7 @@ func TestInitNewAndResume(t *testing.T) {
 
 func TestSaveChunkIdempotent(t *testing.T) {
 	testDB(t)
-	global.GVA_CONFIG.Media.ChunkDir = t.TempDir()
+	global.KMA_CONFIG.Media.ChunkDir = t.TempDir()
 	s := &MediaUploadService{}
 	r, _ := s.Init(context.Background(), 1, request.UploadInitReq{FileName: "a.bin", FileHash: "h", FileSize: 3, ChunkSize: 3, ChunkTotal: 1})
 	data := []byte("abc")
@@ -47,7 +47,7 @@ func TestSaveChunkIdempotent(t *testing.T) {
 		t.Fatalf("重复收片应幂等: %v", err)
 	}
 	var cnt int64
-	global.GVA_DB.Model(&media.MediaUploadChunk{}).Where("upload_id = ?", r.UploadID).Count(&cnt)
+	global.KMA_DB.Model(&media.MediaUploadChunk{}).Where("upload_id = ?", r.UploadID).Count(&cnt)
 	if cnt != 1 {
 		t.Fatalf("应只有 1 条分片记录, got %d", cnt)
 	}
@@ -59,10 +59,10 @@ func TestSaveChunkIdempotent(t *testing.T) {
 
 func TestCompleteMergeAndRegister(t *testing.T) {
 	testDB(t)
-	global.GVA_CONFIG.Media.ChunkDir = t.TempDir()
-	global.GVA_CONFIG.System.OssType = "local"
-	global.GVA_CONFIG.Local.StorePath = t.TempDir()
-	global.GVA_CONFIG.Local.Path = "uploads/file"
+	global.KMA_CONFIG.Media.ChunkDir = t.TempDir()
+	global.KMA_CONFIG.System.OssType = "local"
+	global.KMA_CONFIG.Local.StorePath = t.TempDir()
+	global.KMA_CONFIG.Local.Path = "uploads/file"
 	s := &MediaUploadService{}
 	full := []byte("hello big world")
 	// 整文件 md5
@@ -81,7 +81,7 @@ func TestCompleteMergeAndRegister(t *testing.T) {
 		t.Fatalf("media not registered: %+v", m)
 	}
 	var up media.MediaUpload
-	global.GVA_DB.First(&up, r.UploadID)
+	global.KMA_DB.First(&up, r.UploadID)
 	if up.Status != media.UploadStatusCompleted || up.MediaID != m.ID {
 		t.Fatalf("session not completed: %+v", up)
 	}

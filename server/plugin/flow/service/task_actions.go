@@ -19,7 +19,7 @@ func (s *TaskService) MarkRead(ctx context.Context, req model.TaskID) (model.Flo
 		return model.FlowTask{}, errors.New("标记已阅需要登录用户身份")
 	}
 	var readTask model.FlowTask
-	err := global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	err := global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		task, exists, err := findTaskByID(tx, req.TaskID)
 		if err != nil {
 			return err
@@ -75,7 +75,7 @@ func (s *TaskService) CommentCC(ctx context.Context, req model.CommentCC) (model
 		return model.FlowTask{}, errors.New("taskID 和 comment 不能为空")
 	}
 	var commented model.FlowTask
-	err := global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	err := global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		task, exists, err := findTaskByID(tx, req.TaskID)
 		if err != nil {
 			return err
@@ -131,7 +131,7 @@ func (s *TaskService) Claim(ctx context.Context, req model.ClaimTask) (model.Flo
 		return model.FlowTask{}, errors.New("抢占任务需要登录用户身份")
 	}
 	var claimed model.FlowTask
-	err := global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	err := global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		task, exists, err := findTaskByID(tx, req.TaskID)
 		if err != nil {
 			return err
@@ -210,7 +210,7 @@ func (s *TaskService) Transfer(ctx context.Context, req model.TransferTask) (mod
 	}
 
 	var replacement model.FlowTask
-	err := global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	err := global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		source, exists, err := findTaskByID(tx, req.TaskID)
 		if err != nil {
 			return err
@@ -330,7 +330,7 @@ func (s *TaskService) AddSign(ctx context.Context, req model.AddSignTask) ([]mod
 	}
 
 	var added []model.FlowTask
-	err := global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	err := global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		source, exists, err := findTaskByID(tx, req.TaskID)
 		if err != nil {
 			return err

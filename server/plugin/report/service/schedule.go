@@ -26,7 +26,7 @@ func (s ReportService) SaveSchedule(ctx context.Context, input model.SaveSchedul
 	if input.ReportID == 0 || input.Name == "" || len([]rune(input.Name)) > 128 {
 		return model.Schedule{}, validationError("调度报表和名称不合法")
 	}
-	permission, err := reportPermissionFor(ctx, global.GVA_DB, input.ReportID)
+	permission, err := reportPermissionFor(ctx, global.KMA_DB, input.ReportID)
 	if err != nil {
 		return model.Schedule{}, err
 	}
@@ -34,7 +34,7 @@ func (s ReportService) SaveSchedule(ctx context.Context, input model.SaveSchedul
 		return model.Schedule{}, ErrReportForbidden
 	}
 	var report model.Report
-	if err = global.GVA_DB.WithContext(ctx).First(&report, input.ReportID).Error; err != nil {
+	if err = global.KMA_DB.WithContext(ctx).First(&report, input.ReportID).Error; err != nil {
 		return model.Schedule{}, normalizeNotFound(err)
 	}
 	if input.Enabled && (report.Status != model.ReportStatusEnabled || report.PublishedRevisionID == nil) {
@@ -42,7 +42,7 @@ func (s ReportService) SaveSchedule(ctx context.Context, input model.SaveSchedul
 	}
 	if report.PublishedRevisionID != nil {
 		var revision model.Revision
-		if err = global.GVA_DB.WithContext(ctx).First(&revision, *report.PublishedRevisionID).Error; err != nil {
+		if err = global.KMA_DB.WithContext(ctx).First(&revision, *report.PublishedRevisionID).Error; err != nil {
 			return model.Schedule{}, normalizeNotFound(err)
 		}
 		var definition model.Definition
@@ -98,24 +98,24 @@ func (s ReportService) SaveSchedule(ctx context.Context, input model.SaveSchedul
 	}
 	if input.ID == 0 {
 		var count int64
-		if err := global.GVA_DB.WithContext(ctx).Model(&model.Schedule{}).Where("report_id = ?", input.ReportID).Count(&count).Error; err != nil {
+		if err := global.KMA_DB.WithContext(ctx).Model(&model.Schedule{}).Where("report_id = ?", input.ReportID).Count(&count).Error; err != nil {
 			return schedule, err
 		}
 		limits := plugin.GetConfig()
 		if count >= int64(limits.MaxSchedulesPerReport) {
 			return schedule, fmt.Errorf("%w: 每个报表最多 %d 个调度", ErrReportLimit, limits.MaxSchedulesPerReport)
 		}
-		if err := global.GVA_DB.WithContext(ctx).Create(&schedule).Error; err != nil {
+		if err := global.KMA_DB.WithContext(ctx).Create(&schedule).Error; err != nil {
 			return schedule, err
 		}
 		return schedule, nil
 	}
 	var current model.Schedule
-	if err := global.GVA_DB.WithContext(ctx).Where("id = ? AND report_id = ?", input.ID, input.ReportID).First(&current).Error; err != nil {
+	if err := global.KMA_DB.WithContext(ctx).Where("id = ? AND report_id = ?", input.ID, input.ReportID).First(&current).Error; err != nil {
 		return schedule, normalizeNotFound(err)
 	}
 	schedule.ID = current.ID
-	if err := global.GVA_DB.WithContext(ctx).Model(&current).Select("name", "spec", "timezone", "format", "parameters_json", "recipients_json", "run_as_user_id", "run_as_authority", "enabled", "next_run_at").Updates(&schedule).Error; err != nil {
+	if err := global.KMA_DB.WithContext(ctx).Model(&current).Select("name", "spec", "timezone", "format", "parameters_json", "recipients_json", "run_as_user_id", "run_as_authority", "enabled", "next_run_at").Updates(&schedule).Error; err != nil {
 		return schedule, err
 	}
 	return schedule, nil
@@ -123,17 +123,17 @@ func (s ReportService) SaveSchedule(ctx context.Context, input model.SaveSchedul
 
 func (s ReportService) DeleteSchedule(ctx context.Context, scheduleID uint) error {
 	var schedule model.Schedule
-	if err := global.GVA_DB.WithContext(ctx).First(&schedule, scheduleID).Error; err != nil {
+	if err := global.KMA_DB.WithContext(ctx).First(&schedule, scheduleID).Error; err != nil {
 		return normalizeNotFound(err)
 	}
-	permission, err := reportPermissionFor(ctx, global.GVA_DB, schedule.ReportID)
+	permission, err := reportPermissionFor(ctx, global.KMA_DB, schedule.ReportID)
 	if err != nil {
 		return err
 	}
 	if !permission.CanSchedule {
 		return ErrReportForbidden
 	}
-	return global.GVA_DB.WithContext(ctx).Delete(&schedule).Error
+	return global.KMA_DB.WithContext(ctx).Delete(&schedule).Error
 }
 
 func (s ReportService) ListSchedules(ctx context.Context, input model.ScheduleSearch) ([]model.Schedule, int64, error) {
@@ -141,14 +141,14 @@ func (s ReportService) ListSchedules(ctx context.Context, input model.ScheduleSe
 	if input.ReportID == 0 {
 		return nil, 0, validationError("报表 ID 不合法")
 	}
-	permission, err := reportPermissionFor(ctx, global.GVA_DB, input.ReportID)
+	permission, err := reportPermissionFor(ctx, global.KMA_DB, input.ReportID)
 	if err != nil {
 		return nil, 0, err
 	}
 	if !permission.CanSchedule {
 		return nil, 0, ErrReportForbidden
 	}
-	db := global.GVA_DB.WithContext(ctx).Model(&model.Schedule{}).Where("report_id = ?", input.ReportID)
+	db := global.KMA_DB.WithContext(ctx).Model(&model.Schedule{}).Where("report_id = ?", input.ReportID)
 	var total int64
 	if err = db.Count(&total).Error; err != nil {
 		return nil, 0, err
@@ -196,10 +196,10 @@ func StartScheduler(ctx context.Context) {
 }
 
 func enqueueDueSchedules(ctx context.Context) {
-	if global.GVA_DB == nil {
+	if global.KMA_DB == nil {
 		return
 	}
-	db := global.GVA_DB.WithContext(datascope.WithSystem(ctx))
+	db := global.KMA_DB.WithContext(datascope.WithSystem(ctx))
 	for processed := 0; processed < 100; processed++ {
 		now := time.Now().UTC()
 		candidateQuery := func() *gorm.DB {
@@ -232,7 +232,7 @@ func enqueueDueSchedules(ctx context.Context) {
 
 func enqueueSchedule(ctx context.Context, schedule model.Schedule, now time.Time) error {
 	var queued int64
-	if err := global.GVA_DB.WithContext(datascope.WithSystem(ctx)).Model(&model.Run{}).Where("status = ?", model.RunStatusQueued).Count(&queued).Error; err != nil {
+	if err := global.KMA_DB.WithContext(datascope.WithSystem(ctx)).Model(&model.Run{}).Where("status = ?", model.RunStatusQueued).Count(&queued).Error; err != nil {
 		return err
 	}
 	if queued >= int64(plugin.GetConfig().MaxQueuedExports) {
@@ -244,7 +244,7 @@ func enqueueSchedule(ctx context.Context, schedule model.Schedule, now time.Time
 	}
 	systemCtx := datascope.WithSystem(ctx)
 	enqueued := false
-	err = global.GVA_DB.WithContext(systemCtx).Transaction(func(tx *gorm.DB) error {
+	err = global.KMA_DB.WithContext(systemCtx).Transaction(func(tx *gorm.DB) error {
 		updated := tx.Model(&model.Schedule{}).Where("id = ? AND enabled = ? AND next_run_at = ?", schedule.ID, true, schedule.NextRunAt).
 			Updates(map[string]any{"last_run_at": now, "next_run_at": next})
 		if updated.Error != nil {
@@ -285,16 +285,16 @@ func enqueueSchedule(ctx context.Context, schedule model.Schedule, now time.Time
 
 func disableBrokenSchedule(ctx context.Context, scheduleID uint, reason error) error {
 	logger.Bg().Mod("report").Err(reason).Field("schedule_id", scheduleID).Error("报表调度配置失效，已停用")
-	return global.GVA_DB.WithContext(datascope.WithSystem(ctx)).Model(&model.Schedule{}).Where("id = ?", scheduleID).Updates(map[string]any{"enabled": false, "next_run_at": nil}).Error
+	return global.KMA_DB.WithContext(datascope.WithSystem(ctx)).Model(&model.Schedule{}).Where("id = ?", scheduleID).Updates(map[string]any{"enabled": false, "next_run_at": nil}).Error
 }
 
 func cleanupExpiredArtifacts(ctx context.Context) {
-	if global.GVA_DB == nil {
+	if global.KMA_DB == nil {
 		return
 	}
 	var artifacts []model.Artifact
 	systemCtx := datascope.WithSystem(ctx)
-	if err := global.GVA_DB.WithContext(systemCtx).Unscoped().
+	if err := global.KMA_DB.WithContext(systemCtx).Unscoped().
 		Where("deleted_at IS NOT NULL OR (expires_at IS NOT NULL AND expires_at < ?)", time.Now().UTC()).
 		Limit(200).Find(&artifacts).Error; err != nil {
 		logger.WithCtx(ctx).Mod("report").Err(err).Error("查询待清理报表产物失败")
@@ -305,7 +305,7 @@ func cleanupExpiredArtifacts(ctx context.Context) {
 			logger.WithCtx(ctx).Mod("report").Err(err).Field("storage_key", artifact.StorageKey).Error("清理报表产物失败")
 			continue
 		}
-		if err := global.GVA_DB.WithContext(systemCtx).Unscoped().Delete(&artifact).Error; err != nil {
+		if err := global.KMA_DB.WithContext(systemCtx).Unscoped().Delete(&artifact).Error; err != nil {
 			logger.WithCtx(ctx).Mod("report").Err(err).Field("artifact_id", artifact.ID).Error("清理报表产物记录失败")
 		}
 	}

@@ -14,7 +14,7 @@ import (
 )
 
 func chunkRoot() string {
-	d := global.GVA_CONFIG.Media.ChunkDir
+	d := global.KMA_CONFIG.Media.ChunkDir
 	if d == "" {
 		d = "uploads/chunks"
 	}

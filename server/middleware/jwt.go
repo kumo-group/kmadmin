@@ -54,14 +54,14 @@ func JWTAuth() gin.HandlerFunc {
 		//}
 		c.Set("claims", claims)
 		if claims.ExpiresAt.Unix()-time.Now().Unix() < claims.BufferTime {
-			dr, _ := timeutil.ParseDuration(global.GVA_CONFIG.JWT.ExpiresTime)
+			dr, _ := timeutil.ParseDuration(global.KMA_CONFIG.JWT.ExpiresTime)
 			claims.ExpiresAt = jwt.NewNumericDate(time.Now().Add(dr))
 			newToken, _ := j.CreateTokenByOldToken(token, *claims)
 			newClaims, _ := j.ParseToken(newToken)
 			c.Header("new-token", newToken)
 			c.Header("new-expires-at", strconv.FormatInt(newClaims.ExpiresAt.Unix(), 10))
 			request.SetToken(c, newToken, int(dr.Seconds()))
-			if global.GVA_CONFIG.System.UseMultipoint {
+			if global.KMA_CONFIG.System.UseMultipoint {
 				// 记录新的活跃jwt
 				_ = request.SetRedisJWT(newToken, newClaims.Username)
 			}
@@ -84,6 +84,6 @@ func JWTAuth() gin.HandlerFunc {
 //@return: bool
 
 func isBlacklist(jwt string) bool {
-	_, ok := global.GVA_CACHE.Get(jwt)
+	_, ok := global.KMA_CACHE.Get(jwt)
 	return ok
 }

@@ -311,7 +311,7 @@ task.Register("MyTask", "任务说明(展示在方法下拉中)", func(ctx conte
 	// 		return err
 	// 	}
 	// }
-	// TODO: 业务逻辑; 数据库操作请使用 global.GVA_DB.WithContext(ctx)
+	// TODO: 业务逻辑; 数据库操作请使用 global.KMA_DB.WithContext(ctx)
 	return nil
 })`
 

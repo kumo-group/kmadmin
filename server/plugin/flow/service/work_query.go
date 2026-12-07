@@ -20,7 +20,7 @@ func (s *WorkService) GetStartableList(ctx context.Context) ([]model.StartableFl
 	if !ok || identity.IsSystem || identity.UserID == 0 || identity.AuthorityID == 0 {
 		return nil, errors.New("查询可发起流程需要登录用户身份")
 	}
-	db := global.GVA_DB.WithContext(datascope.WithSystem(ctx)).
+	db := global.KMA_DB.WithContext(datascope.WithSystem(ctx)).
 		Table("gva_flow AS flow").
 		Joins("JOIN gva_flow_version AS version ON version.id = flow.current_version_id AND version.deleted_at IS NULL").
 		Where("flow.deleted_at IS NULL AND flow.enabled = ? AND version.status = ?", true, model.VersionStatusPublished)
@@ -40,7 +40,7 @@ func (s *WorkService) GetStartableList(ctx context.Context) ([]model.StartableFl
 		versionIDs = append(versionIDs, flow.CurrentVersionID)
 	}
 	var versions []model.FlowVersion
-	if err := global.GVA_DB.WithContext(datascope.WithSystem(ctx)).
+	if err := global.KMA_DB.WithContext(datascope.WithSystem(ctx)).
 		Where("id IN ? AND status = ?", versionIDs, model.VersionStatusPublished).
 		Find(&versions).Error; err != nil {
 		return nil, err
@@ -145,7 +145,7 @@ func (s *WorkService) GetFlowOptions(ctx context.Context, view string) ([]model.
 	if !ok || identity.IsSystem || identity.UserID == 0 || identity.AuthorityID == 0 {
 		return nil, errors.New("查询实例流程选项需要登录用户身份")
 	}
-	db := global.GVA_DB.WithContext(datascope.WithSystem(ctx)).
+	db := global.KMA_DB.WithContext(datascope.WithSystem(ctx)).
 		Table("gva_flow AS flow").Where("flow.deleted_at IS NULL")
 	switch strings.ToLower(strings.TrimSpace(view)) {
 	case "", "related":
@@ -187,7 +187,7 @@ func (s *WorkService) GetList(ctx context.Context, info model.WorkSearch) ([]mod
 	var db *gorm.DB
 	switch view {
 	case "", "related":
-		db = global.GVA_DB.WithContext(datascope.WithSystem(ctx)).Model(new(model.TransitionExample)).
+		db = global.KMA_DB.WithContext(datascope.WithSystem(ctx)).Model(new(model.TransitionExample)).
 			Where(`starter = ? OR EXISTS (
 				SELECT 1 FROM gva_flow_task AS participant
 				WHERE participant.work_uuid = gva_flow_transition_example.work_uuid
@@ -195,7 +195,7 @@ func (s *WorkService) GetList(ctx context.Context, info model.WorkSearch) ([]mod
 					AND participant.deleted_at IS NULL
 			)`, identity.UserID, identity.UserID)
 	case "manage", "management":
-		db = global.GVA_DB.WithContext(ctx).Model(new(model.TransitionExample))
+		db = global.KMA_DB.WithContext(ctx).Model(new(model.TransitionExample))
 		if identity.AuthorityID != 888 {
 			db = db.Where(`EXISTS (
 				SELECT 1 FROM gva_flow_grants AS management_grant
@@ -264,7 +264,7 @@ func (s *WorkService) GetDetail(ctx context.Context, workUUID uuid.UUID) (model.
 	if err != nil {
 		return model.WorkDetail{}, err
 	}
-	systemDB := global.GVA_DB.WithContext(datascope.WithSystem(ctx))
+	systemDB := global.KMA_DB.WithContext(datascope.WithSystem(ctx))
 	flow, exists, err := findFlowByUUID(systemDB, work.FlowUUID)
 	if err != nil {
 		return model.WorkDetail{}, err
@@ -395,7 +395,7 @@ func (s *WorkService) GetTimeline(ctx context.Context, workUUID uuid.UUID) ([]mo
 		}
 	}
 	var comments []model.FlowTaskComment
-	if err = global.GVA_DB.WithContext(datascope.WithSystem(ctx)).
+	if err = global.KMA_DB.WithContext(datascope.WithSystem(ctx)).
 		Where("work_uuid = ?", detail.Work.WorkUUID).
 		Order("created_at asc, id asc").Find(&comments).Error; err != nil {
 		return nil, err
@@ -432,7 +432,7 @@ func (s *WorkService) GetTimeline(ctx context.Context, workUUID uuid.UUID) ([]mo
 }
 
 func accessibleWork(ctx context.Context, workUUID uuid.UUID, identity *datascope.Identity) (model.TransitionExample, bool, error) {
-	systemDB := global.GVA_DB.WithContext(datascope.WithSystem(ctx))
+	systemDB := global.KMA_DB.WithContext(datascope.WithSystem(ctx))
 	work, exists, err := findWorkForParticipant(systemDB, workUUID)
 	if err != nil {
 		return work, false, err
@@ -452,7 +452,7 @@ func accessibleWork(ctx context.Context, workUUID uuid.UUID, identity *datascope
 	if participantCount > 0 {
 		return work, false, nil
 	}
-	visible, managementExists, err := findWorkForManagement(global.GVA_DB.WithContext(ctx), workUUID)
+	visible, managementExists, err := findWorkForManagement(global.KMA_DB.WithContext(ctx), workUUID)
 	if err != nil {
 		return work, false, err
 	}
@@ -467,7 +467,7 @@ func accessibleWork(ctx context.Context, workUUID uuid.UUID, identity *datascope
 }
 
 func graphForWorkDetail(ctx context.Context, work model.TransitionExample) (model.Graph, error) {
-	db := global.GVA_DB.WithContext(datascope.WithSystem(ctx))
+	db := global.KMA_DB.WithContext(datascope.WithSystem(ctx))
 	if work.FlowVersionID > 0 {
 		version, exists, err := findFlowVersionByID(db, work.FlowVersionID)
 		if err != nil {
@@ -506,7 +506,7 @@ func allowedWorkActions(
 		seen[key] = struct{}{}
 		result = append(result, model.AllowedAction{Action: action, TaskID: taskID})
 	}
-	db := global.GVA_DB.WithContext(datascope.WithSystem(ctx))
+	db := global.KMA_DB.WithContext(datascope.WithSystem(ctx))
 	for _, task := range tasks {
 		if task.AssigneeID != identity.UserID {
 			continue
@@ -627,7 +627,7 @@ func countProcessedApprovalTasks(db *gorm.DB, workUUID uuid.UUID) (int64, error)
 }
 
 func canManageVisibleWork(ctx context.Context, workUUID, flowUUID uuid.UUID) bool {
-	if _, exists, err := findWorkForManagement(global.GVA_DB.WithContext(ctx), workUUID); err != nil || !exists {
+	if _, exists, err := findWorkForManagement(global.KMA_DB.WithContext(ctx), workUUID); err != nil || !exists {
 		return false
 	}
 	allowed, err := (&GrantService{}).HasPermission(ctx, flowUUID, PermissionManage)
@@ -648,7 +648,7 @@ func hydrateWorkListItems(ctx context.Context, works []model.TransitionExample, 
 		flowUUIDs = append(flowUUIDs, work.FlowUUID)
 		workUUIDs = append(workUUIDs, work.WorkUUID)
 	}
-	db := global.GVA_DB.WithContext(datascope.WithSystem(ctx))
+	db := global.KMA_DB.WithContext(datascope.WithSystem(ctx))
 	var flows []model.Flow
 	if err := db.Where("uuid IN ?", flowUUIDs).Find(&flows).Error; err != nil {
 		return nil, err

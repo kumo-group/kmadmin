@@ -10,10 +10,10 @@ import (
 )
 
 func Viper() {
-	if global.GVA_VP == nil {
+	if global.KMA_VP == nil {
 		return
 	}
-	if err := global.GVA_VP.UnmarshalKey("flow", &plugin.Config); err != nil {
+	if err := global.KMA_VP.UnmarshalKey("flow", &plugin.Config); err != nil {
 		zap.L().Error(fmt.Sprintf("%+v", errors.Wrap(err, "初始化 flow 配置失败")))
 	}
 }

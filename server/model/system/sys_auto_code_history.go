@@ -34,7 +34,7 @@ type SysAutoCodeHistory struct {
 func (s *SysAutoCodeHistory) BeforeCreate(db *gorm.DB) error {
 	templates := make(map[string]string, len(s.Templates))
 	for key, value := range s.Templates {
-		server := filepath.Join(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Server)
+		server := filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server)
 		{
 			hasServer := strings.Index(key, server)
 			if hasServer != -1 {
@@ -43,7 +43,7 @@ func (s *SysAutoCodeHistory) BeforeCreate(db *gorm.DB) error {
 				key = path.Join(keys...)
 			}
 		} // key
-		web := filepath.Join(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.WebRoot())
+		web := filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.WebRoot())
 		hasWeb := strings.Index(value, web)
 		if hasWeb != -1 {
 			value = strings.TrimPrefix(value, web)

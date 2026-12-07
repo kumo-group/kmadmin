@@ -222,7 +222,7 @@ func readLogRange(file *os.File, start, end int64) ([]byte, error) {
 }
 
 func configuredLogRoot() (root string, exists bool, err error) {
-	director := global.GVA_CONFIG.Zap.Director
+	director := global.KMA_CONFIG.Zap.Director
 	if strings.TrimSpace(director) == "" {
 		return "", false, ErrLogRootUnavailable
 	}

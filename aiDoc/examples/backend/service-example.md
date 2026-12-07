@@ -18,9 +18,9 @@ package system
 import (
 	"context"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/model/system"
-	systemReq "github.com/kumo-group/kmadmin/model/system/request"
+	systemReq "github.com/kumo-group/kmadmin/model/request"
 )
 
 type OrderService struct{}
@@ -28,7 +28,7 @@ type OrderService struct{}
 func (s *OrderService) GetOrderList(ctx context.Context, info systemReq.OrderSearch) (list []system.Order, total int64, err error) {
 	limit, offset := info.LimitOffset()
 
-	db := global.GVA_DB.WithContext(ctx).Model(&system.Order{})
+	db := global.KMA_DB.WithContext(ctx).Model(&system.Order{})
 	if info.Name != "" {
 		db = db.Where("name LIKE ?", "%"+info.Name+"%")
 	}
@@ -59,7 +59,7 @@ func (exa *CustomerService) GetCustomerInfoList(ctx context.Context, sysUserAuth
 	limit, offset := info.LimitOffset()
 	// 数据范围(本部门及子级/仅本人)由数据权限引擎的 GORM 回调按当前角色 data_scope
 	// 自动追加 dept_id/created_by 过滤, 此处只写常规分页查询即可。
-	db := global.GVA_DB.WithContext(ctx).Model(&example.ExaCustomer{})
+	db := global.KMA_DB.WithContext(ctx).Model(&example.ExaCustomer{})
 	var CustomerList []example.ExaCustomer
 	if err = db.Count(&total).Error; err != nil {
 		return CustomerList, total, err
@@ -75,7 +75,7 @@ func (exa *CustomerService) GetCustomerInfoList(ctx context.Context, sysUserAuth
 ```go
 func (exa *CustomerService) UpdateExaCustomer(ctx context.Context, e *example.ExaCustomer) (err error) {
 	// 归属列(dept_id/created_by)创建时盖章后即不可变, 更新时忽略, 防止被表单未回传的零值覆盖
-	err = global.GVA_DB.WithContext(ctx).Omit("dept_id", "created_by").Save(e).Error
+	err = global.KMA_DB.WithContext(ctx).Omit("dept_id", "created_by").Save(e).Error
 	return err
 }
 ```
@@ -85,12 +85,12 @@ func (exa *CustomerService) UpdateExaCustomer(ctx context.Context, e *example.Ex
 ```go
 // 1) 显式旁路：引擎自身或确需跨范围的查询
 //    （server/service/system/data_scope.go 的 BuildIdentity，旁路以避免回调递归）
-err := global.GVA_DB.WithContext(ctx).Set("data_scope:skip", true).
+err := global.KMA_DB.WithContext(ctx).Set("data_scope:skip", true).
 	Select("authority_id", "data_scope").
 	Where("authority_id = ?", authorityID).First(&auth).Error
 
 // 2) 系统上下文：定时任务/CLI/初始化等无请求身份的场景（server/initialize/timer.go）
-sysDB := global.GVA_DB.WithContext(datascope.WithSystem(context.Background()))
+sysDB := global.KMA_DB.WithContext(datascope.WithSystem(context.Background()))
 ```
 
 必须遵守的规则：
@@ -106,9 +106,9 @@ sysDB := global.GVA_DB.WithContext(datascope.WithSystem(context.Background()))
 ## 为什么这样写
 
 - 只返回业务结果和 `error`，便于 API 层统一处理
-- 以 `ctx context.Context` 为首参并用 `global.GVA_DB.WithContext(ctx)` 查询，串联请求链路（API 层传 `c.Request.Context()`）
+- 以 `ctx context.Context` 为首参并用 `global.KMA_DB.WithContext(ctx)` 查询，串联请求链路（API 层传 `c.Request.Context()`）
 - 分页统一用 `info.LimitOffset()`（`request.PageInfo` 提供），pageSize 超过 `MaxPageSize`(100) 会自动截断，不要手写换算
-- 直接使用 `global.GVA_DB` 或事务对象，保持项目一致性
+- 直接使用 `global.KMA_DB` 或事务对象，保持项目一致性
 - 查询条件尽量在 Service 层收敛，不散落到 API 或 Router
 
 ## 常见错误

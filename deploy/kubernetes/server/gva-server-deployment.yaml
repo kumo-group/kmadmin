@@ -29,7 +29,7 @@ spec:
             - containerPort: 8888
               name: http
           volumeMounts:
-            - mountPath: /go/src/github.com/kumo-group/kmadmin/config.docker.yaml
+            - mountPath: /go/src/github.com/kumo-group/kmadmin/core/config.docker.yaml
               name: config
               subPath: config.yaml
             - mountPath: /etc/localtime

@@ -29,7 +29,7 @@ func (*AliyunOSS) UploadFile(ctx context.Context, file *multipart.FileHeader) (s
 	defer f.Close() // 创建文件 defer 关闭
 	// 上传阿里云路径 文件名格式 自己可以改 建议保证唯一性
 	// yunFileTmpPath := filepath.Join("uploads", time.Now().Format("2006-01-02")) + "/" + file.Filename
-	yunFileTmpPath := global.GVA_CONFIG.AliyunOSS.BasePath + "/" + "uploads" + "/" + time.Now().Format("2006-01-02") + "/" + file.Filename
+	yunFileTmpPath := global.KMA_CONFIG.AliyunOSS.BasePath + "/" + "uploads" + "/" + time.Now().Format("2006-01-02") + "/" + file.Filename
 
 	// 上传文件流。
 	err = bucket.PutObject(yunFileTmpPath, f)
@@ -38,7 +38,7 @@ func (*AliyunOSS) UploadFile(ctx context.Context, file *multipart.FileHeader) (s
 		return "", "", errors.New("function formUploader.Put() Failed, err:" + err.Error())
 	}
 
-	return global.GVA_CONFIG.AliyunOSS.BucketUrl + "/" + yunFileTmpPath, yunFileTmpPath, nil
+	return global.KMA_CONFIG.AliyunOSS.BucketUrl + "/" + yunFileTmpPath, yunFileTmpPath, nil
 }
 
 func (*AliyunOSS) DeleteFile(ctx context.Context, key string) error {
@@ -61,13 +61,13 @@ func (*AliyunOSS) DeleteFile(ctx context.Context, key string) error {
 
 func NewBucket() (*oss.Bucket, error) {
 	// 创建OSSClient实例。
-	client, err := oss.New(global.GVA_CONFIG.AliyunOSS.Endpoint, global.GVA_CONFIG.AliyunOSS.AccessKeyId, global.GVA_CONFIG.AliyunOSS.AccessKeySecret)
+	client, err := oss.New(global.KMA_CONFIG.AliyunOSS.Endpoint, global.KMA_CONFIG.AliyunOSS.AccessKeyId, global.KMA_CONFIG.AliyunOSS.AccessKeySecret)
 	if err != nil {
 		return nil, err
 	}
 
 	// 获取存储空间。
-	bucket, err := client.Bucket(global.GVA_CONFIG.AliyunOSS.BucketName)
+	bucket, err := client.Bucket(global.KMA_CONFIG.AliyunOSS.BucketName)
 	if err != nil {
 		return nil, err
 	}

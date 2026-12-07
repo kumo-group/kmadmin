@@ -70,7 +70,7 @@ func (b *Builder) assemble() []zap.Field {
 }
 
 func (b *Builder) log(lvl zapcore.Level, msg string) {
-	l := global.GVA_LOG.WithOptions(zap.AddCallerSkip(callerSkip))
+	l := global.KMA_LOG.WithOptions(zap.AddCallerSkip(callerSkip))
 	if ce := l.Check(lvl, msg); ce != nil {
 		ce.Write(b.assemble()...)
 	}

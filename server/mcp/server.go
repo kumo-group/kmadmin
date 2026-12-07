@@ -9,7 +9,7 @@ import (
 )
 
 func NewMCPServer() *mcpServer.MCPServer {
-	config := global.GVA_CONFIG.MCP
+	config := global.KMA_CONFIG.MCP
 
 	s := mcpServer.NewMCPServer(
 		config.Name,
@@ -17,7 +17,7 @@ func NewMCPServer() *mcpServer.MCPServer {
 		mcpServer.WithPromptCapabilities(false),
 	)
 
-	global.GVA_MCP_SERVER = s
+	global.KMA_MCP_SERVER = s
 	RegisterAllTools(s)
 	registerDynamicTools(s)
 	registerDynamicPrompts(s)
@@ -26,7 +26,7 @@ func NewMCPServer() *mcpServer.MCPServer {
 }
 
 func NewStreamableHTTPServer() *mcpServer.StreamableHTTPServer {
-	config := global.GVA_CONFIG.MCP
+	config := global.KMA_CONFIG.MCP
 	path := config.Path
 	if path == "" {
 		path = "/mcp"

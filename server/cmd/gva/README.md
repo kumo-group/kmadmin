@@ -1,4 +1,4 @@
-# GVA 动态 CLI
+# KMA 动态 CLI
 
 这是 Kumo-Admin 的命令行客户端（基于 Cobra）。它根据一份 **manifest** 动态生成子命令，每个子命令对应后台的一个 API，调用后把返回结果直接打印到终端。
 

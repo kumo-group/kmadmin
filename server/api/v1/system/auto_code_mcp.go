@@ -147,7 +147,7 @@ func (a *AutoCodeTemplateApi) MCPList(c *gin.Context) {
 // @Router    /autoCode/mcpRoutes [post]
 func (a *AutoCodeTemplateApi) MCPRoutes(c *gin.Context) {
 	common.OkWithData(gin.H{
-		"routes": global.GVA_ROUTERS,
+		"routes": global.KMA_ROUTERS,
 	}, c)
 }
 
@@ -225,7 +225,7 @@ func buildMCPServerConfig() map[string]interface{} {
 }
 
 func mcpServerName() string {
-	if name := strings.TrimSpace(global.GVA_CONFIG.MCP.Name); name != "" {
+	if name := strings.TrimSpace(global.KMA_CONFIG.MCP.Name); name != "" {
 		return name
 	}
 	return "gva"

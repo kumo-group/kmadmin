@@ -32,7 +32,7 @@ type inboxRow struct {
 }
 
 func inboxQuery(ctx context.Context, userID uint) *gorm.DB {
-	return global.GVA_DB.WithContext(ctx).
+	return global.KMA_DB.WithContext(ctx).
 		Model(new(model.Delivery)).
 		Joins("JOIN gva_notify_messages ON gva_notify_messages.id = gva_notify_deliveries.message_id AND gva_notify_messages.deleted_at IS NULL").
 		Where("gva_notify_deliveries.channel = ?", model.ChannelInApp).
@@ -157,7 +157,7 @@ func (s *inboxService) MarkRead(ctx context.Context, userID uint, ids []uint) (i
 		return 0, errors.New("请选择要标记的消息")
 	}
 	now := time.Now().UTC()
-	result := global.GVA_DB.WithContext(ctx).Model(new(model.Delivery)).
+	result := global.KMA_DB.WithContext(ctx).Model(new(model.Delivery)).
 		Where("id IN ? AND receiver_id = ? AND channel = ? AND read_at IS NULL", ids, userID, model.ChannelInApp).
 		Update("read_at", now)
 	return result.RowsAffected, result.Error
@@ -166,11 +166,11 @@ func (s *inboxService) MarkRead(ctx context.Context, userID uint, ids []uint) (i
 // MarkAllRead 全部已读，可按分类
 func (s *inboxService) MarkAllRead(ctx context.Context, userID uint, category string) (int64, error) {
 	now := time.Now().UTC()
-	db := global.GVA_DB.WithContext(ctx).Model(new(model.Delivery)).
+	db := global.KMA_DB.WithContext(ctx).Model(new(model.Delivery)).
 		Where("receiver_id = ? AND channel = ? AND read_at IS NULL", userID, model.ChannelInApp)
 	if category != "" {
 		db = db.Where("message_id IN (?)",
-			global.GVA_DB.WithContext(ctx).Model(new(model.Message)).Select("id").Where("category = ?", category))
+			global.KMA_DB.WithContext(ctx).Model(new(model.Message)).Select("id").Where("category = ?", category))
 	}
 	result := db.Update("read_at", now)
 	return result.RowsAffected, result.Error
@@ -181,7 +181,7 @@ func (s *inboxService) Remove(ctx context.Context, userID uint, ids []uint) (int
 	if len(ids) == 0 {
 		return 0, errors.New("请选择要移除的消息")
 	}
-	result := global.GVA_DB.WithContext(ctx).
+	result := global.KMA_DB.WithContext(ctx).
 		Where("id IN ? AND receiver_id = ? AND channel = ?", ids, userID, model.ChannelInApp).
 		Delete(new(model.Delivery))
 	return result.RowsAffected, result.Error

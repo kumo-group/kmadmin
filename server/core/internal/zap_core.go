@@ -29,7 +29,7 @@ func NewZapCore(level zapcore.Level) *ZapCore {
 	levelEnabler := zap.LevelEnablerFunc(func(l zapcore.Level) bool {
 		return l == level
 	})
-	entity.Core = zapcore.NewCore(global.GVA_CONFIG.Zap.Encoder(), syncer, levelEnabler)
+	entity.Core = zapcore.NewCore(global.KMA_CONFIG.Zap.Encoder(), syncer, levelEnabler)
 	return entity
 }
 
@@ -37,9 +37,9 @@ func NewZapCore(level zapcore.Level) *ZapCore {
 // formats 用于 business/folder/directory 子目录路由。
 func (z *ZapCore) WriteSyncer(formats ...string) zapcore.WriteSyncer {
 	cutter := NewCutter(
-		global.GVA_CONFIG.Zap.Director,
+		global.KMA_CONFIG.Zap.Director,
 		z.level.String(),
-		global.GVA_CONFIG.Zap.RetentionDay,
+		global.KMA_CONFIG.Zap.RetentionDay,
 		CutterWithLayout(time.DateOnly),
 		CutterWithFormats(formats...),
 	)
@@ -50,9 +50,9 @@ func (z *ZapCore) WriteSyncer(formats ...string) zapcore.WriteSyncer {
 // 仅当本次日志允许进控制台时使用。
 func (z *ZapCore) WriteSyncerWithConsole(formats ...string) zapcore.WriteSyncer {
 	cutter := NewCutter(
-		global.GVA_CONFIG.Zap.Director,
+		global.KMA_CONFIG.Zap.Director,
 		z.level.String(),
-		global.GVA_CONFIG.Zap.RetentionDay,
+		global.KMA_CONFIG.Zap.RetentionDay,
 		CutterWithLayout(time.DateOnly),
 		CutterWithFormats(formats...),
 	)
@@ -63,7 +63,7 @@ func (z *ZapCore) WriteSyncerWithConsole(formats ...string) zapcore.WriteSyncer 
 // shouldShowConsole 判断本条日志是否应进控制台：
 // 全局开关打开，且该模块不在 file-only-modules 清单里。
 func shouldShowConsole(mod string) bool {
-	return global.GVA_CONFIG.Zap.LogInConsole && !global.GVA_CONFIG.Zap.IsFileOnly(mod)
+	return global.KMA_CONFIG.Zap.LogInConsole && !global.KMA_CONFIG.Zap.IsFileOnly(mod)
 }
 
 func (z *ZapCore) Enabled(level zapcore.Level) bool {
@@ -114,7 +114,7 @@ func (z *ZapCore) Write(entry zapcore.Entry, fields []zapcore.Field) error {
 	}
 	// 用局部 core 写入:不改写 z.Core(共享状态,并发 Write 下会互相踩踏),
 	// 并把 With 暂存的常驻字段(node/app_id/env)并入本条输出
-	core := zapcore.NewCore(global.GVA_CONFIG.Zap.Encoder(), syncer, z.level)
+	core := zapcore.NewCore(global.KMA_CONFIG.Zap.Encoder(), syncer, z.level)
 	if len(z.fields) > 0 {
 		fields = append(append(make([]zapcore.Field, 0, len(z.fields)+len(fields)), z.fields...), fields...)
 	}

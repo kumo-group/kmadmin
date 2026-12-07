@@ -80,7 +80,7 @@ var (
 type DashboardService struct{}
 
 func (s DashboardService) Create(ctx context.Context, input model.SaveDashboard) (model.Dashboard, error) {
-	if global.GVA_DB == nil {
+	if global.KMA_DB == nil {
 		return model.Dashboard{}, fmt.Errorf("数据库尚未初始化")
 	}
 	input.ID = 0
@@ -105,7 +105,7 @@ func (s DashboardService) Create(ctx context.Context, input model.SaveDashboard)
 	if err != nil {
 		return model.Dashboard{}, err
 	}
-	err = global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	err = global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		if err := validateGrantAuthorities(tx, grants); err != nil {
 			return err
 		}
@@ -124,13 +124,13 @@ func (s DashboardService) Create(ctx context.Context, input model.SaveDashboard)
 }
 
 func (s DashboardService) Update(ctx context.Context, input model.SaveDashboard) (model.Dashboard, error) {
-	if global.GVA_DB == nil {
+	if global.KMA_DB == nil {
 		return model.Dashboard{}, fmt.Errorf("数据库尚未初始化")
 	}
 	if input.ID == 0 {
 		return model.Dashboard{}, validationError("看板 ID 不合法")
 	}
-	permission, err := dashboardPermissionFor(ctx, global.GVA_DB, input.ID)
+	permission, err := dashboardPermissionFor(ctx, global.KMA_DB, input.ID)
 	if err != nil {
 		return model.Dashboard{}, err
 	}
@@ -156,7 +156,7 @@ func (s DashboardService) Update(ctx context.Context, input model.SaveDashboard)
 	if err != nil {
 		return model.Dashboard{}, err
 	}
-	err = global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	err = global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		var current model.Dashboard
 		if err := tx.First(&current, input.ID).Error; err != nil {
 			return normalizeNotFound(err)
@@ -207,7 +207,7 @@ func (s DashboardService) Delete(ctx context.Context, id uint) error {
 	if id == 0 {
 		return validationError("看板 ID 不合法")
 	}
-	return global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	return global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		var dashboard model.Dashboard
 		if err := tx.First(&dashboard, id).Error; err != nil {
 			return normalizeNotFound(err)
@@ -236,14 +236,14 @@ func (s DashboardService) Get(ctx context.Context, id uint) (dashboard model.Das
 	if id == 0 {
 		return dashboard, validationError("看板 ID 不合法")
 	}
-	permission, err := dashboardPermissionFor(ctx, global.GVA_DB, id)
+	permission, err := dashboardPermissionFor(ctx, global.KMA_DB, id)
 	if err != nil {
 		return dashboard, err
 	}
 	if !permission.CanView {
 		return dashboard, ErrDashboardForbidden
 	}
-	db := global.GVA_DB.WithContext(ctx).
+	db := global.KMA_DB.WithContext(ctx).
 		Preload("Panels", func(db *gorm.DB) *gorm.DB { return db.Order("sort ASC, id ASC") }).
 		Preload("Variables", func(db *gorm.DB) *gorm.DB { return db.Order("sort ASC, id ASC") })
 	if permission.CanManage {
@@ -259,7 +259,7 @@ func (s DashboardService) Get(ctx context.Context, id uint) (dashboard model.Das
 func (s DashboardService) List(ctx context.Context, input model.DashboardSearch) (list []model.Dashboard, total int64, err error) {
 	input.NormalizePagination()
 	limit, offset := input.LimitOffset()
-	db := global.GVA_DB.WithContext(ctx).Model(&model.Dashboard{})
+	db := global.KMA_DB.WithContext(ctx).Model(&model.Dashboard{})
 	identity, ok := datascope.FromContext(ctx)
 	if !ok || identity == nil {
 		return nil, 0, ErrDashboardForbidden
@@ -300,7 +300,7 @@ func (s DashboardService) List(ctx context.Context, input model.DashboardSearch)
 	}
 	var grants []model.DashboardGrant
 	if len(ids) > 0 {
-		err = global.GVA_DB.WithContext(ctx).Where("dashboard_id IN ? AND authority_id = ?", ids, identity.AuthorityID).Find(&grants).Error
+		err = global.KMA_DB.WithContext(ctx).Where("dashboard_id IN ? AND authority_id = ?", ids, identity.AuthorityID).Find(&grants).Error
 		if err != nil {
 			return nil, 0, err
 		}
@@ -388,17 +388,17 @@ func (s DashboardService) RunPanel(ctx context.Context, input model.RunPanel) (m
 	defer release()
 	started := time.Now()
 	var panel model.DashboardPanel
-	err = global.GVA_DB.WithContext(ctx).First(&panel, input.PanelID).Error
+	err = global.KMA_DB.WithContext(ctx).First(&panel, input.PanelID).Error
 	if err != nil {
 		return model.PanelResult{}, normalizeNotFound(err)
 	}
 	var dashboard model.Dashboard
-	if err = global.GVA_DB.WithContext(ctx).
+	if err = global.KMA_DB.WithContext(ctx).
 		Preload("Variables", func(db *gorm.DB) *gorm.DB { return db.Order("sort ASC, id ASC") }).
 		First(&dashboard, panel.DashboardID).Error; err != nil {
 		return model.PanelResult{}, normalizeNotFound(err)
 	}
-	permission, err := dashboardPermissionFor(ctx, global.GVA_DB, dashboard.ID)
+	permission, err := dashboardPermissionFor(ctx, global.KMA_DB, dashboard.ID)
 	if err != nil {
 		return model.PanelResult{}, err
 	}

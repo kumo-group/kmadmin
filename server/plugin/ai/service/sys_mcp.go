@@ -32,7 +32,7 @@ func (s *mcService) CreateMcp(ctx context.Context, req model.CreateSysMcpRequest
 		ScenariosJSON: req.ScenariosJSON,
 	}
 	applySysMcpDefaults(&entity)
-	if err := global.GVA_DB.WithContext(ctx).Create(&entity).Error; err != nil {
+	if err := global.KMA_DB.WithContext(ctx).Create(&entity).Error; err != nil {
 		return model.SysMcp{}, err
 	}
 	return entity, nil
@@ -59,7 +59,7 @@ func (s *mcService) UpdateMcp(ctx context.Context, req model.UpdateSysMcpRequest
 	entity.Version = strings.TrimSpace(req.Version)
 	entity.ScenariosJSON = req.ScenariosJSON
 	applySysMcpDefaults(&entity)
-	if err := global.GVA_DB.WithContext(ctx).Save(&entity).Error; err != nil {
+	if err := global.KMA_DB.WithContext(ctx).Save(&entity).Error; err != nil {
 		return model.SysMcp{}, err
 	}
 	return entity, nil
@@ -69,7 +69,7 @@ func (s *mcService) DeleteMcp(ctx context.Context, req model.DeleteSysMcpRequest
 	if _, err := s.getSysMcpByID(ctx, req.ID); err != nil {
 		return err
 	}
-	return global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	return global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		if err := tx.Delete(&model.SysMcpApi{}, "mcp_id = ?", req.ID).Error; err != nil {
 			return err
 		}
@@ -79,7 +79,7 @@ func (s *mcService) DeleteMcp(ctx context.Context, req model.DeleteSysMcpRequest
 
 func (s *mcService) GetMcpList(ctx context.Context, req model.SysMcpSearch) (model.SysMcpListResponse, error) {
 	res := model.SysMcpListResponse{List: []model.SysMcpListItem{}, Page: req.Page, PageSize: req.PageSize}
-	base := global.GVA_DB.WithContext(ctx).Model(&model.SysMcp{})
+	base := global.KMA_DB.WithContext(ctx).Model(&model.SysMcp{})
 	if name := strings.TrimSpace(req.Name); name != "" {
 		base = base.Where("name LIKE ? OR display_name LIKE ?", "%"+name+"%", "%"+name+"%")
 	}
@@ -137,7 +137,7 @@ func (s *mcService) AddMcpApis(ctx context.Context, req model.AddSysMcpApisReque
 	if err := s.ensureApisExist(ctx, apiIDs); err != nil {
 		return model.SysMcpDetailResponse{}, err
 	}
-	if err := global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	if err := global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		for _, item := range req.Bindings {
 			var existing model.SysMcpApi
 			err := tx.Unscoped().Where("mcp_id = ? AND api_id = ?", req.McpID, item.ApiID).First(&existing).Error
@@ -169,7 +169,7 @@ func (s *mcService) RemoveMcpApis(ctx context.Context, req model.RemoveSysMcpApi
 	if len(req.ApiIDs) == 0 {
 		return s.getMcpDetailByID(ctx, req.McpID)
 	}
-	if err := global.GVA_DB.WithContext(ctx).Unscoped().Delete(&model.SysMcpApi{}, "mcp_id = ? AND api_id IN ?", req.McpID, req.ApiIDs).Error; err != nil {
+	if err := global.KMA_DB.WithContext(ctx).Unscoped().Delete(&model.SysMcpApi{}, "mcp_id = ? AND api_id IN ?", req.McpID, req.ApiIDs).Error; err != nil {
 		return model.SysMcpDetailResponse{}, err
 	}
 	return s.getMcpDetailByID(ctx, req.McpID)
@@ -215,7 +215,7 @@ type McpPromptDef struct {
 // 供 MCP 进程启动时注册成 MCP prompt（AI 客户端调 prompts/list 可见）。
 func (s *mcService) BuildMcpPrompts(ctx context.Context) ([]McpPromptDef, error) {
 	var mcps []model.SysMcp
-	if err := global.GVA_DB.WithContext(ctx).Where("status = ?", "enabled").Order("id ASC").Find(&mcps).Error; err != nil {
+	if err := global.KMA_DB.WithContext(ctx).Where("status = ?", "enabled").Order("id ASC").Find(&mcps).Error; err != nil {
 		return nil, err
 	}
 	prompts := make([]McpPromptDef, 0, len(mcps))
@@ -316,7 +316,7 @@ func (s *mcService) PreviewApiCommand(ctx context.Context, apiID uint) (model.Sy
 
 func (s *mcService) ListEnabledBindings(ctx context.Context) ([]mcpBinding, error) {
 	var bindings []model.SysMcpApi
-	if err := global.GVA_DB.WithContext(ctx).Where("enabled = ?", true).Order("mcp_id ASC, sort ASC, id ASC").Find(&bindings).Error; err != nil {
+	if err := global.KMA_DB.WithContext(ctx).Where("enabled = ?", true).Order("mcp_id ASC, sort ASC, id ASC").Find(&bindings).Error; err != nil {
 		return nil, err
 	}
 	if len(bindings) == 0 {
@@ -327,7 +327,7 @@ func (s *mcService) ListEnabledBindings(ctx context.Context) ([]mcpBinding, erro
 		apiIDs = append(apiIDs, b.ApiID)
 	}
 	var apis []sysModel.SysApi
-	if err := global.GVA_DB.WithContext(ctx).Where("id IN ?", apiIDs).Find(&apis).Error; err != nil {
+	if err := global.KMA_DB.WithContext(ctx).Where("id IN ?", apiIDs).Find(&apis).Error; err != nil {
 		return nil, err
 	}
 	apiMap := make(map[uint]sysModel.SysApi, len(apis))
@@ -385,7 +385,7 @@ func (s *mcService) getSysMcpByID(ctx context.Context, id uint) (model.SysMcp, e
 	if id == 0 {
 		return mcp, errors.New("mcpId不能为空")
 	}
-	if err := global.GVA_DB.WithContext(ctx).First(&mcp, "id = ?", id).Error; err != nil {
+	if err := global.KMA_DB.WithContext(ctx).First(&mcp, "id = ?", id).Error; err != nil {
 		return mcp, err
 	}
 	return mcp, nil
@@ -393,7 +393,7 @@ func (s *mcService) getSysMcpByID(ctx context.Context, id uint) (model.SysMcp, e
 
 func (s *mcService) sysMcpNameExists(ctx context.Context, name string, excludeID uint) (bool, error) {
 	var existing model.SysMcp
-	query := global.GVA_DB.WithContext(ctx).Where("name = ?", name)
+	query := global.KMA_DB.WithContext(ctx).Where("name = ?", name)
 	if excludeID > 0 {
 		query = query.Where("id <> ?", excludeID)
 	}
@@ -408,7 +408,7 @@ func (s *mcService) sysMcpNameExists(ctx context.Context, name string, excludeID
 
 func (s *mcService) ensureApisExist(ctx context.Context, apiIDs []uint) error {
 	var count int64
-	if err := global.GVA_DB.WithContext(ctx).Model(&sysModel.SysApi{}).Where("id IN ?", apiIDs).Count(&count).Error; err != nil {
+	if err := global.KMA_DB.WithContext(ctx).Model(&sysModel.SysApi{}).Where("id IN ?", apiIDs).Count(&count).Error; err != nil {
 		return err
 	}
 	if count != int64(len(apiIDs)) {
@@ -422,7 +422,7 @@ func (s *mcService) getSysApiByID(ctx context.Context, id uint) (sysModel.SysApi
 	if id == 0 {
 		return api, errors.New("apiId不能为空")
 	}
-	if err := global.GVA_DB.WithContext(ctx).First(&api, "id = ?", id).Error; err != nil {
+	if err := global.KMA_DB.WithContext(ctx).First(&api, "id = ?", id).Error; err != nil {
 		return api, err
 	}
 	return api, nil
@@ -430,7 +430,7 @@ func (s *mcService) getSysApiByID(ctx context.Context, id uint) (sysModel.SysApi
 
 func (s *mcService) listMcpBindings(ctx context.Context, mcpID uint) ([]mcpBinding, error) {
 	var bindings []model.SysMcpApi
-	if err := global.GVA_DB.WithContext(ctx).Where("mcp_id = ?", mcpID).Order("sort ASC, id ASC, api_id ASC").Find(&bindings).Error; err != nil {
+	if err := global.KMA_DB.WithContext(ctx).Where("mcp_id = ?", mcpID).Order("sort ASC, id ASC, api_id ASC").Find(&bindings).Error; err != nil {
 		return nil, err
 	}
 	if len(bindings) == 0 {
@@ -441,7 +441,7 @@ func (s *mcService) listMcpBindings(ctx context.Context, mcpID uint) ([]mcpBindi
 		apiIDs = append(apiIDs, b.ApiID)
 	}
 	var apis []sysModel.SysApi
-	if err := global.GVA_DB.WithContext(ctx).Where("id IN ?", apiIDs).Find(&apis).Error; err != nil {
+	if err := global.KMA_DB.WithContext(ctx).Where("id IN ?", apiIDs).Find(&apis).Error; err != nil {
 		return nil, err
 	}
 	apiMap := make(map[uint]sysModel.SysApi, len(apis))

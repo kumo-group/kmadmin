@@ -121,7 +121,7 @@ func (s *AuthorityPermissionService) Catalog(ctx context.Context, actor uint) (r
 		}
 		return menus[i].Sort < menus[j].Sort
 	})
-	strict := global.GVA_CONFIG.System.UseStrictAuth && (role.ParentId == nil || *role.ParentId != 0)
+	strict := global.KMA_CONFIG.System.UseStrictAuth && (role.ParentId == nil || *role.ParentId != 0)
 	apiAllowed, menuAllowed, buttonAllowed := map[string]bool{}, map[uint]bool{}, map[uint]bool{}
 	if strict {
 		actorEffective, err := loadRoleEffective(db, actor)

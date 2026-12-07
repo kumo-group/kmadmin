@@ -117,7 +117,7 @@ func AccessLog() gin.HandlerFunc {
 			Field("ua", c.Request.UserAgent()).
 			Field("req_query", c.Request.URL.RawQuery)
 
-		zc := global.GVA_CONFIG.Zap
+		zc := global.KMA_CONFIG.Zap
 		if zc.AccessReqHeaders {
 			b = b.Field("req_headers", logger.SanitizeHeaders(c.Request.Header))
 		}

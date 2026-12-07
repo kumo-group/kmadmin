@@ -63,11 +63,11 @@ func startDeliverySweeper(ctx context.Context) {
 // 重试次数耗尽的判死。
 func sweepExpiredDeliveries(ctx context.Context) {
 	runtime := RuntimeConfig()
-	if global.GVA_DB == nil || !runtime.DeliveryWorkerEnabled {
+	if global.KMA_DB == nil || !runtime.DeliveryWorkerEnabled {
 		return
 	}
 	now := time.Now().UTC()
-	db := global.GVA_DB.WithContext(datascope.WithSystem(ctx))
+	db := global.KMA_DB.WithContext(datascope.WithSystem(ctx))
 
 	requeued := db.Model(new(model.Delivery)).
 		Where("status = ? AND lease_until < ? AND attempt < ?", model.DeliveryRunning, now, runtime.MaxAttempts).
@@ -111,7 +111,7 @@ func pollDeliveryWorker(ctx context.Context, workerID string, workerIndex int) e
 
 func pollDeliveryWorkerOnce(ctx context.Context, workerID string, workerIndex int) (bool, error) {
 	runtime := RuntimeConfig()
-	if global.GVA_DB == nil || !runtime.DeliveryWorkerEnabled || workerIndex >= runtime.WorkerConcurrency {
+	if global.KMA_DB == nil || !runtime.DeliveryWorkerEnabled || workerIndex >= runtime.WorkerConcurrency {
 		return false, nil
 	}
 	entry, claimed, err := claimDelivery(ctx, workerID)
@@ -126,7 +126,7 @@ func claimDelivery(ctx context.Context, workerID string) (model.Delivery, bool, 
 	systemCtx := datascope.WithSystem(ctx)
 	runtime := RuntimeConfig()
 	now := time.Now().UTC()
-	db := global.GVA_DB.WithContext(systemCtx)
+	db := global.KMA_DB.WithContext(systemCtx)
 
 	// 找候选：站内信在发送时已同步推送过，不进入外发队列
 	candidateQuery := func() *gorm.DB {
@@ -176,7 +176,7 @@ func claimDelivery(ctx context.Context, workerID string) (model.Delivery, bool, 
 
 func executeDelivery(ctx context.Context, entry model.Delivery) {
 	systemCtx := datascope.WithSystem(ctx)
-	db := global.GVA_DB.WithContext(systemCtx)
+	db := global.KMA_DB.WithContext(systemCtx)
 
 	var message model.Message
 	if err := db.First(&message, entry.MessageID).Error; err != nil {
@@ -246,7 +246,7 @@ func retryable(err error) bool {
 
 func finishDelivery(ctx context.Context, entry model.Delivery, deliveryErr error, canRetry bool) {
 	systemCtx := datascope.WithSystem(ctx)
-	db := global.GVA_DB.WithContext(systemCtx)
+	db := global.KMA_DB.WithContext(systemCtx)
 	now := time.Now().UTC()
 
 	if deliveryErr == nil {
@@ -279,7 +279,7 @@ func finishDelivery(ctx context.Context, entry model.Delivery, deliveryErr error
 }
 
 func markDeliverySuppressed(ctx context.Context, entry model.Delivery, reason string) {
-	db := global.GVA_DB.WithContext(datascope.WithSystem(ctx))
+	db := global.KMA_DB.WithContext(datascope.WithSystem(ctx))
 	if err := db.Model(new(model.Delivery)).Where("id = ?", entry.ID).Updates(map[string]any{
 		"status": model.DeliverySuppressed, "error": reason,
 		"lease_owner": "", "lease_until": nil, "next_retry_at": nil,
@@ -310,7 +310,7 @@ func truncateError(message string) string {
 
 func loadTemplateByCode(ctx context.Context, code string) (model.Template, error) {
 	var tpl model.Template
-	err := global.GVA_DB.WithContext(ctx).Where("code = ?", code).First(&tpl).Error
+	err := global.KMA_DB.WithContext(ctx).Where("code = ?", code).First(&tpl).Error
 	if errors.Is(err, gorm.ErrRecordNotFound) {
 		return tpl, fmt.Errorf("%w: %s", ErrTemplateNotFound, code)
 	}

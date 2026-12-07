@@ -25,11 +25,11 @@ var permissionPublication = struct {
 var permissionPolicyReload = reloadPermissionPolicy
 
 func permissionVersions(ctx context.Context) (map[uint]uint64, error) {
-	if global.GVA_DB == nil {
+	if global.KMA_DB == nil {
 		return nil, errors.New("权限数据库未初始化")
 	}
 	var roles []SysAuthority
-	if err := global.GVA_DB.WithContext(ctx).Select("authority_id", "permission_revision").Find(&roles).Error; err != nil {
+	if err := global.KMA_DB.WithContext(ctx).Select("authority_id", "permission_revision").Find(&roles).Error; err != nil {
 		return nil, err
 	}
 	versions := make(map[uint]uint64, len(roles))
@@ -84,11 +84,11 @@ func ReloadPermissionPolicy() error {
 }
 
 func permissionRoleVersion(ctx context.Context, authorityID uint) (uint64, error) {
-	if global.GVA_DB == nil {
+	if global.KMA_DB == nil {
 		return 0, errors.New("权限数据库未初始化")
 	}
 	var role SysAuthority
-	if err := global.GVA_DB.WithContext(ctx).Select("authority_id", "permission_revision").
+	if err := global.KMA_DB.WithContext(ctx).Select("authority_id", "permission_revision").
 		First(&role, "authority_id = ?", authorityID).Error; err != nil {
 		return 0, err
 	}

@@ -45,7 +45,7 @@ type smtpProfile struct {
 }
 
 func resolveSMTPProfile(settings Settings) (smtpProfile, error) {
-	base := global.GVA_CONFIG.Email
+	base := global.KMA_CONFIG.Email
 	profile := smtpProfile{
 		host:        base.Host,
 		port:        base.Port,

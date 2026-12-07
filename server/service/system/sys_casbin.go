@@ -34,7 +34,7 @@ func (casbinService *CasbinService) UpdateCasbin(ctx context.Context, adminAutho
 
 func (casbinService *CasbinService) UpdateCasbinApi(ctx context.Context, oldPath, newPath, oldMethod, newMethod string) error {
 	var api model.SysApi
-	if err := global.GVA_DB.WithContext(ctx).Where("path = ? AND method = ?", oldPath, oldMethod).First(&api).Error; err != nil {
+	if err := global.KMA_DB.WithContext(ctx).Where("path = ? AND method = ?", oldPath, oldMethod).First(&api).Error; err != nil {
 		return err
 	}
 	api.Path = newPath
@@ -50,7 +50,7 @@ func (casbinService *CasbinService) UpdateCasbinApi(ctx context.Context, oldPath
 
 func (casbinService *CasbinService) GetPolicyPathByAuthorityId(AuthorityID uint) (pathMaps []request.CasbinInfo) {
 	var rules []gormadapter.CasbinRule
-	if global.GVA_DB.Where("ptype = 'p' AND v0 = ?", strconv.FormatUint(uint64(AuthorityID), 10)).Find(&rules).Error != nil {
+	if global.KMA_DB.Where("ptype = 'p' AND v0 = ?", strconv.FormatUint(uint64(AuthorityID), 10)).Find(&rules).Error != nil {
 		return nil
 	}
 	for _, rule := range rules {
@@ -127,7 +127,7 @@ func (casbinService *CasbinService) FreshCasbin() error {
 // GetAuthoritiesByApi 获取拥有指定API权限的所有角色ID
 func (casbinService *CasbinService) GetAuthoritiesByApi(ctx context.Context, path, method string) (authorityIds []uint, err error) {
 	var rules []gormadapter.CasbinRule
-	err = global.GVA_DB.WithContext(ctx).Where("ptype = 'p' AND v1 = ? AND v2 = ?", path, method).Find(&rules).Error
+	err = global.KMA_DB.WithContext(ctx).Where("ptype = 'p' AND v1 = ? AND v2 = ?", path, method).Find(&rules).Error
 	if err != nil {
 		return nil, err
 	}

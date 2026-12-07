@@ -22,7 +22,7 @@ var (
 	permissionPublish             = model.WithPermissionPublication
 )
 
-func permissionDB(ctx context.Context) *gorm.DB { return global.GVA_DB.WithContext(ctx) }
+func permissionDB(ctx context.Context) *gorm.DB { return global.KMA_DB.WithContext(ctx) }
 
 func permissionRole(db *gorm.DB, id uint) (model.SysAuthority, error) {
 	var role model.SysAuthority
@@ -135,7 +135,7 @@ func permissionCheckRole(db *gorm.DB, actorID, targetID uint) error {
 	if _, err = permissionRole(db, targetID); err != nil {
 		return err
 	}
-	if !global.GVA_CONFIG.System.UseStrictAuth {
+	if !global.KMA_CONFIG.System.UseStrictAuth {
 		return nil
 	}
 	if actor.ParentId == nil {
@@ -377,7 +377,7 @@ func checkPermissionResources(db *gorm.DB, actorID uint, idx permissionCatalogIn
 	if err != nil {
 		return err
 	}
-	if !global.GVA_CONFIG.System.UseStrictAuth {
+	if !global.KMA_CONFIG.System.UseStrictAuth {
 		return nil
 	}
 	actor, err := permissionRole(db, actorID)

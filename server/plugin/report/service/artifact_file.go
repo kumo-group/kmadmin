@@ -53,13 +53,13 @@ func openLocalArtifactFile(artifact model.Artifact) (io.ReadCloser, error) {
 }
 
 func openRemoteArtifactFile(ctx context.Context, artifact model.Artifact) (io.ReadCloser, error) {
-	switch strings.ToLower(strings.TrimSpace(global.GVA_CONFIG.System.OssType)) {
+	switch strings.ToLower(strings.TrimSpace(global.KMA_CONFIG.System.OssType)) {
 	case "aliyun-oss":
 		return openAliyunArtifact(artifact.StorageKey)
 	case "aws-s3":
-		return openS3Artifact(ctx, artifact.StorageKey, global.GVA_CONFIG.AwsS3.Bucket, global.GVA_CONFIG.AwsS3.PathPrefix, newArtifactS3Client)
+		return openS3Artifact(ctx, artifact.StorageKey, global.KMA_CONFIG.AwsS3.Bucket, global.KMA_CONFIG.AwsS3.PathPrefix, newArtifactS3Client)
 	case "cloudflare-r2":
-		return openS3Artifact(ctx, artifact.StorageKey, global.GVA_CONFIG.CloudflareR2.Bucket, global.GVA_CONFIG.CloudflareR2.Path, newArtifactR2Client)
+		return openS3Artifact(ctx, artifact.StorageKey, global.KMA_CONFIG.CloudflareR2.Bucket, global.KMA_CONFIG.CloudflareR2.Path, newArtifactR2Client)
 	case "huawei-obs":
 		return openOBSArtifact(artifact.StorageKey)
 	case "minio":
@@ -74,7 +74,7 @@ func openRemoteArtifactFile(ctx context.Context, artifact model.Artifact) (io.Re
 }
 
 func openAliyunArtifact(key string) (io.ReadCloser, error) {
-	config := global.GVA_CONFIG.AliyunOSS
+	config := global.KMA_CONFIG.AliyunOSS
 	client, err := oss.New(config.Endpoint, config.AccessKeyId, config.AccessKeySecret)
 	if err != nil {
 		return nil, err
@@ -107,7 +107,7 @@ func openS3Artifact(ctx context.Context, key, bucket, pathPrefix string, newClie
 }
 
 func newArtifactS3Client(ctx context.Context) (*s3.Client, error) {
-	config := global.GVA_CONFIG.AwsS3
+	config := global.KMA_CONFIG.AwsS3
 	awsCfg, err := awsConfig.LoadDefaultConfig(ctx,
 		awsConfig.WithRegion(config.Region),
 		awsConfig.WithCredentialsProvider(credentials.NewStaticCredentialsProvider(config.SecretID, config.SecretKey, "")),
@@ -132,7 +132,7 @@ func newArtifactS3Client(ctx context.Context) (*s3.Client, error) {
 }
 
 func newArtifactR2Client(ctx context.Context) (*s3.Client, error) {
-	config := global.GVA_CONFIG.CloudflareR2
+	config := global.KMA_CONFIG.CloudflareR2
 	awsCfg, err := awsConfig.LoadDefaultConfig(ctx,
 		awsConfig.WithRegion("auto"),
 		awsConfig.WithCredentialsProvider(credentials.NewStaticCredentialsProvider(config.AccessKeyID, config.SecretAccessKey, "")),
@@ -146,7 +146,7 @@ func newArtifactR2Client(ctx context.Context) (*s3.Client, error) {
 }
 
 func openMinioArtifact(ctx context.Context, key string) (io.ReadCloser, error) {
-	config := global.GVA_CONFIG.Minio
+	config := global.KMA_CONFIG.Minio
 	endpoint := strings.TrimPrefix(strings.TrimPrefix(config.Endpoint, "https://"), "http://")
 	client, err := minio.New(endpoint, &minio.Options{
 		Creds:  minioCredentials.NewStaticV4(config.AccessKeyId, config.AccessKeySecret, ""),
@@ -162,7 +162,7 @@ func openMinioArtifact(ctx context.Context, key string) (io.ReadCloser, error) {
 }
 
 func openOBSArtifact(key string) (io.ReadCloser, error) {
-	config := global.GVA_CONFIG.HuaWeiObs
+	config := global.KMA_CONFIG.HuaWeiObs
 	client, err := obs.New(config.AccessKey, config.SecretKey, config.Endpoint)
 	if err != nil {
 		return nil, err
@@ -180,14 +180,14 @@ func openOBSArtifact(key string) (io.ReadCloser, error) {
 }
 
 func openQiniuArtifact(ctx context.Context, key string) (io.ReadCloser, error) {
-	config := global.GVA_CONFIG.Qiniu
+	config := global.KMA_CONFIG.Qiniu
 	mac := qbox.NewMac(config.AccessKey, config.SecretKey)
 	privateURL := storage.MakePrivateURL(mac, config.ImgPath, key, time.Now().Add(5*time.Minute).Unix())
 	return openArtifactURL(ctx, privateURL)
 }
 
 func openCOSArtifact(ctx context.Context, key string) (io.ReadCloser, error) {
-	config := global.GVA_CONFIG.TencentCOS
+	config := global.KMA_CONFIG.TencentCOS
 	bucketURL, err := url.Parse("https://" + config.Bucket + ".cos." + config.Region + ".myqcloud.com")
 	if err != nil {
 		return nil, err

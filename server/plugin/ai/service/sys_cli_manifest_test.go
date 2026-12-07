@@ -11,15 +11,15 @@ import (
 )
 
 func TestBuildSysCliManifestUsesEnabledBindingsAndCommandPrecedence(t *testing.T) {
-	originalMCP := global.GVA_CONFIG.MCP
-	originalSystem := global.GVA_CONFIG.System
-	global.GVA_CONFIG.MCP.BaseURL = "http://manifest.example.com/mcp/"
-	global.GVA_CONFIG.MCP.UpstreamBaseURL = ""
-	global.GVA_CONFIG.MCP.AuthHeader = ""
-	global.GVA_CONFIG.System.RouterPrefix = "api"
+	originalMCP := global.KMA_CONFIG.MCP
+	originalSystem := global.KMA_CONFIG.System
+	global.KMA_CONFIG.MCP.BaseURL = "http://manifest.example.com/mcp/"
+	global.KMA_CONFIG.MCP.UpstreamBaseURL = ""
+	global.KMA_CONFIG.MCP.AuthHeader = ""
+	global.KMA_CONFIG.System.RouterPrefix = "api"
 	defer func() {
-		global.GVA_CONFIG.MCP = originalMCP
-		global.GVA_CONFIG.System = originalSystem
+		global.KMA_CONFIG.MCP = originalMCP
+		global.KMA_CONFIG.System = originalSystem
 	}()
 
 	cli := autoModel.SysCli{Name: "user-manager", Command: "opsctl", Version: "v2", Description: "用户管理工具"}

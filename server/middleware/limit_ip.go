@@ -42,7 +42,7 @@ func DefaultGenerationKey(c *gin.Context) string {
 
 func DefaultCheckOrMark(key string, expire int, limit int) (err error) {
 	// 无缓存句柄（极端启动期）时 fail-open，避免误伤
-	if global.GVA_CACHE == nil {
+	if global.KMA_CACHE == nil {
 		return nil
 	}
 	if err = SetLimitWithTime(key, limit, time.Duration(expire)*time.Second); err != nil {
@@ -55,14 +55,14 @@ func DefaultLimit() gin.HandlerFunc {
 	return LimitConfig{
 		GenerationKey: DefaultGenerationKey,
 		CheckOrMark:   DefaultCheckOrMark,
-		Expire:        global.GVA_CONFIG.System.LimitTimeIP,
-		Limit:         global.GVA_CONFIG.System.LimitCountIP,
+		Expire:        global.KMA_CONFIG.System.LimitTimeIP,
+		Limit:         global.KMA_CONFIG.System.LimitCountIP,
 	}.LimitWithTime()
 }
 
 // SetLimitWithTime 设置访问次数：窗口内计数到达 limit 即拒绝。
 func SetLimitWithTime(key string, limit int, expiration time.Duration) error {
-	count, err := global.GVA_CACHE.IncrementWithExpire(key, 1, expiration)
+	count, err := global.KMA_CACHE.IncrementWithExpire(key, 1, expiration)
 	if err != nil {
 		// 运行时缓存异常：记录日志并 fail-open 放行
 		logger.Bg().Mod("system").Err(err).Error("limit increment")
@@ -74,12 +74,12 @@ func SetLimitWithTime(key string, limit int, expiration time.Duration) error {
 	return nil
 }
 
-// CacheCheckOrMark 基于 GVA_CACHE 的限流计数 超限返回错误 cache 异常 fail-open
+// CacheCheckOrMark 基于 KMA_CACHE 的限流计数 超限返回错误 cache 异常 fail-open
 func CacheCheckOrMark(key string, expire int, limit int) error {
-	if global.GVA_CACHE == nil {
+	if global.KMA_CACHE == nil {
 		return nil
 	}
-	n, err := global.GVA_CACHE.IncrementWithExpire(key, 1, time.Duration(expire)*time.Second)
+	n, err := global.KMA_CACHE.IncrementWithExpire(key, 1, time.Duration(expire)*time.Second)
 	if err != nil {
 		logger.Bg().Mod("system").Err(err).Error("limit")
 		return nil // fail-open

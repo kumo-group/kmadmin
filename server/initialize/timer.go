@@ -16,10 +16,10 @@ import (
 // 二开注册自己的任务: 在此追加 task.Register, 然后在面板新建任务选择该方法即可。
 func Timer() {
 	task.Register("ClearDB", "清理数据库过期日志(操作记录/JWT黑名单/定时任务执行日志)", func(ctx context.Context, _ json.RawMessage) error {
-		return task.ClearTable(global.GVA_DB.WithContext(ctx))
+		return task.ClearTable(global.KMA_DB.WithContext(ctx))
 	})
 	task.Register("CleanStaleUploads", "清理过期大文件上传会话", func(ctx context.Context, _ json.RawMessage) error {
 		svc := mediaService.MediaUploadService{}
-		return svc.CleanupStale(ctx, global.GVA_CONFIG.Media.SessionTTL)
+		return svc.CleanupStale(ctx, global.KMA_CONFIG.Media.SessionTTL)
 	})
 }

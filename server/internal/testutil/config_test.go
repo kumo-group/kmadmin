@@ -32,9 +32,9 @@ func chdirToServer(t *testing.T) {
 
 // TestLoadConfig_LoadsConfigYAML 用仓库自带的 server/config.yaml 验证加载。
 func TestLoadConfig_LoadsConfigYAML(t *testing.T) {
-	old := global.GVA_CONFIG
+	old := global.KMA_CONFIG
 	t.Cleanup(func() {
-		global.GVA_CONFIG = old
+		global.KMA_CONFIG = old
 		gin.SetMode("") // 还原 gin 模式
 	})
 
@@ -44,11 +44,11 @@ func TestLoadConfig_LoadsConfigYAML(t *testing.T) {
 		t.Fatal("LoadConfig 返回 nil")
 	}
 	// 更可靠的断言：DbType 是非空字符串（config.yaml 必定含此字段）
-	if global.GVA_CONFIG.System.DbType == "" {
+	if global.KMA_CONFIG.System.DbType == "" {
 		t.Fatal("Unmarshal 未生效：System.DbType 为空")
 	}
 	// JWT 应有 SigningKey
-	if global.GVA_CONFIG.JWT.SigningKey == "" {
+	if global.KMA_CONFIG.JWT.SigningKey == "" {
 		t.Fatal("Unmarshal 未生效：JWT.SigningKey 为空")
 	}
 	if gin.Mode() != gin.TestMode {
@@ -57,9 +57,9 @@ func TestLoadConfig_LoadsConfigYAML(t *testing.T) {
 }
 
 func TestLoadDefaultTestConfig_FallsBackToConfigYAML(t *testing.T) {
-	old := global.GVA_CONFIG
+	old := global.KMA_CONFIG
 	t.Cleanup(func() {
-		global.GVA_CONFIG = old
+		global.KMA_CONFIG = old
 		gin.SetMode("")
 	})
 
@@ -68,7 +68,7 @@ func TestLoadDefaultTestConfig_FallsBackToConfigYAML(t *testing.T) {
 	if v == nil {
 		t.Fatal("LoadDefaultTestConfig 返回 nil")
 	}
-	if global.GVA_CONFIG.System.DbType == "" {
+	if global.KMA_CONFIG.System.DbType == "" {
 		t.Fatal("LoadDefaultTestConfig 未成功加载（DbType 为空）")
 	}
 }

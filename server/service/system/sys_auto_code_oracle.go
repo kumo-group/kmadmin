@@ -12,9 +12,9 @@ type autoCodeOracle struct{}
 
 func (s *autoCodeOracle) db(businessDB string) *gorm.DB {
 	if businessDB == "" {
-		return global.GVA_DB
+		return global.KMA_DB
 	}
-	return global.GVA_DBList[businessDB]
+	return global.KMA_DBList[businessDB]
 }
 
 // GetDB 获取数据库的所有数据库名

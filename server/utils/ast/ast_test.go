@@ -1,7 +1,6 @@
 package ast
 
 import (
-	"github.com/kumo-group/kmadmin/core/global"
 	"go/ast"
 	"go/parser"
 	"go/printer"
@@ -9,10 +8,12 @@ import (
 	"os"
 	"path/filepath"
 	"testing"
+
+	"github.com/kumo-group/kmadmin/core/global"
 )
 
 func TestAst(t *testing.T) {
-	filename := filepath.Join(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Server, "plugin", "gva", "plugin.go")
+	filename := filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "plugin", "gva", "plugin.go")
 	fileSet := token.NewFileSet()
 	file, err := parser.ParseFile(fileSet, filename, nil, parser.ParseComments)
 	if err != nil {

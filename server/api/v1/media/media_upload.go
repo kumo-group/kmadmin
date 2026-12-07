@@ -28,7 +28,7 @@ func (a *MediaUploadApi) Init(c *gin.Context) {
 		common.FailWithMessage(err.Error(), c)
 		return
 	}
-	if max := global.GVA_CONFIG.Media.MaxFileSize; max > 0 && req.FileSize > max {
+	if max := global.KMA_CONFIG.Media.MaxFileSize; max > 0 && req.FileSize > max {
 		common.FailWithMessage("文件超过大小上限", c)
 		return
 	}

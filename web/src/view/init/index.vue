@@ -365,7 +365,7 @@ const changeDB = (val) => {
         port: '5236',
         userName: 'SYSDBA',
         password: '',
-        dbName: 'GVA',
+        dbName: 'KMA',
         dbPath: ''
       })
       break

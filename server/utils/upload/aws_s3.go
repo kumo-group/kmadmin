@@ -36,7 +36,7 @@ func (*AwsS3) UploadFile(ctx context.Context, file *multipart.FileHeader) (strin
 	uploader := manager.NewUploader(client)
 
 	fileKey := fmt.Sprintf("%d%s", time.Now().Unix(), file.Filename)
-	filename := global.GVA_CONFIG.AwsS3.PathPrefix + "/" + fileKey
+	filename := global.KMA_CONFIG.AwsS3.PathPrefix + "/" + fileKey
 	f, openError := file.Open()
 	if openError != nil {
 		logger.WithCtx(ctx).Mod("upload").Err(openError).Error("function file.Open() failed")
@@ -45,7 +45,7 @@ func (*AwsS3) UploadFile(ctx context.Context, file *multipart.FileHeader) (strin
 	defer f.Close() // 创建文件 defer 关闭
 
 	_, err = uploader.Upload(context.TODO(), &s3.PutObjectInput{
-		Bucket:      aws.String(global.GVA_CONFIG.AwsS3.Bucket),
+		Bucket:      aws.String(global.KMA_CONFIG.AwsS3.Bucket),
 		Key:         aws.String(filename),
 		Body:        f,
 		ContentType: aws.String(file.Header.Get("Content-Type")),
@@ -55,7 +55,7 @@ func (*AwsS3) UploadFile(ctx context.Context, file *multipart.FileHeader) (strin
 		return "", "", err
 	}
 
-	return global.GVA_CONFIG.AwsS3.BaseURL + "/" + filename, fileKey, nil
+	return global.KMA_CONFIG.AwsS3.BaseURL + "/" + filename, fileKey, nil
 }
 
 //@author: [WqyJh](https://github.com/WqyJh)
@@ -70,8 +70,8 @@ func (*AwsS3) DeleteFile(ctx context.Context, key string) error {
 	if err != nil {
 		return err
 	}
-	filename := global.GVA_CONFIG.AwsS3.PathPrefix + "/" + key
-	bucket := global.GVA_CONFIG.AwsS3.Bucket
+	filename := global.KMA_CONFIG.AwsS3.PathPrefix + "/" + key
+	bucket := global.KMA_CONFIG.AwsS3.Bucket
 
 	_, err = client.DeleteObject(context.TODO(), &s3.DeleteObjectInput{
 		Bucket: aws.String(bucket),
@@ -97,8 +97,8 @@ func (*AwsS3) Exists(ctx context.Context, key string) (bool, error) {
 	if err != nil {
 		return false, err
 	}
-	bucket := global.GVA_CONFIG.AwsS3.Bucket
-	fullKey := global.GVA_CONFIG.AwsS3.PathPrefix + "/" + key
+	bucket := global.KMA_CONFIG.AwsS3.Bucket
+	fullKey := global.KMA_CONFIG.AwsS3.PathPrefix + "/" + key
 
 	_, err = client.HeadObject(ctx, &s3.HeadObjectInput{
 		Bucket: aws.String(bucket),
@@ -124,8 +124,8 @@ func (*AwsS3) DeleteFiles(ctx context.Context, keys []string) (failed []DeleteFa
 	if err != nil {
 		return nil, err
 	}
-	bucket := global.GVA_CONFIG.AwsS3.Bucket
-	prefix := global.GVA_CONFIG.AwsS3.PathPrefix
+	bucket := global.KMA_CONFIG.AwsS3.Bucket
+	prefix := global.KMA_CONFIG.AwsS3.PathPrefix
 
 	objects := make([]types.ObjectIdentifier, 0, len(keys))
 	for _, key := range keys {
@@ -168,7 +168,7 @@ func (*AwsS3) ListFiles(ctx context.Context, prefix, cursor string, limit int) (
 	if err != nil {
 		return nil, "", false, err
 	}
-	bucket := global.GVA_CONFIG.AwsS3.Bucket
+	bucket := global.KMA_CONFIG.AwsS3.Bucket
 
 	if limit <= 0 {
 		limit = 100
@@ -214,7 +214,7 @@ func (*AwsS3) ListFiles(ctx context.Context, prefix, cursor string, limit int) (
 // newS3Client creates an S3 v2 client with static credentials and optional custom endpoint.
 // minio在这里设置Endpoint地址,可以兼容
 func newS3Client() (*s3.Client, error) {
-	cfg := global.GVA_CONFIG.AwsS3
+	cfg := global.KMA_CONFIG.AwsS3
 
 	awsCfg, err := config.LoadDefaultConfig(context.TODO(),
 		config.WithRegion(cfg.Region),

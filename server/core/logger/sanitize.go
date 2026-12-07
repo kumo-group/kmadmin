@@ -18,8 +18,8 @@ const (
 // AccessLogMaxBytes 返回访问日志/操作记录对请求体、响应体的最大记录字节数。
 // 优先读 zap.access-log-max-bytes 配置；未配置或 <=0 时回退到 MaxBodyBytes(1024)。
 func AccessLogMaxBytes() int {
-	if global.GVA_CONFIG.Zap.AccessLogMaxBytes > 0 {
-		return global.GVA_CONFIG.Zap.AccessLogMaxBytes
+	if global.KMA_CONFIG.Zap.AccessLogMaxBytes > 0 {
+		return global.KMA_CONFIG.Zap.AccessLogMaxBytes
 	}
 	return MaxBodyBytes
 }

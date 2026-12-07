@@ -23,7 +23,7 @@ type userAuthorityGroupFixture struct {
 
 func newUserAuthorityGroupFixture(t *testing.T, defaultRouter string, bindUser bool) userAuthorityGroupFixture {
 	t.Helper()
-	// SetUserAuthority uses GVA_DB; keep these tests sequential and let testutil restore it.
+	// SetUserAuthority uses KMA_DB; keep these tests sequential and let testutil restore it.
 	db := testutil.NewMemoryDB(t,
 		&system.SysUser{},
 		&system.SysUserAuthority{},

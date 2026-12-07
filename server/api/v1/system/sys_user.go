@@ -52,13 +52,13 @@ func (b *BaseApi) Login(c *gin.Context) {
 	key := c.ClientIP()
 	openCaptcha := cfg.CaptchaOpen
 	openCaptchaTimeOut := cfg.CaptchaTimeout
-	v, ok := global.GVA_CACHE.Get(key)
+	v, ok := global.KMA_CACHE.Get(key)
 	if !ok {
-		global.GVA_CACHE.Set(key, int64(1), time.Second*time.Duration(openCaptchaTimeOut))
+		global.KMA_CACHE.Set(key, int64(1), time.Second*time.Duration(openCaptchaTimeOut))
 	}
 	var oc = openCaptcha == 0 || openCaptcha < interfaceToInt(v)
 	if oc && (l.Captcha == "" || l.CaptchaId == "" || !store.Verify(l.CaptchaId, l.Captcha, true)) {
-		global.GVA_CACHE.Increment(key, 1)
+		global.KMA_CACHE.Increment(key, 1)
 		common.FailWithMessage("验证码错误", c)
 		loginLogService.CreateLoginLog(c.Request.Context(), system.SysLoginLog{
 			Username: l.Username, Ip: c.ClientIP(), Agent: c.Request.UserAgent(),
@@ -72,7 +72,7 @@ func (b *BaseApi) Login(c *gin.Context) {
 	user, err := userService.Login(c.Request.Context(), u)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("登陆失败! 用户名不存在或者密码错误!")
-		global.GVA_CACHE.Increment(key, 1)
+		global.KMA_CACHE.Increment(key, 1)
 		systemSvc.RecordLoginFail(c.Request.Context(), l.Username, cfg)
 		common.FailWithMessage("用户名不存在或者密码错误", c)
 		loginLogService.CreateLoginLog(c.Request.Context(), system.SysLoginLog{
@@ -83,7 +83,7 @@ func (b *BaseApi) Login(c *gin.Context) {
 	}
 	if user.Enable != 1 {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Error("登陆失败! 用户被禁止登录!")
-		global.GVA_CACHE.Increment(key, 1)
+		global.KMA_CACHE.Increment(key, 1)
 		common.FailWithMessage("用户被禁止登录", c)
 		loginLogService.CreateLoginLog(c.Request.Context(), system.SysLoginLog{
 			Username: l.Username, Ip: c.ClientIP(), Agent: c.Request.UserAgent(),
@@ -113,7 +113,7 @@ func (b *BaseApi) TokenNext(c *gin.Context, user system.SysUser, mustChangePwd b
 		Username: user.Username, Ip: c.ClientIP(), Agent: c.Request.UserAgent(),
 		Status: true, UserID: user.ID, ErrorMessage: "登录成功",
 	})
-	if !global.GVA_CONFIG.System.UseMultipoint {
+	if !global.KMA_CONFIG.System.UseMultipoint {
 		systemReq.SetToken(c, token, int(claims.RegisteredClaims.ExpiresAt.Unix()-time.Now().Unix()))
 		common.OkWithDetailed(systemRes.LoginResponse{
 			User:               user,

@@ -39,7 +39,7 @@ package system
 
 import (
 	"github.com/kumo-group/kmadmin/model/common/response"
-	systemReq "github.com/kumo-group/kmadmin/model/system/request"
+	systemReq "github.com/kumo-group/kmadmin/model/request"
 	"github.com/gin-gonic/gin"
 )
 

@@ -112,7 +112,7 @@ export const normalizeThemePreset = (preset) => {
     ...rest,
     // version 是预设自身的发布迭代号，沿用作者声明的值，缺省记为 1。
     version: preset.version ?? 1,
-    // minMainVersion 才是与 GVA 主题生态的兼容判据；旧预设未声明时兜底为始终兼容。
+    // minMainVersion 才是与 KMA 主题生态的兼容判据；旧预设未声明时兜底为始终兼容。
     minMainVersion: preset.minMainVersion ?? PRESET_FALLBACK_MIN_VERSION,
     theme: normalizeThemeSettings(source)
   }
@@ -120,7 +120,7 @@ export const normalizeThemePreset = (preset) => {
 
 export const buildThemePreset = (settings, name) => ({
   // 用户导出当前配置 = 一个全新预设，发布号从 1 起；
-  // minMainVersion 记为导出时的运行版本，即「能用该预设的最低 GVA 版本」。
+  // minMainVersion 记为导出时的运行版本，即「能用该预设的最低 KMA 版本」。
   version: 1,
   minMainVersion: GVA_MAIN_VERSION,
   name,

@@ -94,11 +94,11 @@ func reportConfigInput(value model.ReportConfig) model.UpdateReportConfig {
 }
 
 func (s ConfigService) Get(ctx context.Context) (model.ReportConfig, error) {
-	if global.GVA_DB == nil {
+	if global.KMA_DB == nil {
 		return model.ReportConfig{}, errors.New("数据库尚未初始化")
 	}
 	value := defaultReportConfig()
-	if err := global.GVA_DB.WithContext(ctx).Where("id = ?", reportConfigID).FirstOrCreate(&value).Error; err != nil {
+	if err := global.KMA_DB.WithContext(ctx).Where("id = ?", reportConfigID).FirstOrCreate(&value).Error; err != nil {
 		return model.ReportConfig{}, err
 	}
 	if err := validateReportConfig(reportConfigInput(value)); err != nil {
@@ -113,7 +113,7 @@ func (s ConfigService) Get(ctx context.Context) (model.ReportConfig, error) {
 }
 
 func (s ConfigService) Update(ctx context.Context, input model.UpdateReportConfig) (model.ReportConfig, error) {
-	if global.GVA_DB == nil {
+	if global.KMA_DB == nil {
 		return model.ReportConfig{}, errors.New("数据库尚未初始化")
 	}
 	if err := validateReportConfig(input); err != nil {
@@ -141,7 +141,7 @@ func (s ConfigService) Update(ctx context.Context, input model.UpdateReportConfi
 		return model.ReportConfig{}, validationError(err.Error())
 	}
 	var updated model.ReportConfig
-	err := global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	err := global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		var current model.ReportConfig
 		if err := tx.Where("id = ?", reportConfigID).First(&current).Error; err != nil {
 			return err
@@ -209,7 +209,7 @@ func (s ConfigService) Load(ctx context.Context) error {
 	if err != nil || !isLocalArtifactStorage() {
 		return err
 	}
-	return global.GVA_DB.WithContext(datascope.WithSystem(ctx)).Model(&model.Artifact{}).
+	return global.KMA_DB.WithContext(datascope.WithSystem(ctx)).Model(&model.Artifact{}).
 		Where("storage_root = '' OR storage_root IS NULL").
 		Update("storage_root", filepath.Clean(value.ArtifactLocalPath)).Error
 }

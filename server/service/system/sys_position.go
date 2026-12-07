@@ -16,7 +16,7 @@ var SysPositionServiceApp = new(SysPositionService)
 
 // CreateSysPosition 创建岗位
 func (s *SysPositionService) CreateSysPosition(ctx context.Context, pos *system.SysPosition) (err error) {
-	return global.GVA_DB.WithContext(ctx).Create(pos).Error
+	return global.KMA_DB.WithContext(ctx).Create(pos).Error
 }
 
 // UpdateSysPosition 更新岗位
@@ -24,7 +24,7 @@ func (s *SysPositionService) UpdateSysPosition(ctx context.Context, pos *system.
 	if pos.ID == 0 {
 		return errors.New("岗位ID不能为空")
 	}
-	return global.GVA_DB.WithContext(ctx).Model(&system.SysPosition{}).Where("id = ?", pos.ID).Updates(map[string]interface{}{
+	return global.KMA_DB.WithContext(ctx).Model(&system.SysPosition{}).Where("id = ?", pos.ID).Updates(map[string]interface{}{
 		"name":   pos.Name,
 		"code":   pos.Code,
 		"sort":   pos.Sort,
@@ -39,18 +39,18 @@ func (s *SysPositionService) DeleteSysPosition(ctx context.Context, id uint) (er
 		return errors.New("岗位ID不能为空")
 	}
 	var joinCount int64
-	if err = global.GVA_DB.WithContext(ctx).Model(&system.SysUserPosition{}).Where("sys_position_id = ?", id).Count(&joinCount).Error; err != nil {
+	if err = global.KMA_DB.WithContext(ctx).Model(&system.SysUserPosition{}).Where("sys_position_id = ?", id).Count(&joinCount).Error; err != nil {
 		return err
 	}
 	if joinCount > 0 {
 		return errors.New("该岗位下存在用户,不允许删除")
 	}
-	return global.GVA_DB.WithContext(ctx).Delete(&system.SysPosition{}, id).Error
+	return global.KMA_DB.WithContext(ctx).Delete(&system.SysPosition{}, id).Error
 }
 
 // GetSysPosition 获取单个岗位
 func (s *SysPositionService) GetSysPosition(ctx context.Context, id uint) (pos system.SysPosition, err error) {
-	err = global.GVA_DB.WithContext(ctx).First(&pos, id).Error
+	err = global.KMA_DB.WithContext(ctx).First(&pos, id).Error
 	return
 }
 
@@ -58,7 +58,7 @@ func (s *SysPositionService) GetSysPosition(ctx context.Context, id uint) (pos s
 func (s *SysPositionService) GetSysPositionList(ctx context.Context, info systemReq.SysPositionSearch) (list []system.SysPosition, total int64, err error) {
 	limit := info.PageSize
 	offset := info.PageSize * (info.Page - 1)
-	db := global.GVA_DB.WithContext(ctx).Model(&system.SysPosition{})
+	db := global.KMA_DB.WithContext(ctx).Model(&system.SysPosition{})
 	if info.Name != "" {
 		db = db.Where("name LIKE ?", "%"+info.Name+"%")
 	}
@@ -77,7 +77,7 @@ func (s *SysPositionService) GetSysPositionList(ctx context.Context, info system
 
 // GetPositionUserIds 获取岗位下的用户ID(反向查询)
 func (s *SysPositionService) GetPositionUserIds(ctx context.Context, positionId uint) (ids []uint, err error) {
-	err = global.GVA_DB.WithContext(ctx).Model(&system.SysUserPosition{}).
+	err = global.KMA_DB.WithContext(ctx).Model(&system.SysUserPosition{}).
 		Where("sys_position_id = ?", positionId).Pluck("sys_user_id", &ids).Error
 	return
 }
@@ -87,7 +87,7 @@ func (s *SysPositionService) SetPositionUsers(ctx context.Context, positionId ui
 	if positionId == 0 {
 		return errors.New("岗位ID不能为空")
 	}
-	return global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	return global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		if err := tx.Delete(&[]system.SysUserPosition{}, "sys_position_id = ?", positionId).Error; err != nil {
 			return err
 		}

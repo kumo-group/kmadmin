@@ -10,9 +10,9 @@ import (
 )
 
 func TestListConnectionsReturnsOnlyEnabledAliases(t *testing.T) {
-	old := global.GVA_CONFIG.DBList
-	t.Cleanup(func() { global.GVA_CONFIG.DBList = old })
-	global.GVA_CONFIG.DBList = []config.SpecializedDB{
+	old := global.KMA_CONFIG.DBList
+	t.Cleanup(func() { global.KMA_CONFIG.DBList = old })
+	global.KMA_CONFIG.DBList = []config.SpecializedDB{
 		{AliasName: "analytics"},
 		{AliasName: "disabled", Disable: true},
 	}

@@ -56,7 +56,7 @@ type managedProcessMeta struct {
 }
 
 func ResolveMCPListenAddr() string {
-	addr := global.GVA_CONFIG.MCP.Addr
+	addr := global.KMA_CONFIG.MCP.Addr
 	if addr <= 0 {
 		addr = 8889
 	}
@@ -64,7 +64,7 @@ func ResolveMCPListenAddr() string {
 }
 
 func ResolveMCPPath() string {
-	path := strings.TrimSpace(global.GVA_CONFIG.MCP.Path)
+	path := strings.TrimSpace(global.KMA_CONFIG.MCP.Path)
 	if path == "" {
 		path = "/mcp"
 	}
@@ -351,8 +351,8 @@ func ensureManagedBinary(serverRoot string) (string, error) {
 }
 
 func resolveMCPServerRoot() string {
-	root := strings.TrimSpace(global.GVA_CONFIG.AutoCode.Root)
-	serverDir := strings.TrimSpace(global.GVA_CONFIG.AutoCode.Server)
+	root := strings.TrimSpace(global.KMA_CONFIG.AutoCode.Root)
+	serverDir := strings.TrimSpace(global.KMA_CONFIG.AutoCode.Server)
 	if serverDir == "" {
 		serverDir = "server"
 	}
@@ -405,7 +405,7 @@ func ensureMCPRuntimeDir() (string, error) {
 }
 
 func resolveMCPProjectRoot() string {
-	root := strings.TrimSpace(global.GVA_CONFIG.AutoCode.Root)
+	root := strings.TrimSpace(global.KMA_CONFIG.AutoCode.Root)
 	if root != "" {
 		return root
 	}

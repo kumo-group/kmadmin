@@ -30,10 +30,10 @@ func (s DatasetService) Execute(ctx context.Context, request model.ExecuteDatase
 		}
 	}()
 
-	if global.GVA_DB == nil {
+	if global.KMA_DB == nil {
 		return result, fmt.Errorf("数据库尚未初始化")
 	}
-	if err = global.GVA_DB.WithContext(ctx).Where("code = ?", request.DatasetCode).First(&dataset).Error; err != nil {
+	if err = global.KMA_DB.WithContext(ctx).Where("code = ?", request.DatasetCode).First(&dataset).Error; err != nil {
 		if errors.Is(err, gorm.ErrRecordNotFound) {
 			return result, ErrDatasetNotFound
 		}
@@ -50,7 +50,7 @@ func (s DatasetService) Execute(ctx context.Context, request model.ExecuteDatase
 	}
 	if !identity.IsSystem {
 		var count int64
-		err = global.GVA_DB.WithContext(ctx).Model(&model.DatasetGrant{}).
+		err = global.KMA_DB.WithContext(ctx).Model(&model.DatasetGrant{}).
 			Where("dataset_id = ? AND authority_id = ? AND can_execute = ?", dataset.ID, identity.AuthorityID, true).
 			Count(&count).Error
 		if err != nil {
@@ -61,7 +61,7 @@ func (s DatasetService) Execute(ctx context.Context, request model.ExecuteDatase
 		}
 	}
 
-	revisionQuery := global.GVA_DB.WithContext(ctx).Preload("Fields").Preload("Parameters").Preload("Joins", func(db *gorm.DB) *gorm.DB {
+	revisionQuery := global.KMA_DB.WithContext(ctx).Preload("Fields").Preload("Parameters").Preload("Joins", func(db *gorm.DB) *gorm.DB {
 		return db.Order("sort ASC, id ASC")
 	}).Where("dataset_id = ? AND published_at IS NOT NULL", dataset.ID)
 	if request.Revision > 0 {
@@ -94,9 +94,9 @@ func (s DatasetService) Execute(ctx context.Context, request model.ExecuteDatase
 	queryCtx, cancel := context.WithTimeout(ctx, timeout)
 	defer cancel()
 	cacheKey := ""
-	if revision.CacheEnabled && global.GVA_CACHE != nil {
+	if revision.CacheEnabled && global.KMA_CACHE != nil {
 		cacheKey = datasetCacheKey(dataset, revision, identity, request)
-		if cached, hit := global.GVA_CACHE.Get(cacheKey); hit {
+		if cached, hit := global.KMA_CACHE.Get(cacheKey); hit {
 			var payload []byte
 			switch value := cached.(type) {
 			case string:
@@ -138,7 +138,7 @@ func (s DatasetService) Execute(ctx context.Context, request model.ExecuteDatase
 			if ttl <= 0 {
 				ttl = 5 * time.Minute
 			}
-			global.GVA_CACHE.Set(cacheKey, string(payload), ttl)
+			global.KMA_CACHE.Set(cacheKey, string(payload), ttl)
 		}
 	}
 	return result, nil
@@ -146,10 +146,10 @@ func (s DatasetService) Execute(ctx context.Context, request model.ExecuteDatase
 
 func resolveDatasetDB(alias string) (*gorm.DB, error) {
 	if alias == "" || alias == "system" {
-		if global.GVA_DB == nil {
+		if global.KMA_DB == nil {
 			return nil, fmt.Errorf("主数据库尚未初始化")
 		}
-		return global.GVA_DB, nil
+		return global.KMA_DB, nil
 	}
 	db := global.GetGlobalDBByDBName(alias)
 	if db == nil {
@@ -198,7 +198,7 @@ func (s DatasetService) writeQueryLog(
 	result model.DatasetResult,
 	executeErr error,
 ) {
-	if global.GVA_DB == nil {
+	if global.KMA_DB == nil {
 		return
 	}
 	safeRequest := request
@@ -230,7 +230,7 @@ func (s DatasetService) writeQueryLog(
 			entry.ErrorSummary = entry.ErrorSummary[:512]
 		}
 	}
-	_ = global.GVA_DB.WithContext(datascope.WithSystem(context.WithoutCancel(ctx))).Create(&entry).Error
+	_ = global.KMA_DB.WithContext(datascope.WithSystem(context.WithoutCancel(ctx))).Create(&entry).Error
 }
 
 func resultColumns(fields []model.DatasetField, selected []string) []model.Column {

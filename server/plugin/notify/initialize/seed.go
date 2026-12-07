@@ -17,7 +17,7 @@ func SeedTemplates(ctx context.Context) {
 	systemCtx := datascope.WithSystem(ctx)
 	for _, tpl := range seedTemplates() {
 		var count int64
-		if err := global.GVA_DB.WithContext(systemCtx).Model(new(model.Template)).
+		if err := global.KMA_DB.WithContext(systemCtx).Model(new(model.Template)).
 			Where("code = ?", tpl.Code).Count(&count).Error; err != nil {
 			logger.WithCtx(ctx).Mod("notify").Err(err).Error("检查内置消息模板失败")
 			return
@@ -25,7 +25,7 @@ func SeedTemplates(ctx context.Context) {
 		if count > 0 {
 			continue
 		}
-		if err := global.GVA_DB.WithContext(systemCtx).Create(&tpl).Error; err != nil {
+		if err := global.KMA_DB.WithContext(systemCtx).Create(&tpl).Error; err != nil {
 			logger.WithCtx(ctx).Mod("notify").Err(err).Error("写入内置消息模板失败")
 		}
 	}

@@ -17,7 +17,7 @@ func CasbinHandler() gin.HandlerFunc {
 		waitUse, _ := request.GetClaims(c)
 		//获取请求的PATH
 		path := c.Request.URL.Path
-		obj := strings.TrimPrefix(path, global.GVA_CONFIG.System.RouterPrefix)
+		obj := strings.TrimPrefix(path, global.KMA_CONFIG.System.RouterPrefix)
 		// 获取请求方法
 		act := c.Request.Method
 		// 获取用户的角色

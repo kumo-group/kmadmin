@@ -30,11 +30,11 @@ var permissionGroupAPIs = []system.SysApi{
 }
 
 func EnsurePermissionGroupData() error {
-	if global.GVA_DB == nil {
+	if global.KMA_DB == nil {
 		return nil
 	}
 	return system.WithPermissionPublication([]uint{888}, func() error {
-		return ensurePermissionGroupData(global.GVA_DB)
+		return ensurePermissionGroupData(global.KMA_DB)
 	})
 }
 

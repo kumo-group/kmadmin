@@ -74,10 +74,10 @@ func (s DatasetService) ListColumns(ctx context.Context, alias, tableName string
 }
 
 func (s DatasetService) ListConnections(context.Context) []string {
-	aliases := make([]string, 0, len(global.GVA_CONFIG.DBList)+1)
+	aliases := make([]string, 0, len(global.KMA_CONFIG.DBList)+1)
 	aliases = append(aliases, "system")
 	seen := map[string]struct{}{"system": {}}
-	for _, connection := range global.GVA_CONFIG.DBList {
+	for _, connection := range global.KMA_CONFIG.DBList {
 		if connection.Disable || connection.AliasName == "" {
 			continue
 		}

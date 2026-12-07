@@ -13,14 +13,14 @@ import (
 )
 
 func TestUploadFileRejectsActiveContentBeforeStorage(t *testing.T) {
-	oldSystem := global.GVA_CONFIG.System
-	oldLocal := global.GVA_CONFIG.Local
-	global.GVA_CONFIG.System.OssType = "local"
-	global.GVA_CONFIG.Local.StorePath = t.TempDir()
-	global.GVA_CONFIG.Local.Path = "/uploads/file"
+	oldSystem := global.KMA_CONFIG.System
+	oldLocal := global.KMA_CONFIG.Local
+	global.KMA_CONFIG.System.OssType = "local"
+	global.KMA_CONFIG.Local.StorePath = t.TempDir()
+	global.KMA_CONFIG.Local.Path = "/uploads/file"
 	t.Cleanup(func() {
-		global.GVA_CONFIG.System = oldSystem
-		global.GVA_CONFIG.Local = oldLocal
+		global.KMA_CONFIG.System = oldSystem
+		global.KMA_CONFIG.Local = oldLocal
 	})
 
 	source := filepath.Join(t.TempDir(), "source")
@@ -36,7 +36,7 @@ func TestUploadFileRejectsActiveContentBeforeStorage(t *testing.T) {
 	if _, err = FileUploadAndDownloadServiceApp.UploadFile(context.Background(), header, "1", 0, 1); err == nil {
 		t.Fatal("UploadFile() error = nil, want active-content rejection")
 	}
-	entries, err := os.ReadDir(global.GVA_CONFIG.Local.StorePath)
+	entries, err := os.ReadDir(global.KMA_CONFIG.Local.StorePath)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -55,7 +55,7 @@ func TestInitRejectsActiveContentBeforeSessionCreation(t *testing.T) {
 		t.Fatal("Init() error = nil, want active-content rejection")
 	}
 	var count int64
-	if err := global.GVA_DB.Model(&model.MediaUpload{}).Count(&count).Error; err != nil {
+	if err := global.KMA_DB.Model(&model.MediaUpload{}).Count(&count).Error; err != nil {
 		t.Fatal(err)
 	}
 	if count != 0 {
@@ -70,13 +70,13 @@ func TestCompleteRejectsActiveContentBeforeStateChange(t *testing.T) {
 		UserID: 1, FileName: "payload.html", FileHash: "hash", FileSize: 10,
 		ChunkSize: 10, ChunkTotal: 1, Status: model.UploadStatusUploading,
 	}
-	if err := global.GVA_DB.Create(&up).Error; err != nil {
+	if err := global.KMA_DB.Create(&up).Error; err != nil {
 		t.Fatal(err)
 	}
 	if _, err := s.Complete(context.Background(), 1, up.ID); err == nil {
 		t.Fatal("Complete() error = nil, want active-content rejection")
 	}
-	if err := global.GVA_DB.First(&up, up.ID).Error; err != nil {
+	if err := global.KMA_DB.First(&up, up.ID).Error; err != nil {
 		t.Fatal(err)
 	}
 	if up.Status != model.UploadStatusUploading {

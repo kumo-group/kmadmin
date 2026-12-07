@@ -29,15 +29,15 @@ func (h MysqlInitHandler) WriteConfig(ctx context.Context) error {
 	if !ok {
 		return errors.New("mysql config invalid")
 	}
-	global.GVA_CONFIG.System.DbType = "mysql"
-	global.GVA_CONFIG.Mysql = c
-	global.GVA_CONFIG.JWT.SigningKey = uuid.New().String()
-	cs := common.StructToMap(global.GVA_CONFIG)
+	global.KMA_CONFIG.System.DbType = "mysql"
+	global.KMA_CONFIG.Mysql = c
+	global.KMA_CONFIG.JWT.SigningKey = uuid.New().String()
+	cs := common.StructToMap(global.KMA_CONFIG)
 	for k, v := range cs {
-		global.GVA_VP.Set(k, v)
+		global.KMA_VP.Set(k, v)
 	}
-	global.GVA_ACTIVE_DBNAME = &c.Dbname
-	return global.GVA_VP.WriteConfig()
+	global.KMA_ACTIVE_DBNAME = &c.Dbname
+	return global.KMA_VP.WriteConfig()
 }
 
 // EnsureDB 创建数据库并初始化 mysql
@@ -66,7 +66,7 @@ func (h MysqlInitHandler) EnsureDB(ctx context.Context, conf *request.InitDB) (n
 	}), &gorm.Config{DisableForeignKeyConstraintWhenMigrating: true}); err != nil {
 		return ctx, err
 	}
-	global.GVA_CONFIG.AutoCode.Root, _ = filepath.Abs("..")
+	global.KMA_CONFIG.AutoCode.Root, _ = filepath.Abs("..")
 	next = context.WithValue(next, "db", db)
 	return next, err
 }

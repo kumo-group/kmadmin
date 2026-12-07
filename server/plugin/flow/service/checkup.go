@@ -30,7 +30,7 @@ func (s *CheckupService) GetGraphIssues(
 		return nil, 0, err
 	}
 	issues := make([]model.CheckupIssue, 0)
-	db := global.GVA_DB.WithContext(datascope.WithSystem(ctx))
+	db := global.KMA_DB.WithContext(datascope.WithSystem(ctx))
 	for _, flow := range flows {
 		if flow.DraftVersionID == 0 {
 			issues = append(issues, graphCheckupIssue(
@@ -138,7 +138,7 @@ func (s *CheckupService) GetRuntimeIssues(
 		}
 	}
 
-	systemDB := global.GVA_DB.WithContext(datascope.WithSystem(ctx))
+	systemDB := global.KMA_DB.WithContext(datascope.WithSystem(ctx))
 	for _, work := range works {
 		flow := flowByUUID[work.FlowUUID]
 		if work.OutcomeNotifyState == model.NotifyStateFailed {
@@ -202,7 +202,7 @@ func (s *CheckupService) retryTaskNotification(
 	ctx context.Context,
 	taskID uint,
 ) (model.NotificationRetryResult, error) {
-	systemDB := global.GVA_DB.WithContext(datascope.WithSystem(ctx))
+	systemDB := global.KMA_DB.WithContext(datascope.WithSystem(ctx))
 	task, exists, err := findTaskByID(systemDB, taskID)
 	if err != nil {
 		return model.NotificationRetryResult{}, err
@@ -210,7 +210,7 @@ func (s *CheckupService) retryTaskNotification(
 	if !exists {
 		return model.NotificationRetryResult{}, errors.New("流程任务不存在")
 	}
-	work, visible, err := findWorkForManagement(global.GVA_DB.WithContext(ctx), task.WorkUUID)
+	work, visible, err := findWorkForManagement(global.KMA_DB.WithContext(ctx), task.WorkUUID)
 	if err != nil {
 		return model.NotificationRetryResult{}, err
 	}
@@ -249,7 +249,7 @@ func (s *CheckupService) retryWorkNotification(
 	ctx context.Context,
 	workUUID uuid.UUID,
 ) (model.NotificationRetryResult, error) {
-	work, visible, err := findWorkForManagement(global.GVA_DB.WithContext(ctx), workUUID)
+	work, visible, err := findWorkForManagement(global.KMA_DB.WithContext(ctx), workUUID)
 	if err != nil {
 		return model.NotificationRetryResult{}, err
 	}
@@ -263,7 +263,7 @@ func (s *CheckupService) retryWorkNotification(
 		return model.NotificationRetryResult{}, errors.New("只有最终失败的流程结果通知可以重新补偿")
 	}
 	now := time.Now().UTC()
-	result := global.GVA_DB.WithContext(datascope.WithSystem(ctx)).Model(new(model.TransitionExample)).
+	result := global.KMA_DB.WithContext(datascope.WithSystem(ctx)).Model(new(model.TransitionExample)).
 		Where("id = ? AND outcome_notify_state = ?", work.ID, model.NotifyStateFailed).
 		Updates(map[string]any{
 			"outcome_notify_state":         model.NotifyStatePending,
@@ -289,7 +289,7 @@ func manageableFlows(ctx context.Context, filter uuid.UUID) ([]model.Flow, error
 	if !ok {
 		return nil, errors.New("缺少数据权限身份")
 	}
-	db := global.GVA_DB.WithContext(datascope.WithSystem(ctx)).Model(new(model.Flow))
+	db := global.KMA_DB.WithContext(datascope.WithSystem(ctx)).Model(new(model.Flow))
 	if filter != uuid.Nil {
 		db = db.Where("gva_flow.uuid = ?", filter)
 	}
@@ -310,7 +310,7 @@ func manageableFlows(ctx context.Context, filter uuid.UUID) ([]model.Flow, error
 }
 
 func visibleRuntimeWorks(ctx context.Context, flowUUIDs []uuid.UUID) ([]model.TransitionExample, error) {
-	db := global.GVA_DB.WithContext(ctx).Model(new(model.TransitionExample)).Where("flow_uuid IN ?", flowUUIDs)
+	db := global.KMA_DB.WithContext(ctx).Model(new(model.TransitionExample)).Where("flow_uuid IN ?", flowUUIDs)
 	var count int64
 	if err := db.Count(&count).Error; err != nil || count == 0 {
 		return []model.TransitionExample{}, err
@@ -323,7 +323,7 @@ func visibleRuntimeWorks(ctx context.Context, flowUUIDs []uuid.UUID) ([]model.Tr
 }
 
 func runtimeCheckupTasks(ctx context.Context, workUUIDs []uuid.UUID) ([]model.FlowTask, error) {
-	db := global.GVA_DB.WithContext(ctx).Model(new(model.FlowTask)).Where("work_uuid IN ?", workUUIDs)
+	db := global.KMA_DB.WithContext(ctx).Model(new(model.FlowTask)).Where("work_uuid IN ?", workUUIDs)
 	var count int64
 	if err := db.Count(&count).Error; err != nil || count == 0 {
 		return []model.FlowTask{}, err

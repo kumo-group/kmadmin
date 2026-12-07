@@ -11,7 +11,7 @@ func initializeStandaloneLogger() error {
 		return err
 	}
 
-	global.GVA_LOG = logger
+	global.KMA_LOG = logger
 	zap.ReplaceGlobals(logger)
 	return nil
 }

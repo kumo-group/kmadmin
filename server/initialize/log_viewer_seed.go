@@ -19,10 +19,10 @@ var logViewerApis = []system.SysApi{
 
 // EnsureLogViewerData adds feature metadata to databases created before the log viewer existed.
 func EnsureLogViewerData() error {
-	if global.GVA_DB == nil {
+	if global.KMA_DB == nil {
 		return nil
 	}
-	return system.WithPermissionPublication([]uint{888}, func() error { return ensureLogViewerData(global.GVA_DB) })
+	return system.WithPermissionPublication([]uint{888}, func() error { return ensureLogViewerData(global.KMA_DB) })
 }
 
 func ensureLogViewerData(db *gorm.DB) error {

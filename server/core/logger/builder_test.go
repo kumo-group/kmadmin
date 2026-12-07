@@ -15,7 +15,7 @@ import (
 func setupObserver(t *testing.T) *observer.ObservedLogs {
 	t.Helper()
 	core, logs := observer.New(zapcore.DebugLevel)
-	global.GVA_LOG = zap.New(core, zap.AddCaller())
+	global.KMA_LOG = zap.New(core, zap.AddCaller())
 	return logs
 }
 

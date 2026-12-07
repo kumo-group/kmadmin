@@ -33,16 +33,16 @@ func TestNewRedisOrSkip_UnreachableSkips(t *testing.T) {
 // TestNewRedisOrSkip_AssignsGlobal 验证 WithAssignGlobal 在连接成功时赋值全局。
 // 若本地无 Redis，自动 skip。
 func TestNewRedisOrSkip_AssignsGlobal(t *testing.T) {
-	old := global.GVA_REDIS
-	t.Cleanup(func() { global.GVA_REDIS = old })
+	old := global.KMA_REDIS
+	t.Cleanup(func() { global.KMA_REDIS = old })
 
 	client := NewRedisOrSkip(t, WithAssignGlobal())
 	// 走到这里说明 Redis 可用
 	if client == nil {
 		t.Fatal("NewRedisOrSkip 返回 nil（但未 skip）")
 	}
-	if global.GVA_REDIS == nil {
-		t.Fatal("WithAssignGlobal 未赋值 global.GVA_REDIS")
+	if global.KMA_REDIS == nil {
+		t.Fatal("WithAssignGlobal 未赋值 global.KMA_REDIS")
 	}
 
 	// 验证 client 可用

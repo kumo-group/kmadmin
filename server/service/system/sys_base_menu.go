@@ -29,7 +29,7 @@ func (baseMenuService *BaseMenuService) DeleteBaseMenu(ctx context.Context, id i
 		return err
 	}
 	return system.WithPermissionPublication(roles, func() error {
-		return global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		return global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 			if err := LockPermissionSourceMutation(ctx, tx); err != nil {
 				return err
 			}
@@ -107,7 +107,7 @@ func (baseMenuService *BaseMenuService) UpdateBaseMenu(ctx context.Context, menu
 		roles = uniquePermissionIDs(append(roles, parentRoles...))
 	}
 	return system.WithPermissionPublication(roles, func() error {
-		return global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		return global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 			if err := LockPermissionSourceMutation(ctx, tx); err != nil {
 				return err
 			}
@@ -211,7 +211,7 @@ func (baseMenuService *BaseMenuService) UpdateBaseMenu(ctx context.Context, menu
 //@return: menu system.SysBaseMenu, err error
 
 func (baseMenuService *BaseMenuService) GetBaseMenuById(ctx context.Context, id int) (menu system.SysBaseMenu, err error) {
-	err = global.GVA_DB.WithContext(ctx).Preload("MenuBtn").Preload("Parameters").Where("id = ?", id).First(&menu).Error
+	err = global.KMA_DB.WithContext(ctx).Preload("MenuBtn").Preload("Parameters").Where("id = ?", id).First(&menu).Error
 	return
 }
 

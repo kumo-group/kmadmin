@@ -26,7 +26,7 @@ func Recall(ctx context.Context, messageID uint, operatorID uint, isAdmin bool, 
 	}
 
 	var message model.Message
-	err := global.GVA_DB.WithContext(ctx).First(&message, messageID).Error
+	err := global.KMA_DB.WithContext(ctx).First(&message, messageID).Error
 	if errors.Is(err, gorm.ErrRecordNotFound) {
 		return result, ErrMessageNotFound
 	}
@@ -44,7 +44,7 @@ func Recall(ctx context.Context, messageID uint, operatorID uint, isAdmin bool, 
 	now := time.Now().UTC()
 	var recalledUserIDs []uint
 
-	err = global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	err = global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		if err := tx.Model(new(model.Message)).Where("id = ?", messageID).Updates(map[string]any{
 			"recalled_at":   now,
 			"recall_reason": strings.TrimSpace(reason),

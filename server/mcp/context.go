@@ -19,7 +19,7 @@ func WithHTTPRequestContext(ctx context.Context, r *http.Request) context.Contex
 	token := extractIncomingAuthToken(r.Header)
 	ctx = context.WithValue(ctx, authTokenContextKey, token)
 	// 提取/生成链路标识(与主服务 request-meta 中间件同语义):
-	// 外部 AI 客户端 → MCP 进程 → GVA 主服务可串成同一条 trace
+	// 外部 AI 客户端 → MCP 进程 → KAM 主服务可串成同一条 trace
 	return logger.WithFields(ctx, buildTraceFields(r))
 }
 
@@ -54,7 +54,7 @@ func buildTraceFields(r *http.Request) *logger.Fields {
 }
 
 func configuredAuthHeader() string {
-	if header := strings.TrimSpace(global.GVA_CONFIG.MCP.AuthHeader); header != "" {
+	if header := strings.TrimSpace(global.KMA_CONFIG.MCP.AuthHeader); header != "" {
 		return header
 	}
 	return "x-token"

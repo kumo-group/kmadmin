@@ -97,7 +97,7 @@ func OperationRecord() gin.HandlerFunc {
 				record.Resp = "[超出记录长度]"
 			}
 		}
-		if err := global.GVA_DB.Create(&record).Error; err != nil {
+		if err := global.KMA_DB.Create(&record).Error; err != nil {
 			logger.WithCtx(c.Request.Context()).Mod("http").Err(err).Error("create operation record error")
 		}
 	}

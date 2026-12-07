@@ -6,13 +6,13 @@ func TestDmDsn(t *testing.T) {
 	config := Dm{GeneralDB: GeneralDB{
 		Path:     "127.0.0.1",
 		Port:     "5236",
-		Dbname:   "GVA",
+		Dbname:   "KMA",
 		Username: "SYSDBA",
 		Password: "p@ss:word",
 		Config:   "autoCommit=true",
 	}}
 
-	want := "dm://SYSDBA:p%40ss%3Aword@127.0.0.1:5236?schema=GVA&autoCommit=true"
+	want := "dm://SYSDBA:p%40ss%3Aword@127.0.0.1:5236?schema=KMA&autoCommit=true"
 	if got := config.Dsn(); got != want {
 		t.Fatalf("Dm.Dsn() = %q, want %q", got, want)
 	}

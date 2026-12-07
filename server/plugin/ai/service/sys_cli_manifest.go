@@ -112,13 +112,13 @@ func enabledSysCliManifestBindings(bindings []sysCliManifestBinding) []sysCliMan
 }
 
 func buildSysCliManifestServer(basePath string) model.SysCliManifestServer {
-	authHeader := strings.TrimSpace(global.GVA_CONFIG.MCP.AuthHeader)
+	authHeader := strings.TrimSpace(global.KMA_CONFIG.MCP.AuthHeader)
 	if authHeader == "" {
 		authHeader = "x-token"
 	}
-	baseURL := strings.TrimSpace(global.GVA_CONFIG.MCP.UpstreamBaseURL)
+	baseURL := strings.TrimSpace(global.KMA_CONFIG.MCP.UpstreamBaseURL)
 	if baseURL == "" {
-		baseURL = strings.TrimSpace(global.GVA_CONFIG.MCP.BaseURL)
+		baseURL = strings.TrimSpace(global.KMA_CONFIG.MCP.BaseURL)
 	}
 	if baseURL == "" {
 		baseURL = buildDefaultServerBaseURL(basePath)
@@ -130,7 +130,7 @@ func buildSysCliManifestServer(basePath string) model.SysCliManifestServer {
 }
 
 func buildDefaultServerBaseURL(basePath string) string {
-	prefix := strings.TrimSpace(global.GVA_CONFIG.System.RouterPrefix)
+	prefix := strings.TrimSpace(global.KMA_CONFIG.System.RouterPrefix)
 	prefix = strings.Trim(prefix, "/")
 	path := ""
 	if prefix != "" {
@@ -140,9 +140,9 @@ func buildDefaultServerBaseURL(basePath string) string {
 		path += normalizeManifestPath("", basePath)
 	}
 	if path == "" {
-		return fmt.Sprintf("http://127.0.0.1:%d", global.GVA_CONFIG.System.Addr)
+		return fmt.Sprintf("http://127.0.0.1:%d", global.KMA_CONFIG.System.Addr)
 	}
-	return fmt.Sprintf("http://127.0.0.1:%d%s", global.GVA_CONFIG.System.Addr, path)
+	return fmt.Sprintf("http://127.0.0.1:%d%s", global.KMA_CONFIG.System.Addr, path)
 }
 
 func buildSysCliManifestCommand(cli model.SysCli, spec *swaggerSpec, binding sysCliManifestBinding, usedNames map[string]int) (model.SysCliManifestCommand, error) {
@@ -401,7 +401,7 @@ func expandBodySchemaParameters(param swaggerParameter, spec *swaggerSpec) []mod
 }
 
 // swaggerResponseToFields 从操作的 2xx 响应解析返回字段：
-// GVA 响应为 allOf[response.Response 信封, {data: $ref|object|array}]，
+// KMA 响应为 allOf[response.Response 信封, {data: $ref|object|array}]，
 // 只展开内层 data 一层。无法解析时返回空。
 func swaggerResponseToFields(operation swaggerOperation, spec *swaggerSpec) ([]model.SysCliManifestResponseField, []string) {
 	if spec == nil {
@@ -434,7 +434,7 @@ func pickSysCli2xxResponse(responses map[string]swaggerResponse) *swaggerRespons
 }
 
 // extractSysCliResponseData 从响应 schema 中定位 data 属性的 schema，
-// 支持 allOf（GVA 信封）与顶层 properties.data。
+// 支持 allOf（KMA 信封）与顶层 properties.data。
 func extractSysCliResponseData(schema map[string]interface{}) map[string]interface{} {
 	candidates := []map[string]interface{}{schema}
 	if allOf, ok := schema["allOf"].([]interface{}); ok {
@@ -663,7 +663,7 @@ func loadSysCliSwaggerSpec() (*swaggerSpec, error) {
 	}
 	spec.RawDefinitions = rawDefs.Definitions
 	if spec.BasePath == "" {
-		spec.BasePath = strings.TrimSpace(global.GVA_CONFIG.System.RouterPrefix)
+		spec.BasePath = strings.TrimSpace(global.KMA_CONFIG.System.RouterPrefix)
 		if spec.BasePath != "" && !strings.HasPrefix(spec.BasePath, "/") {
 			spec.BasePath = "/" + spec.BasePath
 		}

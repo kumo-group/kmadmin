@@ -36,7 +36,7 @@ func (s *TaskService) GetMyStartedList(ctx context.Context, info model.TaskSearc
 	if err != nil {
 		return nil, 0, err
 	}
-	db := global.GVA_DB.WithContext(datascope.WithSystem(ctx)).Model(new(model.TransitionExample)).
+	db := global.KMA_DB.WithContext(datascope.WithSystem(ctx)).Model(new(model.TransitionExample)).
 		Where("starter = ?", identity.UserID)
 	if flowUUID := strings.TrimSpace(info.FlowUUID); flowUUID != "" {
 		db = db.Where("flow_uuid = ?", flowUUID)
@@ -78,7 +78,7 @@ func (s *TaskService) GetMyCount(ctx context.Context) (model.TaskCounts, error) 
 	if err != nil {
 		return model.TaskCounts{}, err
 	}
-	db := global.GVA_DB.WithContext(datascope.WithSystem(ctx))
+	db := global.KMA_DB.WithContext(datascope.WithSystem(ctx))
 	counts := model.TaskCounts{}
 	if err = myTaskBaseQuery(db, identity.UserID).
 		Where("task.task_type = ? AND task.status = ?", model.TaskTypeApprove, model.TaskStatusPending).
@@ -111,7 +111,7 @@ func (s *TaskService) getMyTaskList(ctx context.Context, info model.TaskSearch, 
 	if err != nil {
 		return nil, 0, err
 	}
-	db := myTaskBaseQuery(global.GVA_DB.WithContext(datascope.WithSystem(ctx)), identity.UserID)
+	db := myTaskBaseQuery(global.KMA_DB.WithContext(datascope.WithSystem(ctx)), identity.UserID)
 	switch kind {
 	case taskListTodo:
 		db = db.Where("task.task_type = ? AND task.status = ?", model.TaskTypeApprove, model.TaskStatusPending).
@@ -208,7 +208,7 @@ func hydrateTaskListItems(ctx context.Context, tasks []model.FlowTask) ([]model.
 		workUUIDs = append(workUUIDs, task.WorkUUID)
 		stepIDs = append(stepIDs, task.StepID)
 	}
-	db := global.GVA_DB.WithContext(datascope.WithSystem(ctx))
+	db := global.KMA_DB.WithContext(datascope.WithSystem(ctx))
 	var works []model.TransitionExample
 	if err := db.Where("work_uuid IN ?", workUUIDs).Find(&works).Error; err != nil {
 		return nil, err

@@ -106,8 +106,8 @@ func InitRAM() (r Ram, err error) {
 //@return: d Disk, err error
 
 func InitDisk() (d []Disk, err error) {
-	for i := range GVA_CONFIG.DiskList {
-		mp := GVA_CONFIG.DiskList[i].MountPoint
+	for i := range KMA_CONFIG.DiskList {
+		mp := KMA_CONFIG.DiskList[i].MountPoint
 		if u, err := disk.Usage(mp); err != nil {
 			return d, err
 		} else {

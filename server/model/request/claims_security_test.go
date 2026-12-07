@@ -101,11 +101,11 @@ func TestGetTokenPrefersHeaderAndFallsBackToCookie(t *testing.T) {
 }
 
 func TestLoginTokenWithExpireSetsMustChangePwd(t *testing.T) {
-	global.GVA_CONFIG.JWT = config.JWT{
+	global.KMA_CONFIG.JWT = config.JWT{
 		SigningKey:  "test-signing-key",
 		ExpiresTime: "7d",
 		BufferTime:  "1d",
-		Issuer:      "GVA",
+		Issuer:      "KMA",
 	}
 	user := &system.SysUser{Username: "tester"}
 	token, claims, err := LoginTokenWithExpire(user, true)

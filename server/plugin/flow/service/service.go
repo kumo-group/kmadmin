@@ -58,7 +58,7 @@ func (flowService *FlowService) CreateFlow(ctx context.Context, flow *model.Flow
 		}
 		creatorGrant = &grant
 	}
-	return global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	return global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		if err := tx.Create(flow).Error; err != nil {
 			return err
 		}
@@ -72,7 +72,7 @@ func (flowService *FlowService) CreateFlow(ctx context.Context, flow *model.Flow
 // DeleteFlow 删除流程管理记录
 // Author [piexlmax](https://github.com/piexlmax)
 func (flowService *FlowService) DeleteFlow(ctx context.Context, ID string) (err error) {
-	flow, exists, err := findFlowByID(global.GVA_DB.WithContext(ctx), ID)
+	flow, exists, err := findFlowByID(global.KMA_DB.WithContext(ctx), ID)
 	if err != nil {
 		return err
 	}
@@ -82,7 +82,7 @@ func (flowService *FlowService) DeleteFlow(ctx context.Context, ID string) (err 
 	if err = requireFlowPermission(ctx, flow.UUID, PermissionManage); err != nil {
 		return err
 	}
-	return global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	return global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		var versionCount int64
 		if err := tx.Model(new(model.FlowVersion)).Where("flow_uuid = ?", flow.UUID).Count(&versionCount).Error; err != nil {
 			return err
@@ -115,7 +115,7 @@ func (flowService *FlowService) DeleteFlowByIds(ctx context.Context, IDs []strin
 // UpdateFlow 更新流程管理记录
 // Author [piexlmax](https://github.com/piexlmax)
 func (flowService *FlowService) UpdateFlow(ctx context.Context, flow model.Flow) (err error) {
-	existing, exists, err := findFlowByID(global.GVA_DB.WithContext(ctx), fmt.Sprint(flow.ID))
+	existing, exists, err := findFlowByID(global.KMA_DB.WithContext(ctx), fmt.Sprint(flow.ID))
 	if err != nil {
 		return err
 	}
@@ -125,7 +125,7 @@ func (flowService *FlowService) UpdateFlow(ctx context.Context, flow model.Flow)
 	if err = requireFlowPermission(ctx, existing.UUID, PermissionEdit); err != nil {
 		return err
 	}
-	return global.GVA_DB.WithContext(ctx).Model(new(model.Flow)).Where("id = ?", existing.ID).Updates(map[string]any{
+	return global.KMA_DB.WithContext(ctx).Model(new(model.Flow)).Where("id = ?", existing.ID).Updates(map[string]any{
 		"name":     strings.TrimSpace(flow.Name),
 		"code":     strings.TrimSpace(flow.Code),
 		"category": strings.TrimSpace(flow.Category),
@@ -136,7 +136,7 @@ func (flowService *FlowService) UpdateFlow(ctx context.Context, flow model.Flow)
 // GetFlow 根据ID获取流程管理记录
 // Author [piexlmax](https://github.com/piexlmax)
 func (flowService *FlowService) GetFlow(ctx context.Context, ID string, uuid string) (flow model.Flow, err error) {
-	db := global.GVA_DB.WithContext(datascope.WithSystem(ctx))
+	db := global.KMA_DB.WithContext(datascope.WithSystem(ctx))
 	var exists bool
 	if strings.TrimSpace(ID) != "" {
 		flow, exists, err = findFlowByID(db, ID)
@@ -181,7 +181,7 @@ func (flowService *FlowService) FindGraph(ctx context.Context, uuid string) (gra
 	if err = requireFlowPermission(ctx, flowUUID, PermissionView); err != nil {
 		return graph, err
 	}
-	db := global.GVA_DB.WithContext(datascope.WithSystem(ctx)).Model(new(model.Graph)).Where("flow_uuid = ?", uuid)
+	db := global.KMA_DB.WithContext(datascope.WithSystem(ctx)).Model(new(model.Graph)).Where("flow_uuid = ?", uuid)
 	var count int64
 	if err = db.Count(&count).Error; err != nil || count == 0 {
 		return graph, err
@@ -210,7 +210,7 @@ func (flowService *FlowService) SaveGraph(ctx context.Context, graph model.Graph
 	if err = flowService.validateFormReferences(ctx, graph); err != nil {
 		return err
 	}
-	return global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	return global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		var g model.Graph
 		graphQuery := tx.Model(new(model.Graph)).Where("flow_uuid = ?", graph.FlowUUID)
 		var graphCount int64
@@ -536,7 +536,7 @@ func (flowService *FlowService) GetFlowInfoList(ctx context.Context, info model.
 		return nil, 0, errors.New("查询流程定义需要数据权限身份")
 	}
 	limit, offset := info.LimitOffset()
-	db := global.GVA_DB.WithContext(datascope.WithSystem(ctx)).Model(new(model.Flow))
+	db := global.KMA_DB.WithContext(datascope.WithSystem(ctx)).Model(new(model.Flow))
 	if !identity.IsSystem && identity.AuthorityID != 888 {
 		db = db.Joins(
 			"JOIN gva_flow_grants AS access_grant ON access_grant.flow_uuid = gva_flow.uuid AND access_grant.deleted_at IS NULL",
@@ -611,7 +611,7 @@ func hydrateFlowDefinitionList(
 	for _, flow := range flows {
 		flowUUIDs = append(flowUUIDs, flow.UUID)
 	}
-	systemDB := global.GVA_DB.WithContext(datascope.WithSystem(ctx))
+	systemDB := global.KMA_DB.WithContext(datascope.WithSystem(ctx))
 	type activeWorkCount struct {
 		FlowUUID uuid.UUID
 		Count    int64

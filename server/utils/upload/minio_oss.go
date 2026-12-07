@@ -19,14 +19,14 @@ import (
 	"github.com/minio/minio-go/v7/pkg/credentials"
 )
 
-// Minio 与其他 OSS 实现一致，采用空结构体：每次上传/删除时从 global.GVA_CONFIG 现读配置现建 client，
+// Minio 与其他 OSS 实现一致，采用空结构体：每次上传/删除时从 global.KMA_CONFIG 现读配置现建 client，
 // 不缓存全局单例，支持配置热重载，避免并发首次初始化竞争。
 type Minio struct{}
 
 // newMinioClient 每次调用时根据当前 config 新建 minio client。
 // endpoint 兼容带 http:// / https:// 前缀的写法（自动剥离，协议由 use-ssl 决定），对齐 aws-s3 的 endpoint 容错行为。
 func newMinioClient() (*minio.Client, error) {
-	cfg := global.GVA_CONFIG.Minio
+	cfg := global.KMA_CONFIG.Minio
 	endpoint := strings.TrimPrefix(strings.TrimPrefix(cfg.Endpoint, "https://"), "http://")
 
 	minioClient, err := minio.New(endpoint, &minio.Options{
@@ -64,10 +64,10 @@ func (m *Minio) UploadFile(ctx context.Context, file *multipart.FileHeader) (fil
 	// 对文件名进行加密存储
 	ext := filepath.Ext(file.Filename)
 	filename := hashutil.MD5V([]byte(strings.TrimSuffix(file.Filename, ext))) + ext
-	if global.GVA_CONFIG.Minio.BasePath == "" {
+	if global.KMA_CONFIG.Minio.BasePath == "" {
 		filePathres = "uploads" + "/" + time.Now().Format("2006-01-02") + "/" + filename
 	} else {
-		filePathres = global.GVA_CONFIG.Minio.BasePath + "/" + time.Now().Format("2006-01-02") + "/" + filename
+		filePathres = global.KMA_CONFIG.Minio.BasePath + "/" + time.Now().Format("2006-01-02") + "/" + filename
 	}
 
 	// 根据文件扩展名检测 MIME 类型
@@ -81,12 +81,12 @@ func (m *Minio) UploadFile(ctx context.Context, file *multipart.FileHeader) (fil
 	defer cancel()
 
 	// Upload the file with PutObject   大文件自动切换为分片上传
-	info, err := client.PutObject(putCtx, global.GVA_CONFIG.Minio.BucketName, filePathres, &filecontent, file.Size, minio.PutObjectOptions{ContentType: contentType})
+	info, err := client.PutObject(putCtx, global.KMA_CONFIG.Minio.BucketName, filePathres, &filecontent, file.Size, minio.PutObjectOptions{ContentType: contentType})
 	if err != nil {
 		logger.WithCtx(ctx).Mod("upload").Err(err).Error("上传文件到minio失败")
 		return "", "", errors.New("上传文件到minio失败, err:" + err.Error())
 	}
-	return global.GVA_CONFIG.Minio.BucketUrl + "/" + info.Key, filePathres, nil
+	return global.KMA_CONFIG.Minio.BucketUrl + "/" + info.Key, filePathres, nil
 }
 
 func (m *Minio) DeleteFile(ctx context.Context, key string) error {
@@ -100,7 +100,7 @@ func (m *Minio) DeleteFile(ctx context.Context, key string) error {
 	defer cancel()
 
 	// Delete the object from MinIO
-	err = client.RemoveObject(delCtx, global.GVA_CONFIG.Minio.BucketName, key, minio.RemoveObjectOptions{})
+	err = client.RemoveObject(delCtx, global.KMA_CONFIG.Minio.BucketName, key, minio.RemoveObjectOptions{})
 	return err
 }
 
@@ -115,7 +115,7 @@ func (m *Minio) Exists(ctx context.Context, key string) (bool, error) {
 	statCtx, cancel := context.WithTimeout(ctx, time.Second*10)
 	defer cancel()
 
-	_, err = client.StatObject(statCtx, global.GVA_CONFIG.Minio.BucketName, key, minio.StatObjectOptions{})
+	_, err = client.StatObject(statCtx, global.KMA_CONFIG.Minio.BucketName, key, minio.StatObjectOptions{})
 	if err != nil {
 		// minio channel/响应错误统一用 ToErrorResponse 还原，不存在视为正常状态
 		errResp := minio.ToErrorResponse(err)
@@ -136,7 +136,7 @@ func (m *Minio) DeleteFiles(ctx context.Context, keys []string) (failed []Delete
 		return nil, errors.New("minio client 初始化失败, err:" + err.Error())
 	}
 
-	bucket := global.GVA_CONFIG.Minio.BucketName
+	bucket := global.KMA_CONFIG.Minio.BucketName
 	objCh := make(chan minio.ObjectInfo)
 	go func() {
 		defer close(objCh)
@@ -165,7 +165,7 @@ func (m *Minio) ListFiles(ctx context.Context, prefix, cursor string, limit int)
 		return nil, "", false, errors.New("minio client 初始化失败, err:" + err.Error())
 	}
 
-	bucket := global.GVA_CONFIG.Minio.BucketName
+	bucket := global.KMA_CONFIG.Minio.BucketName
 	objCh := client.ListObjects(ctx, bucket, minio.ListObjectsOptions{
 		Prefix:     prefix,
 		Recursive:  true,

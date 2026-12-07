@@ -1,4 +1,4 @@
-# GVA 数据看板插件（`dashboard`）
+# KMA 数据看板插件（`dashboard`）
 
 ## 1. 插件简介
 

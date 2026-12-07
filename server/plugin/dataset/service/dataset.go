@@ -19,10 +19,10 @@ func (s DatasetService) Create(ctx context.Context, input model.SaveDataset) (da
 	if err != nil {
 		return dataset, err
 	}
-	if global.GVA_DB == nil {
+	if global.KMA_DB == nil {
 		return dataset, fmt.Errorf("数据库尚未初始化")
 	}
-	err = global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	err = global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		dataset = model.Dataset{
 			Name:        input.Name,
 			Code:        input.Code,
@@ -70,7 +70,7 @@ func (s DatasetService) Update(ctx context.Context, input model.SaveDataset) (da
 	if err != nil {
 		return dataset, err
 	}
-	err = global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	err = global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		if err := tx.First(&dataset, input.ID).Error; err != nil {
 			if errors.Is(err, gorm.ErrRecordNotFound) {
 				return ErrDatasetNotFound
@@ -123,10 +123,10 @@ func (s DatasetService) Update(ctx context.Context, input model.SaveDataset) (da
 }
 
 func (s DatasetService) Publish(ctx context.Context, datasetID uint) (dataset model.Dataset, err error) {
-	if global.GVA_DB == nil {
+	if global.KMA_DB == nil {
 		return dataset, fmt.Errorf("数据库尚未初始化")
 	}
-	err = global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	err = global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		if err := tx.First(&dataset, datasetID).Error; err != nil {
 			if errors.Is(err, gorm.ErrRecordNotFound) {
 				return ErrDatasetNotFound
@@ -181,20 +181,20 @@ func (s DatasetService) Publish(ctx context.Context, datasetID uint) (dataset mo
 }
 
 func (s DatasetService) Get(ctx context.Context, id uint) (detail model.DatasetDetail, err error) {
-	err = global.GVA_DB.WithContext(ctx).First(&detail.Dataset, id).Error
+	err = global.KMA_DB.WithContext(ctx).First(&detail.Dataset, id).Error
 	if err != nil {
 		return detail, err
 	}
 	if detail.Dataset.DraftRevisionID != nil {
 		var revision model.DatasetRevision
-		if err = global.GVA_DB.WithContext(ctx).Preload("Fields").Preload("Parameters").Preload("Joins", func(db *gorm.DB) *gorm.DB {
+		if err = global.KMA_DB.WithContext(ctx).Preload("Fields").Preload("Parameters").Preload("Joins", func(db *gorm.DB) *gorm.DB {
 			return db.Order("sort ASC, id ASC")
 		}).First(&revision, *detail.Dataset.DraftRevisionID).Error; err != nil {
 			return detail, err
 		}
 		detail.Revision = &revision
 	}
-	err = global.GVA_DB.WithContext(ctx).Where("dataset_id = ?", id).Order("authority_id").Find(&detail.Grants).Error
+	err = global.KMA_DB.WithContext(ctx).Where("dataset_id = ?", id).Order("authority_id").Find(&detail.Grants).Error
 	return detail, err
 }
 

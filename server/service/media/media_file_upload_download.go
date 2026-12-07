@@ -26,7 +26,7 @@ var FileUploadAndDownloadServiceApp = new(FileUploadAndDownloadService)
 //@return: error
 
 func (e *FileUploadAndDownloadService) Upload(ctx context.Context, file media.FileUploadAndDownload) error {
-	return global.GVA_DB.WithContext(ctx).Create(&file).Error
+	return global.KMA_DB.WithContext(ctx).Create(&file).Error
 }
 
 //@author: [piexlmax](https://github.com/piexlmax)
@@ -37,7 +37,7 @@ func (e *FileUploadAndDownloadService) Upload(ctx context.Context, file media.Fi
 
 func (e *FileUploadAndDownloadService) FindFile(ctx context.Context, id uint) (media.FileUploadAndDownload, error) {
 	var file media.FileUploadAndDownload
-	err := global.GVA_DB.WithContext(ctx).Where("id = ?", id).First(&file).Error
+	err := global.KMA_DB.WithContext(ctx).Where("id = ?", id).First(&file).Error
 	return file, err
 }
 
@@ -56,7 +56,7 @@ func (e *FileUploadAndDownloadService) DeleteFile(ctx context.Context, file medi
 	// 引用计数：同一 key 可能被秒传复制出多条记录，仅当最后一条时才真正删 OSS 对象，
 	// 避免删一个副本导致其他副本文件丢失。
 	var count int64
-	if err = global.GVA_DB.WithContext(ctx).
+	if err = global.KMA_DB.WithContext(ctx).
 		Model(&media.FileUploadAndDownload{}).
 		Where(&media.FileUploadAndDownload{Key: fileFromDb.Key}, "Key").
 		Count(&count).Error; err != nil {
@@ -68,7 +68,7 @@ func (e *FileUploadAndDownloadService) DeleteFile(ctx context.Context, file medi
 			return errors.New("文件删除失败")
 		}
 	}
-	err = global.GVA_DB.WithContext(ctx).Where("id = ?", file.ID).Unscoped().Delete(&file).Error
+	err = global.KMA_DB.WithContext(ctx).Where("id = ?", file.ID).Unscoped().Delete(&file).Error
 	return err
 }
 
@@ -97,7 +97,7 @@ func (e *FileUploadAndDownloadService) ListOssFiles(ctx context.Context, prefix,
 // EditFileName 编辑文件名或者备注
 func (e *FileUploadAndDownloadService) EditFileName(ctx context.Context, file media.FileUploadAndDownload) (err error) {
 	var fileFromDb media.FileUploadAndDownload
-	return global.GVA_DB.WithContext(ctx).Where("id = ?", file.ID).First(&fileFromDb).Update("name", file.Name).Error
+	return global.KMA_DB.WithContext(ctx).Where("id = ?", file.ID).First(&fileFromDb).Update("name", file.Name).Error
 }
 
 //@author: [piexlmax](https://github.com/piexlmax)
@@ -108,7 +108,7 @@ func (e *FileUploadAndDownloadService) EditFileName(ctx context.Context, file me
 
 func (e *FileUploadAndDownloadService) GetFileRecordInfoList(ctx context.Context, info media.AttachmentCategorySearch) (list []media.FileUploadAndDownload, total int64, err error) {
 	limit, offset := info.LimitOffset()
-	db := global.GVA_DB.WithContext(ctx).Model(&media.FileUploadAndDownload{})
+	db := global.KMA_DB.WithContext(ctx).Model(&media.FileUploadAndDownload{})
 
 	if len(info.Keyword) > 0 {
 		db = db.Where("name LIKE ?", "%"+info.Keyword+"%")
@@ -184,7 +184,7 @@ func (e *FileUploadAndDownloadService) UploadFile(ctx context.Context, header *m
 	if noSave == "0" {
 		// 检查是否已存在相同key的记录
 		var existingFile media.FileUploadAndDownload
-		err = global.GVA_DB.WithContext(ctx).Where(&media.FileUploadAndDownload{Key: key}).First(&existingFile).Error
+		err = global.KMA_DB.WithContext(ctx).Where(&media.FileUploadAndDownload{Key: key}).First(&existingFile).Error
 		if errors.Is(err, gorm.ErrRecordNotFound) {
 			return f, e.Upload(ctx, f)
 		}
@@ -200,5 +200,5 @@ func (e *FileUploadAndDownloadService) UploadFile(ctx context.Context, header *m
 //@return: error
 
 func (e *FileUploadAndDownloadService) ImportURL(ctx context.Context, file *[]media.FileUploadAndDownload) error {
-	return global.GVA_DB.WithContext(ctx).Create(&file).Error
+	return global.KMA_DB.WithContext(ctx).Create(&file).Error
 }

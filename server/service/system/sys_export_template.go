@@ -29,28 +29,28 @@ var SysExportTemplateServiceApp = new(SysExportTemplateService)
 // CreateSysExportTemplate 创建导出模板记录
 // Author [piexlmax](https://github.com/piexlmax)
 func (sysExportTemplateService *SysExportTemplateService) CreateSysExportTemplate(ctx context.Context, sysExportTemplate *system.SysExportTemplate) (err error) {
-	err = global.GVA_DB.WithContext(ctx).Create(sysExportTemplate).Error
+	err = global.KMA_DB.WithContext(ctx).Create(sysExportTemplate).Error
 	return err
 }
 
 // DeleteSysExportTemplate 删除导出模板记录
 // Author [piexlmax](https://github.com/piexlmax)
 func (sysExportTemplateService *SysExportTemplateService) DeleteSysExportTemplate(ctx context.Context, sysExportTemplate system.SysExportTemplate) (err error) {
-	err = global.GVA_DB.WithContext(ctx).Delete(&sysExportTemplate).Error
+	err = global.KMA_DB.WithContext(ctx).Delete(&sysExportTemplate).Error
 	return err
 }
 
 // DeleteSysExportTemplateByIds 批量删除导出模板记录
 // Author [piexlmax](https://github.com/piexlmax)
 func (sysExportTemplateService *SysExportTemplateService) DeleteSysExportTemplateByIds(ctx context.Context, ids common.IdsReq) (err error) {
-	err = global.GVA_DB.WithContext(ctx).Delete(&[]system.SysExportTemplate{}, "id in ?", ids.Ids).Error
+	err = global.KMA_DB.WithContext(ctx).Delete(&[]system.SysExportTemplate{}, "id in ?", ids.Ids).Error
 	return err
 }
 
 // UpdateSysExportTemplate 更新导出模板记录
 // Author [piexlmax](https://github.com/piexlmax)
 func (sysExportTemplateService *SysExportTemplateService) UpdateSysExportTemplate(ctx context.Context, sysExportTemplate system.SysExportTemplate) (err error) {
-	return global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	return global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		conditions := sysExportTemplate.Conditions
 		e := tx.Delete(&[]system.Condition{}, "template_id = ?", sysExportTemplate.TemplateID).Error
 		if e != nil {
@@ -88,7 +88,7 @@ func (sysExportTemplateService *SysExportTemplateService) UpdateSysExportTemplat
 // GetSysExportTemplate 根据id获取导出模板记录
 // Author [piexlmax](https://github.com/piexlmax)
 func (sysExportTemplateService *SysExportTemplateService) GetSysExportTemplate(ctx context.Context, id uint) (sysExportTemplate system.SysExportTemplate, err error) {
-	err = global.GVA_DB.WithContext(ctx).Where("id = ?", id).Preload("JoinTemplate").Preload("Conditions").First(&sysExportTemplate).Error
+	err = global.KMA_DB.WithContext(ctx).Where("id = ?", id).Preload("JoinTemplate").Preload("Conditions").First(&sysExportTemplate).Error
 	return
 }
 
@@ -98,7 +98,7 @@ func (sysExportTemplateService *SysExportTemplateService) GetSysExportTemplateIn
 	limit := info.PageSize
 	offset := info.PageSize * (info.Page - 1)
 	// 创建db
-	db := global.GVA_DB.WithContext(ctx).Model(&system.SysExportTemplate{})
+	db := global.KMA_DB.WithContext(ctx).Model(&system.SysExportTemplate{})
 	var sysExportTemplates []system.SysExportTemplate
 	// 如果有条件搜索 下方会自动创建搜索语句
 	if info.StartCreatedAt != nil && info.EndCreatedAt != nil {
@@ -135,7 +135,7 @@ func (sysExportTemplateService *SysExportTemplateService) ExportExcel(ctx contex
 		return nil, "", fmt.Errorf("解析 params 参数失败: %v", err)
 	}
 	var template system.SysExportTemplate
-	err = global.GVA_DB.WithContext(ctx).Preload("Conditions").Preload("JoinTemplate").First(&template, "template_id = ?", templateID).Error
+	err = global.KMA_DB.WithContext(ctx).Preload("Conditions").Preload("JoinTemplate").First(&template, "template_id = ?", templateID).Error
 	if err != nil {
 		return nil, "", err
 	}
@@ -169,7 +169,7 @@ func (sysExportTemplateService *SysExportTemplateService) ExportExcel(ctx contex
 
 	selects := strings.Join(selectKeyFmt, ", ")
 	var tableMap []map[string]interface{}
-	db := global.GVA_DB.WithContext(ctx)
+	db := global.KMA_DB.WithContext(ctx)
 	if template.DBName != "" {
 		db = global.MustGetGlobalDBByDBName(template.DBName).WithContext(ctx)
 	}
@@ -378,7 +378,7 @@ func (sysExportTemplateService *SysExportTemplateService) PreviewSQL(ctx context
 
 	// 加载模板
 	var template system.SysExportTemplate
-	err = global.GVA_DB.WithContext(ctx).Preload("Conditions").Preload("JoinTemplate").First(&template, "template_id = ?", templateID).Error
+	err = global.KMA_DB.WithContext(ctx).Preload("Conditions").Preload("JoinTemplate").First(&template, "template_id = ?", templateID).Error
 	if err != nil {
 		return "", err
 	}
@@ -558,7 +558,7 @@ func (sysExportTemplateService *SysExportTemplateService) PreviewSQL(ctx context
 // Author [piexlmax](https://github.com/piexlmax)
 func (sysExportTemplateService *SysExportTemplateService) ExportTemplate(ctx context.Context, templateID string) (file *bytes.Buffer, name string, err error) {
 	var template system.SysExportTemplate
-	err = global.GVA_DB.WithContext(ctx).First(&template, "template_id = ?", templateID).Error
+	err = global.KMA_DB.WithContext(ctx).First(&template, "template_id = ?", templateID).Error
 	if err != nil {
 		return nil, "", err
 	}
@@ -605,7 +605,7 @@ func (sysExportTemplateService *SysExportTemplateService) ExportTemplate(ctx con
 // 辅助函数：检查表是否有deleted_at列
 func (s *SysExportTemplateService) hasDeletedAtColumn(ctx context.Context, tableName string) bool {
 	var count int64
-	global.GVA_DB.WithContext(ctx).Raw("SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = ? AND COLUMN_NAME = 'deleted_at'", tableName).Count(&count)
+	global.KMA_DB.WithContext(ctx).Raw("SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = ? AND COLUMN_NAME = 'deleted_at'", tableName).Count(&count)
 	return count > 0
 }
 
@@ -613,7 +613,7 @@ func (s *SysExportTemplateService) hasDeletedAtColumn(ctx context.Context, table
 // Author [piexlmax](https://github.com/piexlmax)
 func (sysExportTemplateService *SysExportTemplateService) ImportExcel(ctx context.Context, templateID string, file *multipart.FileHeader) (err error) {
 	var template system.SysExportTemplate
-	err = global.GVA_DB.WithContext(ctx).First(&template, "template_id = ?", templateID).Error
+	err = global.KMA_DB.WithContext(ctx).First(&template, "template_id = ?", templateID).Error
 	if err != nil {
 		return err
 	}
@@ -643,7 +643,7 @@ func (sysExportTemplateService *SysExportTemplateService) ImportExcel(ctx contex
 		return err
 	}
 
-	db := global.GVA_DB.WithContext(ctx)
+	db := global.KMA_DB.WithContext(ctx)
 	if template.DBName != "" {
 		db = global.MustGetGlobalDBByDBName(template.DBName).WithContext(ctx)
 	}

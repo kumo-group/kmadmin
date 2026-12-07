@@ -17,7 +17,7 @@ import (
 func TestAccessLogEmitsAndCaches(t *testing.T) {
 	gin.SetMode(gin.TestMode)
 	core, logs := observer.New(zapcore.InfoLevel)
-	global.GVA_LOG = zap.New(core)
+	global.KMA_LOG = zap.New(core)
 
 	r := gin.New()
 	r.Use(RequestMeta(), AccessLog())
@@ -44,7 +44,7 @@ func TestAccessLogEmitsAndCaches(t *testing.T) {
 func TestAccessLogWideEventFields(t *testing.T) {
 	gin.SetMode(gin.TestMode)
 	core, logs := observer.New(zapcore.InfoLevel)
-	global.GVA_LOG = zap.New(core)
+	global.KMA_LOG = zap.New(core)
 
 	r := gin.New()
 	r.Use(RequestMeta(), AccessLog())
@@ -84,7 +84,7 @@ func TestAccessLogWideEventFields(t *testing.T) {
 func TestAccessLogUnmatchedRouteAndError(t *testing.T) {
 	gin.SetMode(gin.TestMode)
 	core, logs := observer.New(zapcore.InfoLevel)
-	global.GVA_LOG = zap.New(core)
+	global.KMA_LOG = zap.New(core)
 
 	r := gin.New()
 	r.Use(RequestMeta(), AccessLog())
@@ -104,7 +104,7 @@ func TestAccessLogUnmatchedRouteAndError(t *testing.T) {
 	// 5xx 置 error 标志
 	r500 := gin.New()
 	core2, logs2 := observer.New(zapcore.InfoLevel)
-	global.GVA_LOG = zap.New(core2)
+	global.KMA_LOG = zap.New(core2)
 	r500.Use(RequestMeta(), AccessLog())
 	r500.GET("/boom", func(c *gin.Context) { c.Status(500) })
 	w2 := httptest.NewRecorder()
@@ -157,7 +157,7 @@ func TestCaptureWriterCapsAtLimit(t *testing.T) {
 func TestAccessLogLongStreamCapAndRealBytesOut(t *testing.T) {
 	gin.SetMode(gin.TestMode)
 	core, logs := observer.New(zapcore.InfoLevel)
-	global.GVA_LOG = zap.New(core)
+	global.KMA_LOG = zap.New(core)
 
 	const chunkSize, chunks = 64 * 1024, 20 // 1.25MB,超过 respCaptureLimit
 	var buf *bytes.Buffer
@@ -196,7 +196,7 @@ func TestAccessLogLongStreamCapAndRealBytesOut(t *testing.T) {
 func TestAccessLogChunkedBytesIn(t *testing.T) {
 	gin.SetMode(gin.TestMode)
 	core, logs := observer.New(zapcore.InfoLevel)
-	global.GVA_LOG = zap.New(core)
+	global.KMA_LOG = zap.New(core)
 
 	r := gin.New()
 	r.Use(RequestMeta(), AccessLog())
@@ -215,7 +215,7 @@ func TestAccessLogChunkedBytesIn(t *testing.T) {
 
 func TestAccessLogRejectsOversizedAnalyticsRequest(t *testing.T) {
 	gin.SetMode(gin.TestMode)
-	global.GVA_LOG = zap.NewNop()
+	global.KMA_LOG = zap.NewNop()
 
 	r := gin.New()
 	r.Use(RequestMeta(), AccessLog())

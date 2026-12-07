@@ -29,7 +29,7 @@ var UserServiceApp = new(UserService)
 
 func (userService *UserService) Register(ctx context.Context, u system.SysUser) (userInter system.SysUser, err error) {
 	var user system.SysUser
-	if !errors.Is(global.GVA_DB.WithContext(ctx).Where("username = ?", u.Username).First(&user).Error, gorm.ErrRecordNotFound) { // 判断用户名是否注册
+	if !errors.Is(global.KMA_DB.WithContext(ctx).Where("username = ?", u.Username).First(&user).Error, gorm.ErrRecordNotFound) { // 判断用户名是否注册
 		return userInter, errors.New("用户名已注册")
 	}
 	// 否则 附加uuid 密码hash加密 注册
@@ -39,7 +39,7 @@ func (userService *UserService) Register(ctx context.Context, u system.SysUser) 
 	u.UUID = uuid.New()
 	now := time.Now()
 	u.PasswordUpdatedAt = &now
-	err = global.GVA_DB.WithContext(ctx).Create(&u).Error
+	err = global.KMA_DB.WithContext(ctx).Create(&u).Error
 	return u, err
 }
 
@@ -51,12 +51,12 @@ func (userService *UserService) Register(ctx context.Context, u system.SysUser) 
 //@return: err error, userInter *model.SysUser
 
 func (userService *UserService) Login(ctx context.Context, u *system.SysUser) (userInter *system.SysUser, err error) {
-	if nil == global.GVA_DB {
+	if nil == global.KMA_DB {
 		return nil, fmt.Errorf("db not init")
 	}
 
 	var user system.SysUser
-	err = global.GVA_DB.WithContext(ctx).Where("username = ?", u.Username).Preload("Authorities").Preload("Authority").Preload("Departments").Preload("Positions").Preload("Dept").First(&user).Error
+	err = global.KMA_DB.WithContext(ctx).Where("username = ?", u.Username).Preload("Authorities").Preload("Authority").Preload("Departments").Preload("Positions").Preload("Dept").First(&user).Error
 	if err == nil {
 		if ok := hashutil.BcryptCheck(u.Password, user.Password); !ok {
 			return nil, errors.New("密码错误")
@@ -74,7 +74,7 @@ func (userService *UserService) Login(ctx context.Context, u *system.SysUser) (u
 
 func (userService *UserService) ChangePassword(ctx context.Context, u *system.SysUser, newPassword string) (err error) {
 	var user system.SysUser
-	err = global.GVA_DB.WithContext(ctx).Select("id, password").Where("id = ?", u.ID).First(&user).Error
+	err = global.KMA_DB.WithContext(ctx).Select("id, password").Where("id = ?", u.ID).First(&user).Error
 	if err != nil {
 		return err
 	}
@@ -83,7 +83,7 @@ func (userService *UserService) ChangePassword(ctx context.Context, u *system.Sy
 	}
 	pwd := hashutil.BcryptHash(newPassword)
 	now := time.Now()
-	err = global.GVA_DB.WithContext(ctx).Model(&user).Updates(map[string]interface{}{
+	err = global.KMA_DB.WithContext(ctx).Model(&user).Updates(map[string]interface{}{
 		"password":             pwd,
 		"password_updated_at":  now,
 		"must_change_password": false,
@@ -99,7 +99,7 @@ func (userService *UserService) ChangePassword(ctx context.Context, u *system.Sy
 
 func (userService *UserService) GetUserInfoList(ctx context.Context, info systemReq.GetUserList) (list interface{}, total int64, err error) {
 	limit, offset := info.LimitOffset()
-	db := global.GVA_DB.WithContext(ctx).Model(&system.SysUser{})
+	db := global.KMA_DB.WithContext(ctx).Model(&system.SysUser{})
 	var userList []system.SysUser
 
 	if info.NickName != "" {
@@ -149,7 +149,7 @@ func (userService *UserService) GetUserInfoList(ctx context.Context, info system
 
 func (userService *UserService) SetUserAuthority(ctx context.Context, id uint, authorityId uint) (err error) {
 
-	db := global.GVA_DB.WithContext(ctx)
+	db := global.KMA_DB.WithContext(ctx)
 	assignErr := db.Where("sys_user_id = ? AND sys_authority_authority_id = ?", id, authorityId).First(&system.SysUserAuthority{}).Error
 	if errors.Is(assignErr, gorm.ErrRecordNotFound) {
 		return errors.New("该用户无此角色")
@@ -187,7 +187,7 @@ func (userService *UserService) SetUserAuthority(ctx context.Context, id uint, a
 //@return: err error
 
 func (userService *UserService) SetUserAuthorities(ctx context.Context, adminAuthorityID, id uint, authorityIds []uint) (err error) {
-	return global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	return global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		var user system.SysUser
 		TxErr := tx.Where("id = ?", id).First(&user).Error
 		if TxErr != nil {
@@ -224,7 +224,7 @@ func (userService *UserService) SetUserAuthorities(ctx context.Context, adminAut
 // SetUserDepartments 设置用户归属部门(多部门)与主部门
 // 可见范围由 deptIds 决定; 主部门(primaryDeptId)用于数据归属/盖章, 为空时取集合首个, 且必须落在归属集合内
 func (userService *UserService) SetUserDepartments(ctx context.Context, id uint, deptIds []uint, primaryDeptId uint) (err error) {
-	return global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	return global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		var user system.SysUser
 		if txErr := tx.Where("id = ?", id).First(&user).Error; txErr != nil {
 			logger.WithCtx(ctx).Mod("biz").Debug(txErr.Error())
@@ -265,7 +265,7 @@ func (userService *UserService) SetUserDepartments(ctx context.Context, id uint,
 
 // SetUserPositions 设置用户岗位(多岗位)
 func (userService *UserService) SetUserPositions(ctx context.Context, id uint, positionIds []uint) (err error) {
-	return global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	return global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		if txErr := tx.Delete(&[]system.SysUserPosition{}, "sys_user_id = ?", id).Error; txErr != nil {
 			return txErr
 		}
@@ -289,7 +289,7 @@ func (userService *UserService) SetUserPositions(ctx context.Context, id uint, p
 //@return: err error
 
 func (userService *UserService) DeleteUser(ctx context.Context, id int) (err error) {
-	return global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	return global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		if err := tx.Where("id = ?", id).Delete(&system.SysUser{}).Error; err != nil {
 			return err
 		}
@@ -313,7 +313,7 @@ func (userService *UserService) DeleteUser(ctx context.Context, id int) (err err
 //@return: err error, user model.SysUser
 
 func (userService *UserService) SetUserInfo(ctx context.Context, req system.SysUser) error {
-	return global.GVA_DB.WithContext(ctx).Model(&system.SysUser{}).
+	return global.KMA_DB.WithContext(ctx).Model(&system.SysUser{}).
 		Select("updated_at", "nick_name", "header_img", "phone", "email", "enable").
 		Where("id=?", req.ID).
 		Updates(map[string]interface{}{
@@ -333,7 +333,7 @@ func (userService *UserService) SetUserInfo(ctx context.Context, req system.SysU
 //@return: err error, user model.SysUser
 
 func (userService *UserService) SetSelfInfo(ctx context.Context, req system.SysUser) error {
-	return global.GVA_DB.WithContext(ctx).Model(&system.SysUser{}).
+	return global.KMA_DB.WithContext(ctx).Model(&system.SysUser{}).
 		Where("id=?", req.ID).
 		Updates(req).Error
 }
@@ -345,7 +345,7 @@ func (userService *UserService) SetSelfInfo(ctx context.Context, req system.SysU
 //@return: err error
 
 func (userService *UserService) SetSelfSetting(ctx context.Context, req common.JSONMap, uid uint) error {
-	return global.GVA_DB.WithContext(ctx).Model(&system.SysUser{}).Where("id = ?", uid).Update("origin_setting", req).Error
+	return global.KMA_DB.WithContext(ctx).Model(&system.SysUser{}).Where("id = ?", uid).Update("origin_setting", req).Error
 }
 
 //@author: [piexlmax](https://github.com/piexlmax)
@@ -357,7 +357,7 @@ func (userService *UserService) SetSelfSetting(ctx context.Context, req common.J
 
 func (userService *UserService) GetUserInfo(ctx context.Context, uuid uuid.UUID) (user system.SysUser, err error) {
 	var reqUser system.SysUser
-	err = global.GVA_DB.WithContext(ctx).Preload("Authorities").Preload("Authority").Preload("Departments").Preload("Positions").Preload("Dept").First(&reqUser, "uuid = ?", uuid).Error
+	err = global.KMA_DB.WithContext(ctx).Preload("Authorities").Preload("Authority").Preload("Departments").Preload("Positions").Preload("Dept").First(&reqUser, "uuid = ?", uuid).Error
 	if err != nil {
 		return reqUser, err
 	}
@@ -377,7 +377,7 @@ func (userService *UserService) GetUserInfo(ctx context.Context, uuid uuid.UUID)
 
 func (userService *UserService) FindUserById(ctx context.Context, id int) (user *system.SysUser, err error) {
 	var u system.SysUser
-	err = global.GVA_DB.WithContext(ctx).Where("id = ?", id).First(&u).Error
+	err = global.KMA_DB.WithContext(ctx).Where("id = ?", id).First(&u).Error
 	return &u, err
 }
 
@@ -389,7 +389,7 @@ func (userService *UserService) FindUserById(ctx context.Context, id int) (user 
 
 func (userService *UserService) FindUserByUuid(ctx context.Context, uuid string) (user *system.SysUser, err error) {
 	var u system.SysUser
-	if err = global.GVA_DB.WithContext(ctx).Where("uuid = ?", uuid).First(&u).Error; err != nil {
+	if err = global.KMA_DB.WithContext(ctx).Where("uuid = ?", uuid).First(&u).Error; err != nil {
 		return &u, errors.New("用户不存在")
 	}
 	return &u, nil
@@ -403,7 +403,7 @@ func (userService *UserService) FindUserByUuid(ctx context.Context, uuid string)
 
 func (userService *UserService) ResetPassword(ctx context.Context, ID uint, password string) (err error) {
 	now := time.Now()
-	err = global.GVA_DB.WithContext(ctx).Model(&system.SysUser{}).Where("id = ?", ID).Updates(map[string]interface{}{
+	err = global.KMA_DB.WithContext(ctx).Model(&system.SysUser{}).Where("id = ?", ID).Updates(map[string]interface{}{
 		"password":            hashutil.BcryptHash(password),
 		"password_updated_at": now,
 	}).Error

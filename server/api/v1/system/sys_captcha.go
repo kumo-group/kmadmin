@@ -13,8 +13,8 @@ import (
 	"github.com/mojocn/base64Captcha"
 )
 
-// store 验证码存储：自动跟随 GVA_CACHE 后端——开启 Redis 时多实例共享，未开启时用进程内存。
-// 无需再手动切换 Redis/内存(原两套逻辑与 GVA_CACHE 重合，已统一收敛到 captcha.CacheStore)。
+// store 验证码存储：自动跟随 KMA_CACHE 后端——开启 Redis 时多实例共享，未开启时用进程内存。
+// 无需再手动切换 Redis/内存(原两套逻辑与 KMA_CACHE 重合，已统一收敛到 captcha.CacheStore)。
 var store base64Captcha.Store = captcha.NewCacheStore()
 
 type BaseApi struct{}
@@ -32,9 +32,9 @@ func (b *BaseApi) Captcha(c *gin.Context) {
 	openCaptcha := cfg.CaptchaOpen           // 错误 N 次后出验证码
 	openCaptchaTimeOut := cfg.CaptchaTimeout // 计数缓存超时
 	key := c.ClientIP()
-	v, ok := global.GVA_CACHE.Get(key)
+	v, ok := global.KMA_CACHE.Get(key)
 	if !ok {
-		global.GVA_CACHE.Set(key, int64(1), time.Second*time.Duration(openCaptchaTimeOut)) // int64 以匹配 GVA_CACHE.Increment 计数类型(内存后端 IncrementInt64)
+		global.KMA_CACHE.Set(key, int64(1), time.Second*time.Duration(openCaptchaTimeOut)) // int64 以匹配 KMA_CACHE.Increment 计数类型(内存后端 IncrementInt64)
 	}
 
 	var oc bool

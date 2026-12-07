@@ -9,7 +9,7 @@ import (
 )
 
 func Gorm(ctx context.Context) {
-	if err := global.GVA_DB.WithContext(ctx).AutoMigrate(
+	if err := global.KMA_DB.WithContext(ctx).AutoMigrate(
 		new(model.Definition),
 		new(model.Version),
 		new(model.Submission),

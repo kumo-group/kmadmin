@@ -226,7 +226,7 @@ func (s *PermissionGroupService) List(ctx context.Context, actor uint, search re
 			return nil, 0, err
 		}
 		if err = checkPermissionResources(db, actor, idx, detail.Resources); err != nil {
-			if global.GVA_CONFIG.System.UseStrictAuth {
+			if global.KMA_CONFIG.System.UseStrictAuth {
 				continue
 			}
 			return nil, 0, err

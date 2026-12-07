@@ -14,7 +14,7 @@ import (
 )
 
 func snapshotHas(cronName string) bool {
-	for _, d := range global.GVA_Timer.Snapshot() {
+	for _, d := range global.KMA_Timer.Snapshot() {
 		if d.CronName == cronName {
 			return true
 		}
@@ -53,7 +53,7 @@ func TestTimedTaskCRUDAndScheduleLifecycle(t *testing.T) {
 	if !snapshotHas(cn) {
 		t.Fatal("创建后应已调度")
 	}
-	defer global.GVA_Timer.Clear(cn)
+	defer global.KMA_Timer.Clear(cn)
 
 	// 同名再建被拒
 	dup := &sysModel.SysTimedTask{Name: "生命周期", Spec: "@daily", ExecutorType: sysModel.TimedTaskExecutorMethod, MethodName: "lc_noop"}
@@ -81,7 +81,7 @@ func TestTimedTaskCRUDAndScheduleLifecycle(t *testing.T) {
 		t.Fatal("停用后不应在调度中")
 	}
 	var row sysModel.SysTimedTask
-	global.GVA_DB.First(&row, tk.ID)
+	global.KMA_DB.First(&row, tk.ID)
 	if row.Enabled {
 		t.Fatal("DB enabled 应为 false")
 	}
@@ -96,7 +96,7 @@ func TestTimedTaskCRUDAndScheduleLifecycle(t *testing.T) {
 
 	// 更新(改 spec) → 重新调度且仍只有一份
 	// 重新读取最新行(启用后 enabled=true), 避免用停用期的旧快照把任务改回停用
-	if err := global.GVA_DB.First(&row, tk.ID).Error; err != nil {
+	if err := global.KMA_DB.First(&row, tk.ID).Error; err != nil {
 		t.Fatalf("重读任务失败: %v", err)
 	}
 	row.Spec = "@daily"
@@ -104,7 +104,7 @@ func TestTimedTaskCRUDAndScheduleLifecycle(t *testing.T) {
 		t.Fatalf("更新失败: %v", err)
 	}
 	count := 0
-	for _, d := range global.GVA_Timer.Snapshot() {
+	for _, d := range global.KMA_Timer.Snapshot() {
 		if d.CronName == cn {
 			count++
 			if d.Spec != "@daily" {
@@ -123,7 +123,7 @@ func TestTimedTaskCRUDAndScheduleLifecycle(t *testing.T) {
 	if snapshotHas(cn) {
 		t.Fatal("删除后不应在调度中")
 	}
-	if err := global.GVA_DB.First(&sysModel.SysTimedTask{}, tk.ID).Error; err == nil {
+	if err := global.KMA_DB.First(&sysModel.SysTimedTask{}, tk.ID).Error; err == nil {
 		t.Fatal("应已软删")
 	}
 }
@@ -135,9 +135,9 @@ func TestLoadAllOnlyEnabled(t *testing.T) {
 
 	on := sysModel.SysTimedTask{Name: "on", Spec: "@hourly", ExecutorType: sysModel.TimedTaskExecutorMethod, MethodName: "la_noop", Enabled: true}
 	off := sysModel.SysTimedTask{Name: "off", Spec: "@hourly", ExecutorType: sysModel.TimedTaskExecutorMethod, MethodName: "la_noop", Enabled: false}
-	global.GVA_DB.Create(&on)
-	global.GVA_DB.Create(&off)
-	defer global.GVA_Timer.Clear(timedTaskCronName(on.ID))
+	global.KMA_DB.Create(&on)
+	global.KMA_DB.Create(&off)
+	defer global.KMA_Timer.Clear(timedTaskCronName(on.ID))
 
 	if err := TimedTaskServiceApp.LoadAll(ctx); err != nil {
 		t.Fatalf("LoadAll: %v", err)
@@ -153,7 +153,7 @@ func TestLoadAllOnlyEnabled(t *testing.T) {
 		t.Fatalf("LoadAll twice: %v", err)
 	}
 	count := 0
-	for _, d := range global.GVA_Timer.Snapshot() {
+	for _, d := range global.KMA_Timer.Snapshot() {
 		if d.CronName == timedTaskCronName(on.ID) {
 			count++
 		}
@@ -171,7 +171,7 @@ func TestGetTimedTaskListWithNextRun(t *testing.T) {
 	if err := TimedTaskServiceApp.CreateTimedTask(ctx, tk); err != nil {
 		t.Fatal(err)
 	}
-	defer global.GVA_Timer.Clear(timedTaskCronName(tk.ID))
+	defer global.KMA_Timer.Clear(timedTaskCronName(tk.ID))
 
 	list, total, err := TimedTaskServiceApp.GetTimedTaskList(ctx, systemReq.SysTimedTaskSearch{})
 	if err != nil || total != 1 || len(list) != 1 {

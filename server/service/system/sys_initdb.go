@@ -136,7 +136,7 @@ func (initDBService *InitDBService) InitDB(conf request.InitDB) (err error) {
 	}
 
 	db := ctx.Value("db").(*gorm.DB)
-	global.GVA_DB = db
+	global.KMA_DB = db
 
 	if err = initHandler.InitTables(ctx, initializers); err != nil {
 		return err

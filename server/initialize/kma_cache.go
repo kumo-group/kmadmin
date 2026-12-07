@@ -7,19 +7,19 @@ import (
 	"github.com/kumo-group/kmadmin/pkg/timeutil"
 )
 
-// InitGvaCache 初始化通用缓存句柄 global.GVA_CACHE。
+// InitGvaCache 初始化通用缓存句柄 global.KMA_CACHE。
 // 必须在 Redis 初始化之后调用：有 Redis 用 Redis 后端，否则用内存后端。
 func InitGvaCache() {
-	if global.GVA_REDIS != nil {
-		global.GVA_CACHE = kma_cache.NewRedisCache(global.GVA_REDIS)
-		logger.Bg().Mod("system").Info("GVA_CACHE 使用 Redis 后端")
+	if global.KMA_REDIS != nil {
+		global.KMA_CACHE = kma_cache.NewRedisCache(global.KMA_REDIS)
+		logger.Bg().Mod("system").Info("KMA_CACHE 使用 Redis 后端")
 		return
 	}
-	dr, err := timeutil.ParseDuration(global.GVA_CONFIG.JWT.ExpiresTime)
+	dr, err := timeutil.ParseDuration(global.KMA_CONFIG.JWT.ExpiresTime)
 	if err != nil {
 		// JWT 过期配置非法应在启动期暴露
 		panic(err)
 	}
-	global.GVA_CACHE = kma_cache.NewMemoryCache(dr)
-	logger.Bg().Mod("system").Field("defaultExpire", dr).Info("GVA_CACHE 使用内存后端")
+	global.KMA_CACHE = kma_cache.NewMemoryCache(dr)
+	logger.Bg().Mod("system").Field("defaultExpire", dr).Info("KMA_CACHE 使用内存后端")
 }

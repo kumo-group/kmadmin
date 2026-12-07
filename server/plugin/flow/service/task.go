@@ -68,7 +68,7 @@ func (s *TaskService) complete(
 		return result, errors.New("任务动作必须为 approve 或 reject")
 	}
 
-	err := global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	err := global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		task, exists, err := findTaskByID(tx, req.TaskID)
 		if err != nil {
 			return err

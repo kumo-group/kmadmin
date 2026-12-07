@@ -39,17 +39,17 @@ func initRedisClient(redisCfg config.Redis) (redis.UniversalClient, error) {
 }
 
 func Redis() {
-	redisClient, err := initRedisClient(global.GVA_CONFIG.Redis)
+	redisClient, err := initRedisClient(global.KMA_CONFIG.Redis)
 	if err != nil {
 		panic(err)
 	}
-	global.GVA_REDIS = redisClient
+	global.KMA_REDIS = redisClient
 }
 
 func RedisList() {
 	redisMap := make(map[string]redis.UniversalClient)
 
-	for _, redisCfg := range global.GVA_CONFIG.RedisList {
+	for _, redisCfg := range global.KMA_CONFIG.RedisList {
 		client, err := initRedisClient(redisCfg)
 		if err != nil {
 			panic(err)
@@ -57,5 +57,5 @@ func RedisList() {
 		redisMap[redisCfg.Name] = client
 	}
 
-	global.GVA_REDISList = redisMap
+	global.KMA_REDISList = redisMap
 }

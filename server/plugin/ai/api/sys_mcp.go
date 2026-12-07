@@ -194,8 +194,8 @@ func (a *McpApi) ListMcpBindingsPublic(c *gin.Context) {
 		return
 	}
 	common.OkWithDetailed(gin.H{"commands": commands, "server": gin.H{
-		"baseUrl":    global.GVA_CONFIG.MCP.UpstreamBaseURL,
-		"authHeader": global.GVA_CONFIG.MCP.AuthHeader,
+		"baseUrl":    global.KMA_CONFIG.MCP.UpstreamBaseURL,
+		"authHeader": global.KMA_CONFIG.MCP.AuthHeader,
 	}}, "获取成功", c)
 }
 

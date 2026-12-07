@@ -37,15 +37,15 @@ func main() {
 // initializeSystem 初始化系统所有组件
 // 提取为单独函数以便于系统重载时调用
 func initializeSystem() {
-	global.GVA_VP = core.Viper() // 初始化Viper
+	global.KMA_VP = core.Viper() // 初始化Viper
 	initialize.OtherInit()
-	global.GVA_LOG = core.Zap() // 初始化zap日志库
-	zap.ReplaceGlobals(global.GVA_LOG)
-	global.GVA_DB = initialize.Gorm() // gorm连接数据库
+	global.KMA_LOG = core.Zap() // 初始化zap日志库
+	zap.ReplaceGlobals(global.KMA_LOG)
+	global.KMA_DB = initialize.Gorm() // gorm连接数据库
 	initialize.Timer()
 	initialize.DBList()
 	initialize.SetupHandlers() // 注册全局函数
-	if global.GVA_DB != nil {
+	if global.KMA_DB != nil {
 		initialize.RegisterDataScopeCallbacks() // 注册数据权限 GORM 回调
 		initialize.RegisterTables()             // 初始化表
 		initialize.LoadTimedTasks()             // 从 DB 恢复定时任务调度(必须在建表后)

@@ -12,7 +12,7 @@ import (
 )
 
 func GormDm() *gorm.DB {
-	return initDmDatabase(global.GVA_CONFIG.Dm)
+	return initDmDatabase(global.KMA_CONFIG.Dm)
 }
 
 func GormDmByConfig(d config.Dm) *gorm.DB {

@@ -29,7 +29,7 @@ const (
 // 默认授权只在资源首次出现时写入一次，并以持久 seed 标记记录；管理员之后撤销的
 // 默认权限不会在下一次启动时被恢复。插件注册流程只登记资源定义，不直接写授权表。
 func EnsurePluginDefaultPermissions() error {
-	if global.GVA_DB == nil {
+	if global.KMA_DB == nil {
 		return nil
 	}
 	resources := pluginUtils.RegisteredResources()
@@ -38,7 +38,7 @@ func EnsurePluginDefaultPermissions() error {
 	}
 	ctx := datascope.WithSystem(context.Background())
 	return system.WithPermissionPublication([]uint{pluginDefaultAuthorityID}, func() error {
-		return global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		return global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 			return seedPluginDefaultPermissions(ctx, tx, resources)
 		})
 	})

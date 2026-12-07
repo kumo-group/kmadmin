@@ -63,9 +63,9 @@ m = r.sub == p.sub && keyMatch2(r.obj,p.obj) && r.act == p.act
 `
 
 // Build against the current DB connection. Configuration reload can replace
-// GVA_DB, so reusing an adapter attached to a closed previous pool is unsafe.
+// KMA_DB, so reusing an adapter attached to a closed previous pool is unsafe.
 func newCasbinEnforcer() (*casbin.SyncedCachedEnforcer, error) {
-	adapter, err := newPermissionPolicyAdapter(global.GVA_DB)
+	adapter, err := newPermissionPolicyAdapter(global.KMA_DB)
 	if err != nil {
 		return nil, err
 	}

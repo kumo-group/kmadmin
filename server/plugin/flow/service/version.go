@@ -23,7 +23,7 @@ func (s *VersionService) GetList(ctx context.Context, flowUUID uuid.UUID) ([]mod
 	if err := requireFlowPermission(ctx, flowUUID, PermissionView); err != nil {
 		return nil, err
 	}
-	db := global.GVA_DB.WithContext(ctx)
+	db := global.KMA_DB.WithContext(ctx)
 	var versions []model.FlowVersion
 	if err := db.Where("flow_uuid = ?", flowUUID).Order("version_number asc, id asc").Find(&versions).Error; err != nil {
 		return nil, err
@@ -55,7 +55,7 @@ func (s *VersionService) Rollback(ctx context.Context, flowUUID uuid.UUID, versi
 		return model.FlowVersion{}, err
 	}
 	var draft model.FlowVersion
-	err := global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	err := global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		flow, exists, err := findFlowByUUID(tx, flowUUID)
 		if err != nil {
 			return err
@@ -109,7 +109,7 @@ func (s *VersionService) SetStatus(ctx context.Context, flowUUID uuid.UUID, vers
 		return model.FlowVersion{}, err
 	}
 	var version model.FlowVersion
-	err := global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	err := global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		flow, exists, err := findFlowByUUID(tx, flowUUID)
 		if err != nil {
 			return err
@@ -151,7 +151,7 @@ func (s *VersionService) Publish(ctx context.Context, flowUUID uuid.UUID, publis
 	if err := requireFlowPermission(ctx, flowUUID, PermissionManage); err != nil {
 		return published, err
 	}
-	err := global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	err := global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		flow, exists, err := findFlowByUUID(tx, flowUUID)
 		if err != nil {
 			return err

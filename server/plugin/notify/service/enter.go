@@ -36,7 +36,7 @@ func startInboxPurger(ctx context.Context) {
 			case <-ctx.Done():
 				return
 			case <-ticker.C:
-				if global.GVA_DB == nil {
+				if global.KMA_DB == nil {
 					continue
 				}
 				removed, err := PurgeExpiredInbox(datascope.WithSystem(ctx))

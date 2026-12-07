@@ -27,7 +27,7 @@ var OperationRecordServiceApp = new(OperationRecordService)
 //@return: err error
 
 func (operationRecordService *OperationRecordService) DeleteSysOperationRecordByIds(ctx context.Context, ids common.IdsReq) (err error) {
-	err = global.GVA_DB.WithContext(ctx).Delete(&[]system.SysOperationRecord{}, "id in (?)", ids.Ids).Error
+	err = global.KMA_DB.WithContext(ctx).Delete(&[]system.SysOperationRecord{}, "id in (?)", ids.Ids).Error
 	return err
 }
 
@@ -38,7 +38,7 @@ func (operationRecordService *OperationRecordService) DeleteSysOperationRecordBy
 //@return: err error
 
 func (operationRecordService *OperationRecordService) DeleteSysOperationRecord(ctx context.Context, sysOperationRecord system.SysOperationRecord) (err error) {
-	err = global.GVA_DB.WithContext(ctx).Delete(&sysOperationRecord).Error
+	err = global.KMA_DB.WithContext(ctx).Delete(&sysOperationRecord).Error
 	return err
 }
 
@@ -49,7 +49,7 @@ func (operationRecordService *OperationRecordService) DeleteSysOperationRecord(c
 //@return: sysOperationRecord system.SysOperationRecord, err error
 
 func (operationRecordService *OperationRecordService) GetSysOperationRecord(ctx context.Context, id uint) (sysOperationRecord system.SysOperationRecord, err error) {
-	err = global.GVA_DB.WithContext(ctx).Where("id = ?", id).First(&sysOperationRecord).Error
+	err = global.KMA_DB.WithContext(ctx).Where("id = ?", id).First(&sysOperationRecord).Error
 	return
 }
 
@@ -63,7 +63,7 @@ func (operationRecordService *OperationRecordService) GetSysOperationRecord(ctx 
 func (operationRecordService *OperationRecordService) GetSysOperationRecordInfoList(ctx context.Context, info systemReq.SysOperationRecordSearch) (list interface{}, total int64, err error) {
 	limit, offset := info.LimitOffset()
 	// 创建db
-	db := global.GVA_DB.WithContext(ctx).Model(&system.SysOperationRecord{})
+	db := global.KMA_DB.WithContext(ctx).Model(&system.SysOperationRecord{})
 	var sysOperationRecords []system.SysOperationRecord
 	// 如果有条件搜索 下方会自动创建搜索语句
 	if info.Method != "" {

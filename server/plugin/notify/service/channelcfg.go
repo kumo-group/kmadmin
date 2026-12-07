@@ -50,7 +50,7 @@ func resolveChannelSettings(ctx context.Context, entry model.Delivery) (channel.
 
 func pickChannelConfig(ctx context.Context, channelType, code string) (model.ChannelConfig, error) {
 	var record model.ChannelConfig
-	query := global.GVA_DB.WithContext(ctx).Model(new(model.ChannelConfig))
+	query := global.KMA_DB.WithContext(ctx).Model(new(model.ChannelConfig))
 	if strings.TrimSpace(code) != "" {
 		query = query.Where("code = ?", code)
 	} else {
@@ -109,7 +109,7 @@ func (s *channelService) Create(ctx context.Context, input model.ChannelInput) (
 	if err := validateChannelInput(input); err != nil {
 		return record, err
 	}
-	db := global.GVA_DB.WithContext(ctx)
+	db := global.KMA_DB.WithContext(ctx)
 	var count int64
 	if err := db.Model(new(model.ChannelConfig)).Where("code = ?", input.Code).Count(&count).Error; err != nil {
 		return record, err
@@ -147,7 +147,7 @@ func (s *channelService) Update(ctx context.Context, input model.ChannelInput) (
 	if err := validateChannelInput(input); err != nil {
 		return record, err
 	}
-	db := global.GVA_DB.WithContext(ctx)
+	db := global.KMA_DB.WithContext(ctx)
 	if err := db.First(&record, input.ID).Error; err != nil {
 		if errors.Is(err, gorm.ErrRecordNotFound) {
 			return record, ErrChannelNotFound
@@ -196,13 +196,13 @@ func (s *channelService) Delete(ctx context.Context, id uint) error {
 	if id == 0 {
 		return errors.New("缺少通道ID")
 	}
-	return global.GVA_DB.WithContext(ctx).Where("id = ?", id).Delete(new(model.ChannelConfig)).Error
+	return global.KMA_DB.WithContext(ctx).Where("id = ?", id).Delete(new(model.ChannelConfig)).Error
 }
 
 // List 分页查询通道配置，密钥一律脱敏
 func (s *channelService) List(ctx context.Context, search model.ChannelSearch) ([]model.ChannelView, int64, error) {
 	limit, offset := search.LimitOffset()
-	db := global.GVA_DB.WithContext(ctx).Model(new(model.ChannelConfig))
+	db := global.KMA_DB.WithContext(ctx).Model(new(model.ChannelConfig))
 	if search.Type != "" {
 		db = db.Where("type = ?", search.Type)
 	}
@@ -234,7 +234,7 @@ func (s *channelService) List(ctx context.Context, search model.ChannelSearch) (
 // Test 通道连通性测试，直接走真实通道实现发一条测试内容
 func (s *channelService) Test(ctx context.Context, input model.ChannelTest) error {
 	var record model.ChannelConfig
-	err := global.GVA_DB.WithContext(ctx).Where("code = ?", input.Code).First(&record).Error
+	err := global.KMA_DB.WithContext(ctx).Where("code = ?", input.Code).First(&record).Error
 	if errors.Is(err, gorm.ErrRecordNotFound) {
 		return ErrChannelNotFound
 	}
@@ -319,7 +319,7 @@ func sendInAppConnectivityTest(
 		ChannelCode:  config.Code,
 		Status:       model.DeliveryQueued,
 	}
-	if err = global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	if err = global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		if createErr := tx.Create(&message).Error; createErr != nil {
 			return createErr
 		}
@@ -346,7 +346,7 @@ func sendInAppConnectivityTest(
 		updates["status"] = model.DeliveryFailed
 		updates["error"] = truncateError(err.Error())
 	}
-	if updateErr := global.GVA_DB.WithContext(ctx).Model(new(model.Delivery)).
+	if updateErr := global.KMA_DB.WithContext(ctx).Model(new(model.Delivery)).
 		Where("id = ?", delivery.ID).
 		Updates(updates).Error; updateErr != nil {
 		return updateErr
@@ -369,7 +369,7 @@ func channelTestTarget(ctx context.Context, record model.ChannelConfig, receiver
 	}
 	userID := uint(parsed)
 	var count int64
-	if err = global.GVA_DB.WithContext(ctx).Model(new(system.SysUser)).Where("id = ?", userID).Count(&count).Error; err != nil {
+	if err = global.KMA_DB.WithContext(ctx).Model(new(system.SysUser)).Where("id = ?", userID).Count(&count).Error; err != nil {
 		return channel.Target{}, err
 	}
 	if count == 0 {
@@ -380,7 +380,7 @@ func channelTestTarget(ctx context.Context, record model.ChannelConfig, receiver
 
 func recordChannelTest(ctx context.Context, record model.ChannelConfig, testErr error) error {
 	now := time.Now().UTC()
-	_ = global.GVA_DB.WithContext(ctx).Model(new(model.ChannelConfig)).
+	_ = global.KMA_DB.WithContext(ctx).Model(new(model.ChannelConfig)).
 		Where("id = ?", record.ID).
 		Updates(map[string]any{"last_tested_at": now, "last_test_succeeded": testErr == nil}).Error
 	return testErr

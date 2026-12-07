@@ -88,7 +88,7 @@ func (s *AutoCodeService) LLMAutoStream(ctx context.Context, llm common.JSONMap)
 }
 
 func buildLLMAutoPath(llm common.JSONMap) (string, error) {
-	if global.GVA_CONFIG.AutoCode.AiPath == "" {
+	if global.KMA_CONFIG.AutoCode.AiPath == "" {
 		return "", errors.New("请先前往插件市场个人中心获取 AiPath 并填写到 config.yaml 中")
 	}
 
@@ -97,7 +97,7 @@ func buildLLMAutoPath(llm common.JSONMap) (string, error) {
 		return "", errors.New("llmAuto 缺少 mode 参数")
 	}
 
-	return strings.ReplaceAll(global.GVA_CONFIG.AutoCode.AiPath, "{FUNC}", mode), nil
+	return strings.ReplaceAll(global.KMA_CONFIG.AutoCode.AiPath, "{FUNC}", mode), nil
 }
 
 func cloneLLMAutoJSONMap(src common.JSONMap) common.JSONMap {

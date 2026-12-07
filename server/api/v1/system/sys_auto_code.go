@@ -29,7 +29,7 @@ func (autoApi *AutoCodeApi) GetDB(c *gin.Context) {
 	businessDB := c.Query("businessDB")
 	dbs, err := autoCodeService.Database(businessDB).GetDB(businessDB)
 	var dbList []map[string]interface{}
-	for _, db := range global.GVA_CONFIG.DBList {
+	for _, db := range global.KMA_CONFIG.DBList {
 		item := map[string]interface{}{
 			"aliasName": db.AliasName,
 			"dbName":    db.Dbname,
@@ -60,9 +60,9 @@ func (autoApi *AutoCodeApi) GetTables(c *gin.Context) {
 	dbName := c.Query("dbName")
 	businessDB := c.Query("businessDB")
 	if dbName == "" {
-		dbName = *global.GVA_ACTIVE_DBNAME
+		dbName = *global.KMA_ACTIVE_DBNAME
 		if businessDB != "" {
-			for _, db := range global.GVA_CONFIG.DBList {
+			for _, db := range global.KMA_CONFIG.DBList {
 				if db.AliasName == businessDB {
 					dbName = db.Dbname
 				}
@@ -94,9 +94,9 @@ func (autoApi *AutoCodeApi) GetColumn(c *gin.Context) {
 	businessDB := c.Query("businessDB")
 	dbName := c.Query("dbName")
 	if dbName == "" {
-		dbName = *global.GVA_ACTIVE_DBNAME
+		dbName = *global.KMA_ACTIVE_DBNAME
 		if businessDB != "" {
-			for _, db := range global.GVA_CONFIG.DBList {
+			for _, db := range global.KMA_CONFIG.DBList {
 				if db.AliasName == businessDB {
 					dbName = db.Dbname
 				}

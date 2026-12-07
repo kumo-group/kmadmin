@@ -12,7 +12,7 @@ import (
 )
 
 func GormKingbase() *gorm.DB {
-	return initKingbaseDatabase(global.GVA_CONFIG.Kingbase)
+	return initKingbaseDatabase(global.KMA_CONFIG.Kingbase)
 }
 
 func GormKingbaseByConfig(k config.Kingbase) *gorm.DB {

@@ -52,7 +52,7 @@ func sendWithTemplateLoader(
 
 	// 幂等：同一业务键重复调用直接返回既有消息，不产生第二次投递
 	var existing model.Message
-	existingQuery := global.GVA_DB.WithContext(ctx).Model(new(model.Message)).Where("biz_key = ?", bizKey)
+	existingQuery := global.KMA_DB.WithContext(ctx).Model(new(model.Message)).Where("biz_key = ?", bizKey)
 	var existingCount int64
 	if err := existingQuery.Count(&existingCount).Error; err != nil {
 		return result, err
@@ -148,7 +148,7 @@ func sendWithTemplateLoader(
 		}
 	}
 
-	err = global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	err = global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		if createErr := tx.Create(&record).Error; createErr != nil {
 			return createErr
 		}
@@ -308,7 +308,7 @@ func applySuppressWindow(ctx context.Context, templateCode string, deliveries []
 		ReceiverKey string
 	}
 	var rows []recentRow
-	err := global.GVA_DB.WithContext(ctx).
+	err := global.KMA_DB.WithContext(ctx).
 		Model(new(model.Delivery)).
 		Select("gva_notify_deliveries.channel", "gva_notify_deliveries.receiver_key").
 		Joins("JOIN gva_notify_messages ON gva_notify_messages.id = gva_notify_deliveries.message_id").
@@ -393,7 +393,7 @@ func loadEnabledTemplate(ctx context.Context, code string) (model.Template, erro
 	if code == "" {
 		return tpl, ErrTemplateNotFound
 	}
-	err := global.GVA_DB.WithContext(ctx).Where("code = ?", code).First(&tpl).Error
+	err := global.KMA_DB.WithContext(ctx).Where("code = ?", code).First(&tpl).Error
 	if errors.Is(err, gorm.ErrRecordNotFound) {
 		return tpl, fmt.Errorf("%w: %s", ErrTemplateNotFound, code)
 	}

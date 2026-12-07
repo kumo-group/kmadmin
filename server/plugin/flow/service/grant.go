@@ -33,7 +33,7 @@ func (s *GrantService) GetGrants(ctx context.Context, flowUUID uuid.UUID) ([]mod
 		return nil, err
 	}
 	var grants []model.FlowGrant
-	err := global.GVA_DB.WithContext(ctx).Where("flow_uuid = ?", flowUUID).
+	err := global.KMA_DB.WithContext(ctx).Where("flow_uuid = ?", flowUUID).
 		Order("authority_id asc, id asc").Find(&grants).Error
 	return grants, err
 }
@@ -62,7 +62,7 @@ func (s *GrantService) SetGrants(ctx context.Context, flowUUID uuid.UUID, input 
 	}
 
 	sort.Slice(grants, func(i, j int) bool { return grants[i].AuthorityID < grants[j].AuthorityID })
-	err = global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	err = global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		if err := tx.Unscoped().Where("flow_uuid = ?", flowUUID).Delete(new(model.FlowGrant)).Error; err != nil {
 			return err
 		}
@@ -118,7 +118,7 @@ func (s *GrantService) GetPermissions(ctx context.Context, flowUUID uuid.UUID) (
 		return model.FlowDefinitionPermissions{}, nil
 	}
 
-	query := global.GVA_DB.WithContext(ctx).Model(new(model.FlowGrant)).
+	query := global.KMA_DB.WithContext(ctx).Model(new(model.FlowGrant)).
 		Where("flow_uuid = ? AND authority_id = ?", flowUUID, identity.AuthorityID)
 	var count int64
 	if err := query.Count(&count).Error; err != nil {
@@ -204,7 +204,7 @@ func validateGrantAuthorities(ctx context.Context, grants []model.FlowGrant) err
 		ids = append(ids, grant.AuthorityID)
 	}
 	var count int64
-	err := global.GVA_DB.WithContext(ctx).Model(new(system.SysAuthority)).
+	err := global.KMA_DB.WithContext(ctx).Model(new(system.SysAuthority)).
 		Where("authority_id IN ?", ids).
 		Distinct("authority_id").
 		Count(&count).Error

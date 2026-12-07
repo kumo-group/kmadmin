@@ -21,7 +21,7 @@ import (
 )
 
 func Gorm(ctx context.Context) {
-	err := global.GVA_DB.WithContext(ctx).AutoMigrate()
+	err := global.KMA_DB.WithContext(ctx).AutoMigrate()
 	if err != nil {
 		err = errors.Wrap(err, "注册表失败!")
 		zap.L().Error(fmt.Sprintf("%+v", err))
@@ -67,7 +67,7 @@ func Gorm(ctx context.Context) {
 	}
 
 	got := string(content)
-	if !strings.Contains(got, "global.GVA_DB.WithContext(ctx).AutoMigrate()") {
+	if !strings.Contains(got, "global.KMA_DB.WithContext(ctx).AutoMigrate()") {
 		t.Fatalf("expected default gorm block to remain, got:\n%s", got)
 	}
 	if !strings.Contains(got, `global.MustGetGlobalDBByDBName("bizdb").WithContext(ctx).AutoMigrate(`) {

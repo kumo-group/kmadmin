@@ -12,7 +12,7 @@ import (
 
 // GormOracle 初始化oracle数据库
 func GormOracle() *gorm.DB {
-	m := global.GVA_CONFIG.Oracle
+	m := global.KMA_CONFIG.Oracle
 	return initOracleDatabase(m)
 }
 

@@ -1,4 +1,4 @@
-## GVA 邮件发送功能插件
+## KMA 邮件发送功能插件
 #### 开发者：GIN-VUE-ADMIN 官方
 
 ### 使用步骤
@@ -7,14 +7,14 @@
     例：
     本插件可以采用gva的配置文件 也可以直接写死内容作为配置 建议为gva添加配置文件结构 然后将配置传入
 	PluginInit(PrivateGroup, email.CreateEmailPlug(
-		global.GVA_CONFIG.Email.To,
-		global.GVA_CONFIG.Email.From,
-		global.GVA_CONFIG.Email.Host,
-		global.GVA_CONFIG.Email.Secret,
-		global.GVA_CONFIG.Email.Nickname,
-		global.GVA_CONFIG.Email.Port,
-		global.GVA_CONFIG.Email.IsSSL,
-		global.GVA_CONFIG.Email.IsLoginAuth,
+		global.KMA_CONFIG.Email.To,
+		global.KMA_CONFIG.Email.From,
+		global.KMA_CONFIG.Email.Host,
+		global.KMA_CONFIG.Email.Secret,
+		global.KMA_CONFIG.Email.Nickname,
+		global.KMA_CONFIG.Email.Port,
+		global.KMA_CONFIG.Email.IsSSL,
+		global.KMA_CONFIG.Email.IsLoginAuth,
 		))
 
     同样也可以再传入时写死
@@ -23,7 +23,7 @@
     "a@qq.com",
     "b@qq.com",
     "smtp.qq.com",
-    "global.GVA_CONFIG.Email.Secret",
+    "global.KMA_CONFIG.Email.Secret",
     "登录密钥",
     465,
     true,

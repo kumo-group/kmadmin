@@ -18,7 +18,7 @@ import (
 type ReportService struct{}
 
 func (s ReportService) Create(ctx context.Context, input model.SaveReport) (model.ReportDetail, error) {
-	if global.GVA_DB == nil {
+	if global.KMA_DB == nil {
 		return model.ReportDetail{}, errors.New("数据库尚未初始化")
 	}
 	identity, ok := datascope.FromContext(ctx)
@@ -46,7 +46,7 @@ func (s ReportService) Create(ctx context.Context, input model.SaveReport) (mode
 	}
 	revision := model.Revision{Revision: 1, SchemaVersion: 1, DefinitionJSON: datatypes.JSON(payload), ContractHash: hash, AuthorUserID: identity.UserID}
 	grants := grantEntities(input.Grants)
-	err = global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	err = global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		if err := validateGrantAuthorities(tx, grants); err != nil {
 			return err
 		}
@@ -72,7 +72,7 @@ func (s ReportService) Update(ctx context.Context, input model.SaveReport) (mode
 	if input.ID == 0 {
 		return model.ReportDetail{}, validationError("报表 ID 不合法")
 	}
-	permission, err := reportPermissionFor(ctx, global.GVA_DB, input.ID)
+	permission, err := reportPermissionFor(ctx, global.KMA_DB, input.ID)
 	if err != nil {
 		return model.ReportDetail{}, err
 	}
@@ -97,7 +97,7 @@ func (s ReportService) Update(ctx context.Context, input model.SaveReport) (mode
 	}
 	grants := grantEntities(input.Grants)
 	identity, _ := datascope.FromContext(ctx)
-	err = global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	err = global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		var current model.Report
 		if err := tx.First(&current, input.ID).Error; err != nil {
 			return normalizeNotFound(err)
@@ -160,7 +160,7 @@ func (s ReportService) Publish(ctx context.Context, reportID uint, version uint6
 	if reportID == 0 || version == 0 {
 		return model.ReportDetail{}, validationError("报表 ID 或版本不合法")
 	}
-	permission, err := reportPermissionFor(ctx, global.GVA_DB, reportID)
+	permission, err := reportPermissionFor(ctx, global.KMA_DB, reportID)
 	if err != nil {
 		return model.ReportDetail{}, err
 	}
@@ -168,20 +168,20 @@ func (s ReportService) Publish(ctx context.Context, reportID uint, version uint6
 		return model.ReportDetail{}, ErrReportForbidden
 	}
 	var pending model.Report
-	if err = global.GVA_DB.WithContext(ctx).First(&pending, reportID).Error; err != nil {
+	if err = global.KMA_DB.WithContext(ctx).First(&pending, reportID).Error; err != nil {
 		return model.ReportDetail{}, normalizeNotFound(err)
 	}
 	if pending.Version != version || pending.DraftRevisionID == nil {
 		return model.ReportDetail{}, ErrReportConflict
 	}
 	var pendingRevision model.Revision
-	if err = global.GVA_DB.WithContext(ctx).Where("id = ? AND report_id = ?", *pending.DraftRevisionID, reportID).First(&pendingRevision).Error; err != nil {
+	if err = global.KMA_DB.WithContext(ctx).Where("id = ? AND report_id = ?", *pending.DraftRevisionID, reportID).First(&pendingRevision).Error; err != nil {
 		return model.ReportDetail{}, normalizeNotFound(err)
 	}
 	if err = validateStoredRevisionContracts(ctx, pendingRevision); err != nil {
 		return model.ReportDetail{}, err
 	}
-	err = global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	err = global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		var report model.Report
 		if err := tx.First(&report, reportID).Error; err != nil {
 			return normalizeNotFound(err)
@@ -219,7 +219,7 @@ func (s ReportService) Publish(ctx context.Context, reportID uint, version uint6
 }
 
 func (s ReportService) SetEnabled(ctx context.Context, reportID uint, version uint64, enabled bool) (model.ReportDetail, error) {
-	permission, err := reportPermissionFor(ctx, global.GVA_DB, reportID)
+	permission, err := reportPermissionFor(ctx, global.KMA_DB, reportID)
 	if err != nil {
 		return model.ReportDetail{}, err
 	}
@@ -228,14 +228,14 @@ func (s ReportService) SetEnabled(ctx context.Context, reportID uint, version ui
 	}
 	if enabled {
 		var report model.Report
-		if err = global.GVA_DB.WithContext(ctx).First(&report, reportID).Error; err != nil {
+		if err = global.KMA_DB.WithContext(ctx).First(&report, reportID).Error; err != nil {
 			return model.ReportDetail{}, normalizeNotFound(err)
 		}
 		if report.Version != version || report.PublishedRevisionID == nil {
 			return model.ReportDetail{}, ErrReportConflict
 		}
 		var revision model.Revision
-		if err = global.GVA_DB.WithContext(ctx).Where("id = ? AND report_id = ?", *report.PublishedRevisionID, reportID).First(&revision).Error; err != nil {
+		if err = global.KMA_DB.WithContext(ctx).Where("id = ? AND report_id = ?", *report.PublishedRevisionID, reportID).First(&revision).Error; err != nil {
 			return model.ReportDetail{}, normalizeNotFound(err)
 		}
 		if err = validateStoredRevisionContracts(ctx, revision); err != nil {
@@ -246,7 +246,7 @@ func (s ReportService) SetEnabled(ctx context.Context, reportID uint, version ui
 	if enabled {
 		status = model.ReportStatusEnabled
 	}
-	result := global.GVA_DB.WithContext(ctx).Model(&model.Report{}).
+	result := global.KMA_DB.WithContext(ctx).Model(&model.Report{}).
 		Where("id = ? AND version = ? AND published_revision_id IS NOT NULL", reportID, version).
 		Updates(map[string]any{"status": status, "version": gorm.Expr("version + 1")})
 	if result.Error != nil {
@@ -259,7 +259,7 @@ func (s ReportService) SetEnabled(ctx context.Context, reportID uint, version ui
 }
 
 func (s ReportService) Rollback(ctx context.Context, reportID uint, revisionNumber int, version uint64) (model.ReportDetail, error) {
-	permission, err := reportPermissionFor(ctx, global.GVA_DB, reportID)
+	permission, err := reportPermissionFor(ctx, global.KMA_DB, reportID)
 	if err != nil {
 		return model.ReportDetail{}, err
 	}
@@ -267,14 +267,14 @@ func (s ReportService) Rollback(ctx context.Context, reportID uint, revisionNumb
 		return model.ReportDetail{}, ErrReportForbidden
 	}
 	var source model.Revision
-	if err = global.GVA_DB.WithContext(ctx).Where("report_id = ? AND revision = ?", reportID, revisionNumber).First(&source).Error; err != nil {
+	if err = global.KMA_DB.WithContext(ctx).Where("report_id = ? AND revision = ?", reportID, revisionNumber).First(&source).Error; err != nil {
 		return model.ReportDetail{}, normalizeNotFound(err)
 	}
 	if err = validateStoredRevisionContracts(ctx, source); err != nil {
 		return model.ReportDetail{}, err
 	}
 	identity, _ := datascope.FromContext(ctx)
-	err = global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	err = global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		var report model.Report
 		if err := tx.First(&report, reportID).Error; err != nil {
 			return normalizeNotFound(err)
@@ -314,7 +314,7 @@ func (s ReportService) Get(ctx context.Context, reportID uint, preferDraft bool)
 	if reportID == 0 {
 		return model.ReportDetail{}, validationError("报表 ID 不合法")
 	}
-	permission, err := reportPermissionFor(ctx, global.GVA_DB, reportID)
+	permission, err := reportPermissionFor(ctx, global.KMA_DB, reportID)
 	if err != nil {
 		return model.ReportDetail{}, err
 	}
@@ -322,7 +322,7 @@ func (s ReportService) Get(ctx context.Context, reportID uint, preferDraft bool)
 		return model.ReportDetail{}, ErrReportForbidden
 	}
 	var report model.Report
-	db := global.GVA_DB.WithContext(ctx)
+	db := global.KMA_DB.WithContext(ctx)
 	if permission.CanManage {
 		db = db.Preload("Grants", func(db *gorm.DB) *gorm.DB { return db.Order("authority_id ASC") })
 	}
@@ -338,7 +338,7 @@ func (s ReportService) Get(ctx context.Context, reportID uint, preferDraft bool)
 		return model.ReportDetail{Report: report}, nil
 	}
 	var revision model.Revision
-	if err = global.GVA_DB.WithContext(ctx).Where("id = ? AND report_id = ?", *revisionID, report.ID).First(&revision).Error; err != nil {
+	if err = global.KMA_DB.WithContext(ctx).Where("id = ? AND report_id = ?", *revisionID, report.ID).First(&revision).Error; err != nil {
 		return model.ReportDetail{}, err
 	}
 	var definition model.Definition
@@ -354,7 +354,7 @@ func (s ReportService) List(ctx context.Context, input model.ReportSearch) ([]mo
 	if !ok || identity == nil {
 		return nil, 0, ErrReportForbidden
 	}
-	db := global.GVA_DB.WithContext(ctx).Model(&model.Report{})
+	db := global.KMA_DB.WithContext(ctx).Model(&model.Report{})
 	admin := identity.IsSystem || identity.AuthorityID == reportAdminAuthorityID
 	if !admin {
 		db = db.Joins("JOIN gva_report_grants report_grant ON report_grant.report_id = gva_reports.id AND report_grant.deleted_at IS NULL").
@@ -390,7 +390,7 @@ func (s ReportService) List(ctx context.Context, input model.ReportSearch) ([]mo
 	}
 	var grants []model.Grant
 	if len(ids) > 0 {
-		if err := global.GVA_DB.WithContext(ctx).Where("report_id IN ? AND authority_id = ?", ids, identity.AuthorityID).Find(&grants).Error; err != nil {
+		if err := global.KMA_DB.WithContext(ctx).Where("report_id IN ? AND authority_id = ?", ids, identity.AuthorityID).Find(&grants).Error; err != nil {
 			return nil, 0, err
 		}
 	}
@@ -405,7 +405,7 @@ func (s ReportService) List(ctx context.Context, input model.ReportSearch) ([]mo
 }
 
 func (s ReportService) Delete(ctx context.Context, reportID uint) error {
-	permission, err := reportPermissionFor(ctx, global.GVA_DB, reportID)
+	permission, err := reportPermissionFor(ctx, global.KMA_DB, reportID)
 	if err != nil {
 		return err
 	}
@@ -413,19 +413,19 @@ func (s ReportService) Delete(ctx context.Context, reportID uint) error {
 		return ErrReportForbidden
 	}
 	var activeRuns int64
-	if err = global.GVA_DB.WithContext(ctx).Model(&model.Run{}).Where("report_id = ? AND status IN ?", reportID, []string{model.RunStatusQueued, model.RunStatusRunning}).Count(&activeRuns).Error; err != nil {
+	if err = global.KMA_DB.WithContext(ctx).Model(&model.Run{}).Where("report_id = ? AND status IN ?", reportID, []string{model.RunStatusQueued, model.RunStatusRunning}).Count(&activeRuns).Error; err != nil {
 		return err
 	}
 	if activeRuns > 0 {
 		return validationError("报表仍有排队或执行中的导出任务，请取消或等待任务结束后再删除")
 	}
 	var artifacts []model.Artifact
-	if err = global.GVA_DB.WithContext(ctx).Model(&model.Artifact{}).
+	if err = global.KMA_DB.WithContext(ctx).Model(&model.Artifact{}).
 		Joins("JOIN gva_report_runs ON gva_report_runs.id = gva_report_artifacts.run_id AND gva_report_runs.deleted_at IS NULL").
 		Where("gva_report_runs.report_id = ?", reportID).Find(&artifacts).Error; err != nil {
 		return err
 	}
-	err = global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	err = global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		var report model.Report
 		if err := tx.First(&report, reportID).Error; err != nil {
 			return normalizeNotFound(err)
@@ -460,7 +460,7 @@ func (s ReportService) Copy(ctx context.Context, input model.CopyReport) (model.
 	if input.ReportID == 0 {
 		return model.ReportDetail{}, validationError("源报表 ID 不合法")
 	}
-	permission, err := reportPermissionFor(ctx, global.GVA_DB, input.ReportID)
+	permission, err := reportPermissionFor(ctx, global.KMA_DB, input.ReportID)
 	if err != nil {
 		return model.ReportDetail{}, err
 	}
@@ -479,14 +479,14 @@ func (s ReportService) Copy(ctx context.Context, input model.CopyReport) (model.
 
 func (s ReportService) ListRevisions(ctx context.Context, input model.RevisionSearch) ([]model.RevisionSummary, int64, error) {
 	input.NormalizePagination()
-	permission, err := reportPermissionFor(ctx, global.GVA_DB, input.ReportID)
+	permission, err := reportPermissionFor(ctx, global.KMA_DB, input.ReportID)
 	if err != nil {
 		return nil, 0, err
 	}
 	if !permission.CanEdit {
 		return nil, 0, ErrReportForbidden
 	}
-	db := global.GVA_DB.WithContext(ctx).Model(&model.Revision{}).Where("report_id = ?", input.ReportID)
+	db := global.KMA_DB.WithContext(ctx).Model(&model.Revision{}).Where("report_id = ?", input.ReportID)
 	var total int64
 	if err = db.Count(&total).Error; err != nil {
 		return nil, 0, err
