@@ -5,8 +5,8 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/pkg/plugin"
 	"github.com/kumo-group/kmadmin/plugin/email"
-	"github.com/kumo-group/kmadmin/utils/plugin"
 )
 
 func PluginInit(group *gin.RouterGroup, Plugin ...plugin.Plugin) {

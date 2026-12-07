@@ -34,6 +34,8 @@ digraph DirectoryDependencies {
   "model/system/response";
   "pkg/gorm";
   "pkg/kma_cache";
+  "pkg/plugin";
+  "pkg/plugin/v2";
   "pkg/sse";
   "pkg/stacktrace";
   "pkg/timer";
@@ -158,8 +160,6 @@ digraph DirectoryDependencies {
   "utils/autocode";
   "utils/captcha";
   "utils/datascope";
-  "utils/plugin";
-  "utils/plugin/v2";
   "utils/request";
   "utils/upload";
   "." -> "core" [label="1"];
@@ -232,6 +232,8 @@ digraph DirectoryDependencies {
   "initialize" -> "model/media" [label="1"];
   "initialize" -> "model/system" [label="1"];
   "initialize" -> "pkg/kma_cache" [label="1"];
+  "initialize" -> "pkg/plugin" [label="1"];
+  "initialize" -> "pkg/plugin/v2" [label="1"];
   "initialize" -> "plugin" [label="1"];
   "initialize" -> "plugin/announcement/model" [label="1"];
   "initialize" -> "plugin/email" [label="1"];
@@ -245,8 +247,6 @@ digraph DirectoryDependencies {
   "initialize" -> "task" [label="1"];
   "initialize" -> "utils" [label="1"];
   "initialize" -> "utils/datascope" [label="1"];
-  "initialize" -> "utils/plugin" [label="1"];
-  "initialize" -> "utils/plugin/v2" [label="1"];
   "initialize/internal" -> "config" [label="1"];
   "initialize/internal" -> "global/logger" [label="1"];
   "internal/testutil" -> "global" [label="1"];
@@ -298,8 +298,8 @@ digraph DirectoryDependencies {
   "plugin" -> "plugin/flow" [label="1"];
   "plugin" -> "plugin/notify" [label="1"];
   "plugin" -> "plugin/report" [label="1"];
+  "plugin/ai" -> "pkg/plugin/v2" [label="1"];
   "plugin/ai" -> "plugin/ai/initialize" [label="1"];
-  "plugin/ai" -> "utils/plugin/v2" [label="1"];
   "plugin/ai/api" -> "global" [label="1"];
   "plugin/ai/api" -> "global/logger" [label="1"];
   "plugin/ai/api" -> "model/common/request" [label="1"];
@@ -328,8 +328,8 @@ digraph DirectoryDependencies {
   "plugin/ai/service" -> "plugin/ai/model" [label="1"];
   "plugin/ai/service" -> "plugin/ai/model/request" [label="1"];
   "plugin/ai/service" -> "plugin/ai/model/response" [label="1"];
+  "plugin/announcement" -> "pkg/plugin/v2" [label="1"];
   "plugin/announcement" -> "plugin/announcement/initialize" [label="1"];
-  "plugin/announcement" -> "utils/plugin/v2" [label="1"];
   "plugin/announcement/api" -> "global/logger" [label="1"];
   "plugin/announcement/api" -> "model/common/response" [label="1"];
   "plugin/announcement/api" -> "plugin/announcement/model" [label="1"];
@@ -351,8 +351,8 @@ digraph DirectoryDependencies {
   "plugin/announcement/service" -> "global" [label="1"];
   "plugin/announcement/service" -> "plugin/announcement/model" [label="1"];
   "plugin/announcement/service" -> "plugin/announcement/model/request" [label="1"];
+  "plugin/auto" -> "pkg/plugin/v2" [label="1"];
   "plugin/auto" -> "plugin/auto/initialize" [label="1"];
-  "plugin/auto" -> "utils/plugin/v2" [label="1"];
   "plugin/auto/initialize" -> "global" [label="1"];
   "plugin/auto/initialize" -> "middleware" [label="1"];
   "plugin/auto/initialize" -> "model/system" [label="1"];
@@ -362,8 +362,8 @@ digraph DirectoryDependencies {
   "plugin/auto/model" -> "global" [label="1"];
   "plugin/auto/model" -> "pkg/gorm" [label="1"];
   "plugin/auto/router" -> "api/v1" [label="1"];
+  "plugin/customform" -> "pkg/plugin/v2" [label="1"];
   "plugin/customform" -> "plugin/customform/initialize" [label="1"];
-  "plugin/customform" -> "utils/plugin/v2" [label="1"];
   "plugin/customform/api" -> "global/logger" [label="1"];
   "plugin/customform/api" -> "model/common/response" [label="1"];
   "plugin/customform/api" -> "plugin/customform/model" [label="1"];
@@ -388,9 +388,9 @@ digraph DirectoryDependencies {
   "plugin/customform/service" -> "plugin/customform/model" [label="1"];
   "plugin/customform/service" -> "plugin/customform/model/request" [label="1"];
   "plugin/customform/service" -> "plugin/customform/model/response" [label="1"];
+  "plugin/dashboard" -> "pkg/plugin/v2" [label="1"];
   "plugin/dashboard" -> "plugin/dashboard/initialize" [label="1"];
   "plugin/dashboard" -> "plugin/dashboard/service" [label="1"];
-  "plugin/dashboard" -> "utils/plugin/v2" [label="1"];
   "plugin/dashboard/api" -> "global/logger" [label="1"];
   "plugin/dashboard/api" -> "model/common/response" [label="1"];
   "plugin/dashboard/api" -> "plugin/dashboard/model" [label="1"];
@@ -426,8 +426,8 @@ digraph DirectoryDependencies {
   "plugin/dashboard/service" -> "plugin/dataset/model/response" [label="1"];
   "plugin/dashboard/service" -> "plugin/dataset/service" [label="1"];
   "plugin/dashboard/service" -> "utils/datascope" [label="1"];
+  "plugin/dataset" -> "pkg/plugin/v2" [label="1"];
   "plugin/dataset" -> "plugin/dataset/initialize" [label="1"];
-  "plugin/dataset" -> "utils/plugin/v2" [label="1"];
   "plugin/dataset/api" -> "global/logger" [label="1"];
   "plugin/dataset/api" -> "model/common/request" [label="1"];
   "plugin/dataset/api" -> "model/common/response" [label="1"];
@@ -465,9 +465,9 @@ digraph DirectoryDependencies {
   "plugin/email/router" -> "plugin/email/api" [label="1"];
   "plugin/email/service" -> "plugin/email/utils" [label="1"];
   "plugin/email/utils" -> "plugin/email/global" [label="1"];
+  "plugin/flow" -> "pkg/plugin/v2" [label="1"];
   "plugin/flow" -> "plugin/flow/initialize" [label="1"];
   "plugin/flow" -> "plugin/flow/service" [label="1"];
-  "plugin/flow" -> "utils/plugin/v2" [label="1"];
   "plugin/flow/api" -> "global" [label="1"];
   "plugin/flow/api" -> "model/common/response" [label="1"];
   "plugin/flow/api" -> "plugin/flow/model" [label="1"];
@@ -503,9 +503,9 @@ digraph DirectoryDependencies {
   "plugin/flow/service" -> "plugin/flow/service/internal" [label="1"];
   "plugin/flow/service" -> "plugin/notify/service" [label="1"];
   "plugin/flow/service" -> "utils/datascope" [label="1"];
+  "plugin/notify" -> "pkg/plugin/v2" [label="1"];
   "plugin/notify" -> "plugin/notify/initialize" [label="1"];
   "plugin/notify" -> "plugin/notify/service" [label="1"];
-  "plugin/notify" -> "utils/plugin/v2" [label="1"];
   "plugin/notify/api" -> "global/logger" [label="1"];
   "plugin/notify/api" -> "model/common/response" [label="1"];
   "plugin/notify/api" -> "pkg/sse" [label="1"];
@@ -548,9 +548,9 @@ digraph DirectoryDependencies {
   "plugin/notify/service/channel" -> "pkg/sse" [label="1"];
   "plugin/plugin-tool/utils" -> "global" [label="1"];
   "plugin/plugin-tool/utils" -> "model/system" [label="1"];
+  "plugin/report" -> "pkg/plugin/v2" [label="1"];
   "plugin/report" -> "plugin/report/initialize" [label="1"];
   "plugin/report" -> "plugin/report/service" [label="1"];
-  "plugin/report" -> "utils/plugin/v2" [label="1"];
   "plugin/report/api" -> "global/logger" [label="1"];
   "plugin/report/api" -> "model/common/response" [label="1"];
   "plugin/report/api" -> "plugin/report/model" [label="1"];

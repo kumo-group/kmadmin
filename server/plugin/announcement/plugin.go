@@ -4,8 +4,8 @@ import (
 	"context"
 
 	"github.com/gin-gonic/gin"
+	interfaces "github.com/kumo-group/kmadmin/pkg/plugin/v2"
 	"github.com/kumo-group/kmadmin/plugin/announcement/initialize"
-	interfaces "github.com/kumo-group/kmadmin/utils/plugin/v2"
 )
 
 var _ interfaces.Plugin = (*plugin)(nil)

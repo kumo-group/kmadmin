@@ -2,8 +2,8 @@ package initialize
 
 import (
 	"github.com/gin-gonic/gin"
+	"github.com/kumo-group/kmadmin/pkg/plugin/v2"
 	_ "github.com/kumo-group/kmadmin/plugin"
-	"github.com/kumo-group/kmadmin/utils/plugin/v2"
 )
 
 func PluginInitV2(group *gin.Engine, plugins ...plugin.Plugin) {
