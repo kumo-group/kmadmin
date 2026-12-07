@@ -17,7 +17,7 @@ type SysDepartmentApi struct{}
 // @accept    application/json
 // @Produce   application/json
 // @Param     data  body      system.SysDepartment           true  "部门名称, 父部门ID"
-// @Success   200   {object}  response.Response{msg=string}  "创建部门"
+// @Success   200   {object}  common.Response{msg=string}  "创建部门"
 // @Router    /department/createDepartment [post]
 func (a *SysDepartmentApi) CreateSysDepartment(c *gin.Context) {
 	var dept system.SysDepartment
@@ -70,8 +70,8 @@ func (a *SysDepartmentApi) UpdateSysDepartment(c *gin.Context) {
 // @Security  ApiKeyAuth
 // @accept    application/json
 // @Produce   application/json
-// @Param     data  body      request.GetById                true  "部门ID"
-// @Success   200   {object}  response.Response{msg=string}  "删除部门"
+// @Param     data  body      common.GetById                true  "部门ID"
+// @Success   200   {object}  common.Response{msg=string}  "删除部门"
 // @Router    /department/deleteDepartment [delete]
 func (a *SysDepartmentApi) DeleteSysDepartment(c *gin.Context) {
 	var req common.GetById
@@ -94,7 +94,7 @@ func (a *SysDepartmentApi) DeleteSysDepartment(c *gin.Context) {
 // @accept    application/json
 // @Produce   application/json
 // @Param     data  body      systemReq.SysDepartmentSearch                       true  "部门名称"
-// @Success   200   {object}  response.Response{data=[]system.SysDepartment,msg=string}  "获取部门树"
+// @Success   200   {object}  common.Response{data=[]system.SysDepartment,msg=string}  "获取部门树"
 // @Router    /department/getDepartmentList [post]
 func (a *SysDepartmentApi) GetSysDepartmentList(c *gin.Context) {
 	var search systemReq.SysDepartmentSearch
@@ -115,7 +115,7 @@ func (a *SysDepartmentApi) GetSysDepartmentList(c *gin.Context) {
 // @accept    application/json
 // @Produce   application/json
 // @Param     id  query     uint                                                     true  "部门ID"
-// @Success   200  {object}  response.Response{data=system.SysDepartment,msg=string}  "获取成功"
+// @Success   200  {object}  common.Response{data=system.SysDepartment,msg=string}  "获取成功"
 // @Router    /department/findDepartment [get]
 func (a *SysDepartmentApi) FindSysDepartment(c *gin.Context) {
 	var req common.GetById
@@ -138,7 +138,7 @@ func (a *SysDepartmentApi) FindSysDepartment(c *gin.Context) {
 // @Security  ApiKeyAuth
 // @Produce   application/json
 // @Param     deptId  query     uint                                       true  "部门ID"
-// @Success   200     {object}  response.Response{data=[]uint,msg=string}  "获取成功"
+// @Success   200     {object}  common.Response{data=[]uint,msg=string}  "获取成功"
 // @Router    /department/getDepartmentUsers [get]
 func (a *SysDepartmentApi) GetDepartmentUsers(c *gin.Context) {
 	var req systemReq.SetDepartmentUsers

@@ -1,6 +1,7 @@
 package global
 
 import (
+	"fmt"
 	"runtime"
 	"time"
 
@@ -72,12 +73,12 @@ func InitOS() (o Os) {
 
 func InitCPU() (c Cpu, err error) {
 	if cores, err := cpu.Counts(false); err != nil {
-		return c, err
+		return c, fmt.Errorf("Counts %s", err.Error())
 	} else {
 		c.Cores = cores
 	}
 	if cpus, err := cpu.Percent(time.Duration(200)*time.Millisecond, true); err != nil {
-		return c, err
+		return c, fmt.Errorf("Percent %s", err.Error())
 	} else {
 		c.Cpus = cpus
 	}

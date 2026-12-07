@@ -16,7 +16,7 @@ type AuthorityMenuApi struct{}
 // @Summary   获取用户动态路由
 // @Security  ApiKeyAuth
 // @Produce   application/json
-// @Param     data  body      request.Empty                                                  true  "空"
+// @Param     data  body      common.Empty                                                  true  "空"
 // @Success   200   {object}  common.Response{data=systemRes.SysMenusResponse,msg=string}  "获取用户动态路由,返回包括系统菜单详情列表"
 // @Router    /menu/getMenu [post]
 func (a *AuthorityMenuApi) GetMenu(c *gin.Context) {
@@ -37,7 +37,7 @@ func (a *AuthorityMenuApi) GetMenu(c *gin.Context) {
 // @Summary   获取用户动态路由
 // @Security  ApiKeyAuth
 // @Produce   application/json
-// @Param     data  body      request.Empty                                                      true  "空"
+// @Param     data  body      common.Empty                                                      true  "空"
 // @Success   200   {object}  common.Response{data=systemRes.SysBaseMenusResponse,msg=string}  "获取用户动态路由,返回包括系统菜单列表"
 // @Router    /menu/getBaseMenuTree [post]
 func (a *AuthorityMenuApi) GetBaseMenuTree(c *gin.Context) {
@@ -86,7 +86,7 @@ func (a *AuthorityMenuApi) AddMenuAuthority(c *gin.Context) {
 // @Security  ApiKeyAuth
 // @accept    application/json
 // @Produce   application/json
-// @Param     data  body      request.GetAuthorityId                                     true  "角色ID"
+// @Param     data  body      common.GetAuthorityId                                     true  "角色ID"
 // @Success   200   {object}  common.Response{data=map[string]interface{},msg=string}  "获取指定角色menu"
 // @Router    /menu/getMenuAuthority [post]
 func (a *AuthorityMenuApi) GetMenuAuthority(c *gin.Context) {
@@ -151,7 +151,7 @@ func (a *AuthorityMenuApi) AddBaseMenu(c *gin.Context) {
 // @Security  ApiKeyAuth
 // @accept    application/json
 // @Produce   application/json
-// @Param     data  body      request.GetById                true  "菜单id"
+// @Param     data  body      common.GetById                true  "菜单id"
 // @Success   200   {object}  common.Response{msg=string}  "删除菜单"
 // @Router    /menu/deleteBaseMenu [post]
 func (a *AuthorityMenuApi) DeleteBaseMenu(c *gin.Context) {
@@ -316,7 +316,7 @@ func (a *AuthorityMenuApi) SetMenuRoles(c *gin.Context) {
 // @Security  ApiKeyAuth
 // @accept    application/json
 // @Produce   application/json
-// @Param     data  body      request.PageInfo                                        true  "页码, 每页大小"
+// @Param     data  body      common.PageInfo                                        true  "页码, 每页大小"
 // @Success   200   {object}  common.Response{data=common.PageResult,msg=string}  "分页获取基础menu列表,返回包括列表,总数,页码,每页数量"
 // @Router    /menu/getMenuList [post]
 func (a *AuthorityMenuApi) GetMenuList(c *gin.Context) {

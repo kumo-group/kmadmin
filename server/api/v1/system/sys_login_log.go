@@ -41,7 +41,7 @@ func (s *LoginLogApi) DeleteLoginLog(c *gin.Context) {
 // @Security  ApiKeyAuth
 // @accept    application/json
 // @Produce   application/json
-// @Param     data  body      request.IdsReq                 true  "登录日志ID集合"
+// @Param     data  body      common.IdsReq                 true  "登录日志ID集合"
 // @Success   200   {object}  common.Response{msg=string}  "批量删除登录日志"
 // @Router    /sysLoginLog/deleteLoginLogByIds [delete]
 func (s *LoginLogApi) DeleteLoginLogByIds(c *gin.Context) {
