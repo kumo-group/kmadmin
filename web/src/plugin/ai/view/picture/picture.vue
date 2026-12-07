@@ -1,17 +1,8 @@
 <template>
   <div>
-    <warning-bar
-        href="https://plugin.gin-vue-admin.com/license"
-        title="此功能只针对授权用户开放，点我【购买授权】"
-    />
 <div class="gva-search-box">
       <div class="text-xl mb-2 text-gray-600 dark:text-slate-300">
-        AI前端工程师<a
-          class="text-blue-600 text-sm ml-4 dark:text-blue-400"
-          href="https://plugin.gin-vue-admin.com/#/layout/userInfo/center"
-          target="_blank"
-        >获取AiPath</a
-      >
+        AI前端工程师
       </div>
       
       <!-- 选项模式 -->
@@ -306,7 +297,6 @@
 import { createWebStream } from '@/api/autoCode'
 import { ref, markRaw, computed, nextTick } from 'vue'
 import * as Vue from "vue";
-import WarningBar from '@/components/warningBar/warningBar.vue'
 import { ElMessage } from 'element-plus'
 import { defineAsyncComponent } from 'vue'
 import { DocumentCopy, RefreshRight, ArrowRight, ArrowDown, ChatDotRound } from '@element-plus/icons-vue'

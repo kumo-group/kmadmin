@@ -31,7 +31,6 @@ func Api(ctx context.Context) {
 		{Path: "/skills/getGlobalConstraint", Description: "获取全局约束", ApiGroup: "skills", Method: "POST"},
 		{Path: "/skills/saveGlobalConstraint", Description: "保存全局约束", ApiGroup: "skills", Method: "POST"},
 		{Path: "/skills/packageSkill", Description: "打包技能", ApiGroup: "skills", Method: "POST"},
-		{Path: "/skills/downloadOnlineSkill", Description: "下载在线技能", ApiGroup: "skills", Method: "POST"},
 
 		// MCP Tools（处理逻辑仍在 core，路径前缀沿用 autoCode）
 		{Path: "/autoCode/mcp", Description: "生成 MCP 工具", ApiGroup: "代码生成器", Method: "POST"},

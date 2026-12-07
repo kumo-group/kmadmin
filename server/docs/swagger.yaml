@@ -4996,19 +4996,6 @@ definitions:
       value:
         type: string
     type: object
-  request.DownloadOnlineSkillReq:
-    properties:
-      id:
-        type: integer
-      tool:
-        type: string
-      version:
-        type: string
-    required:
-    - id
-    - tool
-    - version
-    type: object
   request.ExportVersionRequest:
     properties:
       apiIds:
@@ -15716,32 +15703,6 @@ paths:
       security:
       - ApiKeyAuth: []
       summary: 删除技能
-      tags:
-      - Skills
-  /skills/downloadOnlineSkill:
-    post:
-      consumes:
-      - application/json
-      parameters:
-      - description: 工具标识, 技能ID, 版本
-        in: body
-        name: data
-        required: true
-        schema:
-          $ref: '#/definitions/request.DownloadOnlineSkillReq'
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: 下载在线技能
-          schema:
-            allOf:
-            - $ref: '#/definitions/common.Response'
-            - properties:
-                msg:
-                  type: string
-              type: object
-      summary: 下载在线技能
       tags:
       - Skills
   /skills/getGlobalConstraint:

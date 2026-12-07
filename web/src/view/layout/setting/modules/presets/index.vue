@@ -151,12 +151,12 @@ const handleRemove = async (preset) => {
 }
 
 const handleExport = () => {
-  const data = serializePreset(themeStore.exportPreset('gin-vue-admin-theme'))
+  const data = serializePreset(themeStore.exportPreset('kma-theme'))
   const blob = new Blob([data], { type: 'application/json' })
   const url = URL.createObjectURL(blob)
   const link = document.createElement('a')
   link.href = url
-  link.download = `gin-vue-admin-theme-${new Date().toISOString().split('T')[0]}.json`
+  link.download = `kma-theme-${new Date().toISOString().split('T')[0]}.json`
   document.body.appendChild(link)
   link.click()
   document.body.removeChild(link)

@@ -6,12 +6,7 @@
     />
     <div class="gva-content-box" v-if="!isAdd">
       <div class="text-lg mb-2 text-gray-600">
-        使用AI创建<a
-          class="text-blue-600 text-sm ml-4"
-          href="https://plugin.gin-vue-admin.com/#/layout/userInfo/center"
-          target="_blank"
-          >获取AiPath</a
-        >
+        使用AI创建
       </div>
       <div class="relative">
         <el-input
@@ -19,60 +14,23 @@
           type="textarea"
           :rows="5"
           :maxlength="2000"
-          :placeholder="`现已完全免费\n试试复制一张图片然后按下ctrl+v或者commend+v\n试试描述你的表，让AI帮你完成。\n此功能需要到插件市场个人中心获取自己的AI-Path，把AI-Path填入config.yaml下的autocode-->ai-path，重启项目即可使用。\n按下 Ctrl+Enter 或 Cmd+Enter 直接生成`"
+          :placeholder="`试试复制一张图片然后按下 Ctrl+V 或 Cmd+V\n试试描述你的表，让 AI 帮你完成。\n请先在 config.yaml 的 autocode.ai-path 中配置 AI-Path，并重启项目。\n按下 Ctrl+Enter 或 Cmd+Enter 直接生成`"
           resize="none"
           @focus="handleFocus"
           @blur="handleBlur"
         />
 
         <div class="flex absolute right-24 bottom-2">
-          <el-tooltip effect="light">
-            <template #content>
-              <div>
-                【完全免费】前往<a
-                  class="text-blue-600"
-                  href="https://plugin.gin-vue-admin.com/#/layout/userInfo/center"
-                  target="_blank"
-              >插件市场个人中心</a
-              >申请AIPath，填入config.yaml的ai-path属性即可使用。
-              </div>
-            </template>
-            <el-button
-                :disabled="form.onlyTemplate"
-                type="primary"
-                @click="eyeFunc()"
-            >
-              <el-icon size="18">
-                <ai-gva />
-              </el-icon>
-              识图
-            </el-button>
-          </el-tooltip>
-        </div>
-
-        <div class="flex absolute right-2 bottom-2">
-          <el-tooltip effect="light">
-            <template #content>
-              <div>
-                【完全免费】前往<a
-                  class="text-blue-600"
-                  href="https://plugin.gin-vue-admin.com/#/layout/userInfo/center"
-                  target="_blank"
-                  >插件市场个人中心</a
-                >申请AIPath，填入config.yaml的ai-path属性即可使用。
-              </div>
-            </template>
-            <el-button
+          <el-button
               :disabled="form.onlyTemplate"
               type="primary"
-              @click="llmAutoFunc()"
-            >
-              <el-icon size="18">
-                <ai-gva />
-              </el-icon>
-              生成
-            </el-button>
-          </el-tooltip>
+              @click="eyeFunc()"
+          >
+            <el-icon size="18">
+              <ai-gva />
+            </el-icon>
+            识图
+          </el-button>
         </div>
       </div>
     </div>
@@ -828,7 +786,6 @@
   import { ref, watch, toRaw, onMounted, nextTick } from 'vue'
   import { useRoute, useRouter } from 'vue-router'
   import { ElMessage, ElMessageBox } from 'element-plus'
-  import WarningBar from '@/components/warningBar/warningBar.vue'
   import Sortable from 'sortablejs'
   import { useUserStore } from "@/pinia";
 

@@ -93,13 +93,13 @@
                 基于 Vue3 + Gin 的全栈开发基础平台，提供完整的后台管理解决方案
               </p>
               <div class="flex items-center gap-3 text-sm">
-                <a href="https://github.com/flipped-aurora/gin-vue-admin" target="_blank"
+                <a href="https://github.com/kumo-group/kmadmin/" target="_blank"
                   class="font-medium transition-colors duration-150 hover:underline"
                   :style="{ color: settings.themeColor }">
                   GitHub 仓库
                 </a>
                 <span class="text-muted-foreground">·</span>
-                <a href="https://www.gin-vue-admin.com/" target="_blank"
+                <a href="https://github.com/kumo-group/kmadmin/" target="_blank"
                   class="font-medium transition-colors duration-150 hover:underline"
                   :style="{ color: settings.themeColor }">
                   官方文档

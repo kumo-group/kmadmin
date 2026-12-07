@@ -13,7 +13,7 @@ Licensed under the Apache License, Version 2.0. See the repository LICENSE file.
       <span>
         <a
           class="font-bold text-active"
-          href="https://github.com/flipped-aurora/gin-vue-admin"
+          href="https://github.com/kumo-group/kmadmin/"
           >Kumo-Admin</a
         >
       </span>

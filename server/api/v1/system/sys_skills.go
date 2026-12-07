@@ -424,26 +424,3 @@ func (s *SkillsApi) PackageSkill(c *gin.Context) {
 	c.Header("Content-Disposition", "attachment; filename=\""+fileName+"\"")
 	c.Data(http.StatusOK, "application/zip", data)
 }
-
-// DownloadOnlineSkill
-// @Tags      Skills
-// @Summary   下载在线技能
-// @accept    application/json
-// @Produce   application/json
-// @Param     data  body      request.DownloadOnlineSkillReq  true  "工具标识, 技能ID, 版本"
-// @Success   200   {object}  common.Response{msg=string}   "下载在线技能"
-// @Router    /skills/downloadOnlineSkill [post]
-func (s *SkillsApi) DownloadOnlineSkill(c *gin.Context) {
-	var req request.DownloadOnlineSkillReq
-	if err := c.ShouldBindJSON(&req); err != nil {
-		common.FailWithMessage("参数错误", c)
-		return
-	}
-
-	if err := skillsService.DownloadOnlineSkill(c.Request.Context(), req); err != nil {
-		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("下载在线技能失败")
-		common.FailWithMessage("下载在线技能失败: "+err.Error(), c)
-		return
-	}
-	common.OkWithMessage("下载成功", c)
-}

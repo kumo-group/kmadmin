@@ -28,7 +28,7 @@ type apiGroup struct {
 	Config     configAPI
 }
 
-// superAdminAuthorityID gin-vue-admin 约定的超级管理员角色
+// superAdminAuthorityID kumo-admin 约定的超级管理员角色
 const superAdminAuthorityID uint = 888
 
 func isAdmin(c *gin.Context) bool {

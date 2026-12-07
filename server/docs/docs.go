@@ -15606,51 +15606,6 @@ const docTemplate = `{
                 }
             }
         },
-        "/skills/downloadOnlineSkill": {
-            "post": {
-                "consumes": [
-                    "application/json"
-                ],
-                "produces": [
-                    "application/json"
-                ],
-                "tags": [
-                    "Skills"
-                ],
-                "summary": "下载在线技能",
-                "parameters": [
-                    {
-                        "description": "工具标识, 技能ID, 版本",
-                        "name": "data",
-                        "in": "body",
-                        "required": true,
-                        "schema": {
-                            "$ref": "#/definitions/request.DownloadOnlineSkillReq"
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "下载在线技能",
-                        "schema": {
-                            "allOf": [
-                                {
-                                    "$ref": "#/definitions/common.Response"
-                                },
-                                {
-                                    "type": "object",
-                                    "properties": {
-                                        "msg": {
-                                            "type": "string"
-                                        }
-                                    }
-                                }
-                            ]
-                        }
-                    }
-                }
-            }
-        },
         "/skills/getGlobalConstraint": {
             "post": {
                 "security": [
@@ -28917,25 +28872,6 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "value": {
-                    "type": "string"
-                }
-            }
-        },
-        "request.DownloadOnlineSkillReq": {
-            "type": "object",
-            "required": [
-                "id",
-                "tool",
-                "version"
-            ],
-            "properties": {
-                "id": {
-                    "type": "integer"
-                },
-                "tool": {
-                    "type": "string"
-                },
-                "version": {
                     "type": "string"
                 }
             }

@@ -15,9 +15,6 @@
               {{ today }} · 已为你聚合核心业务数据、插件动态和系统公告
             </p>
           </div>
-          <div class="flex items-center gap-2">
-            <el-button @click="goPluginMarket">插件市场</el-button>
-          </div>
         </div>
       </gva-card>
 
@@ -67,7 +64,6 @@
 <script setup>
   import { computed } from 'vue'
   import {
-    GvaPluginTable,
     GvaTable,
     GvaChart,
     GvaWiki,
@@ -75,7 +71,6 @@
     GvaQuickLink,
     GvaCard
   } from './components'
-  import { COMMERCIAL_LINKS, DEMO_SITES } from '@/config/external-links'
   import { toDoc } from '@/utils/doc'
 
   const today = computed(() => {
@@ -90,10 +85,6 @@
       return new Date().toISOString().slice(0, 10)
     }
   })
-
-  const goPluginMarket = () => {
-    window.open('https://plugin.gin-vue-admin.com', '_blank', 'noopener,noreferrer')
-  }
 
   defineOptions({
     name: 'Dashboard'

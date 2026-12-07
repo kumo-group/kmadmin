@@ -210,9 +210,7 @@
   const toPerson = () => {
     router.push({ name: 'person' })
   }
-  const goLicensedDemo = () => {
-    toDoc(DEMO_SITES.licensed.url)
-  }
+
   const matched = computed(() => route.meta.matched)
 
   // 用户菜单受控：hover 展开由 reka 驱动（hoverOpen），点击胶囊钉住（pinned）

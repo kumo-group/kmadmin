@@ -263,7 +263,7 @@ func (s *channelService) Test(ctx context.Context, input model.ChannelTest) erro
 	}
 	body := strings.TrimSpace(input.Content)
 	if body == "" {
-		body = "这是一条来自 gin-vue-admin 通知中心的连通性测试消息。"
+		body = "这是一条来自 kumo-admin 通知中心的连通性测试消息。"
 	}
 	content := channel.Content{
 		Category: model.CategorySystem,

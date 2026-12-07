@@ -24,15 +24,11 @@
     },
     {
       title: 'KMA 文档',
-      url: 'https://www.gin-vue-admin.com/'
-    },
-    {
-      title: '插件市场',
-      url: 'https://plugin.gin-vue-admin.com/'
+      url: 'https://github.com/kumo-group/kmadmin/'
     },
     {
       title: 'github 仓库',
-      url: 'https://github.com/flipped-aurora/gin-vue-admin'
+      url: 'https://github.com/kumo-group/kmadmin/'
     }
   ]
 </script>

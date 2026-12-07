@@ -95,11 +95,11 @@
             <a href="https://space.bilibili.com/322210472" target="_blank">
               <img src="@/assets/video.png" class="footer-icon" alt="视频站" />
             </a>
-            <a href="https://www.gin-vue-admin.com/" target="_blank">
+            <a href="https://github.com/kumo-group/kmadmin/" target="_blank">
               <img src="@/assets/docs.png" class="footer-icon" alt="文档" />
             </a>
             <a
-              href="https://github.com/flipped-aurora/gin-vue-admin"
+              href="https://github.com/kumo-group/kmadmin/"
               target="_blank"
             >
               <img src="@/assets/github.png" class="footer-icon" alt="github" />

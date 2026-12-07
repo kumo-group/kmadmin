@@ -1,4 +1,4 @@
-// Package testutil 提供 gin-vue-admin 测试用例共享的单例初始化 helper。
+// Package testutil 提供 kumo-admin 测试用例共享的单例初始化 helper。
 //
 // gva 本体大量使用裸全局变量（global.KMA_DB / KMA_LOG / KMA_CACHE / KMA_REDIS /
 // KMA_CONFIG 等），各 _test.go 在 setup 阶段需要重复写样板代码：

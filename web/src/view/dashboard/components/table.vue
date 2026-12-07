@@ -21,7 +21,7 @@
   const Commits =(page) => {
    return service({
     url:
-      'https://api.github.com/repos/flipped-aurora/gin-vue-admin/commits?page=' +
+      'https://api.github.com/repos/kumo-group/kmadmin/commits?page=' +
       page,
     method: 'get'
   })

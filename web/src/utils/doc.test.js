@@ -10,9 +10,9 @@ test('opens external links in an isolated browser tab', () => {
   }
 
   try {
-    toDoc('https://vip.gin-vue-admin.com')
+    toDoc('https://github.com/kumo-group/kmadmin/')
     assert.deepEqual(calls, [
-      ['https://vip.gin-vue-admin.com', '_blank', 'noopener,noreferrer']
+      ['https://github.com/kumo-group/kmadmin/', '_blank', 'noopener,noreferrer']
     ])
   } finally {
     delete globalThis.window

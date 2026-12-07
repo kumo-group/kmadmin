@@ -42,7 +42,7 @@
                     <span class="mt-[10px] h-1 w-1 shrink-0 rounded-full bg-[#2264f2]" />
                     <span>
                       请确认您已经阅读
-                      <a class="mx-1 font-bold text-[#2264f2]" href="https://www.gin-vue-admin.com" target="_blank">
+                      <a class="mx-1 font-bold text-[#2264f2]" href="https://github.com/kumo-group/kmadmin/" target="_blank">
                         官方文档
                       </a>
                       及
@@ -277,7 +277,7 @@ const showNext = () => {
 }
 
 const goDoc = () => {
-  window.open('https://www.gin-vue-admin.com/guide/start-quickly/env.html')
+  window.open('https://github.com/kumo-group/kmadmin/')
 }
 
 const out = ref(false)
@@ -430,7 +430,7 @@ const onSubmit = async () => {
         }
       ).then(() => {
         // 点击确认按钮，打开AI配置文档
-        window.open('https://www.gin-vue-admin.com/guide/server/mcp.html', '_blank')
+        window.open('https://github.com/kumo-group/kmadmin/', '_blank')
         router.push({ name: 'Login' })
       }).catch(() => {
         // 点击取消按钮或关闭弹窗，直接跳转到登录页
