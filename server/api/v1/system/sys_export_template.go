@@ -8,13 +8,10 @@ import (
 	"time"
 
 	"github.com/gin-gonic/gin"
-	"github.com/kumo-group/kmadmin/global/logger"
+	"github.com/kumo-group/kmadmin/core/logger"
 	"github.com/kumo-group/kmadmin/model/common"
-	"github.com/kumo-group/kmadmin/model/common/request"
-	comReq "github.com/kumo-group/kmadmin/model/common/request"
-	"github.com/kumo-group/kmadmin/model/common/response"
+	systemReq "github.com/kumo-group/kmadmin/model/request"
 	"github.com/kumo-group/kmadmin/model/system"
-	systemReq "github.com/kumo-group/kmadmin/model/system/request"
 	"github.com/kumo-group/kmadmin/service"
 )
 
@@ -58,12 +55,12 @@ var sysExportTemplateService = service.ServiceGroupApp.SystemServiceGroup.SysExp
 // @Produce  application/json
 // @Param    templateID query string true  "导出模板ID"
 // @Param    params     query string false "查询参数编码字符串，参考 ExportExcel 组件"
-// @Success  200  {object}  response.Response{data=map[string]string} "获取成功"
+// @Success  200  {object}  common.Response{data=map[string]string} "获取成功"
 // @Router   /sysExportTemplate/previewSQL [get]
 func (sysExportTemplateApi *SysExportTemplateApi) PreviewSQL(c *gin.Context) {
 	templateID := c.Query("templateID")
 	if templateID == "" {
-		response.FailWithMessage("模板ID不能为空", c)
+		common.FailWithMessage("模板ID不能为空", c)
 		return
 	}
 
@@ -72,9 +69,9 @@ func (sysExportTemplateApi *SysExportTemplateApi) PreviewSQL(c *gin.Context) {
 
 	if sqlPreview, err := sysExportTemplateService.PreviewSQL(c.Request.Context(), templateID, queryParams); err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("获取失败!")
-		response.FailWithMessage("获取失败", c)
+		common.FailWithMessage("获取失败", c)
 	} else {
-		response.OkWithData(gin.H{"sql": sqlPreview}, c)
+		common.OkWithData(gin.H{"sql": sqlPreview}, c)
 	}
 }
 
@@ -91,21 +88,21 @@ func (sysExportTemplateApi *SysExportTemplateApi) CreateSysExportTemplate(c *gin
 	var sysExportTemplate system.SysExportTemplate
 	err := c.ShouldBindJSON(&sysExportTemplate)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
-	verify := comReq.Rules{
-		"Name": {comReq.NotEmpty()},
+	verify := common.Rules{
+		"Name": {common.NotEmpty()},
 	}
-	if err := comReq.Verify(sysExportTemplate, verify); err != nil {
-		response.FailWithMessage(err.Error(), c)
+	if err := common.Verify(sysExportTemplate, verify); err != nil {
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	if err := sysExportTemplateService.CreateSysExportTemplate(c.Request.Context(), &sysExportTemplate); err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("创建失败!")
-		response.FailWithMessage("创建失败", c)
+		common.FailWithMessage("创建失败", c)
 	} else {
-		response.OkWithMessage("创建成功", c)
+		common.OkWithMessage("创建成功", c)
 	}
 }
 
@@ -122,14 +119,14 @@ func (sysExportTemplateApi *SysExportTemplateApi) DeleteSysExportTemplate(c *gin
 	var sysExportTemplate system.SysExportTemplate
 	err := c.ShouldBindJSON(&sysExportTemplate)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	if err := sysExportTemplateService.DeleteSysExportTemplate(c.Request.Context(), sysExportTemplate); err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("删除失败!")
-		response.FailWithMessage("删除失败", c)
+		common.FailWithMessage("删除失败", c)
 	} else {
-		response.OkWithMessage("删除成功", c)
+		common.OkWithMessage("删除成功", c)
 	}
 }
 
@@ -139,21 +136,21 @@ func (sysExportTemplateApi *SysExportTemplateApi) DeleteSysExportTemplate(c *gin
 // @Security ApiKeyAuth
 // @accept application/json
 // @Produce application/json
-// @Param data body request.IdsReq true "批量删除导出模板"
+// @Param data body common.IdsReq true "批量删除导出模板"
 // @Success 200 {string} string "{"success":true,"data":{},"msg":"批量删除成功"}"
 // @Router /sysExportTemplate/deleteSysExportTemplateByIds [delete]
 func (sysExportTemplateApi *SysExportTemplateApi) DeleteSysExportTemplateByIds(c *gin.Context) {
-	var IDS request.IdsReq
+	var IDS common.IdsReq
 	err := c.ShouldBindJSON(&IDS)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	if err := sysExportTemplateService.DeleteSysExportTemplateByIds(c.Request.Context(), IDS); err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("批量删除失败!")
-		response.FailWithMessage("批量删除失败", c)
+		common.FailWithMessage("批量删除失败", c)
 	} else {
-		response.OkWithMessage("批量删除成功", c)
+		common.OkWithMessage("批量删除成功", c)
 	}
 }
 
@@ -170,21 +167,21 @@ func (sysExportTemplateApi *SysExportTemplateApi) UpdateSysExportTemplate(c *gin
 	var sysExportTemplate system.SysExportTemplate
 	err := c.ShouldBindJSON(&sysExportTemplate)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
-	verify := comReq.Rules{
-		"Name": {comReq.NotEmpty()},
+	verify := common.Rules{
+		"Name": {common.NotEmpty()},
 	}
-	if err := comReq.Verify(sysExportTemplate, verify); err != nil {
-		response.FailWithMessage(err.Error(), c)
+	if err := common.Verify(sysExportTemplate, verify); err != nil {
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	if err := sysExportTemplateService.UpdateSysExportTemplate(c.Request.Context(), sysExportTemplate); err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("更新失败!")
-		response.FailWithMessage("更新失败", c)
+		common.FailWithMessage("更新失败", c)
 	} else {
-		response.OkWithMessage("更新成功", c)
+		common.OkWithMessage("更新成功", c)
 	}
 }
 
@@ -201,14 +198,14 @@ func (sysExportTemplateApi *SysExportTemplateApi) FindSysExportTemplate(c *gin.C
 	var sysExportTemplate system.SysExportTemplate
 	err := c.ShouldBindQuery(&sysExportTemplate)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	if resysExportTemplate, err := sysExportTemplateService.GetSysExportTemplate(c.Request.Context(), sysExportTemplate.ID); err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("查询失败!")
-		response.FailWithMessage("查询失败", c)
+		common.FailWithMessage("查询失败", c)
 	} else {
-		response.OkWithData(gin.H{"resysExportTemplate": resysExportTemplate}, c)
+		common.OkWithData(gin.H{"resysExportTemplate": resysExportTemplate}, c)
 	}
 }
 
@@ -225,14 +222,14 @@ func (sysExportTemplateApi *SysExportTemplateApi) GetSysExportTemplateList(c *gi
 	var pageInfo systemReq.SysExportTemplateSearch
 	err := c.ShouldBindQuery(&pageInfo)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	if list, total, err := sysExportTemplateService.GetSysExportTemplateInfoList(c.Request.Context(), pageInfo); err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("获取失败!")
-		response.FailWithMessage("获取失败", c)
+		common.FailWithMessage("获取失败", c)
 	} else {
-		response.OkWithDetailed(response.PageResult{
+		common.OkWithDetailed(common.PageResult{
 			List:     list,
 			Total:    total,
 			Page:     pageInfo.Page,
@@ -248,12 +245,12 @@ func (sysExportTemplateApi *SysExportTemplateApi) GetSysExportTemplateList(c *gi
 // @accept application/json
 // @Produce application/json
 // @Param templateID query string true "导出模板ID"
-// @Success 200 {object} response.Response{data=string} "导出表格一次性下载链接"
+// @Success 200 {object} common.Response{data=string} "导出表格一次性下载链接"
 // @Router /sysExportTemplate/exportExcel [get]
 func (sysExportTemplateApi *SysExportTemplateApi) ExportExcel(c *gin.Context) {
 	templateID := c.Query("templateID")
 	if templateID == "" {
-		response.FailWithMessage("模板ID不能为空", c)
+		common.FailWithMessage("模板ID不能为空", c)
 		return
 	}
 
@@ -276,7 +273,7 @@ func (sysExportTemplateApi *SysExportTemplateApi) ExportExcel(c *gin.Context) {
 
 	// 生成一次性链接
 	exportUrl := fmt.Sprintf("/sysExportTemplate/exportExcelByToken?token=%s", token)
-	response.OkWithData(exportUrl, c)
+	common.OkWithData(exportUrl, c)
 }
 
 // ExportExcelByToken 导出表格
@@ -291,7 +288,7 @@ func (sysExportTemplateApi *SysExportTemplateApi) ExportExcel(c *gin.Context) {
 func (sysExportTemplateApi *SysExportTemplateApi) ExportExcelByToken(c *gin.Context) {
 	token := c.Query("token")
 	if token == "" {
-		response.FailWithMessage("导出token不能为空", c)
+		common.FailWithMessage("导出token不能为空", c)
 		return
 	}
 
@@ -303,7 +300,7 @@ func (sysExportTemplateApi *SysExportTemplateApi) ExportExcelByToken(c *gin.Cont
 
 	if !exists || time.Now().After(expiry) {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Error("导出token无效或已过期!")
-		response.FailWithMessage("导出token无效或已过期", c)
+		common.FailWithMessage("导出token无效或已过期", c)
 		return
 	}
 
@@ -311,7 +308,7 @@ func (sysExportTemplateApi *SysExportTemplateApi) ExportExcelByToken(c *gin.Cont
 	exportParams, ok := exportParamsRaw.(map[string]interface{})
 	if !ok {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Error("解析导出参数失败!")
-		response.FailWithMessage("解析导出参数失败", c)
+		common.FailWithMessage("解析导出参数失败", c)
 		return
 	}
 
@@ -328,7 +325,7 @@ func (sysExportTemplateApi *SysExportTemplateApi) ExportExcelByToken(c *gin.Cont
 	// 导出
 	if file, name, err := sysExportTemplateService.ExportExcel(c.Request.Context(), templateID, queryParams); err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("获取失败!")
-		response.FailWithMessage("获取失败", c)
+		common.FailWithMessage("获取失败", c)
 	} else {
 		c.Header("Content-Disposition", fmt.Sprintf("attachment; filename=%s", name+common.RandomString(6)+".xlsx"))
 		c.Header("success", "true")
@@ -343,12 +340,12 @@ func (sysExportTemplateApi *SysExportTemplateApi) ExportExcelByToken(c *gin.Cont
 // @accept application/json
 // @Produce application/json
 // @Param templateID query string true "导出模板ID"
-// @Success 200 {object} response.Response{data=string} "导出表格模板一次性下载链接"
+// @Success 200 {object} common.Response{data=string} "导出表格模板一次性下载链接"
 // @Router /sysExportTemplate/exportTemplate [get]
 func (sysExportTemplateApi *SysExportTemplateApi) ExportTemplate(c *gin.Context) {
 	templateID := c.Query("templateID")
 	if templateID == "" {
-		response.FailWithMessage("模板ID不能为空", c)
+		common.FailWithMessage("模板ID不能为空", c)
 		return
 	}
 
@@ -369,7 +366,7 @@ func (sysExportTemplateApi *SysExportTemplateApi) ExportTemplate(c *gin.Context)
 
 	// 生成一次性链接
 	exportUrl := fmt.Sprintf("/sysExportTemplate/exportTemplateByToken?token=%s", token)
-	response.OkWithData(exportUrl, c)
+	common.OkWithData(exportUrl, c)
 }
 
 // ExportTemplateByToken 通过token导出表格模板
@@ -384,7 +381,7 @@ func (sysExportTemplateApi *SysExportTemplateApi) ExportTemplate(c *gin.Context)
 func (sysExportTemplateApi *SysExportTemplateApi) ExportTemplateByToken(c *gin.Context) {
 	token := c.Query("token")
 	if token == "" {
-		response.FailWithMessage("导出token不能为空", c)
+		common.FailWithMessage("导出token不能为空", c)
 		return
 	}
 
@@ -396,7 +393,7 @@ func (sysExportTemplateApi *SysExportTemplateApi) ExportTemplateByToken(c *gin.C
 
 	if !exists || time.Now().After(expiry) {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Error("导出token无效或已过期!")
-		response.FailWithMessage("导出token无效或已过期", c)
+		common.FailWithMessage("导出token无效或已过期", c)
 		return
 	}
 
@@ -404,7 +401,7 @@ func (sysExportTemplateApi *SysExportTemplateApi) ExportTemplateByToken(c *gin.C
 	exportParams, ok := exportParamsRaw.(map[string]interface{})
 	if !ok {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Error("解析导出参数失败!")
-		response.FailWithMessage("解析导出参数失败", c)
+		common.FailWithMessage("解析导出参数失败", c)
 		return
 	}
 
@@ -412,7 +409,7 @@ func (sysExportTemplateApi *SysExportTemplateApi) ExportTemplateByToken(c *gin.C
 	isTemplate, _ := exportParams["isTemplate"].(bool)
 	if !isTemplate {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Error("token类型错误!")
-		response.FailWithMessage("token类型错误", c)
+		common.FailWithMessage("token类型错误", c)
 		return
 	}
 
@@ -428,7 +425,7 @@ func (sysExportTemplateApi *SysExportTemplateApi) ExportTemplateByToken(c *gin.C
 	// 导出模板
 	if file, name, err := sysExportTemplateService.ExportTemplate(c.Request.Context(), templateID); err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("获取失败!")
-		response.FailWithMessage("获取失败", c)
+		common.FailWithMessage("获取失败", c)
 	} else {
 		c.Header("Content-Disposition", fmt.Sprintf("attachment; filename=%s", name+"模板.xlsx"))
 		c.Header("success", "true")
@@ -444,24 +441,24 @@ func (sysExportTemplateApi *SysExportTemplateApi) ExportTemplateByToken(c *gin.C
 // @Produce application/json
 // @Param templateID query string true "导入模板ID"
 // @Param file formData file true "导入文件"
-// @Success 200 {object} response.Response{msg=string} "导入成功"
+// @Success 200 {object} common.Response{msg=string} "导入成功"
 // @Router /sysExportTemplate/importExcel [post]
 func (sysExportTemplateApi *SysExportTemplateApi) ImportExcel(c *gin.Context) {
 	templateID := c.Query("templateID")
 	if templateID == "" {
-		response.FailWithMessage("模板ID不能为空", c)
+		common.FailWithMessage("模板ID不能为空", c)
 		return
 	}
 	file, err := c.FormFile("file")
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("文件获取失败!")
-		response.FailWithMessage("文件获取失败", c)
+		common.FailWithMessage("文件获取失败", c)
 		return
 	}
 	if err := sysExportTemplateService.ImportExcel(c.Request.Context(), templateID, file); err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error(err.Error())
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 	} else {
-		response.OkWithMessage("导入成功", c)
+		common.OkWithMessage("导入成功", c)
 	}
 }

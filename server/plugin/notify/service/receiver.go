@@ -6,7 +6,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	system "github.com/kumo-group/kmadmin/model/system"
 	"github.com/kumo-group/kmadmin/plugin/notify/model"
 )

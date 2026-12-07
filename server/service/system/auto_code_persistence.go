@@ -6,8 +6,8 @@ import (
 	"errors"
 	"fmt"
 
+	"github.com/kumo-group/kmadmin/model/request"
 	model "github.com/kumo-group/kmadmin/model/system"
-	"github.com/kumo-group/kmadmin/model/system/request"
 	"gorm.io/gorm"
 )
 

@@ -18,12 +18,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/kumo-group/kmadmin/global"
-	"github.com/kumo-group/kmadmin/global/logger"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/core/logger"
 	"github.com/kumo-group/kmadmin/model/system"
 	reportConfig "github.com/kumo-group/kmadmin/plugin/report/config"
 	"github.com/kumo-group/kmadmin/plugin/report/model"
-	reportReq "github.com/kumo-group/kmadmin/plugin/report/model/request"
 	"github.com/kumo-group/kmadmin/plugin/report/plugin"
 	systemService "github.com/kumo-group/kmadmin/service/system"
 	"github.com/kumo-group/kmadmin/utils/datascope"
@@ -57,7 +56,7 @@ func processExportRun(parent context.Context, run model.Run) error {
 	if err = global.GVA_DB.WithContext(ctx).Where("id = ? AND report_id = ?", run.RevisionID, run.ReportID).First(&revision).Error; err != nil {
 		return normalizeNotFound(err)
 	}
-	var definition reportReq.Definition
+	var definition model.Definition
 	if err = json.Unmarshal(revision.DefinitionJSON, &definition); err != nil {
 		return fmt.Errorf("报表定义损坏: %w", err)
 	}

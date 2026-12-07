@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	pgorm "github.com/kumo-group/kmadmin/pkg/gorm"
 	"gorm.io/gorm"
 )

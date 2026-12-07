@@ -8,7 +8,7 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/internal/testutil"
 	custommodel "github.com/kumo-group/kmadmin/plugin/customform/model"
 	"github.com/kumo-group/kmadmin/plugin/flow/model"

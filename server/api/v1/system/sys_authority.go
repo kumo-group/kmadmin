@@ -2,14 +2,12 @@ package system
 
 import (
 	"github.com/gin-gonic/gin"
-	"github.com/kumo-group/kmadmin/global"
-	"github.com/kumo-group/kmadmin/global/logger"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/core/logger"
 	"github.com/kumo-group/kmadmin/model/common"
-	comReq "github.com/kumo-group/kmadmin/model/common/request"
-	"github.com/kumo-group/kmadmin/model/common/response"
+	systemReq "github.com/kumo-group/kmadmin/model/request"
+	systemRes "github.com/kumo-group/kmadmin/model/response"
 	"github.com/kumo-group/kmadmin/model/system"
-	systemReq "github.com/kumo-group/kmadmin/model/system/request"
-	systemRes "github.com/kumo-group/kmadmin/model/system/response"
 )
 
 type AuthorityApi struct{}
@@ -21,19 +19,19 @@ type AuthorityApi struct{}
 // @accept    application/json
 // @Produce   application/json
 // @Param     data  body      system.SysAuthority                                                true  "权限id, 权限名, 父角色id"
-// @Success   200   {object}  response.Response{data=systemRes.SysAuthorityResponse,msg=string}  "创建角色,返回包括系统角色详情"
+// @Success   200   {object}  common.Response{data=systemRes.SysAuthorityResponse,msg=string}  "创建角色,返回包括系统角色详情"
 // @Router    /authority/createAuthority [post]
 func (a *AuthorityApi) CreateAuthority(c *gin.Context) {
 	var authority, authBack system.SysAuthority
 	var err error
 
 	if err = c.ShouldBindJSON(&authority); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 
-	if err = comReq.Verify(authority, comReq.AuthorityVerify); err != nil {
-		response.FailWithMessage(err.Error(), c)
+	if err = common.Verify(authority, common.AuthorityVerify); err != nil {
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 
@@ -45,7 +43,7 @@ func (a *AuthorityApi) CreateAuthority(c *gin.Context) {
 		permissionAPIError(c, err)
 		return
 	}
-	response.OkWithDetailed(systemRes.SysAuthorityResponse{Authority: authBack}, "创建成功", c)
+	common.OkWithDetailed(systemRes.SysAuthorityResponse{Authority: authBack}, "创建成功", c)
 }
 
 // CopyAuthority
@@ -54,24 +52,24 @@ func (a *AuthorityApi) CreateAuthority(c *gin.Context) {
 // @Security  ApiKeyAuth
 // @accept    application/json
 // @Produce   application/json
-// @Param     data  body      response.SysAuthorityCopyResponse                                  true  "旧角色id, 新权限id, 新权限名, 新父角色id"
-// @Success   200   {object}  response.Response{data=systemRes.SysAuthorityResponse,msg=string}  "拷贝角色,返回包括系统角色详情"
+// @Param     data  body      common.SysAuthorityCopyResponse                                  true  "旧角色id, 新权限id, 新权限名, 新父角色id"
+// @Success   200   {object}  common.Response{data=systemRes.SysAuthorityResponse,msg=string}  "拷贝角色,返回包括系统角色详情"
 // @Router    /authority/copyAuthority [post]
 func (a *AuthorityApi) CopyAuthority(c *gin.Context) {
 	var copyInfo systemRes.SysAuthorityCopyResponse
 	err := c.ShouldBindJSON(&copyInfo)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
-	err = comReq.Verify(copyInfo, comReq.OldAuthorityVerify)
+	err = common.Verify(copyInfo, common.OldAuthorityVerify)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
-	err = comReq.Verify(copyInfo.Authority, comReq.AuthorityVerify)
+	err = common.Verify(copyInfo.Authority, common.AuthorityVerify)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	adminAuthorityID := systemReq.GetUserAuthorityId(c)
@@ -80,7 +78,7 @@ func (a *AuthorityApi) CopyAuthority(c *gin.Context) {
 		permissionAPIError(c, err)
 		return
 	}
-	response.OkWithDetailed(systemRes.SysAuthorityResponse{Authority: authBack}, "拷贝成功", c)
+	common.OkWithDetailed(systemRes.SysAuthorityResponse{Authority: authBack}, "拷贝成功", c)
 }
 
 // DeleteAuthority
@@ -90,17 +88,17 @@ func (a *AuthorityApi) CopyAuthority(c *gin.Context) {
 // @accept    application/json
 // @Produce   application/json
 // @Param     data  body      system.SysAuthority            true  "删除角色"
-// @Success   200   {object}  response.Response{msg=string}  "删除角色"
+// @Success   200   {object}  common.Response{msg=string}  "删除角色"
 // @Router    /authority/deleteAuthority [post]
 func (a *AuthorityApi) DeleteAuthority(c *gin.Context) {
 	var authority system.SysAuthority
 	var err error
 	if err = c.ShouldBindJSON(&authority); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
-	if err = comReq.Verify(authority, comReq.AuthorityIdVerify); err != nil {
-		response.FailWithMessage(err.Error(), c)
+	if err = common.Verify(authority, common.AuthorityIdVerify); err != nil {
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	// 删除角色之前需要判断是否有用户正在使用此角色
@@ -108,7 +106,7 @@ func (a *AuthorityApi) DeleteAuthority(c *gin.Context) {
 		permissionAPIError(c, err)
 		return
 	}
-	response.OkWithMessage("删除成功", c)
+	common.OkWithMessage("删除成功", c)
 }
 
 // UpdateAuthority
@@ -118,27 +116,27 @@ func (a *AuthorityApi) DeleteAuthority(c *gin.Context) {
 // @accept    application/json
 // @Produce   application/json
 // @Param     data  body      system.SysAuthority                                                true  "权限id, 权限名, 父角色id"
-// @Success   200   {object}  response.Response{data=systemRes.SysAuthorityResponse,msg=string}  "更新角色信息,返回包括系统角色详情"
+// @Success   200   {object}  common.Response{data=systemRes.SysAuthorityResponse,msg=string}  "更新角色信息,返回包括系统角色详情"
 // @Router    /authority/updateAuthority [put]
 func (a *AuthorityApi) UpdateAuthority(c *gin.Context) {
 	var auth system.SysAuthority
 	err := c.ShouldBindJSON(&auth)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
-	err = comReq.Verify(auth, comReq.AuthorityVerify)
+	err = common.Verify(auth, common.AuthorityVerify)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	authority, err := authorityService.UpdateAuthority(c.Request.Context(), systemReq.GetUserAuthorityId(c), auth)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("更新失败!")
-		response.FailWithMessage("更新失败"+err.Error(), c)
+		common.FailWithMessage("更新失败"+err.Error(), c)
 		return
 	}
-	response.OkWithDetailed(systemRes.SysAuthorityResponse{Authority: authority}, "更新成功", c)
+	common.OkWithDetailed(systemRes.SysAuthorityResponse{Authority: authority}, "更新成功", c)
 }
 
 // GetAuthorityList
@@ -148,17 +146,17 @@ func (a *AuthorityApi) UpdateAuthority(c *gin.Context) {
 // @accept    application/json
 // @Produce   application/json
 // @Param     data  body      request.PageInfo                                        true  "页码, 每页大小"
-// @Success   200   {object}  response.Response{data=response.PageResult,msg=string}  "分页获取角色列表,返回包括列表,总数,页码,每页数量"
+// @Success   200   {object}  common.Response{data=common.PageResult,msg=string}  "分页获取角色列表,返回包括列表,总数,页码,每页数量"
 // @Router    /authority/getAuthorityList [post]
 func (a *AuthorityApi) GetAuthorityList(c *gin.Context) {
 	authorityID := systemReq.GetUserAuthorityId(c)
 	list, err := authorityService.GetAuthorityInfoList(c.Request.Context(), authorityID)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("获取失败!")
-		response.FailWithMessage("获取失败"+err.Error(), c)
+		common.FailWithMessage("获取失败"+err.Error(), c)
 		return
 	}
-	response.OkWithDetailed(list, "获取成功", c)
+	common.OkWithDetailed(list, "获取成功", c)
 }
 
 // SetDataScope
@@ -168,24 +166,24 @@ func (a *AuthorityApi) GetAuthorityList(c *gin.Context) {
 // @accept    application/json
 // @Produce   application/json
 // @Param     data  body      systemReq.SetDataScope         true  "角色ID, 数据范围"
-// @Success   200   {object}  response.Response{msg=string}  "设置角色数据范围"
+// @Success   200   {object}  common.Response{msg=string}  "设置角色数据范围"
 // @Router    /authority/setDataScope [post]
 func (a *AuthorityApi) SetDataScope(c *gin.Context) {
 	var req systemReq.SetDataScope
 	if err := c.ShouldBindJSON(&req); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	if req.AuthorityId == 0 {
-		response.FailWithMessage("角色ID不能为空", c)
+		common.FailWithMessage("角色ID不能为空", c)
 		return
 	}
 	if err := authorityService.SetDataScope(c.Request.Context(), req.AuthorityId, req.DataScope, req.DeptIds); err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("设置失败!")
-		response.FailWithMessage("设置失败"+err.Error(), c)
+		common.FailWithMessage("设置失败"+err.Error(), c)
 		return
 	}
-	response.OkWithMessage("设置成功", c)
+	common.OkWithMessage("设置成功", c)
 }
 
 // GetDataScopeDepts
@@ -194,24 +192,24 @@ func (a *AuthorityApi) SetDataScope(c *gin.Context) {
 // @Security  ApiKeyAuth
 // @Produce   application/json
 // @Param     authorityId  query     uint                                       true  "角色ID"
-// @Success   200          {object}  response.Response{data=[]uint,msg=string}  "获取成功"
+// @Success   200          {object}  common.Response{data=[]uint,msg=string}  "获取成功"
 // @Router    /authority/getDataScopeDepts [get]
 func (a *AuthorityApi) GetDataScopeDepts(c *gin.Context) {
 	var req systemReq.SetDataScope
 	if err := c.ShouldBindQuery(&req); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	ids, err := authorityService.GetDataScopeDepts(c.Request.Context(), req.AuthorityId)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("获取失败!")
-		response.FailWithMessage("获取失败"+err.Error(), c)
+		common.FailWithMessage("获取失败"+err.Error(), c)
 		return
 	}
 	if ids == nil {
 		ids = []uint{}
 	}
-	response.OkWithDetailed(ids, "获取成功", c)
+	common.OkWithDetailed(ids, "获取成功", c)
 }
 
 // GetUsersByAuthority
@@ -221,24 +219,24 @@ func (a *AuthorityApi) GetDataScopeDepts(c *gin.Context) {
 // @accept    application/json
 // @Produce   application/json
 // @Param     authorityId  query     uint                                                        true  "角色ID"
-// @Success   200          {object}  response.Response{data=[]uint,msg=string}                   "获取成功"
+// @Success   200          {object}  common.Response{data=[]uint,msg=string}                   "获取成功"
 // @Router    /authority/getUsersByAuthority [get]
 func (a *AuthorityApi) GetUsersByAuthority(c *gin.Context) {
 	var req systemReq.SetRoleUsers
 	if err := c.ShouldBindQuery(&req); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	userIds, err := authorityService.GetUserIdsByAuthorityId(c.Request.Context(), req.AuthorityId)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("获取失败!")
-		response.FailWithMessage("获取失败"+err.Error(), c)
+		common.FailWithMessage("获取失败"+err.Error(), c)
 		return
 	}
 	if userIds == nil {
 		userIds = []uint{}
 	}
-	response.OkWithDetailed(userIds, "获取成功", c)
+	common.OkWithDetailed(userIds, "获取成功", c)
 }
 
 // SetRoleUsers
@@ -248,22 +246,22 @@ func (a *AuthorityApi) GetUsersByAuthority(c *gin.Context) {
 // @accept    application/json
 // @Produce   application/json
 // @Param     data  body      systemReq.SetRoleUsers         true  "角色ID和用户ID列表"
-// @Success   200   {object}  response.Response{msg=string}  "设置成功"
+// @Success   200   {object}  common.Response{msg=string}  "设置成功"
 // @Router    /authority/setRoleUsers [post]
 func (a *AuthorityApi) SetRoleUsers(c *gin.Context) {
 	var req systemReq.SetRoleUsers
 	if err := c.ShouldBindJSON(&req); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	if req.AuthorityId == 0 {
-		response.FailWithMessage("角色ID不能为空", c)
+		common.FailWithMessage("角色ID不能为空", c)
 		return
 	}
 	if err := authorityService.SetRoleUsers(c.Request.Context(), req.AuthorityId, req.UserIds); err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("设置失败!")
-		response.FailWithMessage("设置失败"+err.Error(), c)
+		common.FailWithMessage("设置失败"+err.Error(), c)
 		return
 	}
-	response.OkWithMessage("设置成功", c)
+	common.OkWithMessage("设置成功", c)
 }

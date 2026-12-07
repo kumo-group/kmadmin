@@ -4,8 +4,8 @@ import (
 	"os"
 
 	adapter "github.com/casbin/gorm-adapter/v3"
-	"github.com/kumo-group/kmadmin/global"
-	"github.com/kumo-group/kmadmin/global/logger"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/core/logger"
 	"github.com/kumo-group/kmadmin/model/example"
 	"github.com/kumo-group/kmadmin/model/media"
 	"github.com/kumo-group/kmadmin/model/system"

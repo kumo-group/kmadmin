@@ -6,7 +6,7 @@ import (
 	"testing"
 	"text/template"
 
-	"github.com/kumo-group/kmadmin/model/system/request"
+	"github.com/kumo-group/kmadmin/model/request"
 	"github.com/kumo-group/kmadmin/utils/autocode"
 )
 
@@ -122,7 +122,7 @@ func TestFunctionApiTemplate(t *testing.T) {
 	// 非 plugin 分支（else）
 	data := baseData()
 	out := renderTB(t, "api.go.tpl", "function/api.go.tpl", data)
-	wrapped := "package p\nimport (\n\"context\"\n\"github.com/gin-gonic/gin\"\n\"github.com/kumo-group/kmadmin/global/logger\"\n)\nvar _ = context.Background\nvar _ = (*gin.Context)(nil)\nvar _ = logger.WithCtx\n" + out
+	wrapped := "package p\nimport (\n\"context\"\n\"github.com/gin-gonic/gin\"\n\"github.com/kumo-group/kmadmin/core/logger\"\n)\nvar _ = context.Background\nvar _ = (*gin.Context)(nil)\nvar _ = logger.WithCtx\n" + out
 	assertGoSource(t, wrapped, "function/api")
 	if strings.Contains(out, "global.GVA_LOG") {
 		t.Error("function/api 模板产物仍含 global.GVA_LOG")

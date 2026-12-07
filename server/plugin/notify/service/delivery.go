@@ -6,16 +6,14 @@ import (
 	"strings"
 	"time"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/plugin/notify/model"
-	notifyReq "github.com/kumo-group/kmadmin/plugin/notify/model/request"
-	notifyRes "github.com/kumo-group/kmadmin/plugin/notify/model/response"
 )
 
 type deliveryService struct{}
 
 // List 投递审计，联表带出消息标题便于定位
-func (s *deliveryService) List(ctx context.Context, search notifyReq.DeliverySearch) ([]notifyRes.DeliveryItem, int64, error) {
+func (s *deliveryService) List(ctx context.Context, search model.DeliverySearch) ([]model.DeliveryItem, int64, error) {
 	limit, offset := search.LimitOffset()
 	db := global.GVA_DB.WithContext(ctx).
 		Model(new(model.Delivery)).
@@ -53,7 +51,7 @@ func (s *deliveryService) List(ctx context.Context, search notifyReq.DeliverySea
 		db = db.Limit(limit).Offset(offset)
 	}
 
-	var items []notifyRes.DeliveryItem
+	var items []model.DeliveryItem
 	err := db.Select(
 		"gva_notify_deliveries.*",
 		"gva_notify_messages.title AS title",

@@ -9,8 +9,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/kumo-group/kmadmin/global"
-	"github.com/kumo-group/kmadmin/global/logger"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/core/logger"
 	"github.com/mark3labs/mcp-go/mcp"
 )
 

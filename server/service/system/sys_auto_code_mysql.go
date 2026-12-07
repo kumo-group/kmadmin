@@ -1,8 +1,8 @@
 package system
 
 import (
-	"github.com/kumo-group/kmadmin/global"
-	"github.com/kumo-group/kmadmin/model/system/response"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/model/response"
 )
 
 var AutoCodeMysql = new(autoCodeMysql)

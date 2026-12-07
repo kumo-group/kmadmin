@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/model/system"
 	systemService "github.com/kumo-group/kmadmin/service/system"
 	"github.com/kumo-group/kmadmin/utils/datascope"

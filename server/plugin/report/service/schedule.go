@@ -9,10 +9,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/kumo-group/kmadmin/global"
-	"github.com/kumo-group/kmadmin/global/logger"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/core/logger"
 	"github.com/kumo-group/kmadmin/plugin/report/model"
-	reportReq "github.com/kumo-group/kmadmin/plugin/report/model/request"
 	"github.com/kumo-group/kmadmin/plugin/report/plugin"
 	"github.com/kumo-group/kmadmin/utils/datascope"
 	"github.com/robfig/cron/v3"
@@ -22,7 +21,7 @@ import (
 
 var reportSchedulerOnce sync.Once
 
-func (s ReportService) SaveSchedule(ctx context.Context, input reportReq.SaveSchedule) (model.Schedule, error) {
+func (s ReportService) SaveSchedule(ctx context.Context, input model.SaveSchedule) (model.Schedule, error) {
 	input.Name, input.Spec, input.Timezone, input.Format = strings.TrimSpace(input.Name), strings.TrimSpace(input.Spec), strings.TrimSpace(input.Timezone), strings.ToLower(strings.TrimSpace(input.Format))
 	if input.ReportID == 0 || input.Name == "" || len([]rune(input.Name)) > 128 {
 		return model.Schedule{}, validationError("调度报表和名称不合法")
@@ -46,7 +45,7 @@ func (s ReportService) SaveSchedule(ctx context.Context, input reportReq.SaveSch
 		if err = global.GVA_DB.WithContext(ctx).First(&revision, *report.PublishedRevisionID).Error; err != nil {
 			return model.Schedule{}, normalizeNotFound(err)
 		}
-		var definition reportReq.Definition
+		var definition model.Definition
 		if err = json.Unmarshal(revision.DefinitionJSON, &definition); err != nil {
 			return model.Schedule{}, validationError("报表发布版本已损坏")
 		}
@@ -137,7 +136,7 @@ func (s ReportService) DeleteSchedule(ctx context.Context, scheduleID uint) erro
 	return global.GVA_DB.WithContext(ctx).Delete(&schedule).Error
 }
 
-func (s ReportService) ListSchedules(ctx context.Context, input reportReq.ScheduleSearch) ([]model.Schedule, int64, error) {
+func (s ReportService) ListSchedules(ctx context.Context, input model.ScheduleSearch) ([]model.Schedule, int64, error) {
 	input.NormalizePagination()
 	if input.ReportID == 0 {
 		return nil, 0, validationError("报表 ID 不合法")

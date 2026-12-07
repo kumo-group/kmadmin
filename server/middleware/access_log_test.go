@@ -7,8 +7,8 @@ import (
 	"testing"
 
 	"github.com/gin-gonic/gin"
-	"github.com/kumo-group/kmadmin/global"
-	systemReq "github.com/kumo-group/kmadmin/model/system/request"
+	"github.com/kumo-group/kmadmin/core/global"
+	systemReq "github.com/kumo-group/kmadmin/model/request"
 	"go.uber.org/zap"
 	"go.uber.org/zap/zapcore"
 	"go.uber.org/zap/zaptest/observer"

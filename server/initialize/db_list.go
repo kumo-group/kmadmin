@@ -1,8 +1,8 @@
 package initialize
 
 import (
-	"github.com/kumo-group/kmadmin/config"
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/config"
+	"github.com/kumo-group/kmadmin/core/global"
 	"gorm.io/gorm"
 )
 

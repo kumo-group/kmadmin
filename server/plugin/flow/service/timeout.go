@@ -9,10 +9,9 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/kumo-group/kmadmin/global"
-	"github.com/kumo-group/kmadmin/global/logger"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/core/logger"
 	"github.com/kumo-group/kmadmin/plugin/flow/model"
-	flowReq "github.com/kumo-group/kmadmin/plugin/flow/model/request"
 	"github.com/kumo-group/kmadmin/utils/datascope"
 	"gorm.io/gorm"
 )
@@ -119,11 +118,11 @@ func (s *TimeoutService) processClaimedTask(
 	case "remind":
 		err = s.processReminder(ctx, &task, config, now)
 	case "auto_approve":
-		_, err = (&TaskService{}).completeSystem(ctx, flowReq.CompleteTask{
+		_, err = (&TaskService{}).completeSystem(ctx, model.CompleteTask{
 			TaskID: task.ID, Action: model.StepActionApprove, Comment: "系统超时自动同意",
 		})
 	case "auto_reject":
-		_, err = (&TaskService{}).completeSystem(ctx, flowReq.CompleteTask{
+		_, err = (&TaskService{}).completeSystem(ctx, model.CompleteTask{
 			TaskID: task.ID, Action: model.StepActionReject, Comment: "系统超时自动驳回",
 		})
 	default:

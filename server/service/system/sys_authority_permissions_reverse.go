@@ -6,9 +6,9 @@ import (
 	"strconv"
 
 	adapter "github.com/casbin/gorm-adapter/v3"
+	req "github.com/kumo-group/kmadmin/model/request"
+	res "github.com/kumo-group/kmadmin/model/response"
 	model "github.com/kumo-group/kmadmin/model/system"
-	req "github.com/kumo-group/kmadmin/model/system/request"
-	res "github.com/kumo-group/kmadmin/model/system/response"
 	"gorm.io/gorm"
 )
 

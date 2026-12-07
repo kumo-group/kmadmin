@@ -3,7 +3,7 @@ package initialize
 import (
 	"fmt"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/plugin/announcement/plugin"
 	"github.com/pkg/errors"
 	"go.uber.org/zap"

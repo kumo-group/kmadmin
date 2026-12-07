@@ -5,8 +5,8 @@ import (
 	"strings"
 
 	"github.com/gin-gonic/gin"
-	"github.com/kumo-group/kmadmin/config"
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/config"
+	"github.com/kumo-group/kmadmin/core/global"
 )
 
 // Cors 直接放行所有跨域请求并放行所有 OPTIONS 方法

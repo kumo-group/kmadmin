@@ -8,7 +8,7 @@ import (
 	"io"
 	"testing"
 
-	"github.com/kumo-group/kmadmin/model/system/request"
+	"github.com/kumo-group/kmadmin/model/request"
 	utilsAst "github.com/kumo-group/kmadmin/utils/ast"
 )
 

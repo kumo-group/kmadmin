@@ -2,9 +2,9 @@ package system
 
 import (
 	"github.com/gin-gonic/gin"
-	"github.com/kumo-group/kmadmin/global/logger"
-	"github.com/kumo-group/kmadmin/model/common/response"
-	"github.com/kumo-group/kmadmin/model/system/request"
+	"github.com/kumo-group/kmadmin/core/logger"
+	"github.com/kumo-group/kmadmin/model/common"
+	"github.com/kumo-group/kmadmin/model/request"
 )
 
 type AuthorityBtnApi struct{}
@@ -16,22 +16,22 @@ type AuthorityBtnApi struct{}
 // @accept    application/json
 // @Produce   application/json
 // @Param     data  body      request.SysAuthorityBtnReq                                      true  "菜单id, 角色id, 选中的按钮id"
-// @Success   200   {object}  response.Response{data=response.SysAuthorityBtnRes,msg=string}  "返回列表成功"
+// @Success   200   {object}  common.Response{data=common.SysAuthorityBtnRes,msg=string}  "返回列表成功"
 // @Router    /authorityBtn/getAuthorityBtn [post]
 func (a *AuthorityBtnApi) GetAuthorityBtn(c *gin.Context) {
 	var req request.SysAuthorityBtnReq
 	err := c.ShouldBindJSON(&req)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	res, err := authorityBtnService.GetAuthorityBtn(c.Request.Context(), req)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("查询失败!")
-		response.FailWithMessage("查询失败", c)
+		common.FailWithMessage("查询失败", c)
 		return
 	}
-	response.OkWithDetailed(res, "查询成功", c)
+	common.OkWithDetailed(res, "查询成功", c)
 }
 
 // SetAuthorityBtn
@@ -41,13 +41,13 @@ func (a *AuthorityBtnApi) GetAuthorityBtn(c *gin.Context) {
 // @accept    application/json
 // @Produce   application/json
 // @Param     data  body      request.SysAuthorityBtnReq     true  "菜单id, 角色id, 选中的按钮id"
-// @Success   200   {object}  response.Response{msg=string}  "返回列表成功"
+// @Success   200   {object}  common.Response{msg=string}  "返回列表成功"
 // @Router    /authorityBtn/setAuthorityBtn [post]
 func (a *AuthorityBtnApi) SetAuthorityBtn(c *gin.Context) {
 	var req request.SysAuthorityBtnReq
 	err := c.ShouldBindJSON(&req)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	err = authorityBtnService.SetAuthorityBtn(c.Request.Context(), request.GetUserAuthorityId(c), req)
@@ -55,7 +55,7 @@ func (a *AuthorityBtnApi) SetAuthorityBtn(c *gin.Context) {
 		permissionAPIError(c, err)
 		return
 	}
-	response.OkWithMessage("分配成功", c)
+	common.OkWithMessage("分配成功", c)
 }
 
 // CanRemoveAuthorityBtn
@@ -64,15 +64,15 @@ func (a *AuthorityBtnApi) SetAuthorityBtn(c *gin.Context) {
 // @Security  ApiKeyAuth
 // @accept    application/json
 // @Produce   application/json
-// @Success   200  {object}  response.Response{msg=string}  "删除成功"
+// @Success   200  {object}  common.Response{msg=string}  "删除成功"
 // @Router    /authorityBtn/canRemoveAuthorityBtn [post]
 func (a *AuthorityBtnApi) CanRemoveAuthorityBtn(c *gin.Context) {
 	id := c.Query("id")
 	err := authorityBtnService.CanRemoveAuthorityBtn(c.Request.Context(), id)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("删除失败!")
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
-	response.OkWithMessage("删除成功", c)
+	common.OkWithMessage("删除成功", c)
 }

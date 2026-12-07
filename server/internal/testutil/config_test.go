@@ -6,7 +6,7 @@ import (
 	"testing"
 
 	"github.com/gin-gonic/gin"
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 )
 
 // chdirToServer 把测试工作目录切到 server/，使相对路径 config.yaml 可用。

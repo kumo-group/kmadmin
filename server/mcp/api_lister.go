@@ -4,7 +4,7 @@ import (
 	"context"
 
 	"github.com/gin-gonic/gin"
-	systemRes "github.com/kumo-group/kmadmin/model/system/response"
+	systemRes "github.com/kumo-group/kmadmin/model/response"
 	"github.com/mark3labs/mcp-go/mcp"
 )
 

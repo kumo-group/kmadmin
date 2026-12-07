@@ -10,12 +10,11 @@ import (
 	"sync"
 	"time"
 
-	"github.com/kumo-group/kmadmin/global"
-	"github.com/kumo-group/kmadmin/global/logger"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/core/logger"
 	pgorm "github.com/kumo-group/kmadmin/pkg/gorm"
 	reportConfig "github.com/kumo-group/kmadmin/plugin/report/config"
 	"github.com/kumo-group/kmadmin/plugin/report/model"
-	reportReq "github.com/kumo-group/kmadmin/plugin/report/model/request"
 	"github.com/kumo-group/kmadmin/plugin/report/plugin"
 	"github.com/kumo-group/kmadmin/utils/datascope"
 	"gorm.io/gorm"
@@ -72,8 +71,8 @@ func reportRuntimeConfig(value model.ReportConfig) reportConfig.Config {
 	}.WithDefaults()
 }
 
-func reportConfigInput(value model.ReportConfig) reportReq.UpdateReportConfig {
-	return reportReq.UpdateReportConfig{
+func reportConfigInput(value model.ReportConfig) model.UpdateReportConfig {
+	return model.UpdateReportConfig{
 		Version:               value.Version,
 		ArtifactLocalPath:     value.ArtifactLocalPath,
 		MaxBlocks:             value.MaxBlocks,
@@ -113,7 +112,7 @@ func (s ConfigService) Get(ctx context.Context) (model.ReportConfig, error) {
 	return value, nil
 }
 
-func (s ConfigService) Update(ctx context.Context, input reportReq.UpdateReportConfig) (model.ReportConfig, error) {
+func (s ConfigService) Update(ctx context.Context, input model.UpdateReportConfig) (model.ReportConfig, error) {
 	if global.GVA_DB == nil {
 		return model.ReportConfig{}, errors.New("数据库尚未初始化")
 	}
@@ -234,7 +233,7 @@ func (s ConfigService) StartReloader(ctx context.Context) {
 	})
 }
 
-func validateReportConfig(input reportReq.UpdateReportConfig) error {
+func validateReportConfig(input model.UpdateReportConfig) error {
 	path := strings.TrimSpace(input.ArtifactLocalPath)
 	if path == "" || len(path) > 512 {
 		return validationError("本地产物目录不能为空且不能超过 512 个字符")

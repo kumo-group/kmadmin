@@ -9,18 +9,16 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/kumo-group/kmadmin/model/common/request"
+	"github.com/kumo-group/kmadmin/model/common"
 	"github.com/kumo-group/kmadmin/plugin/dataset/model"
-	datasetReq "github.com/kumo-group/kmadmin/plugin/dataset/model/request"
-	datasetRes "github.com/kumo-group/kmadmin/plugin/dataset/model/response"
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 )
 
-func executeTableDataset(ctx context.Context, db *gorm.DB, revision model.DatasetRevision, query datasetReq.ExecuteDataset) (datasetRes.DatasetResult, error) {
+func executeTableDataset(ctx context.Context, db *gorm.DB, revision model.DatasetRevision, query model.ExecuteDataset) (model.DatasetResult, error) {
 	parameterFilters, err := tableParameterFilters(revision.Parameters, query.Parameters)
 	if err != nil {
-		return datasetRes.DatasetResult{}, err
+		return model.DatasetResult{}, err
 	}
 	query.Filters = append(parameterFilters, query.Filters...)
 	if query.Mode == model.QueryModeAggregate {
@@ -32,38 +30,38 @@ func executeTableDataset(ctx context.Context, db *gorm.DB, revision model.Datase
 	}
 	selected, err := selectedFields(fieldMap, revision.Fields, query.Fields)
 	if err != nil {
-		return datasetRes.DatasetResult{}, err
+		return model.DatasetResult{}, err
 	}
 	sourceTables, err := tableSourceTables(revision)
 	if err != nil {
-		return datasetRes.DatasetResult{}, err
+		return model.DatasetResult{}, err
 	}
 	countBase, err := buildTableQuery(ctx, db, revision)
 	if err != nil {
-		return datasetRes.DatasetResult{}, err
+		return model.DatasetResult{}, err
 	}
 	countDB, err := applyTableFilters(countBase, fieldMap, sourceTables, query.Filters)
 	if err != nil {
-		return datasetRes.DatasetResult{}, err
+		return model.DatasetResult{}, err
 	}
 	var total int64
 	if err = countDB.Count(&total).Error; err != nil {
-		return datasetRes.DatasetResult{}, err
+		return model.DatasetResult{}, err
 	}
 
 	dataBase, err := buildTableQuery(ctx, db, revision)
 	if err != nil {
-		return datasetRes.DatasetResult{}, err
+		return model.DatasetResult{}, err
 	}
 	dataDB, err := applyTableFilters(dataBase, fieldMap, sourceTables, query.Filters)
 	if err != nil {
-		return datasetRes.DatasetResult{}, err
+		return model.DatasetResult{}, err
 	}
 	columns := make([]clause.Column, 0, len(selected))
 	for _, name := range selected {
 		column, columnErr := tableFieldColumn(fieldMap[name], sourceTables)
 		if columnErr != nil {
-			return datasetRes.DatasetResult{}, columnErr
+			return model.DatasetResult{}, columnErr
 		}
 		column.Alias = name
 		columns = append(columns, column)
@@ -74,15 +72,15 @@ func executeTableDataset(ctx context.Context, db *gorm.DB, revision model.Datase
 		for _, sortItem := range query.Sort {
 			field, exists := fieldMap[sortItem.Field]
 			if !exists || !field.Sortable {
-				return datasetRes.DatasetResult{}, fmt.Errorf("字段 %s 不允许排序", sortItem.Field)
+				return model.DatasetResult{}, fmt.Errorf("字段 %s 不允许排序", sortItem.Field)
 			}
 			column, columnErr := tableFieldColumn(field, sourceTables)
 			if columnErr != nil {
-				return datasetRes.DatasetResult{}, columnErr
+				return model.DatasetResult{}, columnErr
 			}
 			direction := strings.ToLower(sortItem.Direction)
 			if direction != "" && direction != "asc" && direction != "desc" {
-				return datasetRes.DatasetResult{}, fmt.Errorf("排序方向 %s 不合法", sortItem.Direction)
+				return model.DatasetResult{}, fmt.Errorf("排序方向 %s 不合法", sortItem.Direction)
 			}
 			orderColumns = append(orderColumns, clause.OrderByColumn{Column: column, Desc: direction == "desc"})
 		}
@@ -97,7 +95,7 @@ func executeTableDataset(ctx context.Context, db *gorm.DB, revision model.Datase
 	if pageSize <= 0 {
 		pageSize = 20
 	}
-	pageSizeLimit := request.MaxPageSize
+	pageSizeLimit := common.MaxPageSize
 	if exportPageSize := exportPageSizeFromContext(ctx); exportPageSize > 0 {
 		pageSizeLimit = exportPageSize
 	}
@@ -109,10 +107,10 @@ func executeTableDataset(ctx context.Context, db *gorm.DB, revision model.Datase
 	}
 	var rows []map[string]any
 	if err = dataDB.Limit(pageSize).Offset((page - 1) * pageSize).Find(&rows).Error; err != nil {
-		return datasetRes.DatasetResult{}, err
+		return model.DatasetResult{}, err
 	}
 	normalizeRows(rows, fieldMap)
-	return datasetRes.DatasetResult{
+	return model.DatasetResult{
 		Columns: resultColumns(revision.Fields, selected), Rows: rows, Total: total,
 		Page: page, PageSize: pageSize, Revision: revision.Revision,
 	}, nil
@@ -146,7 +144,7 @@ func selectedFields(fieldMap map[string]model.DatasetField, fields []model.Datas
 	return selected, nil
 }
 
-func applyTableFilters(db *gorm.DB, fields map[string]model.DatasetField, sourceTables map[string]string, filters []datasetReq.QueryFilter) (*gorm.DB, error) {
+func applyTableFilters(db *gorm.DB, fields map[string]model.DatasetField, sourceTables map[string]string, filters []model.QueryFilter) (*gorm.DB, error) {
 	for _, filter := range filters {
 		field, exists := fields[filter.Field]
 		if !exists || !field.Filterable {
@@ -194,8 +192,8 @@ func applyTableFilters(db *gorm.DB, fields map[string]model.DatasetField, source
 	return db, nil
 }
 
-func tableParameterFilters(parameters []model.DatasetParameter, supplied map[string]any) ([]datasetReq.QueryFilter, error) {
-	filters := make([]datasetReq.QueryFilter, 0, len(parameters))
+func tableParameterFilters(parameters []model.DatasetParameter, supplied map[string]any) ([]model.QueryFilter, error) {
+	filters := make([]model.QueryFilter, 0, len(parameters))
 	for _, parameter := range parameters {
 		value, exists := supplied[parameter.Name]
 		if !exists && parameter.DefaultValue != "" {
@@ -231,7 +229,7 @@ func tableParameterFilters(parameters []model.DatasetParameter, supplied map[str
 			operator = "like"
 			converted = "%" + fmt.Sprint(converted) + "%"
 		}
-		filters = append(filters, datasetReq.QueryFilter{Field: field, Operator: operator, Value: converted})
+		filters = append(filters, model.QueryFilter{Field: field, Operator: operator, Value: converted})
 	}
 	return filters, nil
 }
@@ -379,9 +377,9 @@ func normalizeRows(rows []map[string]any, fields map[string]model.DatasetField) 
 	}
 }
 
-func executeTableAggregate(ctx context.Context, db *gorm.DB, revision model.DatasetRevision, query datasetReq.ExecuteDataset) (datasetRes.DatasetResult, error) {
+func executeTableAggregate(ctx context.Context, db *gorm.DB, revision model.DatasetRevision, query model.ExecuteDataset) (model.DatasetResult, error) {
 	if len(query.Measures) == 0 {
-		return datasetRes.DatasetResult{}, fmt.Errorf("聚合查询至少需要一个指标")
+		return model.DatasetResult{}, fmt.Errorf("聚合查询至少需要一个指标")
 	}
 	fieldMap := make(map[string]model.DatasetField, len(revision.Fields))
 	for _, field := range revision.Fields {
@@ -389,35 +387,35 @@ func executeTableAggregate(ctx context.Context, db *gorm.DB, revision model.Data
 	}
 	sourceTables, err := tableSourceTables(revision)
 	if err != nil {
-		return datasetRes.DatasetResult{}, err
+		return model.DatasetResult{}, err
 	}
 	base, err := buildTableQuery(ctx, db, revision)
 	if err != nil {
-		return datasetRes.DatasetResult{}, err
+		return model.DatasetResult{}, err
 	}
 	base, err = applyTableFilters(base, fieldMap, sourceTables, query.Filters)
 	if err != nil {
-		return datasetRes.DatasetResult{}, err
+		return model.DatasetResult{}, err
 	}
 
 	selectParts := make([]string, 0, len(query.Dimensions)+len(query.Measures))
 	groupParts := make([]string, 0, len(query.Dimensions))
 	resultFields := make(map[string]model.DatasetField, len(query.Dimensions)+len(query.Measures))
-	columns := make([]datasetRes.Column, 0, len(query.Dimensions)+len(query.Measures))
+	columns := make([]model.Column, 0, len(query.Dimensions)+len(query.Measures))
 	for _, name := range query.Dimensions {
 		field, exists := fieldMap[name]
 		if !exists || (field.Role != "dimension" && field.Role != "time") {
-			return datasetRes.DatasetResult{}, fmt.Errorf("字段 %s 不能作为维度", name)
+			return model.DatasetResult{}, fmt.Errorf("字段 %s 不能作为维度", name)
 		}
 		column, columnErr := tableFieldColumn(field, sourceTables)
 		if columnErr != nil {
-			return datasetRes.DatasetResult{}, columnErr
+			return model.DatasetResult{}, columnErr
 		}
 		quoted := quoteTableColumn(db, column.Table, column.Name)
 		selectParts = append(selectParts, quoted+" AS "+quoteIdentifier(db, name))
 		groupParts = append(groupParts, quoted)
 		resultFields[name] = field
-		columns = append(columns, datasetRes.Column{
+		columns = append(columns, model.Column{
 			Name: name, Label: field.Label, Type: field.Type, Role: field.Role,
 			Format: field.Format, Unit: field.Unit, Precision: field.Precision,
 		})
@@ -427,7 +425,7 @@ func executeTableAggregate(ctx context.Context, db *gorm.DB, revision model.Data
 	for _, measure := range query.Measures {
 		field, exists := fieldMap[measure.Field]
 		if !exists || !field.Aggregatable {
-			return datasetRes.DatasetResult{}, fmt.Errorf("字段 %s 不允许聚合", measure.Field)
+			return model.DatasetResult{}, fmt.Errorf("字段 %s 不允许聚合", measure.Field)
 		}
 		aggregation := strings.ToLower(measure.Aggregation)
 		if aggregation == "" {
@@ -438,24 +436,24 @@ func executeTableAggregate(ctx context.Context, db *gorm.DB, revision model.Data
 			"avg": "AVG", "min": "MIN", "max": "MAX",
 		}[aggregation]
 		if !ok {
-			return datasetRes.DatasetResult{}, fmt.Errorf("不支持的聚合函数 %s", measure.Aggregation)
+			return model.DatasetResult{}, fmt.Errorf("不支持的聚合函数 %s", measure.Aggregation)
 		}
 		alias := strings.TrimSpace(measure.Alias)
 		if alias == "" {
 			alias = measure.Field + "_" + aggregation
 		}
 		if !isSafeIdentifier(alias) {
-			return datasetRes.DatasetResult{}, fmt.Errorf("指标别名 %s 不合法", alias)
+			return model.DatasetResult{}, fmt.Errorf("指标别名 %s 不合法", alias)
 		}
 		if _, exists := measureAliases[alias]; exists {
-			return datasetRes.DatasetResult{}, fmt.Errorf("指标别名 %s 重复", alias)
+			return model.DatasetResult{}, fmt.Errorf("指标别名 %s 重复", alias)
 		}
 		if _, exists := resultFields[alias]; exists {
-			return datasetRes.DatasetResult{}, fmt.Errorf("指标别名 %s 不能与维度名重复", alias)
+			return model.DatasetResult{}, fmt.Errorf("指标别名 %s 不能与维度名重复", alias)
 		}
 		label := strings.TrimSpace(measure.Label)
 		if utf8.RuneCountInString(label) > 128 {
-			return datasetRes.DatasetResult{}, fmt.Errorf("指标显示名称不能超过 128 个字符")
+			return model.DatasetResult{}, fmt.Errorf("指标显示名称不能超过 128 个字符")
 		}
 		if label == "" {
 			label = alias
@@ -463,7 +461,7 @@ func executeTableAggregate(ctx context.Context, db *gorm.DB, revision model.Data
 		measureAliases[alias] = struct{}{}
 		column, columnErr := tableFieldColumn(field, sourceTables)
 		if columnErr != nil {
-			return datasetRes.DatasetResult{}, columnErr
+			return model.DatasetResult{}, columnErr
 		}
 		columnExpr := quoteTableColumn(db, column.Table, column.Name)
 		if aggregation == "countdistinct" {
@@ -476,7 +474,7 @@ func executeTableAggregate(ctx context.Context, db *gorm.DB, revision model.Data
 		resultField.Type = "number"
 		resultField.Role = "measure"
 		resultFields[alias] = resultField
-		columns = append(columns, datasetRes.Column{
+		columns = append(columns, model.Column{
 			Name: alias, Label: label, Type: "number", Role: "measure",
 			DefaultAggregation: aggregation, Unit: field.Unit, Precision: field.Precision, Format: field.Format,
 		})
@@ -488,11 +486,11 @@ func executeTableAggregate(ctx context.Context, db *gorm.DB, revision model.Data
 	}
 	for _, sortItem := range query.Sort {
 		if _, isDimension := resultFields[sortItem.Field]; !isDimension {
-			return datasetRes.DatasetResult{}, fmt.Errorf("字段 %s 不允许排序", sortItem.Field)
+			return model.DatasetResult{}, fmt.Errorf("字段 %s 不允许排序", sortItem.Field)
 		}
 		direction := strings.ToLower(sortItem.Direction)
 		if direction != "" && direction != "asc" && direction != "desc" {
-			return datasetRes.DatasetResult{}, fmt.Errorf("排序方向 %s 不合法", sortItem.Direction)
+			return model.DatasetResult{}, fmt.Errorf("排序方向 %s 不合法", sortItem.Direction)
 		}
 		dataDB = dataDB.Order(clause.OrderByColumn{Column: clause.Column{Name: sortItem.Field}, Desc: direction == "desc"})
 	}
@@ -502,14 +500,14 @@ func executeTableAggregate(ctx context.Context, db *gorm.DB, revision model.Data
 	}
 	var rows []map[string]any
 	if err = dataDB.Limit(maxRows + 1).Scan(&rows).Error; err != nil {
-		return datasetRes.DatasetResult{}, err
+		return model.DatasetResult{}, err
 	}
 	truncated := len(rows) > maxRows
 	if truncated {
 		rows = rows[:maxRows]
 	}
 	normalizeRows(rows, resultFields)
-	return datasetRes.DatasetResult{
+	return model.DatasetResult{
 		Columns: columns, Rows: rows, Total: int64(len(rows)), Page: 1, PageSize: len(rows),
 		Revision: revision.Revision, Truncated: truncated,
 	}, nil

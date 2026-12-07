@@ -8,9 +8,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/kumo-group/kmadmin/global"
-	systemReq "github.com/kumo-group/kmadmin/model/system/request"
-	systemRes "github.com/kumo-group/kmadmin/model/system/response"
+	"github.com/kumo-group/kmadmin/core/global"
+	systemReq "github.com/kumo-group/kmadmin/model/request"
+	systemRes "github.com/kumo-group/kmadmin/model/response"
 	"github.com/stretchr/testify/require"
 )
 

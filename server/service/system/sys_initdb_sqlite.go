@@ -11,9 +11,9 @@ import (
 	"github.com/kumo-group/kmadmin/model/common"
 	"gorm.io/gorm"
 
-	"github.com/kumo-group/kmadmin/config"
-	"github.com/kumo-group/kmadmin/global"
-	"github.com/kumo-group/kmadmin/model/system/request"
+	"github.com/kumo-group/kmadmin/core/config"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/model/request"
 )
 
 type SqliteInitHandler struct{}

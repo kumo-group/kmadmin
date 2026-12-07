@@ -10,14 +10,13 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/plugin/customform/model"
-	customRequest "github.com/kumo-group/kmadmin/plugin/customform/model/request"
 	"gorm.io/datatypes"
 	"gorm.io/gorm"
 )
 
-func (s *formService) CreateSubmission(ctx context.Context, input customRequest.SubmissionInput) (submission model.Submission, err error) {
+func (s *formService) CreateSubmission(ctx context.Context, input model.SubmissionInput) (submission model.Submission, err error) {
 	definition, err := s.GetDefinition(ctx, input.FormID)
 	if err != nil {
 		return submission, err
@@ -55,7 +54,7 @@ func (s *formService) CreateSubmission(ctx context.Context, input customRequest.
 	return submission, err
 }
 
-func (s *formService) ListSubmissions(ctx context.Context, info customRequest.SubmissionSearch) (list []model.Submission, total int64, err error) {
+func (s *formService) ListSubmissions(ctx context.Context, info model.SubmissionSearch) (list []model.Submission, total int64, err error) {
 	if _, err = s.GetDefinition(ctx, info.FormID); err != nil {
 		return nil, 0, err
 	}

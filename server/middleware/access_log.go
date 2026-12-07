@@ -9,9 +9,9 @@ import (
 	"time"
 
 	"github.com/gin-gonic/gin"
-	"github.com/kumo-group/kmadmin/global"
-	"github.com/kumo-group/kmadmin/global/logger"
-	systemReq "github.com/kumo-group/kmadmin/model/system/request"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/core/logger"
+	systemReq "github.com/kumo-group/kmadmin/model/request"
 )
 
 // gin context 缓存键（供 operation.go 复用，避免重复读 body / 包装 writer）

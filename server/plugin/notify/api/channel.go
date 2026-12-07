@@ -4,11 +4,9 @@ import (
 	"strconv"
 
 	"github.com/gin-gonic/gin"
-	"github.com/kumo-group/kmadmin/model/common/response"
-	"github.com/kumo-group/kmadmin/model/system/request"
+	"github.com/kumo-group/kmadmin/model/common"
+	"github.com/kumo-group/kmadmin/model/request"
 	"github.com/kumo-group/kmadmin/plugin/notify/model"
-	notifyReq "github.com/kumo-group/kmadmin/plugin/notify/model/request"
-	notifyRes "github.com/kumo-group/kmadmin/plugin/notify/model/response"
 )
 
 type channelAPI struct{}
@@ -19,13 +17,13 @@ type channelAPI struct{}
 // @Security ApiKeyAuth
 // @Accept application/json
 // @Produce application/json
-// @Param data body notifyReq.ChannelInput true "通道配置"
-// @Success 200 {object} response.Response{data=model.ChannelConfig,msg=string} "创建成功"
+// @Param data body model.ChannelInput true "通道配置"
+// @Success 200 {object} common.Response{data=model.ChannelConfig,msg=string} "创建成功"
 // @Router /notify/channel [post]
 func (a *channelAPI) Create(c *gin.Context) {
-	var input notifyReq.ChannelInput
+	var input model.ChannelInput
 	if err := c.ShouldBindJSON(&input); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	record, err := serviceChannel.Create(c.Request.Context(), input)
@@ -38,13 +36,13 @@ func (a *channelAPI) Create(c *gin.Context) {
 // @Security ApiKeyAuth
 // @Accept application/json
 // @Produce application/json
-// @Param data body notifyReq.ChannelInput true "通道配置"
-// @Success 200 {object} response.Response{data=model.ChannelConfig,msg=string} "保存成功"
+// @Param data body model.ChannelInput true "通道配置"
+// @Success 200 {object} common.Response{data=model.ChannelConfig,msg=string} "保存成功"
 // @Router /notify/channel [put]
 func (a *channelAPI) Update(c *gin.Context) {
-	var input notifyReq.ChannelInput
+	var input model.ChannelInput
 	if err := c.ShouldBindJSON(&input); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	record, err := serviceChannel.Update(c.Request.Context(), input)
@@ -57,12 +55,12 @@ func (a *channelAPI) Update(c *gin.Context) {
 // @Security ApiKeyAuth
 // @Produce application/json
 // @Param ID query integer true "通道ID"
-// @Success 200 {object} response.Response{msg=string} "删除成功"
+// @Success 200 {object} common.Response{msg=string} "删除成功"
 // @Router /notify/channel [delete]
 func (a *channelAPI) Delete(c *gin.Context) {
 	id, err := strconv.ParseUint(c.Query("ID"), 10, 64)
 	if err != nil {
-		response.FailWithMessage("通道ID非法", c)
+		common.FailWithMessage("通道ID非法", c)
 		return
 	}
 	respond(c, nil, "删除成功", serviceChannel.Delete(c.Request.Context(), uint(id)))
@@ -73,13 +71,13 @@ func (a *channelAPI) Delete(c *gin.Context) {
 // @Summary 分页获取通知通道列表
 // @Security ApiKeyAuth
 // @Produce application/json
-// @Param data query notifyReq.ChannelSearch true "通道查询条件"
-// @Success 200 {object} response.Response{data=response.PageResult{list=[]notifyRes.ChannelView},msg=string} "获取成功"
+// @Param data query model.ChannelSearch true "通道查询条件"
+// @Success 200 {object} common.Response{data=common.PageResult{list=[]model.ChannelView},msg=string} "获取成功"
 // @Router /notify/channels [get]
 func (a *channelAPI) List(c *gin.Context) {
-	var search notifyReq.ChannelSearch
+	var search model.ChannelSearch
 	if err := c.ShouldBindQuery(&search); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	list, total, err := serviceChannel.List(c.Request.Context(), search)
@@ -87,7 +85,7 @@ func (a *channelAPI) List(c *gin.Context) {
 		fail(c, err)
 		return
 	}
-	response.OkWithDetailed(response.PageResult{
+	common.OkWithDetailed(common.PageResult{
 		List: list, Total: total, Page: search.Page, PageSize: search.PageSize,
 	}, "获取成功", c)
 }
@@ -98,13 +96,13 @@ func (a *channelAPI) List(c *gin.Context) {
 // @Security ApiKeyAuth
 // @Accept application/json
 // @Produce application/json
-// @Param data body notifyReq.ChannelTest true "测试请求"
-// @Success 200 {object} response.Response{msg=string} "测试成功"
+// @Param data body model.ChannelTest true "测试请求"
+// @Success 200 {object} common.Response{msg=string} "测试成功"
 // @Router /notify/channel/test [post]
 func (a *channelAPI) Test(c *gin.Context) {
-	var input notifyReq.ChannelTest
+	var input model.ChannelTest
 	if err := c.ShouldBindJSON(&input); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	respond(c, nil, "测试成功", serviceChannel.Test(c.Request.Context(), input))
@@ -117,7 +115,7 @@ type preferenceAPI struct{}
 // @Summary 获取我的通知偏好
 // @Security ApiKeyAuth
 // @Produce application/json
-// @Success 200 {object} response.Response{data=notifyRes.PreferenceView,msg=string} "获取成功"
+// @Success 200 {object} common.Response{data=model.PreferenceView,msg=string} "获取成功"
 // @Router /notify/preference/getMy [get]
 func (a *preferenceAPI) GetMy(c *gin.Context) {
 	view, err := servicePreference.GetMy(c.Request.Context(), request.GetUserID(c))
@@ -130,13 +128,13 @@ func (a *preferenceAPI) GetMy(c *gin.Context) {
 // @Security ApiKeyAuth
 // @Accept application/json
 // @Produce application/json
-// @Param data body notifyReq.PreferenceUpdate true "偏好设置"
-// @Success 200 {object} response.Response{msg=string} "保存成功"
+// @Param data body model.PreferenceUpdate true "偏好设置"
+// @Success 200 {object} common.Response{msg=string} "保存成功"
 // @Router /notify/preference/updateMy [put]
 func (a *preferenceAPI) UpdateMy(c *gin.Context) {
-	var input notifyReq.PreferenceUpdate
+	var input model.PreferenceUpdate
 	if err := c.ShouldBindJSON(&input); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	respond(c, nil, "保存成功", servicePreference.UpdateMy(c.Request.Context(), request.GetUserID(c), input))
@@ -144,6 +142,6 @@ func (a *preferenceAPI) UpdateMy(c *gin.Context) {
 
 var (
 	_ model.ChannelConfig
-	_ notifyRes.ChannelView
-	_ notifyRes.PreferenceView
+	_ model.ChannelView
+	_ model.PreferenceView
 )

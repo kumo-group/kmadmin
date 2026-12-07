@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	aiModel "github.com/kumo-group/kmadmin/plugin/ai/model"
 	"github.com/pkg/errors"
 	"go.uber.org/zap"

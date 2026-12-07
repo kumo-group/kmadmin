@@ -2,7 +2,7 @@ package main
 
 import (
 	"github.com/kumo-group/kmadmin/core"
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/initialize"
 	_ "go.uber.org/automaxprocs"
 	"go.uber.org/zap"

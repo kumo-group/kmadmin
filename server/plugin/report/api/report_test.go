@@ -12,7 +12,7 @@ import (
 	"testing"
 
 	"github.com/gin-gonic/gin"
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/internal/testutil"
 	"github.com/kumo-group/kmadmin/plugin/report/model"
 	reportPlugin "github.com/kumo-group/kmadmin/plugin/report/plugin"

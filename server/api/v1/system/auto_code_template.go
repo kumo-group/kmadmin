@@ -2,11 +2,9 @@ package system
 
 import (
 	"github.com/gin-gonic/gin"
-	"github.com/kumo-group/kmadmin/global/logger"
+	"github.com/kumo-group/kmadmin/core/logger"
 	"github.com/kumo-group/kmadmin/model/common"
-	comReq "github.com/kumo-group/kmadmin/model/common/request"
-	"github.com/kumo-group/kmadmin/model/common/response"
-	"github.com/kumo-group/kmadmin/model/system/request"
+	"github.com/kumo-group/kmadmin/model/request"
 )
 
 type AutoCodeTemplateApi struct{}
@@ -18,32 +16,32 @@ type AutoCodeTemplateApi struct{}
 // @accept    application/json
 // @Produce   application/json
 // @Param     data  body      request.AutoCode                                      true  "预览创建代码"
-// @Success   200   {object}  response.Response{data=map[string]interface{},msg=string}  "预览创建后的代码"
+// @Success   200   {object}  common.Response{data=map[string]interface{},msg=string}  "预览创建后的代码"
 // @Router    /autoCode/preview [post]
 func (a *AutoCodeTemplateApi) Preview(c *gin.Context) {
 	var info request.AutoCode
 	err := c.ShouldBindJSON(&info)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
-	err = comReq.Verify(info, comReq.AutoCodeVerify)
+	err = common.Verify(info, common.AutoCodeVerify)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	err = info.Pretreatment()
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	info.PackageT = common.FirstUpper(info.Package)
 	autoCode, err := autoCodeTemplateService.Preview(c.Request.Context(), info)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error(err.Error())
-		response.FailWithMessage("预览失败:"+err.Error(), c)
+		common.FailWithMessage("预览失败:"+err.Error(), c)
 	} else {
-		response.OkWithDetailed(gin.H{"autoCode": autoCode}, "预览成功", c)
+		common.OkWithDetailed(gin.H{"autoCode": autoCode}, "预览成功", c)
 	}
 }
 
@@ -60,25 +58,25 @@ func (a *AutoCodeTemplateApi) Create(c *gin.Context) {
 	var info request.AutoCode
 	err := c.ShouldBindJSON(&info)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
-	err = comReq.Verify(info, comReq.AutoCodeVerify)
+	err = common.Verify(info, common.AutoCodeVerify)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	err = info.Pretreatment()
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	err = autoCodeTemplateService.Create(c.Request.Context(), info)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("创建失败!")
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 	} else {
-		response.OkWithMessage("创建成功", c)
+		common.OkWithMessage("创建成功", c)
 	}
 }
 
@@ -95,7 +93,7 @@ func (a *AutoCodeTemplateApi) AddFunc(c *gin.Context) {
 	var info request.AutoFunc
 	err := c.ShouldBindJSON(&info)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	var tempMap map[string]string
@@ -110,12 +108,12 @@ func (a *AutoCodeTemplateApi) AddFunc(c *gin.Context) {
 	}
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("注入失败!")
-		response.FailWithMessage("注入失败", c)
+		common.FailWithMessage("注入失败", c)
 	} else {
 		if info.IsPreview {
-			response.OkWithDetailed(tempMap, "注入成功", c)
+			common.OkWithDetailed(tempMap, "注入成功", c)
 			return
 		}
-		response.OkWithMessage("注入成功", c)
+		common.OkWithMessage("注入成功", c)
 	}
 }

@@ -12,16 +12,14 @@ import (
 	"text/template/parse"
 
 	"github.com/google/uuid"
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/plugin/notify/model"
-	notifyReq "github.com/kumo-group/kmadmin/plugin/notify/model/request"
-	notifyRes "github.com/kumo-group/kmadmin/plugin/notify/model/response"
 	"gorm.io/gorm"
 )
 
 // TestForm 根据所选通道解析实际会使用的模板文本，并生成动态参数表单定义。
-func (s *templateService) TestForm(ctx context.Context, id uint, channelConfigCode string) (notifyRes.TemplateTestForm, error) {
-	form := notifyRes.TemplateTestForm{}
+func (s *templateService) TestForm(ctx context.Context, id uint, channelConfigCode string) (model.TemplateTestForm, error) {
+	form := model.TemplateTestForm{}
 	tpl, err := s.Get(ctx, id)
 	if err != nil {
 		return form, err
@@ -47,16 +45,16 @@ func (s *templateService) TestForm(ctx context.Context, id uint, channelConfigCo
 			return form, err
 		}
 	}
-	options := make([]notifyRes.TemplateTestChannel, 0, len(configs))
+	options := make([]model.TemplateTestChannel, 0, len(configs))
 	for _, config := range configs {
-		options = append(options, notifyRes.TemplateTestChannel{
+		options = append(options, model.TemplateTestChannel{
 			Code:     config.Code,
 			Name:     config.Name,
 			Type:     config.Type,
 			Provider: config.Provider,
 		})
 	}
-	return notifyRes.TemplateTestForm{
+	return model.TemplateTestForm{
 		ID:          tpl.ID,
 		Name:        tpl.Name,
 		ChannelCode: selected.Code,
@@ -68,8 +66,8 @@ func (s *templateService) TestForm(ctx context.Context, id uint, channelConfigCo
 
 // Test 将填写后的动态表单按指定通道交给正式投递链路。
 // 测试消息允许使用停用模板，并跳过抑制窗口，避免连续测试被静默抑制。
-func (s *templateService) Test(ctx context.Context, input notifyReq.TemplateTest, operatorID uint) (notifyRes.SendResult, error) {
-	result := notifyRes.SendResult{}
+func (s *templateService) Test(ctx context.Context, input model.TemplateTest, operatorID uint) (model.SendResult, error) {
+	result := model.SendResult{}
 	tpl, err := s.Get(ctx, input.ID)
 	if err != nil {
 		return result, err

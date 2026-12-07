@@ -13,11 +13,11 @@ import (
 	"github.com/kumo-group/kmadmin/utils/ast"
 	"github.com/pkg/errors"
 
-	"github.com/kumo-group/kmadmin/global"
-	"github.com/kumo-group/kmadmin/global/logger"
-	common "github.com/kumo-group/kmadmin/model/common/request"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/core/logger"
+	"github.com/kumo-group/kmadmin/model/common"
+	request "github.com/kumo-group/kmadmin/model/request"
 	model "github.com/kumo-group/kmadmin/model/system"
-	request "github.com/kumo-group/kmadmin/model/system/request"
 	"github.com/kumo-group/kmadmin/utils"
 )
 

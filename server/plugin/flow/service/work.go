@@ -10,10 +10,8 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/plugin/flow/model"
-	flowReq "github.com/kumo-group/kmadmin/plugin/flow/model/request"
-	flowResp "github.com/kumo-group/kmadmin/plugin/flow/model/response"
 	"github.com/kumo-group/kmadmin/utils/datascope"
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
@@ -28,9 +26,9 @@ var (
 
 type WorkService struct{}
 
-type UrgeResult = flowResp.UrgeResult
+type UrgeResult = model.UrgeResult
 
-func (s *WorkService) Withdraw(ctx context.Context, req flowReq.WorkAction) (model.TransitionExample, error) {
+func (s *WorkService) Withdraw(ctx context.Context, req model.WorkAction) (model.TransitionExample, error) {
 	identity, ok := datascope.FromContext(ctx)
 	if !ok || identity.IsSystem || identity.UserID == 0 {
 		return model.TransitionExample{}, errors.New("撤回流程需要登录用户身份")
@@ -75,7 +73,7 @@ func (s *WorkService) Withdraw(ctx context.Context, req flowReq.WorkAction) (mod
 	return work, err
 }
 
-func (s *WorkService) Cancel(ctx context.Context, req flowReq.WorkAction) (model.TransitionExample, error) {
+func (s *WorkService) Cancel(ctx context.Context, req model.WorkAction) (model.TransitionExample, error) {
 	identity, ok := datascope.FromContext(ctx)
 	if !ok || identity.IsSystem || identity.UserID == 0 {
 		return model.TransitionExample{}, errors.New("终止流程需要登录用户身份")
@@ -114,7 +112,7 @@ func (s *WorkService) Cancel(ctx context.Context, req flowReq.WorkAction) (model
 	return work, err
 }
 
-func (s *WorkService) Urge(ctx context.Context, req flowReq.WorkAction) (UrgeResult, error) {
+func (s *WorkService) Urge(ctx context.Context, req model.WorkAction) (UrgeResult, error) {
 	identity, ok := datascope.FromContext(ctx)
 	if !ok || identity.IsSystem || identity.UserID == 0 {
 		return UrgeResult{}, errors.New("催办需要登录用户身份")
@@ -208,7 +206,7 @@ func (s *WorkService) Urge(ctx context.Context, req flowReq.WorkAction) (UrgeRes
 	return result, err
 }
 
-func (s *WorkService) Start(ctx context.Context, req flowReq.StartWork) (model.TransitionExample, error) {
+func (s *WorkService) Start(ctx context.Context, req model.StartWork) (model.TransitionExample, error) {
 	identity, ok := datascope.FromContext(ctx)
 	if !ok || identity.IsSystem || identity.UserID == 0 {
 		return model.TransitionExample{}, errors.New("发起流程需要登录用户身份")

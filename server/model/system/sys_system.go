@@ -1,7 +1,7 @@
 package system
 
 import (
-	"github.com/kumo-group/kmadmin/config"
+	"github.com/kumo-group/kmadmin/core/config"
 )
 
 // 配置文件结构体

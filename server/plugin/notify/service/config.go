@@ -7,12 +7,11 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/kumo-group/kmadmin/global"
-	"github.com/kumo-group/kmadmin/global/logger"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/core/logger"
 	pgorm "github.com/kumo-group/kmadmin/pkg/gorm"
 	notifyConfig "github.com/kumo-group/kmadmin/plugin/notify/config"
 	"github.com/kumo-group/kmadmin/plugin/notify/model"
-	notifyReq "github.com/kumo-group/kmadmin/plugin/notify/model/request"
 	"github.com/kumo-group/kmadmin/plugin/notify/plugin"
 	"github.com/kumo-group/kmadmin/utils/datascope"
 	"gorm.io/gorm"
@@ -157,7 +156,7 @@ func (s *configService) GetConfig(ctx context.Context) (record model.NotifyConfi
 }
 
 // UpdateConfig 更新运行配置。保存后本实例立即生效，其他实例按版本轮询同步。
-func (s *configService) UpdateConfig(ctx context.Context, input notifyReq.ConfigInput) (model.NotifyConfig, error) {
+func (s *configService) UpdateConfig(ctx context.Context, input model.ConfigInput) (model.NotifyConfig, error) {
 	value := notifyConfig.Config{
 		MaxReceiversPerMessage:    input.MaxReceiversPerMessage,
 		MaxAttempts:               input.MaxAttempts,

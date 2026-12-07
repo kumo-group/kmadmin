@@ -10,7 +10,6 @@ import (
 
 	customFormService "github.com/kumo-group/kmadmin/plugin/customform/service"
 	"github.com/kumo-group/kmadmin/plugin/flow/model"
-	flowResp "github.com/kumo-group/kmadmin/plugin/flow/model/response"
 	"github.com/kumo-group/kmadmin/utils/datascope"
 	"gorm.io/datatypes"
 )
@@ -193,21 +192,21 @@ func isEmptyFormValue(value any) bool {
 	}
 }
 
-func resolveNodeRuntimeForm(ctx context.Context, data model.NodeData) (flowResp.RuntimeForm, error) {
+func resolveNodeRuntimeForm(ctx context.Context, data model.NodeData) (model.RuntimeForm, error) {
 	return resolveRuntimeForm(ctx, data.FormSchema, data.FormRef)
 }
 
-func resolveStepRuntimeForm(ctx context.Context, step model.TransitionExampleStep) (flowResp.RuntimeForm, error) {
+func resolveStepRuntimeForm(ctx context.Context, step model.TransitionExampleStep) (model.RuntimeForm, error) {
 	return resolveRuntimeForm(ctx, step.FormSchema, step.FormRef)
 }
 
-func resolveRuntimeForm(ctx context.Context, schema, rawRef datatypes.JSON) (flowResp.RuntimeForm, error) {
+func resolveRuntimeForm(ctx context.Context, schema, rawRef datatypes.JSON) (model.RuntimeForm, error) {
 	ref, err := parseFormReference(rawRef)
 	if err != nil {
-		return flowResp.RuntimeForm{}, err
+		return model.RuntimeForm{}, err
 	}
 	if ref == nil {
-		return flowResp.RuntimeForm{
+		return model.RuntimeForm{
 			Source:  inlineFormSource,
 			Schema:  normalizeJSON(schema, "{}"),
 			Options: datatypes.JSON(`{}`),
@@ -217,9 +216,9 @@ func resolveRuntimeForm(ctx context.Context, schema, rawRef datatypes.JSON) (flo
 		datascope.WithSystem(ctx), ref.FormID, ref.VersionID,
 	)
 	if err != nil {
-		return flowResp.RuntimeForm{}, err
+		return model.RuntimeForm{}, err
 	}
-	return flowResp.RuntimeForm{
+	return model.RuntimeForm{
 		Source: customFormSource, FormID: ref.FormID, VersionID: runtime.Version.ID,
 		Version: runtime.Version.Version, Name: runtime.Name, Description: runtime.Description,
 		Schema:  normalizeJSON(runtime.Version.Schema, "[]"),

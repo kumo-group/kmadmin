@@ -11,10 +11,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/model/media"
-	"github.com/kumo-group/kmadmin/model/media/request"
-	"github.com/kumo-group/kmadmin/model/media/response"
 	"github.com/kumo-group/kmadmin/utils/upload"
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
@@ -22,8 +20,8 @@ import (
 
 type MediaUploadService struct{}
 
-func (s *MediaUploadService) Init(ctx context.Context, userID uint, req request.UploadInitReq) (response.UploadInitResp, error) {
-	var resp response.UploadInitResp
+func (s *MediaUploadService) Init(ctx context.Context, userID uint, req media.UploadInitReq) (media.UploadInitResp, error) {
+	var resp media.UploadInitResp
 	if err := upload.ValidateFileExtension(req.FileName); err != nil {
 		return resp, err
 	}

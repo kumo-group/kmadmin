@@ -9,7 +9,7 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	system "github.com/kumo-group/kmadmin/model/system"
 	"github.com/kumo-group/kmadmin/plugin/flow/model"
 	"gorm.io/datatypes"

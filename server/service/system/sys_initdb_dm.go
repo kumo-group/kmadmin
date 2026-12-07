@@ -10,9 +10,9 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/gookit/color"
-	"github.com/kumo-group/kmadmin/config"
-	"github.com/kumo-group/kmadmin/global"
-	"github.com/kumo-group/kmadmin/model/system/request"
+	"github.com/kumo-group/kmadmin/core/config"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/model/request"
 	"gorm.io/gorm"
 )
 

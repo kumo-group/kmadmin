@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/initialize"
 	mcpTool "github.com/kumo-group/kmadmin/mcp"
 	model "github.com/kumo-group/kmadmin/model/system"

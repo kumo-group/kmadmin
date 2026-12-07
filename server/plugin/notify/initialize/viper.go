@@ -3,7 +3,7 @@ package initialize
 import (
 	"fmt"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	notifyConfig "github.com/kumo-group/kmadmin/plugin/notify/config"
 	"github.com/kumo-group/kmadmin/plugin/notify/plugin"
 	"github.com/pkg/errors"

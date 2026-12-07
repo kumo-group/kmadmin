@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/internal/testutil"
 	sysModel "github.com/kumo-group/kmadmin/model/system"
 	"github.com/kumo-group/kmadmin/task"

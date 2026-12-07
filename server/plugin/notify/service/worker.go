@@ -9,8 +9,8 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/kumo-group/kmadmin/global"
-	"github.com/kumo-group/kmadmin/global/logger"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/core/logger"
 	notifyConfig "github.com/kumo-group/kmadmin/plugin/notify/config"
 	"github.com/kumo-group/kmadmin/plugin/notify/model"
 	"github.com/kumo-group/kmadmin/plugin/notify/service/channel"

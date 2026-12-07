@@ -1,7 +1,7 @@
 package internal
 
 import (
-	"github.com/kumo-group/kmadmin/config"
+	"github.com/kumo-group/kmadmin/core/config"
 	"gorm.io/gorm"
 	"gorm.io/gorm/schema"
 )

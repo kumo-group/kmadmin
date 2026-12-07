@@ -5,8 +5,8 @@ import (
 
 	kingbase "github.com/heqiang6/gorm-kingbase-driver"
 
-	"github.com/kumo-group/kmadmin/config"
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/config"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/initialize/internal"
 	"gorm.io/gorm"
 )

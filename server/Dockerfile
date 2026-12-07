@@ -22,7 +22,7 @@ WORKDIR /go/src/github.com/kumo-group/kmadmin
 
 COPY --from=0 /go/src/github.com/kumo-group/kmadmin/server ./
 COPY --from=0 /go/src/github.com/kumo-group/kmadmin/resource ./resource/
-COPY --from=0 /go/src/github.com/kumo-group/kmadmin/config.docker.yaml ./
+COPY --from=0 /go/src/github.com/kumo-group/kmadmin/core/config.docker.yaml ./
 
 # 挂载目录：如果使用了sqlite数据库，容器命令示例：docker run -d -v /宿主机路径/gva.db:/go/src/github.com/kumo-group/kmadmin/gva.db -p 8888:8888 --name gva-server-v1 gva-server:1.0
 # VOLUME ["/go/src/github.com/kumo-group/kmadmin"]

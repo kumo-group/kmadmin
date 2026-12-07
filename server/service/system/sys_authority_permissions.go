@@ -5,10 +5,10 @@ import (
 	"errors"
 	"sort"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
+	req "github.com/kumo-group/kmadmin/model/request"
+	res "github.com/kumo-group/kmadmin/model/response"
 	model "github.com/kumo-group/kmadmin/model/system"
-	req "github.com/kumo-group/kmadmin/model/system/request"
-	res "github.com/kumo-group/kmadmin/model/system/response"
 	"gorm.io/gorm"
 )
 

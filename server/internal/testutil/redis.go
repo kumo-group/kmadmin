@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/redis/go-redis/v9"
 )
 

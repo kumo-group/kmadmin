@@ -6,9 +6,9 @@ import (
 
 	gormadapter "github.com/casbin/gorm-adapter/v3"
 	_ "github.com/go-sql-driver/mysql"
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/model/request"
 	model "github.com/kumo-group/kmadmin/model/system"
-	"github.com/kumo-group/kmadmin/model/system/request"
 	"gorm.io/gorm"
 )
 

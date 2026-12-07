@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/model/system"
 	pluginUtils "github.com/kumo-group/kmadmin/plugin/plugin-tool/utils"
 	systemService "github.com/kumo-group/kmadmin/service/system"

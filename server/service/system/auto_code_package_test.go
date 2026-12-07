@@ -5,9 +5,9 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/model/request"
 	model "github.com/kumo-group/kmadmin/model/system"
-	"github.com/kumo-group/kmadmin/model/system/request"
 )
 
 func Test_autoCodePackage_Create(t *testing.T) {

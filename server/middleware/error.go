@@ -10,7 +10,7 @@ import (
 	"strings"
 
 	"github.com/gin-gonic/gin"
-	"github.com/kumo-group/kmadmin/global/logger"
+	"github.com/kumo-group/kmadmin/core/logger"
 )
 
 // GinRecovery recover掉项目可能出现的panic，并使用zap记录相关日志

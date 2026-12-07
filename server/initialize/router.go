@@ -5,9 +5,9 @@ import (
 	"os"
 
 	"github.com/gin-gonic/gin"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/core/logger"
 	"github.com/kumo-group/kmadmin/docs"
-	"github.com/kumo-group/kmadmin/global"
-	"github.com/kumo-group/kmadmin/global/logger"
 	"github.com/kumo-group/kmadmin/middleware"
 	"github.com/kumo-group/kmadmin/router"
 	swaggerFiles "github.com/swaggo/files"

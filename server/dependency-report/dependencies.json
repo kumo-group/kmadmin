@@ -1,10 +1,10 @@
 {
   "module": "github.com/kumo-group/kmadmin",
   "summary": {
-    "package_count": 166,
-    "package_edge_count": 495,
-    "directory_count": 166,
-    "directory_edge_count": 495
+    "package_count": 147,
+    "package_edge_count": 438,
+    "directory_count": 147,
+    "directory_edge_count": 438
   },
   "packages": {
     "github.com/kumo-group/kmadmin": {
@@ -132,9 +132,22 @@
       "test_files": [],
       "errors": []
     },
-    "github.com/kumo-group/kmadmin/config": {
-      "import_path": "github.com/kumo-group/kmadmin/config",
-      "directory": "config",
+    "github.com/kumo-group/kmadmin/core": {
+      "import_path": "github.com/kumo-group/kmadmin/core",
+      "directory": "core",
+      "name": "core",
+      "go_files": [
+        "server.go",
+        "server_run.go",
+        "viper.go",
+        "zap.go"
+      ],
+      "test_files": [],
+      "errors": []
+    },
+    "github.com/kumo-group/kmadmin/core/config": {
+      "import_path": "github.com/kumo-group/kmadmin/core/config",
+      "directory": "core/config",
       "name": "config",
       "go_files": [
         "app.go",
@@ -173,15 +186,14 @@
       ],
       "errors": []
     },
-    "github.com/kumo-group/kmadmin/core": {
-      "import_path": "github.com/kumo-group/kmadmin/core",
-      "directory": "core",
-      "name": "core",
+    "github.com/kumo-group/kmadmin/core/global": {
+      "import_path": "github.com/kumo-group/kmadmin/core/global",
+      "directory": "core/global",
+      "name": "global",
       "go_files": [
+        "global.go",
         "server.go",
-        "server_run.go",
-        "viper.go",
-        "zap.go"
+        "version.go"
       ],
       "test_files": [],
       "errors": []
@@ -200,31 +212,9 @@
       ],
       "errors": []
     },
-    "github.com/kumo-group/kmadmin/docs": {
-      "import_path": "github.com/kumo-group/kmadmin/docs",
-      "directory": "docs",
-      "name": "docs",
-      "go_files": [
-        "docs.go"
-      ],
-      "test_files": [],
-      "errors": []
-    },
-    "github.com/kumo-group/kmadmin/global": {
-      "import_path": "github.com/kumo-group/kmadmin/global",
-      "directory": "global",
-      "name": "global",
-      "go_files": [
-        "global.go",
-        "server.go",
-        "version.go"
-      ],
-      "test_files": [],
-      "errors": []
-    },
-    "github.com/kumo-group/kmadmin/global/logger": {
-      "import_path": "github.com/kumo-group/kmadmin/global/logger",
-      "directory": "global/logger",
+    "github.com/kumo-group/kmadmin/core/logger": {
+      "import_path": "github.com/kumo-group/kmadmin/core/logger",
+      "directory": "core/logger",
       "name": "logger",
       "go_files": [
         "builder.go",
@@ -240,6 +230,16 @@
         "sanitize_test.go",
         "trace_test.go"
       ],
+      "errors": []
+    },
+    "github.com/kumo-group/kmadmin/docs": {
+      "import_path": "github.com/kumo-group/kmadmin/docs",
+      "directory": "docs",
+      "name": "docs",
+      "go_files": [
+        "docs.go"
+      ],
+      "test_files": [],
       "errors": []
     },
     "github.com/kumo-group/kmadmin/initialize": {
@@ -416,17 +416,10 @@
       "go_files": [
         "basetypes.go",
         "clearDB.go",
-        "fmt_plus.go"
-      ],
-      "test_files": [],
-      "errors": []
-    },
-    "github.com/kumo-group/kmadmin/model/common/request": {
-      "import_path": "github.com/kumo-group/kmadmin/model/common/request",
-      "directory": "model/common/request",
-      "name": "request",
-      "go_files": [
-        "common.go",
+        "fmt_plus.go",
+        "info.go",
+        "response.go",
+        "result.go",
         "validator.go",
         "verify.go"
       ],
@@ -435,33 +428,13 @@
       ],
       "errors": []
     },
-    "github.com/kumo-group/kmadmin/model/common/response": {
-      "import_path": "github.com/kumo-group/kmadmin/model/common/response",
-      "directory": "model/common/response",
-      "name": "response",
-      "go_files": [
-        "common.go",
-        "response.go"
-      ],
-      "test_files": [],
-      "errors": []
-    },
     "github.com/kumo-group/kmadmin/model/example": {
       "import_path": "github.com/kumo-group/kmadmin/model/example",
       "directory": "model/example",
       "name": "example",
       "go_files": [
-        "exa_customer.go"
-      ],
-      "test_files": [],
-      "errors": []
-    },
-    "github.com/kumo-group/kmadmin/model/example/response": {
-      "import_path": "github.com/kumo-group/kmadmin/model/example/response",
-      "directory": "model/example/response",
-      "name": "response",
-      "go_files": [
-        "exa_customer.go"
+        "exa_customer.go",
+        "exa_customer_response.go"
       ],
       "test_files": [],
       "errors": []
@@ -473,29 +446,73 @@
       "go_files": [
         "media_attachment_category.go",
         "media_file_upload_download.go",
-        "media_upload.go"
+        "media_upload.go",
+        "media_upload_request.go",
+        "media_upload_response.go",
+        "upload_and_downloads_request.go",
+        "upload_download_response.go"
       ],
       "test_files": [],
       "errors": []
     },
-    "github.com/kumo-group/kmadmin/model/media/request": {
-      "import_path": "github.com/kumo-group/kmadmin/model/media/request",
-      "directory": "model/media/request",
+    "github.com/kumo-group/kmadmin/model/request": {
+      "import_path": "github.com/kumo-group/kmadmin/model/request",
+      "directory": "model/request",
       "name": "request",
       "go_files": [
-        "media_file_upload_and_downloads.go",
-        "media_upload.go"
+        "claims.go",
+        "jwt.go",
+        "sys_api.go",
+        "sys_api_token.go",
+        "sys_authority_btn.go",
+        "sys_auto_code.go",
+        "sys_auto_code_mcp.go",
+        "sys_auto_code_package.go",
+        "sys_auto_history.go",
+        "sys_casbin.go",
+        "sys_data_access_log.go",
+        "sys_department.go",
+        "sys_dictionary.go",
+        "sys_dictionary_detail.go",
+        "sys_error.go",
+        "sys_export_template.go",
+        "sys_init.go",
+        "sys_log_viewer.go",
+        "sys_login_log.go",
+        "sys_menu.go",
+        "sys_operation_record.go",
+        "sys_params.go",
+        "sys_permission_group.go",
+        "sys_position.go",
+        "sys_skills.go",
+        "sys_timed_task.go",
+        "sys_user.go",
+        "sys_version.go"
       ],
-      "test_files": [],
+      "test_files": [
+        "claims_security_test.go"
+      ],
       "errors": []
     },
-    "github.com/kumo-group/kmadmin/model/media/response": {
-      "import_path": "github.com/kumo-group/kmadmin/model/media/response",
-      "directory": "model/media/response",
+    "github.com/kumo-group/kmadmin/model/response": {
+      "import_path": "github.com/kumo-group/kmadmin/model/response",
+      "directory": "model/response",
       "name": "response",
       "go_files": [
-        "media_file_upload_download.go",
-        "media_upload.go"
+        "sys_api.go",
+        "sys_authority.go",
+        "sys_authority_btn.go",
+        "sys_auto_code.go",
+        "sys_captcha.go",
+        "sys_casbin.go",
+        "sys_log_viewer.go",
+        "sys_menu.go",
+        "sys_permission_group.go",
+        "sys_permission_publication.go",
+        "sys_system.go",
+        "sys_timed_task.go",
+        "sys_user.go",
+        "sys_version.go"
       ],
       "test_files": [],
       "errors": []
@@ -550,68 +567,6 @@
         "sys_security_config_test.go",
         "sys_user_security_test.go"
       ],
-      "errors": []
-    },
-    "github.com/kumo-group/kmadmin/model/system/request": {
-      "import_path": "github.com/kumo-group/kmadmin/model/system/request",
-      "directory": "model/system/request",
-      "name": "request",
-      "go_files": [
-        "claims.go",
-        "jwt.go",
-        "sys_api.go",
-        "sys_api_token.go",
-        "sys_authority_btn.go",
-        "sys_auto_code.go",
-        "sys_auto_code_mcp.go",
-        "sys_auto_code_package.go",
-        "sys_auto_history.go",
-        "sys_casbin.go",
-        "sys_data_access_log.go",
-        "sys_department.go",
-        "sys_dictionary.go",
-        "sys_dictionary_detail.go",
-        "sys_error.go",
-        "sys_export_template.go",
-        "sys_init.go",
-        "sys_log_viewer.go",
-        "sys_login_log.go",
-        "sys_menu.go",
-        "sys_operation_record.go",
-        "sys_params.go",
-        "sys_permission_group.go",
-        "sys_position.go",
-        "sys_skills.go",
-        "sys_timed_task.go",
-        "sys_user.go",
-        "sys_version.go"
-      ],
-      "test_files": [
-        "claims_security_test.go"
-      ],
-      "errors": []
-    },
-    "github.com/kumo-group/kmadmin/model/system/response": {
-      "import_path": "github.com/kumo-group/kmadmin/model/system/response",
-      "directory": "model/system/response",
-      "name": "response",
-      "go_files": [
-        "sys_api.go",
-        "sys_authority.go",
-        "sys_authority_btn.go",
-        "sys_auto_code.go",
-        "sys_captcha.go",
-        "sys_casbin.go",
-        "sys_log_viewer.go",
-        "sys_menu.go",
-        "sys_permission_group.go",
-        "sys_permission_publication.go",
-        "sys_system.go",
-        "sys_timed_task.go",
-        "sys_user.go",
-        "sys_version.go"
-      ],
-      "test_files": [],
       "errors": []
     },
     "github.com/kumo-group/kmadmin/pkg/compress": {
@@ -834,29 +789,11 @@
       "name": "model",
       "go_files": [
         "sys_cli.go",
-        "sys_mcp.go"
-      ],
-      "test_files": [],
-      "errors": []
-    },
-    "github.com/kumo-group/kmadmin/plugin/ai/model/request": {
-      "import_path": "github.com/kumo-group/kmadmin/plugin/ai/model/request",
-      "directory": "plugin/ai/model/request",
-      "name": "request",
-      "go_files": [
-        "sys_cli.go",
-        "sys_mcp.go"
-      ],
-      "test_files": [],
-      "errors": []
-    },
-    "github.com/kumo-group/kmadmin/plugin/ai/model/response": {
-      "import_path": "github.com/kumo-group/kmadmin/plugin/ai/model/response",
-      "directory": "plugin/ai/model/response",
-      "name": "response",
-      "go_files": [
-        "sys_cli.go",
-        "sys_mcp.go"
+        "sys_cli_request.go",
+        "sys_cli_response.go",
+        "sys_mcp.go",
+        "sys_mcp_request.go",
+        "sys_mcp_response.go"
       ],
       "test_files": [],
       "errors": []
@@ -1151,27 +1088,9 @@
       "directory": "plugin/customform/model",
       "name": "model",
       "go_files": [
-        "form.go"
-      ],
-      "test_files": [],
-      "errors": []
-    },
-    "github.com/kumo-group/kmadmin/plugin/customform/model/request": {
-      "import_path": "github.com/kumo-group/kmadmin/plugin/customform/model/request",
-      "directory": "plugin/customform/model/request",
-      "name": "request",
-      "go_files": [
-        "form.go"
-      ],
-      "test_files": [],
-      "errors": []
-    },
-    "github.com/kumo-group/kmadmin/plugin/customform/model/response": {
-      "import_path": "github.com/kumo-group/kmadmin/plugin/customform/model/response",
-      "directory": "plugin/customform/model/response",
-      "name": "response",
-      "go_files": [
-        "form.go"
+        "form.go",
+        "form_request.go",
+        "form_response.go"
       ],
       "test_files": [],
       "errors": []
@@ -1277,28 +1196,10 @@
       "name": "model",
       "go_files": [
         "config.go",
-        "dashboard.go"
-      ],
-      "test_files": [],
-      "errors": []
-    },
-    "github.com/kumo-group/kmadmin/plugin/dashboard/model/request": {
-      "import_path": "github.com/kumo-group/kmadmin/plugin/dashboard/model/request",
-      "directory": "plugin/dashboard/model/request",
-      "name": "request",
-      "go_files": [
-        "config.go",
-        "dashboard.go"
-      ],
-      "test_files": [],
-      "errors": []
-    },
-    "github.com/kumo-group/kmadmin/plugin/dashboard/model/response": {
-      "import_path": "github.com/kumo-group/kmadmin/plugin/dashboard/model/response",
-      "directory": "plugin/dashboard/model/response",
-      "name": "response",
-      "go_files": [
-        "dashboard.go"
+        "config_request.go",
+        "dashboard.go",
+        "dashboard_request.go",
+        "dashboard_response.go"
       ],
       "test_files": [],
       "errors": []
@@ -1402,27 +1303,9 @@
       "directory": "plugin/dataset/model",
       "name": "model",
       "go_files": [
-        "dataset.go"
-      ],
-      "test_files": [],
-      "errors": []
-    },
-    "github.com/kumo-group/kmadmin/plugin/dataset/model/request": {
-      "import_path": "github.com/kumo-group/kmadmin/plugin/dataset/model/request",
-      "directory": "plugin/dataset/model/request",
-      "name": "request",
-      "go_files": [
-        "dataset.go"
-      ],
-      "test_files": [],
-      "errors": []
-    },
-    "github.com/kumo-group/kmadmin/plugin/dataset/model/response": {
-      "import_path": "github.com/kumo-group/kmadmin/plugin/dataset/model/response",
-      "directory": "plugin/dataset/model/response",
-      "name": "response",
-      "go_files": [
-        "dataset.go"
+        "dataset.go",
+        "request.go",
+        "response.go"
       ],
       "test_files": [],
       "errors": []
@@ -1632,38 +1515,20 @@
       "directory": "plugin/flow/model",
       "name": "model",
       "go_files": [
+        "admin_request.go",
         "assignee_scope.go",
+        "checkup_response.go",
+        "definition_response.go",
         "flow.go",
+        "flow_request.go",
         "graph.go",
         "production.go",
         "task.go",
         "task_comment.go",
-        "transition.go"
-      ],
-      "test_files": [],
-      "errors": []
-    },
-    "github.com/kumo-group/kmadmin/plugin/flow/model/request": {
-      "import_path": "github.com/kumo-group/kmadmin/plugin/flow/model/request",
-      "directory": "plugin/flow/model/request",
-      "name": "request",
-      "go_files": [
-        "admin.go",
-        "flow.go",
-        "task.go",
-        "work.go"
-      ],
-      "test_files": [],
-      "errors": []
-    },
-    "github.com/kumo-group/kmadmin/plugin/flow/model/response": {
-      "import_path": "github.com/kumo-group/kmadmin/plugin/flow/model/response",
-      "directory": "plugin/flow/model/response",
-      "name": "response",
-      "go_files": [
-        "checkup.go",
-        "definition.go",
-        "task.go"
+        "task_request.go",
+        "task_response.go",
+        "transition.go",
+        "work_request.go"
       ],
       "test_files": [],
       "errors": []
@@ -1802,31 +1667,13 @@
       "directory": "plugin/notify/model",
       "name": "model",
       "go_files": [
+        "channel_request.go",
         "config.go",
         "delivery.go",
         "enum.go",
-        "message.go"
-      ],
-      "test_files": [],
-      "errors": []
-    },
-    "github.com/kumo-group/kmadmin/plugin/notify/model/request": {
-      "import_path": "github.com/kumo-group/kmadmin/plugin/notify/model/request",
-      "directory": "plugin/notify/model/request",
-      "name": "request",
-      "go_files": [
-        "channel.go",
-        "notify.go"
-      ],
-      "test_files": [],
-      "errors": []
-    },
-    "github.com/kumo-group/kmadmin/plugin/notify/model/response": {
-      "import_path": "github.com/kumo-group/kmadmin/plugin/notify/model/response",
-      "directory": "plugin/notify/model/response",
-      "name": "response",
-      "go_files": [
-        "notify.go"
+        "message.go",
+        "notify_request.go",
+        "notify_response.go"
       ],
       "test_files": [],
       "errors": []
@@ -1968,28 +1815,10 @@
       "name": "model",
       "go_files": [
         "config.go",
-        "report.go"
-      ],
-      "test_files": [],
-      "errors": []
-    },
-    "github.com/kumo-group/kmadmin/plugin/report/model/request": {
-      "import_path": "github.com/kumo-group/kmadmin/plugin/report/model/request",
-      "directory": "plugin/report/model/request",
-      "name": "request",
-      "go_files": [
-        "config.go",
-        "report.go"
-      ],
-      "test_files": [],
-      "errors": []
-    },
-    "github.com/kumo-group/kmadmin/plugin/report/model/response": {
-      "import_path": "github.com/kumo-group/kmadmin/plugin/report/model/response",
-      "directory": "plugin/report/model/response",
-      "name": "response",
-      "go_files": [
-        "report.go"
+        "config_request.go",
+        "report.go",
+        "report_request.go",
+        "report_response.go"
       ],
       "test_files": [],
       "errors": []
@@ -2432,7 +2261,7 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin",
-      "to": "github.com/kumo-group/kmadmin/global"
+      "to": "github.com/kumo-group/kmadmin/core/global"
     },
     {
       "from": "github.com/kumo-group/kmadmin",
@@ -2452,15 +2281,11 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/api/v1/example",
-      "to": "github.com/kumo-group/kmadmin/global/logger"
+      "to": "github.com/kumo-group/kmadmin/core/logger"
     },
     {
       "from": "github.com/kumo-group/kmadmin/api/v1/example",
-      "to": "github.com/kumo-group/kmadmin/model/common/request"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/api/v1/example",
-      "to": "github.com/kumo-group/kmadmin/model/common/response"
+      "to": "github.com/kumo-group/kmadmin/model/common"
     },
     {
       "from": "github.com/kumo-group/kmadmin/api/v1/example",
@@ -2468,11 +2293,7 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/api/v1/example",
-      "to": "github.com/kumo-group/kmadmin/model/example/response"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/api/v1/example",
-      "to": "github.com/kumo-group/kmadmin/model/system/request"
+      "to": "github.com/kumo-group/kmadmin/model/request"
     },
     {
       "from": "github.com/kumo-group/kmadmin/api/v1/example",
@@ -2480,19 +2301,15 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/api/v1/media",
-      "to": "github.com/kumo-group/kmadmin/global"
+      "to": "github.com/kumo-group/kmadmin/core/global"
     },
     {
       "from": "github.com/kumo-group/kmadmin/api/v1/media",
-      "to": "github.com/kumo-group/kmadmin/global/logger"
+      "to": "github.com/kumo-group/kmadmin/core/logger"
     },
     {
       "from": "github.com/kumo-group/kmadmin/api/v1/media",
-      "to": "github.com/kumo-group/kmadmin/model/common/request"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/api/v1/media",
-      "to": "github.com/kumo-group/kmadmin/model/common/response"
+      "to": "github.com/kumo-group/kmadmin/model/common"
     },
     {
       "from": "github.com/kumo-group/kmadmin/api/v1/media",
@@ -2500,15 +2317,7 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/api/v1/media",
-      "to": "github.com/kumo-group/kmadmin/model/media/request"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/api/v1/media",
-      "to": "github.com/kumo-group/kmadmin/model/media/response"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/api/v1/media",
-      "to": "github.com/kumo-group/kmadmin/model/system/request"
+      "to": "github.com/kumo-group/kmadmin/model/request"
     },
     {
       "from": "github.com/kumo-group/kmadmin/api/v1/media",
@@ -2516,11 +2325,11 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/api/v1/system",
-      "to": "github.com/kumo-group/kmadmin/global"
+      "to": "github.com/kumo-group/kmadmin/core/global"
     },
     {
       "from": "github.com/kumo-group/kmadmin/api/v1/system",
-      "to": "github.com/kumo-group/kmadmin/global/logger"
+      "to": "github.com/kumo-group/kmadmin/core/logger"
     },
     {
       "from": "github.com/kumo-group/kmadmin/api/v1/system",
@@ -2536,23 +2345,15 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/api/v1/system",
-      "to": "github.com/kumo-group/kmadmin/model/common/request"
+      "to": "github.com/kumo-group/kmadmin/model/request"
     },
     {
       "from": "github.com/kumo-group/kmadmin/api/v1/system",
-      "to": "github.com/kumo-group/kmadmin/model/common/response"
+      "to": "github.com/kumo-group/kmadmin/model/response"
     },
     {
       "from": "github.com/kumo-group/kmadmin/api/v1/system",
       "to": "github.com/kumo-group/kmadmin/model/system"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/api/v1/system",
-      "to": "github.com/kumo-group/kmadmin/model/system/request"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/api/v1/system",
-      "to": "github.com/kumo-group/kmadmin/model/system/response"
     },
     {
       "from": "github.com/kumo-group/kmadmin/api/v1/system",
@@ -2584,15 +2385,15 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/cmd/mcp",
-      "to": "github.com/kumo-group/kmadmin/config"
+      "to": "github.com/kumo-group/kmadmin/core/config"
     },
     {
       "from": "github.com/kumo-group/kmadmin/cmd/mcp",
-      "to": "github.com/kumo-group/kmadmin/global"
+      "to": "github.com/kumo-group/kmadmin/core/global"
     },
     {
       "from": "github.com/kumo-group/kmadmin/cmd/mcp",
-      "to": "github.com/kumo-group/kmadmin/global/logger"
+      "to": "github.com/kumo-group/kmadmin/core/logger"
     },
     {
       "from": "github.com/kumo-group/kmadmin/cmd/mcp",
@@ -2600,11 +2401,11 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/core",
-      "to": "github.com/kumo-group/kmadmin/core/internal"
+      "to": "github.com/kumo-group/kmadmin/core/global"
     },
     {
       "from": "github.com/kumo-group/kmadmin/core",
-      "to": "github.com/kumo-group/kmadmin/global"
+      "to": "github.com/kumo-group/kmadmin/core/internal"
     },
     {
       "from": "github.com/kumo-group/kmadmin/core",
@@ -2631,12 +2432,24 @@
       "to": "github.com/kumo-group/kmadmin/utils"
     },
     {
-      "from": "github.com/kumo-group/kmadmin/core/internal",
-      "to": "github.com/kumo-group/kmadmin/global"
+      "from": "github.com/kumo-group/kmadmin/core/global",
+      "to": "github.com/kumo-group/kmadmin/core/config"
+    },
+    {
+      "from": "github.com/kumo-group/kmadmin/core/global",
+      "to": "github.com/kumo-group/kmadmin/pkg/kma_cache"
+    },
+    {
+      "from": "github.com/kumo-group/kmadmin/core/global",
+      "to": "github.com/kumo-group/kmadmin/pkg/timer"
     },
     {
       "from": "github.com/kumo-group/kmadmin/core/internal",
-      "to": "github.com/kumo-group/kmadmin/global/logger"
+      "to": "github.com/kumo-group/kmadmin/core/global"
+    },
+    {
+      "from": "github.com/kumo-group/kmadmin/core/internal",
+      "to": "github.com/kumo-group/kmadmin/core/logger"
     },
     {
       "from": "github.com/kumo-group/kmadmin/core/internal",
@@ -2655,36 +2468,24 @@
       "to": "github.com/kumo-group/kmadmin/utils/ast"
     },
     {
-      "from": "github.com/kumo-group/kmadmin/global",
-      "to": "github.com/kumo-group/kmadmin/config"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/global",
-      "to": "github.com/kumo-group/kmadmin/pkg/kma_cache"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/global",
-      "to": "github.com/kumo-group/kmadmin/pkg/timer"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/global/logger",
-      "to": "github.com/kumo-group/kmadmin/global"
+      "from": "github.com/kumo-group/kmadmin/core/logger",
+      "to": "github.com/kumo-group/kmadmin/core/global"
     },
     {
       "from": "github.com/kumo-group/kmadmin/initialize",
-      "to": "github.com/kumo-group/kmadmin/config"
+      "to": "github.com/kumo-group/kmadmin/core/config"
+    },
+    {
+      "from": "github.com/kumo-group/kmadmin/initialize",
+      "to": "github.com/kumo-group/kmadmin/core/global"
+    },
+    {
+      "from": "github.com/kumo-group/kmadmin/initialize",
+      "to": "github.com/kumo-group/kmadmin/core/logger"
     },
     {
       "from": "github.com/kumo-group/kmadmin/initialize",
       "to": "github.com/kumo-group/kmadmin/docs"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/initialize",
-      "to": "github.com/kumo-group/kmadmin/global"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/initialize",
-      "to": "github.com/kumo-group/kmadmin/global/logger"
     },
     {
       "from": "github.com/kumo-group/kmadmin/initialize",
@@ -2696,7 +2497,7 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/initialize",
-      "to": "github.com/kumo-group/kmadmin/model/common/request"
+      "to": "github.com/kumo-group/kmadmin/model/common"
     },
     {
       "from": "github.com/kumo-group/kmadmin/initialize",
@@ -2784,15 +2585,15 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/initialize/internal",
-      "to": "github.com/kumo-group/kmadmin/config"
+      "to": "github.com/kumo-group/kmadmin/core/config"
     },
     {
       "from": "github.com/kumo-group/kmadmin/initialize/internal",
-      "to": "github.com/kumo-group/kmadmin/global/logger"
+      "to": "github.com/kumo-group/kmadmin/core/logger"
     },
     {
       "from": "github.com/kumo-group/kmadmin/internal/testutil",
-      "to": "github.com/kumo-group/kmadmin/global"
+      "to": "github.com/kumo-group/kmadmin/core/global"
     },
     {
       "from": "github.com/kumo-group/kmadmin/internal/testutil",
@@ -2804,11 +2605,11 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/mcp",
-      "to": "github.com/kumo-group/kmadmin/global"
+      "to": "github.com/kumo-group/kmadmin/core/global"
     },
     {
       "from": "github.com/kumo-group/kmadmin/mcp",
-      "to": "github.com/kumo-group/kmadmin/global/logger"
+      "to": "github.com/kumo-group/kmadmin/core/logger"
     },
     {
       "from": "github.com/kumo-group/kmadmin/mcp",
@@ -2816,7 +2617,11 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/mcp",
-      "to": "github.com/kumo-group/kmadmin/model/common/request"
+      "to": "github.com/kumo-group/kmadmin/model/request"
+    },
+    {
+      "from": "github.com/kumo-group/kmadmin/mcp",
+      "to": "github.com/kumo-group/kmadmin/model/response"
     },
     {
       "from": "github.com/kumo-group/kmadmin/mcp",
@@ -2824,39 +2629,31 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/mcp",
-      "to": "github.com/kumo-group/kmadmin/model/system/request"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/mcp",
-      "to": "github.com/kumo-group/kmadmin/model/system/response"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/mcp",
-      "to": "github.com/kumo-group/kmadmin/plugin/ai/model/response"
+      "to": "github.com/kumo-group/kmadmin/plugin/ai/model"
     },
     {
       "from": "github.com/kumo-group/kmadmin/middleware",
-      "to": "github.com/kumo-group/kmadmin/config"
+      "to": "github.com/kumo-group/kmadmin/core/config"
     },
     {
       "from": "github.com/kumo-group/kmadmin/middleware",
-      "to": "github.com/kumo-group/kmadmin/global"
+      "to": "github.com/kumo-group/kmadmin/core/global"
     },
     {
       "from": "github.com/kumo-group/kmadmin/middleware",
-      "to": "github.com/kumo-group/kmadmin/global/logger"
+      "to": "github.com/kumo-group/kmadmin/core/logger"
     },
     {
       "from": "github.com/kumo-group/kmadmin/middleware",
-      "to": "github.com/kumo-group/kmadmin/model/common/response"
+      "to": "github.com/kumo-group/kmadmin/model/common"
+    },
+    {
+      "from": "github.com/kumo-group/kmadmin/middleware",
+      "to": "github.com/kumo-group/kmadmin/model/request"
     },
     {
       "from": "github.com/kumo-group/kmadmin/middleware",
       "to": "github.com/kumo-group/kmadmin/model/system"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/middleware",
-      "to": "github.com/kumo-group/kmadmin/model/system/request"
     },
     {
       "from": "github.com/kumo-group/kmadmin/middleware",
@@ -2887,28 +2684,60 @@
       "to": "github.com/kumo-group/kmadmin/pkg/gorm"
     },
     {
-      "from": "github.com/kumo-group/kmadmin/model/example/response",
-      "to": "github.com/kumo-group/kmadmin/model/example"
+      "from": "github.com/kumo-group/kmadmin/model/media",
+      "to": "github.com/kumo-group/kmadmin/model/common"
     },
     {
       "from": "github.com/kumo-group/kmadmin/model/media",
       "to": "github.com/kumo-group/kmadmin/pkg/gorm"
     },
     {
-      "from": "github.com/kumo-group/kmadmin/model/media/request",
-      "to": "github.com/kumo-group/kmadmin/model/common/request"
+      "from": "github.com/kumo-group/kmadmin/model/request",
+      "to": "github.com/kumo-group/kmadmin/core/config"
     },
     {
-      "from": "github.com/kumo-group/kmadmin/model/media/response",
-      "to": "github.com/kumo-group/kmadmin/model/media"
+      "from": "github.com/kumo-group/kmadmin/model/request",
+      "to": "github.com/kumo-group/kmadmin/core/global"
+    },
+    {
+      "from": "github.com/kumo-group/kmadmin/model/request",
+      "to": "github.com/kumo-group/kmadmin/core/logger"
+    },
+    {
+      "from": "github.com/kumo-group/kmadmin/model/request",
+      "to": "github.com/kumo-group/kmadmin/model/common"
+    },
+    {
+      "from": "github.com/kumo-group/kmadmin/model/request",
+      "to": "github.com/kumo-group/kmadmin/model/system"
+    },
+    {
+      "from": "github.com/kumo-group/kmadmin/model/request",
+      "to": "github.com/kumo-group/kmadmin/pkg/gorm"
+    },
+    {
+      "from": "github.com/kumo-group/kmadmin/model/request",
+      "to": "github.com/kumo-group/kmadmin/pkg/timeutil"
+    },
+    {
+      "from": "github.com/kumo-group/kmadmin/model/response",
+      "to": "github.com/kumo-group/kmadmin/core/config"
+    },
+    {
+      "from": "github.com/kumo-group/kmadmin/model/response",
+      "to": "github.com/kumo-group/kmadmin/model/request"
+    },
+    {
+      "from": "github.com/kumo-group/kmadmin/model/response",
+      "to": "github.com/kumo-group/kmadmin/model/system"
     },
     {
       "from": "github.com/kumo-group/kmadmin/model/system",
-      "to": "github.com/kumo-group/kmadmin/config"
+      "to": "github.com/kumo-group/kmadmin/core/config"
     },
     {
       "from": "github.com/kumo-group/kmadmin/model/system",
-      "to": "github.com/kumo-group/kmadmin/global"
+      "to": "github.com/kumo-group/kmadmin/core/global"
     },
     {
       "from": "github.com/kumo-group/kmadmin/model/system",
@@ -2917,46 +2746,6 @@
     {
       "from": "github.com/kumo-group/kmadmin/model/system",
       "to": "github.com/kumo-group/kmadmin/pkg/gorm"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/model/system/request",
-      "to": "github.com/kumo-group/kmadmin/config"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/model/system/request",
-      "to": "github.com/kumo-group/kmadmin/global"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/model/system/request",
-      "to": "github.com/kumo-group/kmadmin/global/logger"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/model/system/request",
-      "to": "github.com/kumo-group/kmadmin/model/common/request"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/model/system/request",
-      "to": "github.com/kumo-group/kmadmin/model/system"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/model/system/request",
-      "to": "github.com/kumo-group/kmadmin/pkg/gorm"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/model/system/request",
-      "to": "github.com/kumo-group/kmadmin/pkg/timeutil"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/model/system/response",
-      "to": "github.com/kumo-group/kmadmin/config"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/model/system/response",
-      "to": "github.com/kumo-group/kmadmin/model/system"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/model/system/response",
-      "to": "github.com/kumo-group/kmadmin/model/system/request"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin",
@@ -3004,23 +2793,19 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/ai/api",
-      "to": "github.com/kumo-group/kmadmin/global"
+      "to": "github.com/kumo-group/kmadmin/core/global"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/ai/api",
-      "to": "github.com/kumo-group/kmadmin/global/logger"
+      "to": "github.com/kumo-group/kmadmin/core/logger"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/ai/api",
-      "to": "github.com/kumo-group/kmadmin/model/common/request"
+      "to": "github.com/kumo-group/kmadmin/model/common"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/ai/api",
-      "to": "github.com/kumo-group/kmadmin/model/common/response"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/plugin/ai/api",
-      "to": "github.com/kumo-group/kmadmin/plugin/ai/model/request"
+      "to": "github.com/kumo-group/kmadmin/plugin/ai/model"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/ai/api",
@@ -3028,7 +2813,7 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/ai/initialize",
-      "to": "github.com/kumo-group/kmadmin/global"
+      "to": "github.com/kumo-group/kmadmin/core/global"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/ai/initialize",
@@ -3056,19 +2841,15 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/ai/model",
-      "to": "github.com/kumo-group/kmadmin/pkg/gorm"
+      "to": "github.com/kumo-group/kmadmin/model/common"
     },
     {
-      "from": "github.com/kumo-group/kmadmin/plugin/ai/model/request",
-      "to": "github.com/kumo-group/kmadmin/model/common/request"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/plugin/ai/model/response",
+      "from": "github.com/kumo-group/kmadmin/plugin/ai/model",
       "to": "github.com/kumo-group/kmadmin/model/system"
     },
     {
-      "from": "github.com/kumo-group/kmadmin/plugin/ai/model/response",
-      "to": "github.com/kumo-group/kmadmin/plugin/ai/model"
+      "from": "github.com/kumo-group/kmadmin/plugin/ai/model",
+      "to": "github.com/kumo-group/kmadmin/pkg/gorm"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/ai/plugin",
@@ -3088,15 +2869,15 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/ai/service",
-      "to": "github.com/kumo-group/kmadmin/config"
+      "to": "github.com/kumo-group/kmadmin/core/config"
+    },
+    {
+      "from": "github.com/kumo-group/kmadmin/plugin/ai/service",
+      "to": "github.com/kumo-group/kmadmin/core/global"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/ai/service",
       "to": "github.com/kumo-group/kmadmin/docs"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/plugin/ai/service",
-      "to": "github.com/kumo-group/kmadmin/global"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/ai/service",
@@ -3105,14 +2886,6 @@
     {
       "from": "github.com/kumo-group/kmadmin/plugin/ai/service",
       "to": "github.com/kumo-group/kmadmin/plugin/ai/model"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/plugin/ai/service",
-      "to": "github.com/kumo-group/kmadmin/plugin/ai/model/request"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/plugin/ai/service",
-      "to": "github.com/kumo-group/kmadmin/plugin/ai/model/response"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/announcement",
@@ -3124,11 +2897,11 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/announcement/api",
-      "to": "github.com/kumo-group/kmadmin/global/logger"
+      "to": "github.com/kumo-group/kmadmin/core/logger"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/announcement/api",
-      "to": "github.com/kumo-group/kmadmin/model/common/response"
+      "to": "github.com/kumo-group/kmadmin/model/common"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/announcement/api",
@@ -3148,7 +2921,7 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/announcement/initialize",
-      "to": "github.com/kumo-group/kmadmin/global"
+      "to": "github.com/kumo-group/kmadmin/core/global"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/announcement/initialize",
@@ -3180,7 +2953,7 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/announcement/model/request",
-      "to": "github.com/kumo-group/kmadmin/model/common/request"
+      "to": "github.com/kumo-group/kmadmin/model/common"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/announcement/plugin",
@@ -3196,7 +2969,7 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/announcement/service",
-      "to": "github.com/kumo-group/kmadmin/global"
+      "to": "github.com/kumo-group/kmadmin/core/global"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/announcement/service",
@@ -3216,7 +2989,7 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/auto/initialize",
-      "to": "github.com/kumo-group/kmadmin/global"
+      "to": "github.com/kumo-group/kmadmin/core/global"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/auto/initialize",
@@ -3240,7 +3013,7 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/auto/model",
-      "to": "github.com/kumo-group/kmadmin/global"
+      "to": "github.com/kumo-group/kmadmin/core/global"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/auto/model",
@@ -3260,23 +3033,15 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/customform/api",
-      "to": "github.com/kumo-group/kmadmin/global/logger"
+      "to": "github.com/kumo-group/kmadmin/core/logger"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/customform/api",
-      "to": "github.com/kumo-group/kmadmin/model/common/response"
+      "to": "github.com/kumo-group/kmadmin/model/common"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/customform/api",
       "to": "github.com/kumo-group/kmadmin/plugin/customform/model"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/plugin/customform/api",
-      "to": "github.com/kumo-group/kmadmin/plugin/customform/model/request"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/plugin/customform/api",
-      "to": "github.com/kumo-group/kmadmin/plugin/customform/model/response"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/customform/api",
@@ -3288,11 +3053,11 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/customform/initialize",
-      "to": "github.com/kumo-group/kmadmin/global"
+      "to": "github.com/kumo-group/kmadmin/core/global"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/customform/initialize",
-      "to": "github.com/kumo-group/kmadmin/global/logger"
+      "to": "github.com/kumo-group/kmadmin/core/logger"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/customform/initialize",
@@ -3316,15 +3081,11 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/customform/model",
+      "to": "github.com/kumo-group/kmadmin/model/common"
+    },
+    {
+      "from": "github.com/kumo-group/kmadmin/plugin/customform/model",
       "to": "github.com/kumo-group/kmadmin/pkg/gorm"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/plugin/customform/model/request",
-      "to": "github.com/kumo-group/kmadmin/model/common/request"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/plugin/customform/model/response",
-      "to": "github.com/kumo-group/kmadmin/plugin/customform/model"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/customform/plugin",
@@ -3340,19 +3101,11 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/customform/service",
-      "to": "github.com/kumo-group/kmadmin/global"
+      "to": "github.com/kumo-group/kmadmin/core/global"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/customform/service",
       "to": "github.com/kumo-group/kmadmin/plugin/customform/model"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/plugin/customform/service",
-      "to": "github.com/kumo-group/kmadmin/plugin/customform/model/request"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/plugin/customform/service",
-      "to": "github.com/kumo-group/kmadmin/plugin/customform/model/response"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/dashboard",
@@ -3368,11 +3121,11 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/dashboard/api",
-      "to": "github.com/kumo-group/kmadmin/global/logger"
+      "to": "github.com/kumo-group/kmadmin/core/logger"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/dashboard/api",
-      "to": "github.com/kumo-group/kmadmin/model/common/response"
+      "to": "github.com/kumo-group/kmadmin/model/common"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/dashboard/api",
@@ -3380,23 +3133,15 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/dashboard/api",
-      "to": "github.com/kumo-group/kmadmin/plugin/dashboard/model/request"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/plugin/dashboard/api",
-      "to": "github.com/kumo-group/kmadmin/plugin/dashboard/model/response"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/plugin/dashboard/api",
       "to": "github.com/kumo-group/kmadmin/plugin/dashboard/service"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/dashboard/initialize",
-      "to": "github.com/kumo-group/kmadmin/global"
+      "to": "github.com/kumo-group/kmadmin/core/global"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/dashboard/initialize",
-      "to": "github.com/kumo-group/kmadmin/global/logger"
+      "to": "github.com/kumo-group/kmadmin/core/logger"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/dashboard/initialize",
@@ -3420,23 +3165,15 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/dashboard/model",
+      "to": "github.com/kumo-group/kmadmin/model/common"
+    },
+    {
+      "from": "github.com/kumo-group/kmadmin/plugin/dashboard/model",
       "to": "github.com/kumo-group/kmadmin/pkg/gorm"
     },
     {
-      "from": "github.com/kumo-group/kmadmin/plugin/dashboard/model/request",
-      "to": "github.com/kumo-group/kmadmin/model/common/request"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/plugin/dashboard/model/request",
-      "to": "github.com/kumo-group/kmadmin/plugin/dataset/model/request"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/plugin/dashboard/model/response",
-      "to": "github.com/kumo-group/kmadmin/plugin/dashboard/model/request"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/plugin/dashboard/model/response",
-      "to": "github.com/kumo-group/kmadmin/plugin/dataset/model/response"
+      "from": "github.com/kumo-group/kmadmin/plugin/dashboard/model",
+      "to": "github.com/kumo-group/kmadmin/plugin/dataset/model"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/dashboard/plugin",
@@ -3452,11 +3189,11 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/dashboard/service",
-      "to": "github.com/kumo-group/kmadmin/global"
+      "to": "github.com/kumo-group/kmadmin/core/global"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/dashboard/service",
-      "to": "github.com/kumo-group/kmadmin/global/logger"
+      "to": "github.com/kumo-group/kmadmin/core/logger"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/dashboard/service",
@@ -3476,27 +3213,11 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/dashboard/service",
-      "to": "github.com/kumo-group/kmadmin/plugin/dashboard/model/request"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/plugin/dashboard/service",
-      "to": "github.com/kumo-group/kmadmin/plugin/dashboard/model/response"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/plugin/dashboard/service",
       "to": "github.com/kumo-group/kmadmin/plugin/dashboard/plugin"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/dashboard/service",
       "to": "github.com/kumo-group/kmadmin/plugin/dataset/model"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/plugin/dashboard/service",
-      "to": "github.com/kumo-group/kmadmin/plugin/dataset/model/request"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/plugin/dashboard/service",
-      "to": "github.com/kumo-group/kmadmin/plugin/dataset/model/response"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/dashboard/service",
@@ -3516,15 +3237,11 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/dataset/api",
-      "to": "github.com/kumo-group/kmadmin/global/logger"
+      "to": "github.com/kumo-group/kmadmin/core/logger"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/dataset/api",
-      "to": "github.com/kumo-group/kmadmin/model/common/request"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/plugin/dataset/api",
-      "to": "github.com/kumo-group/kmadmin/model/common/response"
+      "to": "github.com/kumo-group/kmadmin/model/common"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/dataset/api",
@@ -3532,23 +3249,15 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/dataset/api",
-      "to": "github.com/kumo-group/kmadmin/plugin/dataset/model/request"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/plugin/dataset/api",
-      "to": "github.com/kumo-group/kmadmin/plugin/dataset/model/response"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/plugin/dataset/api",
       "to": "github.com/kumo-group/kmadmin/plugin/dataset/service"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/dataset/initialize",
-      "to": "github.com/kumo-group/kmadmin/global"
+      "to": "github.com/kumo-group/kmadmin/core/global"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/dataset/initialize",
-      "to": "github.com/kumo-group/kmadmin/global/logger"
+      "to": "github.com/kumo-group/kmadmin/core/logger"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/dataset/initialize",
@@ -3572,15 +3281,11 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/dataset/model",
+      "to": "github.com/kumo-group/kmadmin/model/common"
+    },
+    {
+      "from": "github.com/kumo-group/kmadmin/plugin/dataset/model",
       "to": "github.com/kumo-group/kmadmin/pkg/gorm"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/plugin/dataset/model/request",
-      "to": "github.com/kumo-group/kmadmin/model/common/request"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/plugin/dataset/model/response",
-      "to": "github.com/kumo-group/kmadmin/plugin/dataset/model"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/dataset/plugin",
@@ -3592,11 +3297,11 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/dataset/service",
-      "to": "github.com/kumo-group/kmadmin/global"
+      "to": "github.com/kumo-group/kmadmin/core/global"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/dataset/service",
-      "to": "github.com/kumo-group/kmadmin/model/common/request"
+      "to": "github.com/kumo-group/kmadmin/model/common"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/dataset/service",
@@ -3605,14 +3310,6 @@
     {
       "from": "github.com/kumo-group/kmadmin/plugin/dataset/service",
       "to": "github.com/kumo-group/kmadmin/plugin/dataset/model"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/plugin/dataset/service",
-      "to": "github.com/kumo-group/kmadmin/plugin/dataset/model/request"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/plugin/dataset/service",
-      "to": "github.com/kumo-group/kmadmin/plugin/dataset/model/response"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/dataset/service",
@@ -3628,11 +3325,11 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/email/api",
-      "to": "github.com/kumo-group/kmadmin/global/logger"
+      "to": "github.com/kumo-group/kmadmin/core/logger"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/email/api",
-      "to": "github.com/kumo-group/kmadmin/model/common/response"
+      "to": "github.com/kumo-group/kmadmin/model/common"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/email/api",
@@ -3676,15 +3373,15 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/flow/api",
-      "to": "github.com/kumo-group/kmadmin/global"
+      "to": "github.com/kumo-group/kmadmin/core/global"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/flow/api",
-      "to": "github.com/kumo-group/kmadmin/model/common/response"
+      "to": "github.com/kumo-group/kmadmin/model/common"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/flow/api",
-      "to": "github.com/kumo-group/kmadmin/model/system/request"
+      "to": "github.com/kumo-group/kmadmin/model/request"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/flow/api",
@@ -3692,19 +3389,11 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/flow/api",
-      "to": "github.com/kumo-group/kmadmin/plugin/flow/model/request"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/plugin/flow/api",
-      "to": "github.com/kumo-group/kmadmin/plugin/flow/model/response"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/plugin/flow/api",
       "to": "github.com/kumo-group/kmadmin/plugin/flow/service"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/flow/initialize",
-      "to": "github.com/kumo-group/kmadmin/global"
+      "to": "github.com/kumo-group/kmadmin/core/global"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/flow/initialize",
@@ -3744,19 +3433,11 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/flow/model",
+      "to": "github.com/kumo-group/kmadmin/model/common"
+    },
+    {
+      "from": "github.com/kumo-group/kmadmin/plugin/flow/model",
       "to": "github.com/kumo-group/kmadmin/pkg/gorm"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/plugin/flow/model/request",
-      "to": "github.com/kumo-group/kmadmin/model/common/request"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/plugin/flow/model/request",
-      "to": "github.com/kumo-group/kmadmin/plugin/flow/model"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/plugin/flow/model/response",
-      "to": "github.com/kumo-group/kmadmin/plugin/flow/model"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/flow/plugin",
@@ -3772,11 +3453,11 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/flow/service",
-      "to": "github.com/kumo-group/kmadmin/global"
+      "to": "github.com/kumo-group/kmadmin/core/global"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/flow/service",
-      "to": "github.com/kumo-group/kmadmin/global/logger"
+      "to": "github.com/kumo-group/kmadmin/core/logger"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/flow/service",
@@ -3793,14 +3474,6 @@
     {
       "from": "github.com/kumo-group/kmadmin/plugin/flow/service",
       "to": "github.com/kumo-group/kmadmin/plugin/flow/model"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/plugin/flow/service",
-      "to": "github.com/kumo-group/kmadmin/plugin/flow/model/request"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/plugin/flow/service",
-      "to": "github.com/kumo-group/kmadmin/plugin/flow/model/response"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/flow/service",
@@ -3828,15 +3501,15 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/notify/api",
-      "to": "github.com/kumo-group/kmadmin/global/logger"
+      "to": "github.com/kumo-group/kmadmin/core/logger"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/notify/api",
-      "to": "github.com/kumo-group/kmadmin/model/common/response"
+      "to": "github.com/kumo-group/kmadmin/model/common"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/notify/api",
-      "to": "github.com/kumo-group/kmadmin/model/system/request"
+      "to": "github.com/kumo-group/kmadmin/model/request"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/notify/api",
@@ -3848,14 +3521,6 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/notify/api",
-      "to": "github.com/kumo-group/kmadmin/plugin/notify/model/request"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/plugin/notify/api",
-      "to": "github.com/kumo-group/kmadmin/plugin/notify/model/response"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/plugin/notify/api",
       "to": "github.com/kumo-group/kmadmin/plugin/notify/service"
     },
     {
@@ -3864,11 +3529,11 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/notify/initialize",
-      "to": "github.com/kumo-group/kmadmin/global"
+      "to": "github.com/kumo-group/kmadmin/core/global"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/notify/initialize",
-      "to": "github.com/kumo-group/kmadmin/global/logger"
+      "to": "github.com/kumo-group/kmadmin/core/logger"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/notify/initialize",
@@ -3908,15 +3573,11 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/notify/model",
+      "to": "github.com/kumo-group/kmadmin/model/common"
+    },
+    {
+      "from": "github.com/kumo-group/kmadmin/plugin/notify/model",
       "to": "github.com/kumo-group/kmadmin/pkg/gorm"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/plugin/notify/model/request",
-      "to": "github.com/kumo-group/kmadmin/model/common/request"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/plugin/notify/model/response",
-      "to": "github.com/kumo-group/kmadmin/plugin/notify/model"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/notify/plugin",
@@ -3932,11 +3593,11 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/notify/service",
-      "to": "github.com/kumo-group/kmadmin/global"
+      "to": "github.com/kumo-group/kmadmin/core/global"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/notify/service",
-      "to": "github.com/kumo-group/kmadmin/global/logger"
+      "to": "github.com/kumo-group/kmadmin/core/logger"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/notify/service",
@@ -3960,14 +3621,6 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/notify/service",
-      "to": "github.com/kumo-group/kmadmin/plugin/notify/model/request"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/plugin/notify/service",
-      "to": "github.com/kumo-group/kmadmin/plugin/notify/model/response"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/plugin/notify/service",
       "to": "github.com/kumo-group/kmadmin/plugin/notify/plugin"
     },
     {
@@ -3980,7 +3633,7 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/notify/service/channel",
-      "to": "github.com/kumo-group/kmadmin/global"
+      "to": "github.com/kumo-group/kmadmin/core/global"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/notify/service/channel",
@@ -3988,7 +3641,7 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/plugin-tool/utils",
-      "to": "github.com/kumo-group/kmadmin/global"
+      "to": "github.com/kumo-group/kmadmin/core/global"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/plugin-tool/utils",
@@ -4008,11 +3661,11 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/report/api",
-      "to": "github.com/kumo-group/kmadmin/global/logger"
+      "to": "github.com/kumo-group/kmadmin/core/logger"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/report/api",
-      "to": "github.com/kumo-group/kmadmin/model/common/response"
+      "to": "github.com/kumo-group/kmadmin/model/common"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/report/api",
@@ -4020,23 +3673,15 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/report/api",
-      "to": "github.com/kumo-group/kmadmin/plugin/report/model/request"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/plugin/report/api",
-      "to": "github.com/kumo-group/kmadmin/plugin/report/model/response"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/plugin/report/api",
       "to": "github.com/kumo-group/kmadmin/plugin/report/service"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/report/initialize",
-      "to": "github.com/kumo-group/kmadmin/global"
+      "to": "github.com/kumo-group/kmadmin/core/global"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/report/initialize",
-      "to": "github.com/kumo-group/kmadmin/global/logger"
+      "to": "github.com/kumo-group/kmadmin/core/logger"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/report/initialize",
@@ -4060,27 +3705,15 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/report/model",
+      "to": "github.com/kumo-group/kmadmin/model/common"
+    },
+    {
+      "from": "github.com/kumo-group/kmadmin/plugin/report/model",
       "to": "github.com/kumo-group/kmadmin/pkg/gorm"
     },
     {
-      "from": "github.com/kumo-group/kmadmin/plugin/report/model/request",
-      "to": "github.com/kumo-group/kmadmin/model/common/request"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/plugin/report/model/request",
-      "to": "github.com/kumo-group/kmadmin/plugin/dataset/model/request"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/plugin/report/model/response",
-      "to": "github.com/kumo-group/kmadmin/plugin/dataset/model/response"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/plugin/report/model/response",
-      "to": "github.com/kumo-group/kmadmin/plugin/report/model"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/plugin/report/model/response",
-      "to": "github.com/kumo-group/kmadmin/plugin/report/model/request"
+      "from": "github.com/kumo-group/kmadmin/plugin/report/model",
+      "to": "github.com/kumo-group/kmadmin/plugin/dataset/model"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/report/plugin",
@@ -4096,15 +3729,15 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/report/service",
-      "to": "github.com/kumo-group/kmadmin/config"
+      "to": "github.com/kumo-group/kmadmin/core/config"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/report/service",
-      "to": "github.com/kumo-group/kmadmin/global"
+      "to": "github.com/kumo-group/kmadmin/core/global"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/report/service",
-      "to": "github.com/kumo-group/kmadmin/global/logger"
+      "to": "github.com/kumo-group/kmadmin/core/logger"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/report/service",
@@ -4120,14 +3753,6 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/report/service",
-      "to": "github.com/kumo-group/kmadmin/plugin/dataset/model/request"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/plugin/report/service",
-      "to": "github.com/kumo-group/kmadmin/plugin/dataset/model/response"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/plugin/report/service",
       "to": "github.com/kumo-group/kmadmin/plugin/dataset/service"
     },
     {
@@ -4137,14 +3762,6 @@
     {
       "from": "github.com/kumo-group/kmadmin/plugin/report/service",
       "to": "github.com/kumo-group/kmadmin/plugin/report/model"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/plugin/report/service",
-      "to": "github.com/kumo-group/kmadmin/plugin/report/model/request"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/plugin/report/service",
-      "to": "github.com/kumo-group/kmadmin/plugin/report/model/response"
     },
     {
       "from": "github.com/kumo-group/kmadmin/plugin/report/service",
@@ -4208,11 +3825,11 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/service/example",
-      "to": "github.com/kumo-group/kmadmin/global"
+      "to": "github.com/kumo-group/kmadmin/core/global"
     },
     {
       "from": "github.com/kumo-group/kmadmin/service/example",
-      "to": "github.com/kumo-group/kmadmin/model/common/request"
+      "to": "github.com/kumo-group/kmadmin/model/common"
     },
     {
       "from": "github.com/kumo-group/kmadmin/service/example",
@@ -4220,19 +3837,11 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/service/media",
-      "to": "github.com/kumo-group/kmadmin/global"
+      "to": "github.com/kumo-group/kmadmin/core/global"
     },
     {
       "from": "github.com/kumo-group/kmadmin/service/media",
       "to": "github.com/kumo-group/kmadmin/model/media"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/service/media",
-      "to": "github.com/kumo-group/kmadmin/model/media/request"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/service/media",
-      "to": "github.com/kumo-group/kmadmin/model/media/response"
     },
     {
       "from": "github.com/kumo-group/kmadmin/service/media",
@@ -4252,15 +3861,15 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/service/system",
-      "to": "github.com/kumo-group/kmadmin/config"
+      "to": "github.com/kumo-group/kmadmin/core/config"
     },
     {
       "from": "github.com/kumo-group/kmadmin/service/system",
-      "to": "github.com/kumo-group/kmadmin/global"
+      "to": "github.com/kumo-group/kmadmin/core/global"
     },
     {
       "from": "github.com/kumo-group/kmadmin/service/system",
-      "to": "github.com/kumo-group/kmadmin/global/logger"
+      "to": "github.com/kumo-group/kmadmin/core/logger"
     },
     {
       "from": "github.com/kumo-group/kmadmin/service/system",
@@ -4268,23 +3877,15 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/service/system",
-      "to": "github.com/kumo-group/kmadmin/model/common/request"
+      "to": "github.com/kumo-group/kmadmin/model/request"
     },
     {
       "from": "github.com/kumo-group/kmadmin/service/system",
-      "to": "github.com/kumo-group/kmadmin/model/common/response"
+      "to": "github.com/kumo-group/kmadmin/model/response"
     },
     {
       "from": "github.com/kumo-group/kmadmin/service/system",
       "to": "github.com/kumo-group/kmadmin/model/system"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/service/system",
-      "to": "github.com/kumo-group/kmadmin/model/system/request"
-    },
-    {
-      "from": "github.com/kumo-group/kmadmin/service/system",
-      "to": "github.com/kumo-group/kmadmin/model/system/response"
     },
     {
       "from": "github.com/kumo-group/kmadmin/service/system",
@@ -4368,11 +3969,11 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/utils",
-      "to": "github.com/kumo-group/kmadmin/global/logger"
+      "to": "github.com/kumo-group/kmadmin/core/logger"
     },
     {
       "from": "github.com/kumo-group/kmadmin/utils/ast",
-      "to": "github.com/kumo-group/kmadmin/global"
+      "to": "github.com/kumo-group/kmadmin/core/global"
     },
     {
       "from": "github.com/kumo-group/kmadmin/utils/ast",
@@ -4380,27 +3981,27 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/utils/autocode",
-      "to": "github.com/kumo-group/kmadmin/model/system/request"
+      "to": "github.com/kumo-group/kmadmin/model/request"
     },
     {
       "from": "github.com/kumo-group/kmadmin/utils/captcha",
-      "to": "github.com/kumo-group/kmadmin/global"
+      "to": "github.com/kumo-group/kmadmin/core/global"
     },
     {
       "from": "github.com/kumo-group/kmadmin/utils/datascope",
-      "to": "github.com/kumo-group/kmadmin/global/logger"
+      "to": "github.com/kumo-group/kmadmin/core/logger"
     },
     {
       "from": "github.com/kumo-group/kmadmin/utils/request",
-      "to": "github.com/kumo-group/kmadmin/global/logger"
+      "to": "github.com/kumo-group/kmadmin/core/logger"
     },
     {
       "from": "github.com/kumo-group/kmadmin/utils/upload",
-      "to": "github.com/kumo-group/kmadmin/global"
+      "to": "github.com/kumo-group/kmadmin/core/global"
     },
     {
       "from": "github.com/kumo-group/kmadmin/utils/upload",
-      "to": "github.com/kumo-group/kmadmin/global/logger"
+      "to": "github.com/kumo-group/kmadmin/core/logger"
     },
     {
       "from": "github.com/kumo-group/kmadmin/utils/upload",
@@ -4416,12 +4017,12 @@
       "api/v1/system",
       "cmd/gva",
       "cmd/mcp",
-      "config",
       "core",
+      "core/config",
+      "core/global",
       "core/internal",
+      "core/logger",
       "docs",
-      "global",
-      "global/logger",
       "initialize",
       "initialize/internal",
       "internal/testutil",
@@ -4429,16 +4030,11 @@
       "mcp/client",
       "middleware",
       "model/common",
-      "model/common/request",
-      "model/common/response",
       "model/example",
-      "model/example/response",
       "model/media",
-      "model/media/request",
-      "model/media/response",
+      "model/request",
+      "model/response",
       "model/system",
-      "model/system/request",
-      "model/system/response",
       "pkg/compress",
       "pkg/eventutil",
       "pkg/fileutil",
@@ -4459,8 +4055,6 @@
       "plugin/ai/gen",
       "plugin/ai/initialize",
       "plugin/ai/model",
-      "plugin/ai/model/request",
-      "plugin/ai/model/response",
       "plugin/ai/plugin",
       "plugin/ai/router",
       "plugin/ai/service",
@@ -4486,8 +4080,6 @@
       "plugin/customform/gen",
       "plugin/customform/initialize",
       "plugin/customform/model",
-      "plugin/customform/model/request",
-      "plugin/customform/model/response",
       "plugin/customform/plugin",
       "plugin/customform/router",
       "plugin/customform/service",
@@ -4497,8 +4089,6 @@
       "plugin/dashboard/gen",
       "plugin/dashboard/initialize",
       "plugin/dashboard/model",
-      "plugin/dashboard/model/request",
-      "plugin/dashboard/model/response",
       "plugin/dashboard/plugin",
       "plugin/dashboard/router",
       "plugin/dashboard/service",
@@ -4508,8 +4098,6 @@
       "plugin/dataset/gen",
       "plugin/dataset/initialize",
       "plugin/dataset/model",
-      "plugin/dataset/model/request",
-      "plugin/dataset/model/response",
       "plugin/dataset/plugin",
       "plugin/dataset/router",
       "plugin/dataset/service",
@@ -4526,8 +4114,6 @@
       "plugin/flow/config",
       "plugin/flow/initialize",
       "plugin/flow/model",
-      "plugin/flow/model/request",
-      "plugin/flow/model/response",
       "plugin/flow/plugin",
       "plugin/flow/router",
       "plugin/flow/service",
@@ -4538,8 +4124,6 @@
       "plugin/notify/gen",
       "plugin/notify/initialize",
       "plugin/notify/model",
-      "plugin/notify/model/request",
-      "plugin/notify/model/response",
       "plugin/notify/plugin",
       "plugin/notify/router",
       "plugin/notify/service",
@@ -4551,8 +4135,6 @@
       "plugin/report/gen",
       "plugin/report/initialize",
       "plugin/report/model",
-      "plugin/report/model/request",
-      "plugin/report/model/response",
       "plugin/report/plugin",
       "plugin/report/router",
       "plugin/report/service",
@@ -4589,11 +4171,11 @@
       },
       {
         "from": ".",
-        "to": "global",
+        "to": "core/global",
         "packages": [
           [
             "github.com/kumo-group/kmadmin",
-            "github.com/kumo-group/kmadmin/global"
+            "github.com/kumo-group/kmadmin/core/global"
           ]
         ]
       },
@@ -4639,31 +4221,21 @@
       },
       {
         "from": "api/v1/example",
-        "to": "global/logger",
+        "to": "core/logger",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/api/v1/example",
-            "github.com/kumo-group/kmadmin/global/logger"
+            "github.com/kumo-group/kmadmin/core/logger"
           ]
         ]
       },
       {
         "from": "api/v1/example",
-        "to": "model/common/request",
+        "to": "model/common",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/api/v1/example",
-            "github.com/kumo-group/kmadmin/model/common/request"
-          ]
-        ]
-      },
-      {
-        "from": "api/v1/example",
-        "to": "model/common/response",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/api/v1/example",
-            "github.com/kumo-group/kmadmin/model/common/response"
+            "github.com/kumo-group/kmadmin/model/common"
           ]
         ]
       },
@@ -4679,21 +4251,11 @@
       },
       {
         "from": "api/v1/example",
-        "to": "model/example/response",
+        "to": "model/request",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/api/v1/example",
-            "github.com/kumo-group/kmadmin/model/example/response"
-          ]
-        ]
-      },
-      {
-        "from": "api/v1/example",
-        "to": "model/system/request",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/api/v1/example",
-            "github.com/kumo-group/kmadmin/model/system/request"
+            "github.com/kumo-group/kmadmin/model/request"
           ]
         ]
       },
@@ -4709,41 +4271,31 @@
       },
       {
         "from": "api/v1/media",
-        "to": "global",
+        "to": "core/global",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/api/v1/media",
-            "github.com/kumo-group/kmadmin/global"
+            "github.com/kumo-group/kmadmin/core/global"
           ]
         ]
       },
       {
         "from": "api/v1/media",
-        "to": "global/logger",
+        "to": "core/logger",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/api/v1/media",
-            "github.com/kumo-group/kmadmin/global/logger"
+            "github.com/kumo-group/kmadmin/core/logger"
           ]
         ]
       },
       {
         "from": "api/v1/media",
-        "to": "model/common/request",
+        "to": "model/common",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/api/v1/media",
-            "github.com/kumo-group/kmadmin/model/common/request"
-          ]
-        ]
-      },
-      {
-        "from": "api/v1/media",
-        "to": "model/common/response",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/api/v1/media",
-            "github.com/kumo-group/kmadmin/model/common/response"
+            "github.com/kumo-group/kmadmin/model/common"
           ]
         ]
       },
@@ -4759,31 +4311,11 @@
       },
       {
         "from": "api/v1/media",
-        "to": "model/media/request",
+        "to": "model/request",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/api/v1/media",
-            "github.com/kumo-group/kmadmin/model/media/request"
-          ]
-        ]
-      },
-      {
-        "from": "api/v1/media",
-        "to": "model/media/response",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/api/v1/media",
-            "github.com/kumo-group/kmadmin/model/media/response"
-          ]
-        ]
-      },
-      {
-        "from": "api/v1/media",
-        "to": "model/system/request",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/api/v1/media",
-            "github.com/kumo-group/kmadmin/model/system/request"
+            "github.com/kumo-group/kmadmin/model/request"
           ]
         ]
       },
@@ -4799,21 +4331,21 @@
       },
       {
         "from": "api/v1/system",
-        "to": "global",
+        "to": "core/global",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/api/v1/system",
-            "github.com/kumo-group/kmadmin/global"
+            "github.com/kumo-group/kmadmin/core/global"
           ]
         ]
       },
       {
         "from": "api/v1/system",
-        "to": "global/logger",
+        "to": "core/logger",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/api/v1/system",
-            "github.com/kumo-group/kmadmin/global/logger"
+            "github.com/kumo-group/kmadmin/core/logger"
           ]
         ]
       },
@@ -4849,21 +4381,21 @@
       },
       {
         "from": "api/v1/system",
-        "to": "model/common/request",
+        "to": "model/request",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/api/v1/system",
-            "github.com/kumo-group/kmadmin/model/common/request"
+            "github.com/kumo-group/kmadmin/model/request"
           ]
         ]
       },
       {
         "from": "api/v1/system",
-        "to": "model/common/response",
+        "to": "model/response",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/api/v1/system",
-            "github.com/kumo-group/kmadmin/model/common/response"
+            "github.com/kumo-group/kmadmin/model/response"
           ]
         ]
       },
@@ -4874,26 +4406,6 @@
           [
             "github.com/kumo-group/kmadmin/api/v1/system",
             "github.com/kumo-group/kmadmin/model/system"
-          ]
-        ]
-      },
-      {
-        "from": "api/v1/system",
-        "to": "model/system/request",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/api/v1/system",
-            "github.com/kumo-group/kmadmin/model/system/request"
-          ]
-        ]
-      },
-      {
-        "from": "api/v1/system",
-        "to": "model/system/response",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/api/v1/system",
-            "github.com/kumo-group/kmadmin/model/system/response"
           ]
         ]
       },
@@ -4969,31 +4481,31 @@
       },
       {
         "from": "cmd/mcp",
-        "to": "config",
+        "to": "core/config",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/cmd/mcp",
-            "github.com/kumo-group/kmadmin/config"
+            "github.com/kumo-group/kmadmin/core/config"
           ]
         ]
       },
       {
         "from": "cmd/mcp",
-        "to": "global",
+        "to": "core/global",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/cmd/mcp",
-            "github.com/kumo-group/kmadmin/global"
+            "github.com/kumo-group/kmadmin/core/global"
           ]
         ]
       },
       {
         "from": "cmd/mcp",
-        "to": "global/logger",
+        "to": "core/logger",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/cmd/mcp",
-            "github.com/kumo-group/kmadmin/global/logger"
+            "github.com/kumo-group/kmadmin/core/logger"
           ]
         ]
       },
@@ -5009,21 +4521,21 @@
       },
       {
         "from": "core",
-        "to": "core/internal",
+        "to": "core/global",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/core",
-            "github.com/kumo-group/kmadmin/core/internal"
+            "github.com/kumo-group/kmadmin/core/global"
           ]
         ]
       },
       {
         "from": "core",
-        "to": "global",
+        "to": "core/internal",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/core",
-            "github.com/kumo-group/kmadmin/global"
+            "github.com/kumo-group/kmadmin/core/internal"
           ]
         ]
       },
@@ -5088,22 +4600,52 @@
         ]
       },
       {
-        "from": "core/internal",
-        "to": "global",
+        "from": "core/global",
+        "to": "core/config",
         "packages": [
           [
-            "github.com/kumo-group/kmadmin/core/internal",
-            "github.com/kumo-group/kmadmin/global"
+            "github.com/kumo-group/kmadmin/core/global",
+            "github.com/kumo-group/kmadmin/core/config"
+          ]
+        ]
+      },
+      {
+        "from": "core/global",
+        "to": "pkg/kma_cache",
+        "packages": [
+          [
+            "github.com/kumo-group/kmadmin/core/global",
+            "github.com/kumo-group/kmadmin/pkg/kma_cache"
+          ]
+        ]
+      },
+      {
+        "from": "core/global",
+        "to": "pkg/timer",
+        "packages": [
+          [
+            "github.com/kumo-group/kmadmin/core/global",
+            "github.com/kumo-group/kmadmin/pkg/timer"
           ]
         ]
       },
       {
         "from": "core/internal",
-        "to": "global/logger",
+        "to": "core/global",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/core/internal",
-            "github.com/kumo-group/kmadmin/global/logger"
+            "github.com/kumo-group/kmadmin/core/global"
+          ]
+        ]
+      },
+      {
+        "from": "core/internal",
+        "to": "core/logger",
+        "packages": [
+          [
+            "github.com/kumo-group/kmadmin/core/internal",
+            "github.com/kumo-group/kmadmin/core/logger"
           ]
         ]
       },
@@ -5148,52 +4690,42 @@
         ]
       },
       {
-        "from": "global",
-        "to": "config",
+        "from": "core/logger",
+        "to": "core/global",
         "packages": [
           [
-            "github.com/kumo-group/kmadmin/global",
-            "github.com/kumo-group/kmadmin/config"
-          ]
-        ]
-      },
-      {
-        "from": "global",
-        "to": "pkg/kma_cache",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/global",
-            "github.com/kumo-group/kmadmin/pkg/kma_cache"
-          ]
-        ]
-      },
-      {
-        "from": "global",
-        "to": "pkg/timer",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/global",
-            "github.com/kumo-group/kmadmin/pkg/timer"
-          ]
-        ]
-      },
-      {
-        "from": "global/logger",
-        "to": "global",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/global/logger",
-            "github.com/kumo-group/kmadmin/global"
+            "github.com/kumo-group/kmadmin/core/logger",
+            "github.com/kumo-group/kmadmin/core/global"
           ]
         ]
       },
       {
         "from": "initialize",
-        "to": "config",
+        "to": "core/config",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/initialize",
-            "github.com/kumo-group/kmadmin/config"
+            "github.com/kumo-group/kmadmin/core/config"
+          ]
+        ]
+      },
+      {
+        "from": "initialize",
+        "to": "core/global",
+        "packages": [
+          [
+            "github.com/kumo-group/kmadmin/initialize",
+            "github.com/kumo-group/kmadmin/core/global"
+          ]
+        ]
+      },
+      {
+        "from": "initialize",
+        "to": "core/logger",
+        "packages": [
+          [
+            "github.com/kumo-group/kmadmin/initialize",
+            "github.com/kumo-group/kmadmin/core/logger"
           ]
         ]
       },
@@ -5204,26 +4736,6 @@
           [
             "github.com/kumo-group/kmadmin/initialize",
             "github.com/kumo-group/kmadmin/docs"
-          ]
-        ]
-      },
-      {
-        "from": "initialize",
-        "to": "global",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/initialize",
-            "github.com/kumo-group/kmadmin/global"
-          ]
-        ]
-      },
-      {
-        "from": "initialize",
-        "to": "global/logger",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/initialize",
-            "github.com/kumo-group/kmadmin/global/logger"
           ]
         ]
       },
@@ -5249,11 +4761,11 @@
       },
       {
         "from": "initialize",
-        "to": "model/common/request",
+        "to": "model/common",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/initialize",
-            "github.com/kumo-group/kmadmin/model/common/request"
+            "github.com/kumo-group/kmadmin/model/common"
           ]
         ]
       },
@@ -5469,31 +4981,31 @@
       },
       {
         "from": "initialize/internal",
-        "to": "config",
+        "to": "core/config",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/initialize/internal",
-            "github.com/kumo-group/kmadmin/config"
+            "github.com/kumo-group/kmadmin/core/config"
           ]
         ]
       },
       {
         "from": "initialize/internal",
-        "to": "global/logger",
+        "to": "core/logger",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/initialize/internal",
-            "github.com/kumo-group/kmadmin/global/logger"
+            "github.com/kumo-group/kmadmin/core/logger"
           ]
         ]
       },
       {
         "from": "internal/testutil",
-        "to": "global",
+        "to": "core/global",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/internal/testutil",
-            "github.com/kumo-group/kmadmin/global"
+            "github.com/kumo-group/kmadmin/core/global"
           ]
         ]
       },
@@ -5519,21 +5031,21 @@
       },
       {
         "from": "mcp",
-        "to": "global",
+        "to": "core/global",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/mcp",
-            "github.com/kumo-group/kmadmin/global"
+            "github.com/kumo-group/kmadmin/core/global"
           ]
         ]
       },
       {
         "from": "mcp",
-        "to": "global/logger",
+        "to": "core/logger",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/mcp",
-            "github.com/kumo-group/kmadmin/global/logger"
+            "github.com/kumo-group/kmadmin/core/logger"
           ]
         ]
       },
@@ -5549,11 +5061,21 @@
       },
       {
         "from": "mcp",
-        "to": "model/common/request",
+        "to": "model/request",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/mcp",
-            "github.com/kumo-group/kmadmin/model/common/request"
+            "github.com/kumo-group/kmadmin/model/request"
+          ]
+        ]
+      },
+      {
+        "from": "mcp",
+        "to": "model/response",
+        "packages": [
+          [
+            "github.com/kumo-group/kmadmin/mcp",
+            "github.com/kumo-group/kmadmin/model/response"
           ]
         ]
       },
@@ -5569,71 +5091,61 @@
       },
       {
         "from": "mcp",
-        "to": "model/system/request",
+        "to": "plugin/ai/model",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/mcp",
-            "github.com/kumo-group/kmadmin/model/system/request"
-          ]
-        ]
-      },
-      {
-        "from": "mcp",
-        "to": "model/system/response",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/mcp",
-            "github.com/kumo-group/kmadmin/model/system/response"
-          ]
-        ]
-      },
-      {
-        "from": "mcp",
-        "to": "plugin/ai/model/response",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/mcp",
-            "github.com/kumo-group/kmadmin/plugin/ai/model/response"
+            "github.com/kumo-group/kmadmin/plugin/ai/model"
           ]
         ]
       },
       {
         "from": "middleware",
-        "to": "config",
+        "to": "core/config",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/middleware",
-            "github.com/kumo-group/kmadmin/config"
+            "github.com/kumo-group/kmadmin/core/config"
           ]
         ]
       },
       {
         "from": "middleware",
-        "to": "global",
+        "to": "core/global",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/middleware",
-            "github.com/kumo-group/kmadmin/global"
+            "github.com/kumo-group/kmadmin/core/global"
           ]
         ]
       },
       {
         "from": "middleware",
-        "to": "global/logger",
+        "to": "core/logger",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/middleware",
-            "github.com/kumo-group/kmadmin/global/logger"
+            "github.com/kumo-group/kmadmin/core/logger"
           ]
         ]
       },
       {
         "from": "middleware",
-        "to": "model/common/response",
+        "to": "model/common",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/middleware",
-            "github.com/kumo-group/kmadmin/model/common/response"
+            "github.com/kumo-group/kmadmin/model/common"
+          ]
+        ]
+      },
+      {
+        "from": "middleware",
+        "to": "model/request",
+        "packages": [
+          [
+            "github.com/kumo-group/kmadmin/middleware",
+            "github.com/kumo-group/kmadmin/model/request"
           ]
         ]
       },
@@ -5644,16 +5156,6 @@
           [
             "github.com/kumo-group/kmadmin/middleware",
             "github.com/kumo-group/kmadmin/model/system"
-          ]
-        ]
-      },
-      {
-        "from": "middleware",
-        "to": "model/system/request",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/middleware",
-            "github.com/kumo-group/kmadmin/model/system/request"
           ]
         ]
       },
@@ -5728,12 +5230,12 @@
         ]
       },
       {
-        "from": "model/example/response",
-        "to": "model/example",
+        "from": "model/media",
+        "to": "model/common",
         "packages": [
           [
-            "github.com/kumo-group/kmadmin/model/example/response",
-            "github.com/kumo-group/kmadmin/model/example"
+            "github.com/kumo-group/kmadmin/model/media",
+            "github.com/kumo-group/kmadmin/model/common"
           ]
         ]
       },
@@ -5748,42 +5250,122 @@
         ]
       },
       {
-        "from": "model/media/request",
-        "to": "model/common/request",
+        "from": "model/request",
+        "to": "core/config",
         "packages": [
           [
-            "github.com/kumo-group/kmadmin/model/media/request",
-            "github.com/kumo-group/kmadmin/model/common/request"
+            "github.com/kumo-group/kmadmin/model/request",
+            "github.com/kumo-group/kmadmin/core/config"
           ]
         ]
       },
       {
-        "from": "model/media/response",
-        "to": "model/media",
+        "from": "model/request",
+        "to": "core/global",
         "packages": [
           [
-            "github.com/kumo-group/kmadmin/model/media/response",
-            "github.com/kumo-group/kmadmin/model/media"
+            "github.com/kumo-group/kmadmin/model/request",
+            "github.com/kumo-group/kmadmin/core/global"
+          ]
+        ]
+      },
+      {
+        "from": "model/request",
+        "to": "core/logger",
+        "packages": [
+          [
+            "github.com/kumo-group/kmadmin/model/request",
+            "github.com/kumo-group/kmadmin/core/logger"
+          ]
+        ]
+      },
+      {
+        "from": "model/request",
+        "to": "model/common",
+        "packages": [
+          [
+            "github.com/kumo-group/kmadmin/model/request",
+            "github.com/kumo-group/kmadmin/model/common"
+          ]
+        ]
+      },
+      {
+        "from": "model/request",
+        "to": "model/system",
+        "packages": [
+          [
+            "github.com/kumo-group/kmadmin/model/request",
+            "github.com/kumo-group/kmadmin/model/system"
+          ]
+        ]
+      },
+      {
+        "from": "model/request",
+        "to": "pkg/gorm",
+        "packages": [
+          [
+            "github.com/kumo-group/kmadmin/model/request",
+            "github.com/kumo-group/kmadmin/pkg/gorm"
+          ]
+        ]
+      },
+      {
+        "from": "model/request",
+        "to": "pkg/timeutil",
+        "packages": [
+          [
+            "github.com/kumo-group/kmadmin/model/request",
+            "github.com/kumo-group/kmadmin/pkg/timeutil"
+          ]
+        ]
+      },
+      {
+        "from": "model/response",
+        "to": "core/config",
+        "packages": [
+          [
+            "github.com/kumo-group/kmadmin/model/response",
+            "github.com/kumo-group/kmadmin/core/config"
+          ]
+        ]
+      },
+      {
+        "from": "model/response",
+        "to": "model/request",
+        "packages": [
+          [
+            "github.com/kumo-group/kmadmin/model/response",
+            "github.com/kumo-group/kmadmin/model/request"
+          ]
+        ]
+      },
+      {
+        "from": "model/response",
+        "to": "model/system",
+        "packages": [
+          [
+            "github.com/kumo-group/kmadmin/model/response",
+            "github.com/kumo-group/kmadmin/model/system"
           ]
         ]
       },
       {
         "from": "model/system",
-        "to": "config",
+        "to": "core/config",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/model/system",
-            "github.com/kumo-group/kmadmin/config"
+            "github.com/kumo-group/kmadmin/core/config"
           ]
         ]
       },
       {
         "from": "model/system",
-        "to": "global",
+        "to": "core/global",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/model/system",
-            "github.com/kumo-group/kmadmin/global"
+            "github.com/kumo-group/kmadmin/core/global"
           ]
         ]
       },
@@ -5804,106 +5386,6 @@
           [
             "github.com/kumo-group/kmadmin/model/system",
             "github.com/kumo-group/kmadmin/pkg/gorm"
-          ]
-        ]
-      },
-      {
-        "from": "model/system/request",
-        "to": "config",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/model/system/request",
-            "github.com/kumo-group/kmadmin/config"
-          ]
-        ]
-      },
-      {
-        "from": "model/system/request",
-        "to": "global",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/model/system/request",
-            "github.com/kumo-group/kmadmin/global"
-          ]
-        ]
-      },
-      {
-        "from": "model/system/request",
-        "to": "global/logger",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/model/system/request",
-            "github.com/kumo-group/kmadmin/global/logger"
-          ]
-        ]
-      },
-      {
-        "from": "model/system/request",
-        "to": "model/common/request",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/model/system/request",
-            "github.com/kumo-group/kmadmin/model/common/request"
-          ]
-        ]
-      },
-      {
-        "from": "model/system/request",
-        "to": "model/system",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/model/system/request",
-            "github.com/kumo-group/kmadmin/model/system"
-          ]
-        ]
-      },
-      {
-        "from": "model/system/request",
-        "to": "pkg/gorm",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/model/system/request",
-            "github.com/kumo-group/kmadmin/pkg/gorm"
-          ]
-        ]
-      },
-      {
-        "from": "model/system/request",
-        "to": "pkg/timeutil",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/model/system/request",
-            "github.com/kumo-group/kmadmin/pkg/timeutil"
-          ]
-        ]
-      },
-      {
-        "from": "model/system/response",
-        "to": "config",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/model/system/response",
-            "github.com/kumo-group/kmadmin/config"
-          ]
-        ]
-      },
-      {
-        "from": "model/system/response",
-        "to": "model/system",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/model/system/response",
-            "github.com/kumo-group/kmadmin/model/system"
-          ]
-        ]
-      },
-      {
-        "from": "model/system/response",
-        "to": "model/system/request",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/model/system/response",
-            "github.com/kumo-group/kmadmin/model/system/request"
           ]
         ]
       },
@@ -6019,51 +5501,41 @@
       },
       {
         "from": "plugin/ai/api",
-        "to": "global",
+        "to": "core/global",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/ai/api",
-            "github.com/kumo-group/kmadmin/global"
+            "github.com/kumo-group/kmadmin/core/global"
           ]
         ]
       },
       {
         "from": "plugin/ai/api",
-        "to": "global/logger",
+        "to": "core/logger",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/ai/api",
-            "github.com/kumo-group/kmadmin/global/logger"
+            "github.com/kumo-group/kmadmin/core/logger"
           ]
         ]
       },
       {
         "from": "plugin/ai/api",
-        "to": "model/common/request",
+        "to": "model/common",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/ai/api",
-            "github.com/kumo-group/kmadmin/model/common/request"
+            "github.com/kumo-group/kmadmin/model/common"
           ]
         ]
       },
       {
         "from": "plugin/ai/api",
-        "to": "model/common/response",
+        "to": "plugin/ai/model",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/ai/api",
-            "github.com/kumo-group/kmadmin/model/common/response"
-          ]
-        ]
-      },
-      {
-        "from": "plugin/ai/api",
-        "to": "plugin/ai/model/request",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/plugin/ai/api",
-            "github.com/kumo-group/kmadmin/plugin/ai/model/request"
+            "github.com/kumo-group/kmadmin/plugin/ai/model"
           ]
         ]
       },
@@ -6079,11 +5551,11 @@
       },
       {
         "from": "plugin/ai/initialize",
-        "to": "global",
+        "to": "core/global",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/ai/initialize",
-            "github.com/kumo-group/kmadmin/global"
+            "github.com/kumo-group/kmadmin/core/global"
           ]
         ]
       },
@@ -6149,41 +5621,31 @@
       },
       {
         "from": "plugin/ai/model",
-        "to": "pkg/gorm",
+        "to": "model/common",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/ai/model",
-            "github.com/kumo-group/kmadmin/pkg/gorm"
+            "github.com/kumo-group/kmadmin/model/common"
           ]
         ]
       },
       {
-        "from": "plugin/ai/model/request",
-        "to": "model/common/request",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/plugin/ai/model/request",
-            "github.com/kumo-group/kmadmin/model/common/request"
-          ]
-        ]
-      },
-      {
-        "from": "plugin/ai/model/response",
+        "from": "plugin/ai/model",
         "to": "model/system",
         "packages": [
           [
-            "github.com/kumo-group/kmadmin/plugin/ai/model/response",
+            "github.com/kumo-group/kmadmin/plugin/ai/model",
             "github.com/kumo-group/kmadmin/model/system"
           ]
         ]
       },
       {
-        "from": "plugin/ai/model/response",
-        "to": "plugin/ai/model",
+        "from": "plugin/ai/model",
+        "to": "pkg/gorm",
         "packages": [
           [
-            "github.com/kumo-group/kmadmin/plugin/ai/model/response",
-            "github.com/kumo-group/kmadmin/plugin/ai/model"
+            "github.com/kumo-group/kmadmin/plugin/ai/model",
+            "github.com/kumo-group/kmadmin/pkg/gorm"
           ]
         ]
       },
@@ -6229,11 +5691,21 @@
       },
       {
         "from": "plugin/ai/service",
-        "to": "config",
+        "to": "core/config",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/ai/service",
-            "github.com/kumo-group/kmadmin/config"
+            "github.com/kumo-group/kmadmin/core/config"
+          ]
+        ]
+      },
+      {
+        "from": "plugin/ai/service",
+        "to": "core/global",
+        "packages": [
+          [
+            "github.com/kumo-group/kmadmin/plugin/ai/service",
+            "github.com/kumo-group/kmadmin/core/global"
           ]
         ]
       },
@@ -6244,16 +5716,6 @@
           [
             "github.com/kumo-group/kmadmin/plugin/ai/service",
             "github.com/kumo-group/kmadmin/docs"
-          ]
-        ]
-      },
-      {
-        "from": "plugin/ai/service",
-        "to": "global",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/plugin/ai/service",
-            "github.com/kumo-group/kmadmin/global"
           ]
         ]
       },
@@ -6274,26 +5736,6 @@
           [
             "github.com/kumo-group/kmadmin/plugin/ai/service",
             "github.com/kumo-group/kmadmin/plugin/ai/model"
-          ]
-        ]
-      },
-      {
-        "from": "plugin/ai/service",
-        "to": "plugin/ai/model/request",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/plugin/ai/service",
-            "github.com/kumo-group/kmadmin/plugin/ai/model/request"
-          ]
-        ]
-      },
-      {
-        "from": "plugin/ai/service",
-        "to": "plugin/ai/model/response",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/plugin/ai/service",
-            "github.com/kumo-group/kmadmin/plugin/ai/model/response"
           ]
         ]
       },
@@ -6319,21 +5761,21 @@
       },
       {
         "from": "plugin/announcement/api",
-        "to": "global/logger",
+        "to": "core/logger",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/announcement/api",
-            "github.com/kumo-group/kmadmin/global/logger"
+            "github.com/kumo-group/kmadmin/core/logger"
           ]
         ]
       },
       {
         "from": "plugin/announcement/api",
-        "to": "model/common/response",
+        "to": "model/common",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/announcement/api",
-            "github.com/kumo-group/kmadmin/model/common/response"
+            "github.com/kumo-group/kmadmin/model/common"
           ]
         ]
       },
@@ -6379,11 +5821,11 @@
       },
       {
         "from": "plugin/announcement/initialize",
-        "to": "global",
+        "to": "core/global",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/announcement/initialize",
-            "github.com/kumo-group/kmadmin/global"
+            "github.com/kumo-group/kmadmin/core/global"
           ]
         ]
       },
@@ -6459,11 +5901,11 @@
       },
       {
         "from": "plugin/announcement/model/request",
-        "to": "model/common/request",
+        "to": "model/common",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/announcement/model/request",
-            "github.com/kumo-group/kmadmin/model/common/request"
+            "github.com/kumo-group/kmadmin/model/common"
           ]
         ]
       },
@@ -6499,11 +5941,11 @@
       },
       {
         "from": "plugin/announcement/service",
-        "to": "global",
+        "to": "core/global",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/announcement/service",
-            "github.com/kumo-group/kmadmin/global"
+            "github.com/kumo-group/kmadmin/core/global"
           ]
         ]
       },
@@ -6549,11 +5991,11 @@
       },
       {
         "from": "plugin/auto/initialize",
-        "to": "global",
+        "to": "core/global",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/auto/initialize",
-            "github.com/kumo-group/kmadmin/global"
+            "github.com/kumo-group/kmadmin/core/global"
           ]
         ]
       },
@@ -6609,11 +6051,11 @@
       },
       {
         "from": "plugin/auto/model",
-        "to": "global",
+        "to": "core/global",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/auto/model",
-            "github.com/kumo-group/kmadmin/global"
+            "github.com/kumo-group/kmadmin/core/global"
           ]
         ]
       },
@@ -6659,21 +6101,21 @@
       },
       {
         "from": "plugin/customform/api",
-        "to": "global/logger",
+        "to": "core/logger",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/customform/api",
-            "github.com/kumo-group/kmadmin/global/logger"
+            "github.com/kumo-group/kmadmin/core/logger"
           ]
         ]
       },
       {
         "from": "plugin/customform/api",
-        "to": "model/common/response",
+        "to": "model/common",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/customform/api",
-            "github.com/kumo-group/kmadmin/model/common/response"
+            "github.com/kumo-group/kmadmin/model/common"
           ]
         ]
       },
@@ -6684,26 +6126,6 @@
           [
             "github.com/kumo-group/kmadmin/plugin/customform/api",
             "github.com/kumo-group/kmadmin/plugin/customform/model"
-          ]
-        ]
-      },
-      {
-        "from": "plugin/customform/api",
-        "to": "plugin/customform/model/request",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/plugin/customform/api",
-            "github.com/kumo-group/kmadmin/plugin/customform/model/request"
-          ]
-        ]
-      },
-      {
-        "from": "plugin/customform/api",
-        "to": "plugin/customform/model/response",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/plugin/customform/api",
-            "github.com/kumo-group/kmadmin/plugin/customform/model/response"
           ]
         ]
       },
@@ -6729,21 +6151,21 @@
       },
       {
         "from": "plugin/customform/initialize",
-        "to": "global",
+        "to": "core/global",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/customform/initialize",
-            "github.com/kumo-group/kmadmin/global"
+            "github.com/kumo-group/kmadmin/core/global"
           ]
         ]
       },
       {
         "from": "plugin/customform/initialize",
-        "to": "global/logger",
+        "to": "core/logger",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/customform/initialize",
-            "github.com/kumo-group/kmadmin/global/logger"
+            "github.com/kumo-group/kmadmin/core/logger"
           ]
         ]
       },
@@ -6799,31 +6221,21 @@
       },
       {
         "from": "plugin/customform/model",
+        "to": "model/common",
+        "packages": [
+          [
+            "github.com/kumo-group/kmadmin/plugin/customform/model",
+            "github.com/kumo-group/kmadmin/model/common"
+          ]
+        ]
+      },
+      {
+        "from": "plugin/customform/model",
         "to": "pkg/gorm",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/customform/model",
             "github.com/kumo-group/kmadmin/pkg/gorm"
-          ]
-        ]
-      },
-      {
-        "from": "plugin/customform/model/request",
-        "to": "model/common/request",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/plugin/customform/model/request",
-            "github.com/kumo-group/kmadmin/model/common/request"
-          ]
-        ]
-      },
-      {
-        "from": "plugin/customform/model/response",
-        "to": "plugin/customform/model",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/plugin/customform/model/response",
-            "github.com/kumo-group/kmadmin/plugin/customform/model"
           ]
         ]
       },
@@ -6859,11 +6271,11 @@
       },
       {
         "from": "plugin/customform/service",
-        "to": "global",
+        "to": "core/global",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/customform/service",
-            "github.com/kumo-group/kmadmin/global"
+            "github.com/kumo-group/kmadmin/core/global"
           ]
         ]
       },
@@ -6874,26 +6286,6 @@
           [
             "github.com/kumo-group/kmadmin/plugin/customform/service",
             "github.com/kumo-group/kmadmin/plugin/customform/model"
-          ]
-        ]
-      },
-      {
-        "from": "plugin/customform/service",
-        "to": "plugin/customform/model/request",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/plugin/customform/service",
-            "github.com/kumo-group/kmadmin/plugin/customform/model/request"
-          ]
-        ]
-      },
-      {
-        "from": "plugin/customform/service",
-        "to": "plugin/customform/model/response",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/plugin/customform/service",
-            "github.com/kumo-group/kmadmin/plugin/customform/model/response"
           ]
         ]
       },
@@ -6929,21 +6321,21 @@
       },
       {
         "from": "plugin/dashboard/api",
-        "to": "global/logger",
+        "to": "core/logger",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/dashboard/api",
-            "github.com/kumo-group/kmadmin/global/logger"
+            "github.com/kumo-group/kmadmin/core/logger"
           ]
         ]
       },
       {
         "from": "plugin/dashboard/api",
-        "to": "model/common/response",
+        "to": "model/common",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/dashboard/api",
-            "github.com/kumo-group/kmadmin/model/common/response"
+            "github.com/kumo-group/kmadmin/model/common"
           ]
         ]
       },
@@ -6959,26 +6351,6 @@
       },
       {
         "from": "plugin/dashboard/api",
-        "to": "plugin/dashboard/model/request",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/plugin/dashboard/api",
-            "github.com/kumo-group/kmadmin/plugin/dashboard/model/request"
-          ]
-        ]
-      },
-      {
-        "from": "plugin/dashboard/api",
-        "to": "plugin/dashboard/model/response",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/plugin/dashboard/api",
-            "github.com/kumo-group/kmadmin/plugin/dashboard/model/response"
-          ]
-        ]
-      },
-      {
-        "from": "plugin/dashboard/api",
         "to": "plugin/dashboard/service",
         "packages": [
           [
@@ -6989,21 +6361,21 @@
       },
       {
         "from": "plugin/dashboard/initialize",
-        "to": "global",
+        "to": "core/global",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/dashboard/initialize",
-            "github.com/kumo-group/kmadmin/global"
+            "github.com/kumo-group/kmadmin/core/global"
           ]
         ]
       },
       {
         "from": "plugin/dashboard/initialize",
-        "to": "global/logger",
+        "to": "core/logger",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/dashboard/initialize",
-            "github.com/kumo-group/kmadmin/global/logger"
+            "github.com/kumo-group/kmadmin/core/logger"
           ]
         ]
       },
@@ -7059,6 +6431,16 @@
       },
       {
         "from": "plugin/dashboard/model",
+        "to": "model/common",
+        "packages": [
+          [
+            "github.com/kumo-group/kmadmin/plugin/dashboard/model",
+            "github.com/kumo-group/kmadmin/model/common"
+          ]
+        ]
+      },
+      {
+        "from": "plugin/dashboard/model",
         "to": "pkg/gorm",
         "packages": [
           [
@@ -7068,42 +6450,12 @@
         ]
       },
       {
-        "from": "plugin/dashboard/model/request",
-        "to": "model/common/request",
+        "from": "plugin/dashboard/model",
+        "to": "plugin/dataset/model",
         "packages": [
           [
-            "github.com/kumo-group/kmadmin/plugin/dashboard/model/request",
-            "github.com/kumo-group/kmadmin/model/common/request"
-          ]
-        ]
-      },
-      {
-        "from": "plugin/dashboard/model/request",
-        "to": "plugin/dataset/model/request",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/plugin/dashboard/model/request",
-            "github.com/kumo-group/kmadmin/plugin/dataset/model/request"
-          ]
-        ]
-      },
-      {
-        "from": "plugin/dashboard/model/response",
-        "to": "plugin/dashboard/model/request",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/plugin/dashboard/model/response",
-            "github.com/kumo-group/kmadmin/plugin/dashboard/model/request"
-          ]
-        ]
-      },
-      {
-        "from": "plugin/dashboard/model/response",
-        "to": "plugin/dataset/model/response",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/plugin/dashboard/model/response",
-            "github.com/kumo-group/kmadmin/plugin/dataset/model/response"
+            "github.com/kumo-group/kmadmin/plugin/dashboard/model",
+            "github.com/kumo-group/kmadmin/plugin/dataset/model"
           ]
         ]
       },
@@ -7139,21 +6491,21 @@
       },
       {
         "from": "plugin/dashboard/service",
-        "to": "global",
+        "to": "core/global",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/dashboard/service",
-            "github.com/kumo-group/kmadmin/global"
+            "github.com/kumo-group/kmadmin/core/global"
           ]
         ]
       },
       {
         "from": "plugin/dashboard/service",
-        "to": "global/logger",
+        "to": "core/logger",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/dashboard/service",
-            "github.com/kumo-group/kmadmin/global/logger"
+            "github.com/kumo-group/kmadmin/core/logger"
           ]
         ]
       },
@@ -7199,26 +6551,6 @@
       },
       {
         "from": "plugin/dashboard/service",
-        "to": "plugin/dashboard/model/request",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/plugin/dashboard/service",
-            "github.com/kumo-group/kmadmin/plugin/dashboard/model/request"
-          ]
-        ]
-      },
-      {
-        "from": "plugin/dashboard/service",
-        "to": "plugin/dashboard/model/response",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/plugin/dashboard/service",
-            "github.com/kumo-group/kmadmin/plugin/dashboard/model/response"
-          ]
-        ]
-      },
-      {
-        "from": "plugin/dashboard/service",
         "to": "plugin/dashboard/plugin",
         "packages": [
           [
@@ -7234,26 +6566,6 @@
           [
             "github.com/kumo-group/kmadmin/plugin/dashboard/service",
             "github.com/kumo-group/kmadmin/plugin/dataset/model"
-          ]
-        ]
-      },
-      {
-        "from": "plugin/dashboard/service",
-        "to": "plugin/dataset/model/request",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/plugin/dashboard/service",
-            "github.com/kumo-group/kmadmin/plugin/dataset/model/request"
-          ]
-        ]
-      },
-      {
-        "from": "plugin/dashboard/service",
-        "to": "plugin/dataset/model/response",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/plugin/dashboard/service",
-            "github.com/kumo-group/kmadmin/plugin/dataset/model/response"
           ]
         ]
       },
@@ -7299,31 +6611,21 @@
       },
       {
         "from": "plugin/dataset/api",
-        "to": "global/logger",
+        "to": "core/logger",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/dataset/api",
-            "github.com/kumo-group/kmadmin/global/logger"
+            "github.com/kumo-group/kmadmin/core/logger"
           ]
         ]
       },
       {
         "from": "plugin/dataset/api",
-        "to": "model/common/request",
+        "to": "model/common",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/dataset/api",
-            "github.com/kumo-group/kmadmin/model/common/request"
-          ]
-        ]
-      },
-      {
-        "from": "plugin/dataset/api",
-        "to": "model/common/response",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/plugin/dataset/api",
-            "github.com/kumo-group/kmadmin/model/common/response"
+            "github.com/kumo-group/kmadmin/model/common"
           ]
         ]
       },
@@ -7339,26 +6641,6 @@
       },
       {
         "from": "plugin/dataset/api",
-        "to": "plugin/dataset/model/request",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/plugin/dataset/api",
-            "github.com/kumo-group/kmadmin/plugin/dataset/model/request"
-          ]
-        ]
-      },
-      {
-        "from": "plugin/dataset/api",
-        "to": "plugin/dataset/model/response",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/plugin/dataset/api",
-            "github.com/kumo-group/kmadmin/plugin/dataset/model/response"
-          ]
-        ]
-      },
-      {
-        "from": "plugin/dataset/api",
         "to": "plugin/dataset/service",
         "packages": [
           [
@@ -7369,21 +6651,21 @@
       },
       {
         "from": "plugin/dataset/initialize",
-        "to": "global",
+        "to": "core/global",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/dataset/initialize",
-            "github.com/kumo-group/kmadmin/global"
+            "github.com/kumo-group/kmadmin/core/global"
           ]
         ]
       },
       {
         "from": "plugin/dataset/initialize",
-        "to": "global/logger",
+        "to": "core/logger",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/dataset/initialize",
-            "github.com/kumo-group/kmadmin/global/logger"
+            "github.com/kumo-group/kmadmin/core/logger"
           ]
         ]
       },
@@ -7439,31 +6721,21 @@
       },
       {
         "from": "plugin/dataset/model",
+        "to": "model/common",
+        "packages": [
+          [
+            "github.com/kumo-group/kmadmin/plugin/dataset/model",
+            "github.com/kumo-group/kmadmin/model/common"
+          ]
+        ]
+      },
+      {
+        "from": "plugin/dataset/model",
         "to": "pkg/gorm",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/dataset/model",
             "github.com/kumo-group/kmadmin/pkg/gorm"
-          ]
-        ]
-      },
-      {
-        "from": "plugin/dataset/model/request",
-        "to": "model/common/request",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/plugin/dataset/model/request",
-            "github.com/kumo-group/kmadmin/model/common/request"
-          ]
-        ]
-      },
-      {
-        "from": "plugin/dataset/model/response",
-        "to": "plugin/dataset/model",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/plugin/dataset/model/response",
-            "github.com/kumo-group/kmadmin/plugin/dataset/model"
           ]
         ]
       },
@@ -7489,21 +6761,21 @@
       },
       {
         "from": "plugin/dataset/service",
-        "to": "global",
+        "to": "core/global",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/dataset/service",
-            "github.com/kumo-group/kmadmin/global"
+            "github.com/kumo-group/kmadmin/core/global"
           ]
         ]
       },
       {
         "from": "plugin/dataset/service",
-        "to": "model/common/request",
+        "to": "model/common",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/dataset/service",
-            "github.com/kumo-group/kmadmin/model/common/request"
+            "github.com/kumo-group/kmadmin/model/common"
           ]
         ]
       },
@@ -7524,26 +6796,6 @@
           [
             "github.com/kumo-group/kmadmin/plugin/dataset/service",
             "github.com/kumo-group/kmadmin/plugin/dataset/model"
-          ]
-        ]
-      },
-      {
-        "from": "plugin/dataset/service",
-        "to": "plugin/dataset/model/request",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/plugin/dataset/service",
-            "github.com/kumo-group/kmadmin/plugin/dataset/model/request"
-          ]
-        ]
-      },
-      {
-        "from": "plugin/dataset/service",
-        "to": "plugin/dataset/model/response",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/plugin/dataset/service",
-            "github.com/kumo-group/kmadmin/plugin/dataset/model/response"
           ]
         ]
       },
@@ -7579,21 +6831,21 @@
       },
       {
         "from": "plugin/email/api",
-        "to": "global/logger",
+        "to": "core/logger",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/email/api",
-            "github.com/kumo-group/kmadmin/global/logger"
+            "github.com/kumo-group/kmadmin/core/logger"
           ]
         ]
       },
       {
         "from": "plugin/email/api",
-        "to": "model/common/response",
+        "to": "model/common",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/email/api",
-            "github.com/kumo-group/kmadmin/model/common/response"
+            "github.com/kumo-group/kmadmin/model/common"
           ]
         ]
       },
@@ -7699,31 +6951,31 @@
       },
       {
         "from": "plugin/flow/api",
-        "to": "global",
+        "to": "core/global",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/flow/api",
-            "github.com/kumo-group/kmadmin/global"
+            "github.com/kumo-group/kmadmin/core/global"
           ]
         ]
       },
       {
         "from": "plugin/flow/api",
-        "to": "model/common/response",
+        "to": "model/common",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/flow/api",
-            "github.com/kumo-group/kmadmin/model/common/response"
+            "github.com/kumo-group/kmadmin/model/common"
           ]
         ]
       },
       {
         "from": "plugin/flow/api",
-        "to": "model/system/request",
+        "to": "model/request",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/flow/api",
-            "github.com/kumo-group/kmadmin/model/system/request"
+            "github.com/kumo-group/kmadmin/model/request"
           ]
         ]
       },
@@ -7739,26 +6991,6 @@
       },
       {
         "from": "plugin/flow/api",
-        "to": "plugin/flow/model/request",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/plugin/flow/api",
-            "github.com/kumo-group/kmadmin/plugin/flow/model/request"
-          ]
-        ]
-      },
-      {
-        "from": "plugin/flow/api",
-        "to": "plugin/flow/model/response",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/plugin/flow/api",
-            "github.com/kumo-group/kmadmin/plugin/flow/model/response"
-          ]
-        ]
-      },
-      {
-        "from": "plugin/flow/api",
         "to": "plugin/flow/service",
         "packages": [
           [
@@ -7769,11 +7001,11 @@
       },
       {
         "from": "plugin/flow/initialize",
-        "to": "global",
+        "to": "core/global",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/flow/initialize",
-            "github.com/kumo-group/kmadmin/global"
+            "github.com/kumo-group/kmadmin/core/global"
           ]
         ]
       },
@@ -7869,41 +7101,21 @@
       },
       {
         "from": "plugin/flow/model",
+        "to": "model/common",
+        "packages": [
+          [
+            "github.com/kumo-group/kmadmin/plugin/flow/model",
+            "github.com/kumo-group/kmadmin/model/common"
+          ]
+        ]
+      },
+      {
+        "from": "plugin/flow/model",
         "to": "pkg/gorm",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/flow/model",
             "github.com/kumo-group/kmadmin/pkg/gorm"
-          ]
-        ]
-      },
-      {
-        "from": "plugin/flow/model/request",
-        "to": "model/common/request",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/plugin/flow/model/request",
-            "github.com/kumo-group/kmadmin/model/common/request"
-          ]
-        ]
-      },
-      {
-        "from": "plugin/flow/model/request",
-        "to": "plugin/flow/model",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/plugin/flow/model/request",
-            "github.com/kumo-group/kmadmin/plugin/flow/model"
-          ]
-        ]
-      },
-      {
-        "from": "plugin/flow/model/response",
-        "to": "plugin/flow/model",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/plugin/flow/model/response",
-            "github.com/kumo-group/kmadmin/plugin/flow/model"
           ]
         ]
       },
@@ -7939,21 +7151,21 @@
       },
       {
         "from": "plugin/flow/service",
-        "to": "global",
+        "to": "core/global",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/flow/service",
-            "github.com/kumo-group/kmadmin/global"
+            "github.com/kumo-group/kmadmin/core/global"
           ]
         ]
       },
       {
         "from": "plugin/flow/service",
-        "to": "global/logger",
+        "to": "core/logger",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/flow/service",
-            "github.com/kumo-group/kmadmin/global/logger"
+            "github.com/kumo-group/kmadmin/core/logger"
           ]
         ]
       },
@@ -7994,26 +7206,6 @@
           [
             "github.com/kumo-group/kmadmin/plugin/flow/service",
             "github.com/kumo-group/kmadmin/plugin/flow/model"
-          ]
-        ]
-      },
-      {
-        "from": "plugin/flow/service",
-        "to": "plugin/flow/model/request",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/plugin/flow/service",
-            "github.com/kumo-group/kmadmin/plugin/flow/model/request"
-          ]
-        ]
-      },
-      {
-        "from": "plugin/flow/service",
-        "to": "plugin/flow/model/response",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/plugin/flow/service",
-            "github.com/kumo-group/kmadmin/plugin/flow/model/response"
           ]
         ]
       },
@@ -8079,31 +7271,31 @@
       },
       {
         "from": "plugin/notify/api",
-        "to": "global/logger",
+        "to": "core/logger",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/notify/api",
-            "github.com/kumo-group/kmadmin/global/logger"
+            "github.com/kumo-group/kmadmin/core/logger"
           ]
         ]
       },
       {
         "from": "plugin/notify/api",
-        "to": "model/common/response",
+        "to": "model/common",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/notify/api",
-            "github.com/kumo-group/kmadmin/model/common/response"
+            "github.com/kumo-group/kmadmin/model/common"
           ]
         ]
       },
       {
         "from": "plugin/notify/api",
-        "to": "model/system/request",
+        "to": "model/request",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/notify/api",
-            "github.com/kumo-group/kmadmin/model/system/request"
+            "github.com/kumo-group/kmadmin/model/request"
           ]
         ]
       },
@@ -8129,26 +7321,6 @@
       },
       {
         "from": "plugin/notify/api",
-        "to": "plugin/notify/model/request",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/plugin/notify/api",
-            "github.com/kumo-group/kmadmin/plugin/notify/model/request"
-          ]
-        ]
-      },
-      {
-        "from": "plugin/notify/api",
-        "to": "plugin/notify/model/response",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/plugin/notify/api",
-            "github.com/kumo-group/kmadmin/plugin/notify/model/response"
-          ]
-        ]
-      },
-      {
-        "from": "plugin/notify/api",
         "to": "plugin/notify/service",
         "packages": [
           [
@@ -8169,21 +7341,21 @@
       },
       {
         "from": "plugin/notify/initialize",
-        "to": "global",
+        "to": "core/global",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/notify/initialize",
-            "github.com/kumo-group/kmadmin/global"
+            "github.com/kumo-group/kmadmin/core/global"
           ]
         ]
       },
       {
         "from": "plugin/notify/initialize",
-        "to": "global/logger",
+        "to": "core/logger",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/notify/initialize",
-            "github.com/kumo-group/kmadmin/global/logger"
+            "github.com/kumo-group/kmadmin/core/logger"
           ]
         ]
       },
@@ -8279,31 +7451,21 @@
       },
       {
         "from": "plugin/notify/model",
+        "to": "model/common",
+        "packages": [
+          [
+            "github.com/kumo-group/kmadmin/plugin/notify/model",
+            "github.com/kumo-group/kmadmin/model/common"
+          ]
+        ]
+      },
+      {
+        "from": "plugin/notify/model",
         "to": "pkg/gorm",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/notify/model",
             "github.com/kumo-group/kmadmin/pkg/gorm"
-          ]
-        ]
-      },
-      {
-        "from": "plugin/notify/model/request",
-        "to": "model/common/request",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/plugin/notify/model/request",
-            "github.com/kumo-group/kmadmin/model/common/request"
-          ]
-        ]
-      },
-      {
-        "from": "plugin/notify/model/response",
-        "to": "plugin/notify/model",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/plugin/notify/model/response",
-            "github.com/kumo-group/kmadmin/plugin/notify/model"
           ]
         ]
       },
@@ -8339,21 +7501,21 @@
       },
       {
         "from": "plugin/notify/service",
-        "to": "global",
+        "to": "core/global",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/notify/service",
-            "github.com/kumo-group/kmadmin/global"
+            "github.com/kumo-group/kmadmin/core/global"
           ]
         ]
       },
       {
         "from": "plugin/notify/service",
-        "to": "global/logger",
+        "to": "core/logger",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/notify/service",
-            "github.com/kumo-group/kmadmin/global/logger"
+            "github.com/kumo-group/kmadmin/core/logger"
           ]
         ]
       },
@@ -8409,26 +7571,6 @@
       },
       {
         "from": "plugin/notify/service",
-        "to": "plugin/notify/model/request",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/plugin/notify/service",
-            "github.com/kumo-group/kmadmin/plugin/notify/model/request"
-          ]
-        ]
-      },
-      {
-        "from": "plugin/notify/service",
-        "to": "plugin/notify/model/response",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/plugin/notify/service",
-            "github.com/kumo-group/kmadmin/plugin/notify/model/response"
-          ]
-        ]
-      },
-      {
-        "from": "plugin/notify/service",
         "to": "plugin/notify/plugin",
         "packages": [
           [
@@ -8459,11 +7601,11 @@
       },
       {
         "from": "plugin/notify/service/channel",
-        "to": "global",
+        "to": "core/global",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/notify/service/channel",
-            "github.com/kumo-group/kmadmin/global"
+            "github.com/kumo-group/kmadmin/core/global"
           ]
         ]
       },
@@ -8479,11 +7621,11 @@
       },
       {
         "from": "plugin/plugin-tool/utils",
-        "to": "global",
+        "to": "core/global",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/plugin-tool/utils",
-            "github.com/kumo-group/kmadmin/global"
+            "github.com/kumo-group/kmadmin/core/global"
           ]
         ]
       },
@@ -8529,21 +7671,21 @@
       },
       {
         "from": "plugin/report/api",
-        "to": "global/logger",
+        "to": "core/logger",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/report/api",
-            "github.com/kumo-group/kmadmin/global/logger"
+            "github.com/kumo-group/kmadmin/core/logger"
           ]
         ]
       },
       {
         "from": "plugin/report/api",
-        "to": "model/common/response",
+        "to": "model/common",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/report/api",
-            "github.com/kumo-group/kmadmin/model/common/response"
+            "github.com/kumo-group/kmadmin/model/common"
           ]
         ]
       },
@@ -8559,26 +7701,6 @@
       },
       {
         "from": "plugin/report/api",
-        "to": "plugin/report/model/request",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/plugin/report/api",
-            "github.com/kumo-group/kmadmin/plugin/report/model/request"
-          ]
-        ]
-      },
-      {
-        "from": "plugin/report/api",
-        "to": "plugin/report/model/response",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/plugin/report/api",
-            "github.com/kumo-group/kmadmin/plugin/report/model/response"
-          ]
-        ]
-      },
-      {
-        "from": "plugin/report/api",
         "to": "plugin/report/service",
         "packages": [
           [
@@ -8589,21 +7711,21 @@
       },
       {
         "from": "plugin/report/initialize",
-        "to": "global",
+        "to": "core/global",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/report/initialize",
-            "github.com/kumo-group/kmadmin/global"
+            "github.com/kumo-group/kmadmin/core/global"
           ]
         ]
       },
       {
         "from": "plugin/report/initialize",
-        "to": "global/logger",
+        "to": "core/logger",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/report/initialize",
-            "github.com/kumo-group/kmadmin/global/logger"
+            "github.com/kumo-group/kmadmin/core/logger"
           ]
         ]
       },
@@ -8659,6 +7781,16 @@
       },
       {
         "from": "plugin/report/model",
+        "to": "model/common",
+        "packages": [
+          [
+            "github.com/kumo-group/kmadmin/plugin/report/model",
+            "github.com/kumo-group/kmadmin/model/common"
+          ]
+        ]
+      },
+      {
+        "from": "plugin/report/model",
         "to": "pkg/gorm",
         "packages": [
           [
@@ -8668,52 +7800,12 @@
         ]
       },
       {
-        "from": "plugin/report/model/request",
-        "to": "model/common/request",
+        "from": "plugin/report/model",
+        "to": "plugin/dataset/model",
         "packages": [
           [
-            "github.com/kumo-group/kmadmin/plugin/report/model/request",
-            "github.com/kumo-group/kmadmin/model/common/request"
-          ]
-        ]
-      },
-      {
-        "from": "plugin/report/model/request",
-        "to": "plugin/dataset/model/request",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/plugin/report/model/request",
-            "github.com/kumo-group/kmadmin/plugin/dataset/model/request"
-          ]
-        ]
-      },
-      {
-        "from": "plugin/report/model/response",
-        "to": "plugin/dataset/model/response",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/plugin/report/model/response",
-            "github.com/kumo-group/kmadmin/plugin/dataset/model/response"
-          ]
-        ]
-      },
-      {
-        "from": "plugin/report/model/response",
-        "to": "plugin/report/model",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/plugin/report/model/response",
-            "github.com/kumo-group/kmadmin/plugin/report/model"
-          ]
-        ]
-      },
-      {
-        "from": "plugin/report/model/response",
-        "to": "plugin/report/model/request",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/plugin/report/model/response",
-            "github.com/kumo-group/kmadmin/plugin/report/model/request"
+            "github.com/kumo-group/kmadmin/plugin/report/model",
+            "github.com/kumo-group/kmadmin/plugin/dataset/model"
           ]
         ]
       },
@@ -8749,31 +7841,31 @@
       },
       {
         "from": "plugin/report/service",
-        "to": "config",
+        "to": "core/config",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/report/service",
-            "github.com/kumo-group/kmadmin/config"
+            "github.com/kumo-group/kmadmin/core/config"
           ]
         ]
       },
       {
         "from": "plugin/report/service",
-        "to": "global",
+        "to": "core/global",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/report/service",
-            "github.com/kumo-group/kmadmin/global"
+            "github.com/kumo-group/kmadmin/core/global"
           ]
         ]
       },
       {
         "from": "plugin/report/service",
-        "to": "global/logger",
+        "to": "core/logger",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/plugin/report/service",
-            "github.com/kumo-group/kmadmin/global/logger"
+            "github.com/kumo-group/kmadmin/core/logger"
           ]
         ]
       },
@@ -8809,26 +7901,6 @@
       },
       {
         "from": "plugin/report/service",
-        "to": "plugin/dataset/model/request",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/plugin/report/service",
-            "github.com/kumo-group/kmadmin/plugin/dataset/model/request"
-          ]
-        ]
-      },
-      {
-        "from": "plugin/report/service",
-        "to": "plugin/dataset/model/response",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/plugin/report/service",
-            "github.com/kumo-group/kmadmin/plugin/dataset/model/response"
-          ]
-        ]
-      },
-      {
-        "from": "plugin/report/service",
         "to": "plugin/dataset/service",
         "packages": [
           [
@@ -8854,26 +7926,6 @@
           [
             "github.com/kumo-group/kmadmin/plugin/report/service",
             "github.com/kumo-group/kmadmin/plugin/report/model"
-          ]
-        ]
-      },
-      {
-        "from": "plugin/report/service",
-        "to": "plugin/report/model/request",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/plugin/report/service",
-            "github.com/kumo-group/kmadmin/plugin/report/model/request"
-          ]
-        ]
-      },
-      {
-        "from": "plugin/report/service",
-        "to": "plugin/report/model/response",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/plugin/report/service",
-            "github.com/kumo-group/kmadmin/plugin/report/model/response"
           ]
         ]
       },
@@ -9029,21 +8081,21 @@
       },
       {
         "from": "service/example",
-        "to": "global",
+        "to": "core/global",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/service/example",
-            "github.com/kumo-group/kmadmin/global"
+            "github.com/kumo-group/kmadmin/core/global"
           ]
         ]
       },
       {
         "from": "service/example",
-        "to": "model/common/request",
+        "to": "model/common",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/service/example",
-            "github.com/kumo-group/kmadmin/model/common/request"
+            "github.com/kumo-group/kmadmin/model/common"
           ]
         ]
       },
@@ -9059,11 +8111,11 @@
       },
       {
         "from": "service/media",
-        "to": "global",
+        "to": "core/global",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/service/media",
-            "github.com/kumo-group/kmadmin/global"
+            "github.com/kumo-group/kmadmin/core/global"
           ]
         ]
       },
@@ -9074,26 +8126,6 @@
           [
             "github.com/kumo-group/kmadmin/service/media",
             "github.com/kumo-group/kmadmin/model/media"
-          ]
-        ]
-      },
-      {
-        "from": "service/media",
-        "to": "model/media/request",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/service/media",
-            "github.com/kumo-group/kmadmin/model/media/request"
-          ]
-        ]
-      },
-      {
-        "from": "service/media",
-        "to": "model/media/response",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/service/media",
-            "github.com/kumo-group/kmadmin/model/media/response"
           ]
         ]
       },
@@ -9139,31 +8171,31 @@
       },
       {
         "from": "service/system",
-        "to": "config",
+        "to": "core/config",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/service/system",
-            "github.com/kumo-group/kmadmin/config"
+            "github.com/kumo-group/kmadmin/core/config"
           ]
         ]
       },
       {
         "from": "service/system",
-        "to": "global",
+        "to": "core/global",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/service/system",
-            "github.com/kumo-group/kmadmin/global"
+            "github.com/kumo-group/kmadmin/core/global"
           ]
         ]
       },
       {
         "from": "service/system",
-        "to": "global/logger",
+        "to": "core/logger",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/service/system",
-            "github.com/kumo-group/kmadmin/global/logger"
+            "github.com/kumo-group/kmadmin/core/logger"
           ]
         ]
       },
@@ -9179,21 +8211,21 @@
       },
       {
         "from": "service/system",
-        "to": "model/common/request",
+        "to": "model/request",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/service/system",
-            "github.com/kumo-group/kmadmin/model/common/request"
+            "github.com/kumo-group/kmadmin/model/request"
           ]
         ]
       },
       {
         "from": "service/system",
-        "to": "model/common/response",
+        "to": "model/response",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/service/system",
-            "github.com/kumo-group/kmadmin/model/common/response"
+            "github.com/kumo-group/kmadmin/model/response"
           ]
         ]
       },
@@ -9204,26 +8236,6 @@
           [
             "github.com/kumo-group/kmadmin/service/system",
             "github.com/kumo-group/kmadmin/model/system"
-          ]
-        ]
-      },
-      {
-        "from": "service/system",
-        "to": "model/system/request",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/service/system",
-            "github.com/kumo-group/kmadmin/model/system/request"
-          ]
-        ]
-      },
-      {
-        "from": "service/system",
-        "to": "model/system/response",
-        "packages": [
-          [
-            "github.com/kumo-group/kmadmin/service/system",
-            "github.com/kumo-group/kmadmin/model/system/response"
           ]
         ]
       },
@@ -9429,21 +8441,21 @@
       },
       {
         "from": "utils",
-        "to": "global/logger",
+        "to": "core/logger",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/utils",
-            "github.com/kumo-group/kmadmin/global/logger"
+            "github.com/kumo-group/kmadmin/core/logger"
           ]
         ]
       },
       {
         "from": "utils/ast",
-        "to": "global",
+        "to": "core/global",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/utils/ast",
-            "github.com/kumo-group/kmadmin/global"
+            "github.com/kumo-group/kmadmin/core/global"
           ]
         ]
       },
@@ -9459,61 +8471,61 @@
       },
       {
         "from": "utils/autocode",
-        "to": "model/system/request",
+        "to": "model/request",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/utils/autocode",
-            "github.com/kumo-group/kmadmin/model/system/request"
+            "github.com/kumo-group/kmadmin/model/request"
           ]
         ]
       },
       {
         "from": "utils/captcha",
-        "to": "global",
+        "to": "core/global",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/utils/captcha",
-            "github.com/kumo-group/kmadmin/global"
+            "github.com/kumo-group/kmadmin/core/global"
           ]
         ]
       },
       {
         "from": "utils/datascope",
-        "to": "global/logger",
+        "to": "core/logger",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/utils/datascope",
-            "github.com/kumo-group/kmadmin/global/logger"
+            "github.com/kumo-group/kmadmin/core/logger"
           ]
         ]
       },
       {
         "from": "utils/request",
-        "to": "global/logger",
+        "to": "core/logger",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/utils/request",
-            "github.com/kumo-group/kmadmin/global/logger"
+            "github.com/kumo-group/kmadmin/core/logger"
           ]
         ]
       },
       {
         "from": "utils/upload",
-        "to": "global",
+        "to": "core/global",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/utils/upload",
-            "github.com/kumo-group/kmadmin/global"
+            "github.com/kumo-group/kmadmin/core/global"
           ]
         ]
       },
       {
         "from": "utils/upload",
-        "to": "global/logger",
+        "to": "core/logger",
         "packages": [
           [
             "github.com/kumo-group/kmadmin/utils/upload",
-            "github.com/kumo-group/kmadmin/global/logger"
+            "github.com/kumo-group/kmadmin/core/logger"
           ]
         ]
       },
@@ -9588,16 +8600,6 @@
       "path/filepath",
       "strings"
     ],
-    "github.com/kumo-group/kmadmin/config": [
-      "fmt",
-      "go.uber.org/zap/zapcore",
-      "gorm.io/gorm/logger",
-      "net",
-      "net/url",
-      "path/filepath",
-      "strings",
-      "time"
-    ],
     "github.com/kumo-group/kmadmin/core": [
       "context",
       "flag",
@@ -9614,21 +8616,17 @@
       "syscall",
       "time"
     ],
-    "github.com/kumo-group/kmadmin/core/internal": [
-      "context",
+    "github.com/kumo-group/kmadmin/core/config": [
       "fmt",
-      "go.uber.org/zap",
       "go.uber.org/zap/zapcore",
-      "os",
+      "gorm.io/gorm/logger",
+      "net",
+      "net/url",
       "path/filepath",
       "strings",
-      "sync",
       "time"
     ],
-    "github.com/kumo-group/kmadmin/docs": [
-      "github.com/swaggo/swag"
-    ],
-    "github.com/kumo-group/kmadmin/global": [
+    "github.com/kumo-group/kmadmin/core/global": [
       "fmt",
       "github.com/gin-gonic/gin",
       "github.com/mark3labs/mcp-go/server",
@@ -9645,7 +8643,18 @@
       "sync",
       "time"
     ],
-    "github.com/kumo-group/kmadmin/global/logger": [
+    "github.com/kumo-group/kmadmin/core/internal": [
+      "context",
+      "fmt",
+      "go.uber.org/zap",
+      "go.uber.org/zap/zapcore",
+      "os",
+      "path/filepath",
+      "strings",
+      "sync",
+      "time"
+    ],
+    "github.com/kumo-group/kmadmin/core/logger": [
       "context",
       "crypto/rand",
       "encoding/hex",
@@ -9654,6 +8663,9 @@
       "go.uber.org/zap/zapcore",
       "net/http",
       "strings"
+    ],
+    "github.com/kumo-group/kmadmin/docs": [
+      "github.com/swaggo/swag"
     ],
     "github.com/kumo-group/kmadmin/initialize": [
       "bufio",
@@ -9777,26 +8789,36 @@
       "encoding/json",
       "errors",
       "fmt",
+      "github.com/gin-gonic/gin",
       "gorm.io/gorm",
       "gorm.io/gorm/schema",
       "math/rand",
-      "reflect",
-      "strings",
-      "sync"
-    ],
-    "github.com/kumo-group/kmadmin/model/common/request": [
-      "errors",
-      "gorm.io/gorm",
+      "net/http",
       "reflect",
       "regexp",
       "strconv",
-      "strings"
+      "strings",
+      "sync"
     ],
-    "github.com/kumo-group/kmadmin/model/common/response": [
+    "github.com/kumo-group/kmadmin/model/media": [
+      "time"
+    ],
+    "github.com/kumo-group/kmadmin/model/request": [
+      "context",
+      "encoding/json",
+      "errors",
+      "fmt",
       "github.com/gin-gonic/gin",
-      "net/http"
+      "github.com/golang-jwt/jwt/v5",
+      "github.com/google/uuid",
+      "github.com/pkg/errors",
+      "go/token",
+      "net/http",
+      "os",
+      "strings",
+      "time"
     ],
-    "github.com/kumo-group/kmadmin/model/media/request": [
+    "github.com/kumo-group/kmadmin/model/response": [
       "time"
     ],
     "github.com/kumo-group/kmadmin/model/system": [
@@ -9819,24 +8841,6 @@
       "time",
       "unicode",
       "unicode/utf8"
-    ],
-    "github.com/kumo-group/kmadmin/model/system/request": [
-      "context",
-      "encoding/json",
-      "errors",
-      "fmt",
-      "github.com/gin-gonic/gin",
-      "github.com/golang-jwt/jwt/v5",
-      "github.com/google/uuid",
-      "github.com/pkg/errors",
-      "go/token",
-      "net/http",
-      "os",
-      "strings",
-      "time"
-    ],
-    "github.com/kumo-group/kmadmin/model/system/response": [
-      "time"
     ],
     "github.com/kumo-group/kmadmin/pkg/compress": [
       "archive/zip",
@@ -10018,13 +9022,8 @@
       "github.com/gin-gonic/gin"
     ],
     "github.com/kumo-group/kmadmin/plugin/customform/model": [
+      "encoding/json",
       "gorm.io/datatypes",
-      "time"
-    ],
-    "github.com/kumo-group/kmadmin/plugin/customform/model/request": [
-      "encoding/json"
-    ],
-    "github.com/kumo-group/kmadmin/plugin/customform/model/response": [
       "time"
     ],
     "github.com/kumo-group/kmadmin/plugin/customform/router": [
@@ -10169,20 +9168,10 @@
       "strings"
     ],
     "github.com/kumo-group/kmadmin/plugin/flow/model": [
-      "github.com/google/uuid",
-      "gorm.io/datatypes",
-      "time"
-    ],
-    "github.com/kumo-group/kmadmin/plugin/flow/model/request": [
       "errors",
       "github.com/google/uuid",
       "gorm.io/datatypes",
       "strings",
-      "time"
-    ],
-    "github.com/kumo-group/kmadmin/plugin/flow/model/response": [
-      "github.com/google/uuid",
-      "gorm.io/datatypes",
       "time"
     ],
     "github.com/kumo-group/kmadmin/plugin/flow/router": [
@@ -10247,13 +9236,6 @@
     ],
     "github.com/kumo-group/kmadmin/plugin/notify/model": [
       "gorm.io/datatypes",
-      "time"
-    ],
-    "github.com/kumo-group/kmadmin/plugin/notify/model/request": [
-      "gorm.io/datatypes",
-      "time"
-    ],
-    "github.com/kumo-group/kmadmin/plugin/notify/model/response": [
       "time"
     ],
     "github.com/kumo-group/kmadmin/plugin/notify/router": [
@@ -10346,9 +9328,6 @@
     ],
     "github.com/kumo-group/kmadmin/plugin/report/model": [
       "gorm.io/datatypes",
-      "time"
-    ],
-    "github.com/kumo-group/kmadmin/plugin/report/model/response": [
       "time"
     ],
     "github.com/kumo-group/kmadmin/plugin/report/plugin": [

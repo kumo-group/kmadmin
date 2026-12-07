@@ -9,10 +9,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/plugin/customform/model"
-	customRequest "github.com/kumo-group/kmadmin/plugin/customform/model/request"
-	customResponse "github.com/kumo-group/kmadmin/plugin/customform/model/response"
 	"gorm.io/datatypes"
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
@@ -20,7 +18,7 @@ import (
 
 type formService struct{}
 
-func (s *formService) CreateDefinition(ctx context.Context, input customRequest.DefinitionInput) (definition model.Definition, err error) {
+func (s *formService) CreateDefinition(ctx context.Context, input model.DefinitionInput) (definition model.Definition, err error) {
 	schema, options, err := normalizeDefinition(input.Name, input.Code, input.Schema, input.Options)
 	if err != nil {
 		return definition, err
@@ -38,7 +36,7 @@ func (s *formService) CreateDefinition(ctx context.Context, input customRequest.
 	return definition, err
 }
 
-func (s *formService) UpdateDefinition(ctx context.Context, input customRequest.DefinitionInput) (definition model.Definition, err error) {
+func (s *formService) UpdateDefinition(ctx context.Context, input model.DefinitionInput) (definition model.Definition, err error) {
 	if input.ID == 0 || input.Revision == 0 {
 		return definition, fmt.Errorf("缺少表单ID或修订号")
 	}
@@ -81,7 +79,7 @@ func (s *formService) GetDefinition(ctx context.Context, id uint) (definition mo
 	return definition, mapDefinitionError(err)
 }
 
-func (s *formService) ListDefinitions(ctx context.Context, info customRequest.DefinitionSearch) (list []customResponse.DefinitionSummary, total int64, err error) {
+func (s *formService) ListDefinitions(ctx context.Context, info model.DefinitionSearch) (list []model.DefinitionSummary, total int64, err error) {
 	limit, offset := info.LimitOffset()
 	db := global.GVA_DB.WithContext(ctx).Model(&model.Definition{})
 	if keyword := strings.TrimSpace(info.Keyword); keyword != "" {
@@ -104,7 +102,7 @@ func (s *formService) ListDefinitions(ctx context.Context, info customRequest.De
 	return list, total, err
 }
 
-func (s *formService) Publish(ctx context.Context, input customRequest.RevisionRequest) (version model.Version, err error) {
+func (s *formService) Publish(ctx context.Context, input model.RevisionRequest) (version model.Version, err error) {
 	if input.ID == 0 || input.Revision == 0 {
 		return version, fmt.Errorf("缺少表单ID或修订号")
 	}
@@ -172,7 +170,7 @@ func (s *formService) ListVersions(ctx context.Context, formID uint) (versions [
 	return versions, err
 }
 
-func (s *formService) ActivateVersion(ctx context.Context, input customRequest.ActivateVersionRequest) (definition model.Definition, err error) {
+func (s *formService) ActivateVersion(ctx context.Context, input model.ActivateVersionRequest) (definition model.Definition, err error) {
 	err = global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		if findErr := tx.Where("id = ?", input.ID).First(&definition).Error; findErr != nil {
 			return mapDefinitionError(findErr)
@@ -203,7 +201,7 @@ func (s *formService) ActivateVersion(ctx context.Context, input customRequest.A
 	return definition, err
 }
 
-func (s *formService) Archive(ctx context.Context, input customRequest.RevisionRequest) error {
+func (s *formService) Archive(ctx context.Context, input model.RevisionRequest) error {
 	result := global.GVA_DB.WithContext(ctx).Model(&model.Definition{}).
 		Where("id = ? AND revision = ? AND status <> ?", input.ID, input.Revision, model.StatusArchived).
 		Updates(map[string]any{"status": model.StatusArchived, "revision": gorm.Expr("revision + 1")})
@@ -216,7 +214,7 @@ func (s *formService) Archive(ctx context.Context, input customRequest.RevisionR
 	return nil
 }
 
-func (s *formService) GetRuntimeForm(ctx context.Context, id, versionID uint) (runtime customResponse.RuntimeForm, err error) {
+func (s *formService) GetRuntimeForm(ctx context.Context, id, versionID uint) (runtime model.RuntimeForm, err error) {
 	definition, err := s.GetDefinition(ctx, id)
 	if err != nil {
 		return runtime, err
@@ -238,7 +236,7 @@ func (s *formService) GetRuntimeForm(ctx context.Context, id, versionID uint) (r
 		}
 		return runtime, err
 	}
-	return customResponse.RuntimeForm{
+	return model.RuntimeForm{
 		ID:          definition.ID,
 		Name:        definition.Name,
 		Code:        definition.Code,

@@ -5,10 +5,10 @@ import (
 	"time"
 
 	"github.com/gin-gonic/gin"
-	"github.com/kumo-group/kmadmin/global"
-	"github.com/kumo-group/kmadmin/global/logger"
-	"github.com/kumo-group/kmadmin/model/common/response"
-	systemRes "github.com/kumo-group/kmadmin/model/system/response"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/core/logger"
+	"github.com/kumo-group/kmadmin/model/common"
+	systemRes "github.com/kumo-group/kmadmin/model/response"
 	"github.com/kumo-group/kmadmin/utils/captcha"
 	"github.com/mojocn/base64Captcha"
 )
@@ -24,7 +24,7 @@ type BaseApi struct{}
 // @Summary   生成验证码
 // @accept    application/json
 // @Produce   application/json
-// @Success   200  {object}  response.Response{data=systemRes.SysCaptchaResponse,msg=string}  "生成验证码,返回包括随机数id,base64,验证码长度,是否开启验证码"
+// @Success   200  {object}  common.Response{data=systemRes.SysCaptchaResponse,msg=string}  "生成验证码,返回包括随机数id,base64,验证码长度,是否开启验证码"
 // @Router    /base/captcha [post]
 func (b *BaseApi) Captcha(c *gin.Context) {
 	cfg := securityConfigService.Current(c.Request.Context())
@@ -47,10 +47,10 @@ func (b *BaseApi) Captcha(c *gin.Context) {
 	id, b64s, _, err := cp.Generate()
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("验证码获取失败!")
-		response.FailWithMessage("验证码获取失败", c)
+		common.FailWithMessage("验证码获取失败", c)
 		return
 	}
-	response.OkWithDetailed(systemRes.SysCaptchaResponse{
+	common.OkWithDetailed(systemRes.SysCaptchaResponse{
 		CaptchaId:     id,
 		PicPath:       b64s,
 		CaptchaLength: cfg.KeyLong,

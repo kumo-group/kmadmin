@@ -16,9 +16,9 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/jordan-wright/email"
-	systemConfig "github.com/kumo-group/kmadmin/config"
-	"github.com/kumo-group/kmadmin/global"
-	"github.com/kumo-group/kmadmin/global/logger"
+	systemConfig "github.com/kumo-group/kmadmin/core/config"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/core/logger"
 	"github.com/kumo-group/kmadmin/plugin/report/model"
 	"github.com/kumo-group/kmadmin/plugin/report/plugin"
 	"github.com/kumo-group/kmadmin/utils/datascope"

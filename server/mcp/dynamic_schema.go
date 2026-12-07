@@ -11,7 +11,7 @@ import (
 	"github.com/mark3labs/mcp-go/mcp"
 	mcpServer "github.com/mark3labs/mcp-go/server"
 
-	autoRes "github.com/kumo-group/kmadmin/plugin/ai/model/response"
+	"github.com/kumo-group/kmadmin/plugin/ai/model"
 )
 
 // scalarToString 把 MCP 入参(JSON 解码后数字均为 float64)转成用于 path/query 的字符串。
@@ -32,7 +32,7 @@ func scalarToString(v any) string {
 
 // manifestCommandToTool 把 CLI 管线产出的 command 定义转成 MCP Tool（用 raw JSON schema）。
 // 参数定义（SysCliManifestParameter）→ JSON Schema properties，几乎一一对应。
-func manifestCommandToTool(cmd autoRes.SysCliManifestCommand) (mcp.Tool, error) {
+func manifestCommandToTool(cmd model.SysCliManifestCommand) (mcp.Tool, error) {
 	properties := make(map[string]any, len(cmd.Parameters))
 	required := make([]string, 0, len(cmd.Parameters))
 	for _, p := range cmd.Parameters {
@@ -107,7 +107,7 @@ func arrayItemJSONType(t string) string {
 
 // makeDynamicHandler 为一个 command 定义创建 MCP tool handler。
 // 执行时：从 MCP 调用参数取值 → 按 parameter.Location 组 path/query/body → 调 GVA。
-func makeDynamicHandler(cmd autoRes.SysCliManifestCommand) mcpServer.ToolHandlerFunc {
+func makeDynamicHandler(cmd model.SysCliManifestCommand) mcpServer.ToolHandlerFunc {
 	return func(ctx context.Context, request mcp.CallToolRequest) (*mcp.CallToolResult, error) {
 		args, _ := request.Params.Arguments.(map[string]any)
 		if args == nil {

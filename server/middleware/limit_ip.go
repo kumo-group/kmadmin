@@ -6,9 +6,9 @@ import (
 	"time"
 
 	"github.com/gin-gonic/gin"
-	"github.com/kumo-group/kmadmin/global"
-	"github.com/kumo-group/kmadmin/global/logger"
-	"github.com/kumo-group/kmadmin/model/common/response"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/core/logger"
+	"github.com/kumo-group/kmadmin/model/common"
 	"github.com/kumo-group/kmadmin/service"
 )
 
@@ -26,7 +26,7 @@ type LimitConfig struct {
 func (l LimitConfig) LimitWithTime() gin.HandlerFunc {
 	return func(c *gin.Context) {
 		if err := l.CheckOrMark(l.GenerationKey(c), l.Expire, l.Limit); err != nil {
-			c.JSON(http.StatusOK, gin.H{"code": response.ERROR, "msg": err.Error()})
+			c.JSON(http.StatusOK, gin.H{"code": common.ERROR, "msg": err.Error()})
 			c.Abort()
 			return
 		} else {
@@ -100,7 +100,7 @@ func SecurityLimit() gin.HandlerFunc {
 		}
 		key := "GVA_SecLimit" + c.ClientIP() + c.FullPath()
 		if err := CacheCheckOrMark(key, window, count); err != nil {
-			c.JSON(http.StatusOK, gin.H{"code": response.ERROR, "msg": err.Error()})
+			c.JSON(http.StatusOK, gin.H{"code": common.ERROR, "msg": err.Error()})
 			c.Abort()
 			return
 		}

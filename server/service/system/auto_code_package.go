@@ -9,11 +9,10 @@ import (
 	"strings"
 	"text/template"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/model/common"
-	comReq "github.com/kumo-group/kmadmin/model/common/request"
+	"github.com/kumo-group/kmadmin/model/request"
 	model "github.com/kumo-group/kmadmin/model/system"
-	"github.com/kumo-group/kmadmin/model/system/request"
 	"github.com/kumo-group/kmadmin/utils/ast"
 	"github.com/kumo-group/kmadmin/utils/autocode"
 	"github.com/pkg/errors"
@@ -107,7 +106,7 @@ func (s *autoCodePackage) Create(ctx context.Context, info *request.SysAutoCodeP
 // Delete 删除包记录
 // @author: [piexlmax](https://github.com/piexlmax)
 // @author: [SliverHorn](https://github.com/SliverHorn)
-func (s *autoCodePackage) Delete(ctx context.Context, info comReq.GetById) error {
+func (s *autoCodePackage) Delete(ctx context.Context, info common.GetById) error {
 	err := global.GVA_DB.WithContext(ctx).Delete(&model.SysAutoCodePackage{}, info.Uint()).Error
 	if err != nil {
 		return errors.Wrap(err, "删除失败!")

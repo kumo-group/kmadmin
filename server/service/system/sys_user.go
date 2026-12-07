@@ -7,12 +7,12 @@ import (
 	"time"
 
 	"github.com/kumo-group/kmadmin/model/common"
-	systemReq "github.com/kumo-group/kmadmin/model/system/request"
+	systemReq "github.com/kumo-group/kmadmin/model/request"
 	"github.com/kumo-group/kmadmin/pkg/hashutil"
 
 	"github.com/google/uuid"
-	"github.com/kumo-group/kmadmin/global"
-	"github.com/kumo-group/kmadmin/global/logger"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/core/logger"
 	"github.com/kumo-group/kmadmin/model/system"
 	"gorm.io/gorm"
 )

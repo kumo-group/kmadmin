@@ -2,11 +2,10 @@ package system
 
 import (
 	"github.com/gin-gonic/gin"
-	"github.com/kumo-group/kmadmin/global/logger"
-	"github.com/kumo-group/kmadmin/model/common/request"
-	"github.com/kumo-group/kmadmin/model/common/response"
+	"github.com/kumo-group/kmadmin/core/logger"
+	"github.com/kumo-group/kmadmin/model/common"
+	systemReq "github.com/kumo-group/kmadmin/model/request"
 	"github.com/kumo-group/kmadmin/model/system"
-	systemReq "github.com/kumo-group/kmadmin/model/system/request"
 )
 
 type SysPositionApi struct{}
@@ -18,24 +17,24 @@ type SysPositionApi struct{}
 // @accept    application/json
 // @Produce   application/json
 // @Param     data  body      system.SysPosition             true  "岗位名称, 岗位编码"
-// @Success   200   {object}  response.Response{msg=string}  "创建岗位"
+// @Success   200   {object}  common.Response{msg=string}  "创建岗位"
 // @Router    /position/createPosition [post]
 func (a *SysPositionApi) CreateSysPosition(c *gin.Context) {
 	var pos system.SysPosition
 	if err := c.ShouldBindJSON(&pos); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	if pos.Name == "" {
-		response.FailWithMessage("岗位名称不能为空", c)
+		common.FailWithMessage("岗位名称不能为空", c)
 		return
 	}
 	if err := positionService.CreateSysPosition(c.Request.Context(), &pos); err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("创建失败!")
-		response.FailWithMessage("创建失败:"+err.Error(), c)
+		common.FailWithMessage("创建失败:"+err.Error(), c)
 		return
 	}
-	response.OkWithMessage("创建成功", c)
+	common.OkWithMessage("创建成功", c)
 }
 
 // UpdateSysPosition
@@ -45,24 +44,24 @@ func (a *SysPositionApi) CreateSysPosition(c *gin.Context) {
 // @accept    application/json
 // @Produce   application/json
 // @Param     data  body      system.SysPosition             true  "岗位ID, 岗位名称"
-// @Success   200   {object}  response.Response{msg=string}  "更新岗位"
+// @Success   200   {object}  common.Response{msg=string}  "更新岗位"
 // @Router    /position/updatePosition [put]
 func (a *SysPositionApi) UpdateSysPosition(c *gin.Context) {
 	var pos system.SysPosition
 	if err := c.ShouldBindJSON(&pos); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	if pos.ID == 0 {
-		response.FailWithMessage("岗位ID不能为空", c)
+		common.FailWithMessage("岗位ID不能为空", c)
 		return
 	}
 	if err := positionService.UpdateSysPosition(c.Request.Context(), &pos); err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("更新失败!")
-		response.FailWithMessage("更新失败:"+err.Error(), c)
+		common.FailWithMessage("更新失败:"+err.Error(), c)
 		return
 	}
-	response.OkWithMessage("更新成功", c)
+	common.OkWithMessage("更新成功", c)
 }
 
 // DeleteSysPosition
@@ -71,21 +70,21 @@ func (a *SysPositionApi) UpdateSysPosition(c *gin.Context) {
 // @Security  ApiKeyAuth
 // @accept    application/json
 // @Produce   application/json
-// @Param     data  body      request.GetById                true  "岗位ID"
-// @Success   200   {object}  response.Response{msg=string}  "删除岗位"
+// @Param     data  body      common.GetById                true  "岗位ID"
+// @Success   200   {object}  common.Response{msg=string}  "删除岗位"
 // @Router    /position/deletePosition [delete]
 func (a *SysPositionApi) DeleteSysPosition(c *gin.Context) {
-	var req request.GetById
+	var req common.GetById
 	if err := c.ShouldBindJSON(&req); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	if err := positionService.DeleteSysPosition(c.Request.Context(), req.Uint()); err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("删除失败!")
-		response.FailWithMessage("删除失败:"+err.Error(), c)
+		common.FailWithMessage("删除失败:"+err.Error(), c)
 		return
 	}
-	response.OkWithMessage("删除成功", c)
+	common.OkWithMessage("删除成功", c)
 }
 
 // GetSysPositionList
@@ -95,21 +94,21 @@ func (a *SysPositionApi) DeleteSysPosition(c *gin.Context) {
 // @accept    application/json
 // @Produce   application/json
 // @Param     data  body      systemReq.SysPositionSearch                                          true  "页码, 每页大小, 搜索条件"
-// @Success   200   {object}  response.Response{data=response.PageResult{list=[]system.SysPosition},msg=string}  "分页获取岗位列表"
+// @Success   200   {object}  common.Response{data=common.PageResult{list=[]system.SysPosition},msg=string}  "分页获取岗位列表"
 // @Router    /position/getPositionList [post]
 func (a *SysPositionApi) GetSysPositionList(c *gin.Context) {
 	var search systemReq.SysPositionSearch
 	if err := c.ShouldBindJSON(&search); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	list, total, err := positionService.GetSysPositionList(c.Request.Context(), search)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("获取失败!")
-		response.FailWithMessage("获取失败:"+err.Error(), c)
+		common.FailWithMessage("获取失败:"+err.Error(), c)
 		return
 	}
-	response.OkWithDetailed(response.PageResult{
+	common.OkWithDetailed(common.PageResult{
 		List:     list,
 		Total:    total,
 		Page:     search.Page,
@@ -124,21 +123,21 @@ func (a *SysPositionApi) GetSysPositionList(c *gin.Context) {
 // @accept    application/json
 // @Produce   application/json
 // @Param     id  query     uint                                                   true  "岗位ID"
-// @Success   200  {object}  response.Response{data=system.SysPosition,msg=string}  "获取成功"
+// @Success   200  {object}  common.Response{data=system.SysPosition,msg=string}  "获取成功"
 // @Router    /position/findPosition [get]
 func (a *SysPositionApi) FindSysPosition(c *gin.Context) {
-	var req request.GetById
+	var req common.GetById
 	if err := c.ShouldBindQuery(&req); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	pos, err := positionService.GetSysPosition(c.Request.Context(), req.Uint())
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("获取失败!")
-		response.FailWithMessage("获取失败:"+err.Error(), c)
+		common.FailWithMessage("获取失败:"+err.Error(), c)
 		return
 	}
-	response.OkWithDetailed(pos, "获取成功", c)
+	common.OkWithDetailed(pos, "获取成功", c)
 }
 
 // GetPositionUsers
@@ -147,24 +146,24 @@ func (a *SysPositionApi) FindSysPosition(c *gin.Context) {
 // @Security  ApiKeyAuth
 // @Produce   application/json
 // @Param     positionId  query     uint                                       true  "岗位ID"
-// @Success   200         {object}  response.Response{data=[]uint,msg=string}  "获取成功"
+// @Success   200         {object}  common.Response{data=[]uint,msg=string}  "获取成功"
 // @Router    /position/getPositionUsers [get]
 func (a *SysPositionApi) GetPositionUsers(c *gin.Context) {
 	var req systemReq.SetPositionUsers
 	if err := c.ShouldBindQuery(&req); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	ids, err := positionService.GetPositionUserIds(c.Request.Context(), req.PositionId)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("获取失败!")
-		response.FailWithMessage("获取失败:"+err.Error(), c)
+		common.FailWithMessage("获取失败:"+err.Error(), c)
 		return
 	}
 	if ids == nil {
 		ids = []uint{}
 	}
-	response.OkWithDetailed(ids, "获取成功", c)
+	common.OkWithDetailed(ids, "获取成功", c)
 }
 
 // SetPositionUsers
@@ -174,22 +173,22 @@ func (a *SysPositionApi) GetPositionUsers(c *gin.Context) {
 // @accept    application/json
 // @Produce   application/json
 // @Param     data  body      systemReq.SetPositionUsers     true  "岗位ID, 用户ID列表"
-// @Success   200   {object}  response.Response{msg=string}  "设置成功"
+// @Success   200   {object}  common.Response{msg=string}  "设置成功"
 // @Router    /position/setPositionUsers [post]
 func (a *SysPositionApi) SetPositionUsers(c *gin.Context) {
 	var req systemReq.SetPositionUsers
 	if err := c.ShouldBindJSON(&req); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	if req.PositionId == 0 {
-		response.FailWithMessage("岗位ID不能为空", c)
+		common.FailWithMessage("岗位ID不能为空", c)
 		return
 	}
 	if err := positionService.SetPositionUsers(c.Request.Context(), req.PositionId, req.UserIds); err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("设置失败!")
-		response.FailWithMessage("设置失败:"+err.Error(), c)
+		common.FailWithMessage("设置失败:"+err.Error(), c)
 		return
 	}
-	response.OkWithMessage("设置成功", c)
+	common.OkWithMessage("设置成功", c)
 }

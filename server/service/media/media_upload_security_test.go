@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	model "github.com/kumo-group/kmadmin/model/media"
 	"github.com/kumo-group/kmadmin/model/media/request"
 	"github.com/kumo-group/kmadmin/utils/upload"

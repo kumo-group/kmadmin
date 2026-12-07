@@ -12,10 +12,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/kumo-group/kmadmin/global"
-	"github.com/kumo-group/kmadmin/model/common/request"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/model/common"
+	systemReq "github.com/kumo-group/kmadmin/model/request"
 	"github.com/kumo-group/kmadmin/model/system"
-	systemReq "github.com/kumo-group/kmadmin/model/system/request"
 	"github.com/kumo-group/kmadmin/pkg/jsonutil"
 	"github.com/xuri/excelize/v2"
 	"gorm.io/gorm"
@@ -42,7 +42,7 @@ func (sysExportTemplateService *SysExportTemplateService) DeleteSysExportTemplat
 
 // DeleteSysExportTemplateByIds 批量删除导出模板记录
 // Author [piexlmax](https://github.com/piexlmax)
-func (sysExportTemplateService *SysExportTemplateService) DeleteSysExportTemplateByIds(ctx context.Context, ids request.IdsReq) (err error) {
+func (sysExportTemplateService *SysExportTemplateService) DeleteSysExportTemplateByIds(ctx context.Context, ids common.IdsReq) (err error) {
 	err = global.GVA_DB.WithContext(ctx).Delete(&[]system.SysExportTemplate{}, "id in ?", ids.Ids).Error
 	return err
 }

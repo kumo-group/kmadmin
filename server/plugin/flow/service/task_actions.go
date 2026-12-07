@@ -7,14 +7,13 @@ import (
 	"strings"
 	"time"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/plugin/flow/model"
-	flowReq "github.com/kumo-group/kmadmin/plugin/flow/model/request"
 	"github.com/kumo-group/kmadmin/utils/datascope"
 	"gorm.io/gorm"
 )
 
-func (s *TaskService) MarkRead(ctx context.Context, req flowReq.TaskID) (model.FlowTask, error) {
+func (s *TaskService) MarkRead(ctx context.Context, req model.TaskID) (model.FlowTask, error) {
 	identity, ok := datascope.FromContext(ctx)
 	if !ok || identity.IsSystem || identity.UserID == 0 {
 		return model.FlowTask{}, errors.New("标记已阅需要登录用户身份")
@@ -66,7 +65,7 @@ func (s *TaskService) MarkRead(ctx context.Context, req flowReq.TaskID) (model.F
 	return readTask, err
 }
 
-func (s *TaskService) CommentCC(ctx context.Context, req flowReq.CommentCC) (model.FlowTask, error) {
+func (s *TaskService) CommentCC(ctx context.Context, req model.CommentCC) (model.FlowTask, error) {
 	identity, ok := datascope.FromContext(ctx)
 	if !ok || identity.IsSystem || identity.UserID == 0 {
 		return model.FlowTask{}, errors.New("抄送留言需要登录用户身份")
@@ -126,7 +125,7 @@ func (s *TaskService) CommentCC(ctx context.Context, req flowReq.CommentCC) (mod
 	return commented, err
 }
 
-func (s *TaskService) Claim(ctx context.Context, req flowReq.ClaimTask) (model.FlowTask, error) {
+func (s *TaskService) Claim(ctx context.Context, req model.ClaimTask) (model.FlowTask, error) {
 	identity, ok := datascope.FromContext(ctx)
 	if !ok || identity.IsSystem || identity.UserID == 0 {
 		return model.FlowTask{}, errors.New("抢占任务需要登录用户身份")
@@ -197,7 +196,7 @@ func (s *TaskService) Claim(ctx context.Context, req flowReq.ClaimTask) (model.F
 	return claimed, err
 }
 
-func (s *TaskService) Transfer(ctx context.Context, req flowReq.TransferTask) (model.FlowTask, error) {
+func (s *TaskService) Transfer(ctx context.Context, req model.TransferTask) (model.FlowTask, error) {
 	identity, ok := datascope.FromContext(ctx)
 	if !ok || identity.IsSystem || identity.UserID == 0 {
 		return model.FlowTask{}, errors.New("转办任务需要登录用户身份")
@@ -304,7 +303,7 @@ func (s *TaskService) Transfer(ctx context.Context, req flowReq.TransferTask) (m
 	return replacement, err
 }
 
-func (s *TaskService) AddSign(ctx context.Context, req flowReq.AddSignTask) ([]model.FlowTask, error) {
+func (s *TaskService) AddSign(ctx context.Context, req model.AddSignTask) ([]model.FlowTask, error) {
 	identity, ok := datascope.FromContext(ctx)
 	if !ok || identity.IsSystem || identity.UserID == 0 {
 		return nil, errors.New("加签任务需要登录用户身份")

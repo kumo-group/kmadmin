@@ -4,10 +4,9 @@ import (
 	"strings"
 
 	"github.com/gin-gonic/gin"
-	"github.com/kumo-group/kmadmin/global/logger"
-	comReq "github.com/kumo-group/kmadmin/model/common/request"
-	"github.com/kumo-group/kmadmin/model/common/response"
-	"github.com/kumo-group/kmadmin/model/system/request"
+	"github.com/kumo-group/kmadmin/core/logger"
+	"github.com/kumo-group/kmadmin/model/common"
+	"github.com/kumo-group/kmadmin/model/request"
 )
 
 type AutoCodePackageApi struct{}
@@ -24,21 +23,21 @@ type AutoCodePackageApi struct{}
 func (a *AutoCodePackageApi) Create(c *gin.Context) {
 	var info request.SysAutoCodePackageCreate
 	_ = c.ShouldBindJSON(&info)
-	if err := comReq.Verify(info, comReq.AutoPackageVerify); err != nil {
-		response.FailWithMessage(err.Error(), c)
+	if err := common.Verify(info, common.AutoPackageVerify); err != nil {
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	if strings.Contains(info.PackageName, "\\") || strings.Contains(info.PackageName, "/") || strings.Contains(info.PackageName, "..") {
-		response.FailWithMessage("包名不合法", c)
+		common.FailWithMessage("包名不合法", c)
 		return
 	} // PackageName可能导致路径穿越的问题 / 和 \ 都要防止
 	err := autoCodePackageService.Create(c.Request.Context(), &info)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("创建失败!")
-		response.FailWithMessage("创建失败", c)
+		common.FailWithMessage("创建失败", c)
 		return
 	}
-	response.OkWithMessage("创建成功", c)
+	common.OkWithMessage("创建成功", c)
 }
 
 // Delete
@@ -51,15 +50,15 @@ func (a *AutoCodePackageApi) Create(c *gin.Context) {
 // @Success   200   {object}  response.Response{data=map[string]interface{},msg=string}  "删除package成功"
 // @Router    /autoCode/delPackage [post]
 func (a *AutoCodePackageApi) Delete(c *gin.Context) {
-	var info comReq.GetById
+	var info common.GetById
 	_ = c.ShouldBindJSON(&info)
 	err := autoCodePackageService.Delete(c.Request.Context(), info)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("删除失败!")
-		response.FailWithMessage("删除失败", c)
+		common.FailWithMessage("删除失败", c)
 		return
 	}
-	response.OkWithMessage("删除成功", c)
+	common.OkWithMessage("删除成功", c)
 }
 
 // All
@@ -74,10 +73,10 @@ func (a *AutoCodePackageApi) All(c *gin.Context) {
 	data, err := autoCodePackageService.All(c.Request.Context())
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("获取失败!")
-		response.FailWithMessage("获取失败", c)
+		common.FailWithMessage("获取失败", c)
 		return
 	}
-	response.OkWithDetailed(gin.H{"pkgs": data}, "获取成功", c)
+	common.OkWithDetailed(gin.H{"pkgs": data}, "获取成功", c)
 }
 
 // Templates
@@ -92,8 +91,8 @@ func (a *AutoCodePackageApi) Templates(c *gin.Context) {
 	data, err := autoCodePackageService.Templates(c.Request.Context())
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("获取失败!")
-		response.FailWithMessage("获取失败", c)
+		common.FailWithMessage("获取失败", c)
 		return
 	}
-	response.OkWithDetailed(data, "获取成功", c)
+	common.OkWithDetailed(data, "获取成功", c)
 }

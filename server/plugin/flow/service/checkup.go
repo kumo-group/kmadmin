@@ -9,10 +9,8 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/plugin/flow/model"
-	flowReq "github.com/kumo-group/kmadmin/plugin/flow/model/request"
-	flowResp "github.com/kumo-group/kmadmin/plugin/flow/model/response"
 	"github.com/kumo-group/kmadmin/utils/datascope"
 )
 
@@ -25,13 +23,13 @@ type CheckupService struct{}
 
 func (s *CheckupService) GetGraphIssues(
 	ctx context.Context,
-	info flowReq.CheckupSearch,
-) ([]flowResp.CheckupIssue, int64, error) {
+	info model.CheckupSearch,
+) ([]model.CheckupIssue, int64, error) {
 	flows, err := manageableFlows(ctx, info.FlowUUID)
 	if err != nil {
 		return nil, 0, err
 	}
-	issues := make([]flowResp.CheckupIssue, 0)
+	issues := make([]model.CheckupIssue, 0)
 	db := global.GVA_DB.WithContext(datascope.WithSystem(ctx))
 	for _, flow := range flows {
 		if flow.DraftVersionID == 0 {
@@ -69,15 +67,15 @@ func (s *CheckupService) GetGraphIssues(
 
 func (s *CheckupService) GetRuntimeIssues(
 	ctx context.Context,
-	info flowReq.CheckupSearch,
+	info model.CheckupSearch,
 	now time.Time,
-) ([]flowResp.CheckupIssue, int64, error) {
+) ([]model.CheckupIssue, int64, error) {
 	flows, err := manageableFlows(ctx, info.FlowUUID)
 	if err != nil {
 		return nil, 0, err
 	}
 	if len(flows) == 0 {
-		return []flowResp.CheckupIssue{}, 0, nil
+		return []model.CheckupIssue{}, 0, nil
 	}
 	flowByUUID := make(map[uuid.UUID]model.Flow, len(flows))
 	flowUUIDs := make([]uuid.UUID, 0, len(flows))
@@ -91,7 +89,7 @@ func (s *CheckupService) GetRuntimeIssues(
 		return nil, 0, err
 	}
 	if len(works) == 0 {
-		return []flowResp.CheckupIssue{}, 0, nil
+		return []model.CheckupIssue{}, 0, nil
 	}
 	workByUUID := make(map[uuid.UUID]model.TransitionExample, len(works))
 	workUUIDs := make([]uuid.UUID, 0, len(works))
@@ -104,7 +102,7 @@ func (s *CheckupService) GetRuntimeIssues(
 	if err != nil {
 		return nil, 0, err
 	}
-	issues := make([]flowResp.CheckupIssue, 0)
+	issues := make([]model.CheckupIssue, 0)
 	for _, task := range tasks {
 		work, exists := workByUUID[task.WorkUUID]
 		if !exists {
@@ -173,7 +171,7 @@ func (s *CheckupService) GetRuntimeIssues(
 			return nil, 0, err
 		}
 		if activeStepCount == 0 && pendingTaskCount == 0 {
-			issues = append(issues, flowResp.CheckupIssue{
+			issues = append(issues, model.CheckupIssue{
 				ID: fmt.Sprintf("runtime:%s:stalled_work", work.WorkUUID), Scope: "runtime",
 				Level: checkupLevelError, Type: "stalled_work", FlowUUID: flow.UUID, FlowName: flow.Name,
 				WorkUUID: work.WorkUUID, Message: "运行中的实例没有活动步骤或待办任务",
@@ -187,12 +185,12 @@ func (s *CheckupService) GetRuntimeIssues(
 
 func (s *CheckupService) RetryNotification(
 	ctx context.Context,
-	req flowReq.RetryNotification,
-) (flowResp.NotificationRetryResult, error) {
+	req model.RetryNotification,
+) (model.NotificationRetryResult, error) {
 	hasTask := req.TaskID != 0
 	hasWork := req.WorkUUID != uuid.Nil
 	if hasTask == hasWork {
-		return flowResp.NotificationRetryResult{}, errors.New("任务 ID 和实例 UUID 必须且只能提供一个")
+		return model.NotificationRetryResult{}, errors.New("任务 ID 和实例 UUID 必须且只能提供一个")
 	}
 	if hasTask {
 		return s.retryTaskNotification(ctx, req.TaskID)
@@ -203,27 +201,27 @@ func (s *CheckupService) RetryNotification(
 func (s *CheckupService) retryTaskNotification(
 	ctx context.Context,
 	taskID uint,
-) (flowResp.NotificationRetryResult, error) {
+) (model.NotificationRetryResult, error) {
 	systemDB := global.GVA_DB.WithContext(datascope.WithSystem(ctx))
 	task, exists, err := findTaskByID(systemDB, taskID)
 	if err != nil {
-		return flowResp.NotificationRetryResult{}, err
+		return model.NotificationRetryResult{}, err
 	}
 	if !exists {
-		return flowResp.NotificationRetryResult{}, errors.New("流程任务不存在")
+		return model.NotificationRetryResult{}, errors.New("流程任务不存在")
 	}
 	work, visible, err := findWorkForManagement(global.GVA_DB.WithContext(ctx), task.WorkUUID)
 	if err != nil {
-		return flowResp.NotificationRetryResult{}, err
+		return model.NotificationRetryResult{}, err
 	}
 	if !visible {
-		return flowResp.NotificationRetryResult{}, ErrFlowPermissionDenied
+		return model.NotificationRetryResult{}, ErrFlowPermissionDenied
 	}
 	if err = requireFlowPermission(ctx, work.FlowUUID, PermissionManage); err != nil {
-		return flowResp.NotificationRetryResult{}, err
+		return model.NotificationRetryResult{}, err
 	}
 	if task.NotifyState != model.NotifyStateFailed {
-		return flowResp.NotificationRetryResult{}, errors.New("只有最终失败的通知任务可以重新补偿")
+		return model.NotificationRetryResult{}, errors.New("只有最终失败的通知任务可以重新补偿")
 	}
 	now := time.Now().UTC()
 	result := systemDB.Model(new(model.FlowTask)).
@@ -237,12 +235,12 @@ func (s *CheckupService) retryTaskNotification(
 			"notify_last_error":    "",
 		})
 	if result.Error != nil {
-		return flowResp.NotificationRetryResult{}, result.Error
+		return model.NotificationRetryResult{}, result.Error
 	}
 	if result.RowsAffected != 1 {
-		return flowResp.NotificationRetryResult{}, errors.New("通知任务已被并发更新")
+		return model.NotificationRetryResult{}, errors.New("通知任务已被并发更新")
 	}
-	return flowResp.NotificationRetryResult{
+	return model.NotificationRetryResult{
 		Target: "task", TaskID: task.ID, WorkUUID: task.WorkUUID, State: model.NotifyStatePending,
 	}, nil
 }
@@ -250,19 +248,19 @@ func (s *CheckupService) retryTaskNotification(
 func (s *CheckupService) retryWorkNotification(
 	ctx context.Context,
 	workUUID uuid.UUID,
-) (flowResp.NotificationRetryResult, error) {
+) (model.NotificationRetryResult, error) {
 	work, visible, err := findWorkForManagement(global.GVA_DB.WithContext(ctx), workUUID)
 	if err != nil {
-		return flowResp.NotificationRetryResult{}, err
+		return model.NotificationRetryResult{}, err
 	}
 	if !visible {
-		return flowResp.NotificationRetryResult{}, ErrFlowPermissionDenied
+		return model.NotificationRetryResult{}, ErrFlowPermissionDenied
 	}
 	if err = requireFlowPermission(ctx, work.FlowUUID, PermissionManage); err != nil {
-		return flowResp.NotificationRetryResult{}, err
+		return model.NotificationRetryResult{}, err
 	}
 	if work.OutcomeNotifyState != model.NotifyStateFailed {
-		return flowResp.NotificationRetryResult{}, errors.New("只有最终失败的流程结果通知可以重新补偿")
+		return model.NotificationRetryResult{}, errors.New("只有最终失败的流程结果通知可以重新补偿")
 	}
 	now := time.Now().UTC()
 	result := global.GVA_DB.WithContext(datascope.WithSystem(ctx)).Model(new(model.TransitionExample)).
@@ -276,12 +274,12 @@ func (s *CheckupService) retryWorkNotification(
 			"outcome_notify_last_error":    "",
 		})
 	if result.Error != nil {
-		return flowResp.NotificationRetryResult{}, result.Error
+		return model.NotificationRetryResult{}, result.Error
 	}
 	if result.RowsAffected != 1 {
-		return flowResp.NotificationRetryResult{}, errors.New("流程结果通知已被并发更新")
+		return model.NotificationRetryResult{}, errors.New("流程结果通知已被并发更新")
 	}
-	return flowResp.NotificationRetryResult{
+	return model.NotificationRetryResult{
 		Target: "work", WorkUUID: work.WorkUUID, State: model.NotifyStatePending,
 	}, nil
 }
@@ -337,8 +335,8 @@ func runtimeCheckupTasks(ctx context.Context, workUUIDs []uuid.UUID) ([]model.Fl
 	return tasks, nil
 }
 
-func analyzeGraphIssues(flow model.Flow, graph model.Graph) []flowResp.CheckupIssue {
-	issues := make([]flowResp.CheckupIssue, 0)
+func analyzeGraphIssues(flow model.Flow, graph model.Graph) []model.CheckupIssue {
+	issues := make([]model.CheckupIssue, 0)
 	nodes := make(map[string]model.Node, len(graph.Nodes))
 	outgoing := make(map[string][]string, len(graph.Nodes))
 	starts := make([]string, 0, 1)
@@ -450,8 +448,8 @@ func graphCheckupIssue(
 	issueType string,
 	nodeID string,
 	message string,
-) flowResp.CheckupIssue {
-	return flowResp.CheckupIssue{
+) model.CheckupIssue {
+	return model.CheckupIssue{
 		ID: fmt.Sprintf("graph:%s:%s:%s", flow.UUID, issueType, nodeID), Scope: "graph",
 		Level: level, Type: issueType, FlowUUID: flow.UUID, FlowName: flow.Name,
 		NodeID: nodeID, Message: message,
@@ -467,8 +465,8 @@ func runtimeTaskIssue(
 	issueType string,
 	message string,
 	retryable bool,
-) flowResp.CheckupIssue {
-	return flowResp.CheckupIssue{
+) model.CheckupIssue {
+	return model.CheckupIssue{
 		ID: fmt.Sprintf("runtime:%d:%s", task.ID, issueType), Scope: "runtime",
 		Level: level, Type: issueType, FlowUUID: flow.UUID, FlowName: flow.Name,
 		WorkUUID: work.WorkUUID, TaskID: task.ID, Message: message, Retryable: retryable,
@@ -483,8 +481,8 @@ func runtimeWorkIssue(
 	issueType string,
 	message string,
 	retryable bool,
-) flowResp.CheckupIssue {
-	return flowResp.CheckupIssue{
+) model.CheckupIssue {
+	return model.CheckupIssue{
 		ID: fmt.Sprintf("runtime:%s:%s", work.WorkUUID, issueType), Scope: "runtime",
 		Level: level, Type: issueType, FlowUUID: flow.UUID, FlowName: flow.Name,
 		WorkUUID: work.WorkUUID, Message: message, Retryable: retryable,
@@ -492,14 +490,14 @@ func runtimeWorkIssue(
 	}
 }
 
-func countFilteredCheckupIssues(issues []flowResp.CheckupIssue, info flowReq.CheckupSearch) int64 {
+func countFilteredCheckupIssues(issues []model.CheckupIssue, info model.CheckupSearch) int64 {
 	return int64(len(filterCheckupIssues(issues, info)))
 }
 
 func filterAndPageCheckupIssues(
-	issues []flowResp.CheckupIssue,
-	info flowReq.CheckupSearch,
-) []flowResp.CheckupIssue {
+	issues []model.CheckupIssue,
+	info model.CheckupSearch,
+) []model.CheckupIssue {
 	filtered := filterCheckupIssues(issues, info)
 	sort.SliceStable(filtered, func(i, j int) bool {
 		if filtered[i].Level != filtered[j].Level {
@@ -513,7 +511,7 @@ func filterAndPageCheckupIssues(
 	limit, offset := info.LimitOffset()
 	if limit == 0 || offset >= len(filtered) {
 		if offset >= len(filtered) && offset > 0 {
-			return []flowResp.CheckupIssue{}
+			return []model.CheckupIssue{}
 		}
 		return filtered
 	}
@@ -524,11 +522,11 @@ func filterAndPageCheckupIssues(
 	return filtered[offset:end]
 }
 
-func filterCheckupIssues(issues []flowResp.CheckupIssue, info flowReq.CheckupSearch) []flowResp.CheckupIssue {
+func filterCheckupIssues(issues []model.CheckupIssue, info model.CheckupSearch) []model.CheckupIssue {
 	level := strings.TrimSpace(info.Level)
 	issueType := strings.TrimSpace(info.Type)
 	keyword := strings.ToLower(strings.TrimSpace(info.Keyword))
-	filtered := make([]flowResp.CheckupIssue, 0, len(issues))
+	filtered := make([]model.CheckupIssue, 0, len(issues))
 	for _, issue := range issues {
 		if level != "" && issue.Level != level {
 			continue

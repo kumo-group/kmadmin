@@ -11,15 +11,13 @@ import (
 	"strings"
 	"time"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/plugin/dataset/model"
-	datasetReq "github.com/kumo-group/kmadmin/plugin/dataset/model/request"
-	datasetRes "github.com/kumo-group/kmadmin/plugin/dataset/model/response"
 	"github.com/kumo-group/kmadmin/utils/datascope"
 	"gorm.io/gorm"
 )
 
-func (s DatasetService) Execute(ctx context.Context, request datasetReq.ExecuteDataset) (result datasetRes.DatasetResult, err error) {
+func (s DatasetService) Execute(ctx context.Context, request model.ExecuteDataset) (result model.DatasetResult, err error) {
 	started := time.Now()
 	var dataset model.Dataset
 	var revision model.DatasetRevision
@@ -160,7 +158,7 @@ func resolveDatasetDB(alias string) (*gorm.DB, error) {
 	return db, nil
 }
 
-func datasetCacheKey(dataset model.Dataset, revision model.DatasetRevision, identity *datascope.Identity, request datasetReq.ExecuteDataset) string {
+func datasetCacheKey(dataset model.Dataset, revision model.DatasetRevision, identity *datascope.Identity, request model.ExecuteDataset) string {
 	type scopeSignature struct {
 		UserID         uint
 		AuthorityID    uint
@@ -175,7 +173,7 @@ func datasetCacheKey(dataset model.Dataset, revision model.DatasetRevision, iden
 		DatasetID  uint
 		RevisionID uint
 		Scope      scopeSignature
-		Request    datasetReq.ExecuteDataset
+		Request    model.ExecuteDataset
 	}{
 		DatasetID: dataset.ID, RevisionID: revision.ID, Request: request,
 	}
@@ -196,8 +194,8 @@ func (s DatasetService) writeQueryLog(
 	dataset model.Dataset,
 	revision model.DatasetRevision,
 	identity *datascope.Identity,
-	request datasetReq.ExecuteDataset,
-	result datasetRes.DatasetResult,
+	request model.ExecuteDataset,
+	result model.DatasetResult,
 	executeErr error,
 ) {
 	if global.GVA_DB == nil {
@@ -235,11 +233,11 @@ func (s DatasetService) writeQueryLog(
 	_ = global.GVA_DB.WithContext(datascope.WithSystem(context.WithoutCancel(ctx))).Create(&entry).Error
 }
 
-func resultColumns(fields []model.DatasetField, selected []string) []datasetRes.Column {
+func resultColumns(fields []model.DatasetField, selected []string) []model.Column {
 	if len(fields) == 0 {
-		columns := make([]datasetRes.Column, 0, len(selected))
+		columns := make([]model.Column, 0, len(selected))
 		for _, name := range selected {
-			columns = append(columns, datasetRes.Column{
+			columns = append(columns, model.Column{
 				Name: name, Label: name, Type: "string", Role: "dimension",
 			})
 		}
@@ -249,7 +247,7 @@ func resultColumns(fields []model.DatasetField, selected []string) []datasetRes.
 	for _, name := range selected {
 		allowed[name] = struct{}{}
 	}
-	columns := make([]datasetRes.Column, 0, len(fields))
+	columns := make([]model.Column, 0, len(fields))
 	for _, field := range fields {
 		if len(allowed) > 0 {
 			if _, exists := allowed[field.Name]; !exists {
@@ -258,7 +256,7 @@ func resultColumns(fields []model.DatasetField, selected []string) []datasetRes.
 		} else if !field.Visible {
 			continue
 		}
-		columns = append(columns, datasetRes.Column{
+		columns = append(columns, model.Column{
 			Name: field.Name, Label: field.Label, Type: field.Type, Role: field.Role,
 			OriginalType: field.OriginalType, DefaultAggregation: field.DefaultAggregation,
 			Unit: field.Unit, TimeGrain: field.TimeGrain, Precision: field.Precision,

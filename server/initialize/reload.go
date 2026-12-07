@@ -1,8 +1,8 @@
 package initialize
 
 import (
-	"github.com/kumo-group/kmadmin/global"
-	"github.com/kumo-group/kmadmin/global/logger"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/core/logger"
 )
 
 // Reload 优雅地重新加载系统配置

@@ -11,9 +11,8 @@ import (
 	"github.com/gin-contrib/sse"
 	"github.com/gin-gonic/gin"
 	"github.com/goccy/go-json"
-	"github.com/kumo-group/kmadmin/global/logger"
+	"github.com/kumo-group/kmadmin/core/logger"
 	"github.com/kumo-group/kmadmin/model/common"
-	"github.com/kumo-group/kmadmin/model/common/response"
 )
 
 // LLMAutoSSE
@@ -28,7 +27,7 @@ func (autoApi *AutoCodeApi) LLMAutoSSE(c *gin.Context) {
 	var llm common.JSONMap
 	if err := c.ShouldBindJSON(&llm); err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("LLMAutoSSE 参数绑定失败!")
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 
@@ -44,7 +43,7 @@ func (autoApi *AutoCodeApi) LLMAutoSSE(c *gin.Context) {
 			writeLLMStreamError(c, err)
 			return
 		}
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 	}
 }
 

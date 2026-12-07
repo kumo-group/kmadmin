@@ -1,7 +1,7 @@
 package ast
 
 import (
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"go/ast"
 	"go/parser"
 	"go/printer"

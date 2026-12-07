@@ -2,10 +2,9 @@ package system
 
 import (
 	"github.com/gin-gonic/gin"
-	"github.com/kumo-group/kmadmin/global/logger"
-	common "github.com/kumo-group/kmadmin/model/common/request"
-	"github.com/kumo-group/kmadmin/model/common/response"
-	request "github.com/kumo-group/kmadmin/model/system/request"
+	"github.com/kumo-group/kmadmin/core/logger"
+	"github.com/kumo-group/kmadmin/model/common"
+	"github.com/kumo-group/kmadmin/model/request"
 )
 
 type AutoCodeHistoryApi struct{}
@@ -23,15 +22,15 @@ func (a *AutoCodeHistoryApi) First(c *gin.Context) {
 	var info common.GetById
 	err := c.ShouldBindJSON(&info)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	data, err := autoCodeHistoryService.First(c.Request.Context(), info)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
-	response.OkWithDetailed(gin.H{"meta": data}, "获取成功", c)
+	common.OkWithDetailed(gin.H{"meta": data}, "获取成功", c)
 }
 
 // Delete
@@ -47,16 +46,16 @@ func (a *AutoCodeHistoryApi) Delete(c *gin.Context) {
 	var info common.GetById
 	err := c.ShouldBindJSON(&info)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	err = autoCodeHistoryService.Delete(c.Request.Context(), info)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("删除失败!")
-		response.FailWithMessage("删除失败", c)
+		common.FailWithMessage("删除失败", c)
 		return
 	}
-	response.OkWithMessage("删除成功", c)
+	common.OkWithMessage("删除成功", c)
 }
 
 // RollBack
@@ -72,15 +71,15 @@ func (a *AutoCodeHistoryApi) RollBack(c *gin.Context) {
 	var info request.SysAutoHistoryRollBack
 	err := c.ShouldBindJSON(&info)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	err = autoCodeHistoryService.RollBack(c.Request.Context(), info)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
-	response.OkWithMessage("回滚成功", c)
+	common.OkWithMessage("回滚成功", c)
 }
 
 // GetList
@@ -96,16 +95,16 @@ func (a *AutoCodeHistoryApi) GetList(c *gin.Context) {
 	var info common.PageInfo
 	err := c.ShouldBindJSON(&info)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	list, total, err := autoCodeHistoryService.GetList(c.Request.Context(), info)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("获取失败!")
-		response.FailWithMessage("获取失败", c)
+		common.FailWithMessage("获取失败", c)
 		return
 	}
-	response.OkWithDetailed(response.PageResult{
+	common.OkWithDetailed(common.PageResult{
 		List:     list,
 		Total:    total,
 		Page:     info.Page,

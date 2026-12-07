@@ -5,10 +5,10 @@ import (
 	"strings"
 
 	"github.com/gin-gonic/gin"
-	"github.com/kumo-group/kmadmin/global"
-	"github.com/kumo-group/kmadmin/model/common/response"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/model/common"
+	"github.com/kumo-group/kmadmin/model/request"
 	"github.com/kumo-group/kmadmin/model/system"
-	"github.com/kumo-group/kmadmin/model/system/request"
 )
 
 // CasbinHandler 拦截器
@@ -31,7 +31,7 @@ func CasbinHandler() gin.HandlerFunc {
 			if err != nil {
 				message = "权限校验暂不可用"
 			}
-			response.FailWithDetailed(details, message, c)
+			common.FailWithDetailed(details, message, c)
 			c.Abort()
 			return
 		}

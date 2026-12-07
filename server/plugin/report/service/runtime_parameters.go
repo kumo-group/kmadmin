@@ -8,11 +8,11 @@ import (
 	"strconv"
 	"strings"
 
-	reportReq "github.com/kumo-group/kmadmin/plugin/report/model/request"
+	"github.com/kumo-group/kmadmin/plugin/report/model"
 )
 
-func validateRuntimeParameters(definition reportReq.Definition, values map[string]any) error {
-	configured := make(map[string]reportReq.ParameterConfig, len(definition.Parameters))
+func validateRuntimeParameters(definition model.Definition, values map[string]any) error {
+	configured := make(map[string]model.ParameterConfig, len(definition.Parameters))
 	for _, parameter := range definition.Parameters {
 		configured[parameter.Name] = parameter
 	}

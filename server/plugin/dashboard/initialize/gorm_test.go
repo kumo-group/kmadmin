@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/internal/testutil"
 	"github.com/kumo-group/kmadmin/plugin/dashboard/model"
 	"github.com/stretchr/testify/require"

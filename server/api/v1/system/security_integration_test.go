@@ -10,8 +10,8 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/kumo-group/kmadmin/internal/testutil"
 	"github.com/kumo-group/kmadmin/middleware"
+	systemReq "github.com/kumo-group/kmadmin/model/request"
 	sysModel "github.com/kumo-group/kmadmin/model/system"
-	systemReq "github.com/kumo-group/kmadmin/model/system/request"
 	systemService "github.com/kumo-group/kmadmin/service/system"
 )
 

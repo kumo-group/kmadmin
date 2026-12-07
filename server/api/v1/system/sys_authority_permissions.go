@@ -2,9 +2,9 @@ package system
 
 import (
 	"github.com/gin-gonic/gin"
-	"github.com/kumo-group/kmadmin/model/common/response"
-	"github.com/kumo-group/kmadmin/model/system/request"
-	systemRes "github.com/kumo-group/kmadmin/model/system/response"
+	"github.com/kumo-group/kmadmin/model/common"
+	"github.com/kumo-group/kmadmin/model/request"
+	systemRes "github.com/kumo-group/kmadmin/model/response"
 )
 
 type AuthorityPermissionApi struct{}
@@ -14,7 +14,7 @@ type AuthorityPermissionApi struct{}
 // @Summary 获取可授权API、菜单及按钮目录
 // @Security ApiKeyAuth
 // @Produce json
-// @Success 200 {object} response.Response{data=systemRes.PermissionCatalog,msg=string}
+// @Success 200 {object} common.Response{data=systemRes.PermissionCatalog,msg=string}
 // @Router /authorityPermission/catalog [post]
 func (a *AuthorityPermissionApi) Catalog(c *gin.Context) {
 	catalog, err := authorityPermissionService.Catalog(c.Request.Context(), request.GetUserAuthorityId(c))
@@ -22,7 +22,7 @@ func (a *AuthorityPermissionApi) Catalog(c *gin.Context) {
 		permissionAPIError(c, err)
 		return
 	}
-	response.OkWithDetailed(catalog, "获取成功", c)
+	common.OkWithDetailed(catalog, "获取成功", c)
 }
 
 // Get
@@ -32,7 +32,7 @@ func (a *AuthorityPermissionApi) Catalog(c *gin.Context) {
 // @Accept json
 // @Produce json
 // @Param data body request.AuthorityPermissionSave true "角色ID"
-// @Success 200 {object} response.Response{data=systemRes.AuthorityPermissionConfig,msg=string}
+// @Success 200 {object} common.Response{data=systemRes.AuthorityPermissionConfig,msg=string}
 // @Router /authorityPermission/get [post]
 func (a *AuthorityPermissionApi) Get(c *gin.Context) {
 	var req request.AuthorityPermissionSave
@@ -45,7 +45,7 @@ func (a *AuthorityPermissionApi) Get(c *gin.Context) {
 		permissionAPIError(c, err)
 		return
 	}
-	response.OkWithDetailed(config, "获取成功", c)
+	common.OkWithDetailed(config, "获取成功", c)
 }
 
 // Preview
@@ -55,7 +55,7 @@ func (a *AuthorityPermissionApi) Get(c *gin.Context) {
 // @Accept json
 // @Produce json
 // @Param data body request.AuthorityPermissionSave true "角色授权草稿"
-// @Success 200 {object} response.Response{data=systemRes.AuthorityPermissionConfig,msg=string}
+// @Success 200 {object} common.Response{data=systemRes.AuthorityPermissionConfig,msg=string}
 // @Router /authorityPermission/preview [post]
 func (a *AuthorityPermissionApi) Preview(c *gin.Context) {
 	var req request.AuthorityPermissionSave
@@ -67,7 +67,7 @@ func (a *AuthorityPermissionApi) Preview(c *gin.Context) {
 		permissionAPIError(c, err)
 		return
 	}
-	response.OkWithDetailed(config, "预览成功", c)
+	common.OkWithDetailed(config, "预览成功", c)
 }
 
 // Save
@@ -77,7 +77,7 @@ func (a *AuthorityPermissionApi) Preview(c *gin.Context) {
 // @Accept json
 // @Produce json
 // @Param data body request.AuthorityPermissionSave true "角色授权及版本"
-// @Success 200 {object} response.Response{data=systemRes.AuthorityPermissionConfig,msg=string}
+// @Success 200 {object} common.Response{data=systemRes.AuthorityPermissionConfig,msg=string}
 // @Router /authorityPermission/save [put]
 func (a *AuthorityPermissionApi) Save(c *gin.Context) {
 	var req request.AuthorityPermissionSave
@@ -89,7 +89,7 @@ func (a *AuthorityPermissionApi) Save(c *gin.Context) {
 		permissionAPIError(c, err)
 		return
 	}
-	response.OkWithDetailed(config, "保存成功，权限已生效", c)
+	common.OkWithDetailed(config, "保存成功，权限已生效", c)
 }
 
 func bindPermissionAuthorityID(c *gin.Context, req *request.AuthorityPermissionSave) bool {
@@ -98,7 +98,7 @@ func bindPermissionAuthorityID(c *gin.Context, req *request.AuthorityPermissionS
 		return false
 	}
 	if req.AuthorityId == 0 {
-		response.FailWithMessage("角色ID不能为空", c)
+		common.FailWithMessage("角色ID不能为空", c)
 		return false
 	}
 	return true

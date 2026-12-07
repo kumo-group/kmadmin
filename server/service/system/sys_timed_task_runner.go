@@ -12,8 +12,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/kumo-group/kmadmin/global"
-	"github.com/kumo-group/kmadmin/global/logger"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/core/logger"
 	"github.com/kumo-group/kmadmin/model/system"
 	"github.com/kumo-group/kmadmin/pkg/sse"
 	"github.com/kumo-group/kmadmin/task"

@@ -3,7 +3,7 @@ package testutil
 import (
 	"testing"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"go.uber.org/zap"
 )
 

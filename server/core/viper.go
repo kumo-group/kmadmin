@@ -8,8 +8,8 @@ import (
 
 	"github.com/fsnotify/fsnotify"
 	"github.com/gin-gonic/gin"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/core/internal"
-	"github.com/kumo-group/kmadmin/global"
 	"github.com/spf13/viper"
 )
 

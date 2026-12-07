@@ -3,10 +3,10 @@ package system
 import (
 	"context"
 
-	"github.com/kumo-group/kmadmin/global"
-	"github.com/kumo-group/kmadmin/model/common/request"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/model/common"
+	systemReq "github.com/kumo-group/kmadmin/model/request"
 	"github.com/kumo-group/kmadmin/model/system"
-	systemReq "github.com/kumo-group/kmadmin/model/system/request"
 )
 
 type LoginLogService struct{}
@@ -23,7 +23,7 @@ func (loginLogService *LoginLogService) CreateLoginLog(ctx context.Context, logi
 	return err
 }
 
-func (loginLogService *LoginLogService) DeleteLoginLogByIds(ctx context.Context, ids request.IdsReq) (err error) {
+func (loginLogService *LoginLogService) DeleteLoginLogByIds(ctx context.Context, ids common.IdsReq) (err error) {
 	err = global.GVA_DB.WithContext(ctx).Delete(&[]system.SysLoginLog{}, "id in (?)", ids.Ids).Error
 	return err
 }

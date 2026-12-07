@@ -7,9 +7,9 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/golang-jwt/jwt/v5"
-	"github.com/kumo-group/kmadmin/global"
-	"github.com/kumo-group/kmadmin/model/common/response"
-	"github.com/kumo-group/kmadmin/model/system/request"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/model/common"
+	"github.com/kumo-group/kmadmin/model/request"
 	"github.com/kumo-group/kmadmin/pkg/timeutil"
 )
 
@@ -18,12 +18,12 @@ func JWTAuth() gin.HandlerFunc {
 		// 我们这里jwt鉴权取头部信息 x-token 登录时回返回token信息 这里前端需要把token存储到cookie或者本地localStorage中 不过需要跟后端协商过期时间 可以约定刷新令牌或者重新登录
 		token := request.GetToken(c)
 		if token == "" {
-			response.NoAuth("未登录或非法访问，请登录", c)
+			common.NoAuth("未登录或非法访问，请登录", c)
 			c.Abort()
 			return
 		}
 		if isBlacklist(token) {
-			response.NoAuth("您的帐户异地登陆或令牌失效", c)
+			common.NoAuth("您的帐户异地登陆或令牌失效", c)
 			request.ClearToken(c)
 			c.Abort()
 			return
@@ -33,12 +33,12 @@ func JWTAuth() gin.HandlerFunc {
 		claims, err := j.ParseToken(token)
 		if err != nil {
 			if errors.Is(err, request.TokenExpired) {
-				response.NoAuth("登录已过期，请重新登录", c)
+				common.NoAuth("登录已过期，请重新登录", c)
 				request.ClearToken(c)
 				c.Abort()
 				return
 			}
-			response.NoAuth(err.Error(), c)
+			common.NoAuth(err.Error(), c)
 			request.ClearToken(c)
 			c.Abort()
 			return

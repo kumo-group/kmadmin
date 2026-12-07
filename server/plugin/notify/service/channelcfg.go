@@ -9,11 +9,9 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	system "github.com/kumo-group/kmadmin/model/system"
 	"github.com/kumo-group/kmadmin/plugin/notify/model"
-	notifyReq "github.com/kumo-group/kmadmin/plugin/notify/model/request"
-	notifyRes "github.com/kumo-group/kmadmin/plugin/notify/model/response"
 	"github.com/kumo-group/kmadmin/plugin/notify/service/channel"
 	"gorm.io/gorm"
 )
@@ -106,7 +104,7 @@ func channelSettingsFrom(record model.ChannelConfig, policy channel.Policy) (cha
 }
 
 // Create 新建通道配置
-func (s *channelService) Create(ctx context.Context, input notifyReq.ChannelInput) (model.ChannelConfig, error) {
+func (s *channelService) Create(ctx context.Context, input model.ChannelInput) (model.ChannelConfig, error) {
 	record := model.ChannelConfig{}
 	if err := validateChannelInput(input); err != nil {
 		return record, err
@@ -141,7 +139,7 @@ func (s *channelService) Create(ctx context.Context, input notifyReq.ChannelInpu
 }
 
 // Update 更新通道配置。密钥字段留空表示保持原值，避免脱敏回显覆盖真实密钥。
-func (s *channelService) Update(ctx context.Context, input notifyReq.ChannelInput) (model.ChannelConfig, error) {
+func (s *channelService) Update(ctx context.Context, input model.ChannelInput) (model.ChannelConfig, error) {
 	var record model.ChannelConfig
 	if input.ID == 0 {
 		return record, errors.New("缺少通道ID")
@@ -202,7 +200,7 @@ func (s *channelService) Delete(ctx context.Context, id uint) error {
 }
 
 // List 分页查询通道配置，密钥一律脱敏
-func (s *channelService) List(ctx context.Context, search notifyReq.ChannelSearch) ([]notifyRes.ChannelView, int64, error) {
+func (s *channelService) List(ctx context.Context, search model.ChannelSearch) ([]model.ChannelView, int64, error) {
 	limit, offset := search.LimitOffset()
 	db := global.GVA_DB.WithContext(ctx).Model(new(model.ChannelConfig))
 	if search.Type != "" {
@@ -226,7 +224,7 @@ func (s *channelService) List(ctx context.Context, search notifyReq.ChannelSearc
 	if err := db.Order("id DESC").Find(&records).Error; err != nil {
 		return nil, 0, err
 	}
-	views := make([]notifyRes.ChannelView, 0, len(records))
+	views := make([]model.ChannelView, 0, len(records))
 	for _, record := range records {
 		views = append(views, maskChannel(record))
 	}
@@ -234,7 +232,7 @@ func (s *channelService) List(ctx context.Context, search notifyReq.ChannelSearc
 }
 
 // Test 通道连通性测试，直接走真实通道实现发一条测试内容
-func (s *channelService) Test(ctx context.Context, input notifyReq.ChannelTest) error {
+func (s *channelService) Test(ctx context.Context, input model.ChannelTest) error {
 	var record model.ChannelConfig
 	err := global.GVA_DB.WithContext(ctx).Where("code = ?", input.Code).First(&record).Error
 	if errors.Is(err, gorm.ErrRecordNotFound) {
@@ -401,7 +399,7 @@ func receiverTypeOf(channelType string) string {
 	}
 }
 
-func validateChannelInput(input notifyReq.ChannelInput) error {
+func validateChannelInput(input model.ChannelInput) error {
 	if !model.IsValidChannel(input.Type) {
 		return fmt.Errorf("%w: %s", ErrInvalidChannel, input.Type)
 	}
@@ -424,7 +422,7 @@ func validateChannelInput(input notifyReq.ChannelInput) error {
 	return nil
 }
 
-func applyChannelSecrets(record *model.ChannelConfig, input notifyReq.ChannelInput) error {
+func applyChannelSecrets(record *model.ChannelConfig, input model.ChannelInput) error {
 	if value := strings.TrimSpace(input.Secret); value != "" {
 		encrypted, err := encryptSecret(value)
 		if err != nil {
@@ -458,8 +456,8 @@ func clearOtherDefaults(tx *gorm.DB, record model.ChannelConfig) error {
 		Update("is_default", false).Error
 }
 
-func maskChannel(record model.ChannelConfig) notifyRes.ChannelView {
-	return notifyRes.ChannelView{
+func maskChannel(record model.ChannelConfig) model.ChannelView {
+	return model.ChannelView{
 		ChannelConfig:         record,
 		SecretMasked:          maskSecret(record.Secret),
 		AccessKeyIDMasked:     maskSecret(record.AccessKeyID),

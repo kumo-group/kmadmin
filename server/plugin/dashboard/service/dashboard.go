@@ -11,17 +11,15 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/kumo-group/kmadmin/global"
-	"github.com/kumo-group/kmadmin/global/logger"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/core/logger"
 	"github.com/kumo-group/kmadmin/model/system"
 	pgorm "github.com/kumo-group/kmadmin/pkg/gorm"
 	"github.com/kumo-group/kmadmin/plugin/dashboard/model"
-	dashboardReq "github.com/kumo-group/kmadmin/plugin/dashboard/model/request"
-	dashboardRes "github.com/kumo-group/kmadmin/plugin/dashboard/model/response"
 	dashboardPlugin "github.com/kumo-group/kmadmin/plugin/dashboard/plugin"
 	datasetModel "github.com/kumo-group/kmadmin/plugin/dataset/model"
-	datasetReq "github.com/kumo-group/kmadmin/plugin/dataset/model/request"
-	datasetRes "github.com/kumo-group/kmadmin/plugin/dataset/model/response"
+	datasetReq "github.com/kumo-group/kmadmin/plugin/dataset/model"
+	datasetRes "github.com/kumo-group/kmadmin/plugin/dataset/model"
 	datasetService "github.com/kumo-group/kmadmin/plugin/dataset/service"
 	"github.com/kumo-group/kmadmin/utils/datascope"
 	"gorm.io/datatypes"
@@ -81,7 +79,7 @@ var (
 
 type DashboardService struct{}
 
-func (s DashboardService) Create(ctx context.Context, input dashboardReq.SaveDashboard) (model.Dashboard, error) {
+func (s DashboardService) Create(ctx context.Context, input model.SaveDashboard) (model.Dashboard, error) {
 	if global.GVA_DB == nil {
 		return model.Dashboard{}, fmt.Errorf("数据库尚未初始化")
 	}
@@ -125,7 +123,7 @@ func (s DashboardService) Create(ctx context.Context, input dashboardReq.SaveDas
 	return s.Get(ctx, dashboard.ID)
 }
 
-func (s DashboardService) Update(ctx context.Context, input dashboardReq.SaveDashboard) (model.Dashboard, error) {
+func (s DashboardService) Update(ctx context.Context, input model.SaveDashboard) (model.Dashboard, error) {
 	if global.GVA_DB == nil {
 		return model.Dashboard{}, fmt.Errorf("数据库尚未初始化")
 	}
@@ -258,7 +256,7 @@ func (s DashboardService) Get(ctx context.Context, id uint) (dashboard model.Das
 	return dashboard, err
 }
 
-func (s DashboardService) List(ctx context.Context, input dashboardReq.DashboardSearch) (list []model.Dashboard, total int64, err error) {
+func (s DashboardService) List(ctx context.Context, input model.DashboardSearch) (list []model.Dashboard, total int64, err error) {
 	input.NormalizePagination()
 	limit, offset := input.LimitOffset()
 	db := global.GVA_DB.WithContext(ctx).Model(&model.Dashboard{})
@@ -317,19 +315,19 @@ func (s DashboardService) List(ctx context.Context, input dashboardReq.Dashboard
 	return list, total, err
 }
 
-func (s DashboardService) RunDashboard(ctx context.Context, input dashboardReq.RunDashboard) (dashboardRes.DashboardResult, error) {
+func (s DashboardService) RunDashboard(ctx context.Context, input model.RunDashboard) (model.DashboardResult, error) {
 	release, err := acquireDashboardRun(ctx)
 	if err != nil {
-		return dashboardRes.DashboardResult{}, err
+		return model.DashboardResult{}, err
 	}
 	defer release()
 	started := time.Now()
 	dashboard, err := s.Get(ctx, input.DashboardID)
 	if err != nil {
-		return dashboardRes.DashboardResult{}, err
+		return model.DashboardResult{}, err
 	}
 	if dashboard.Status != model.DashboardStatusEnabled {
-		return dashboardRes.DashboardResult{}, validationError("看板已停用")
+		return model.DashboardResult{}, validationError("看板已停用")
 	}
 	limits := dashboardPlugin.GetConfig()
 	enabled := make([]model.DashboardPanel, 0, len(dashboard.Panels))
@@ -339,11 +337,11 @@ func (s DashboardService) RunDashboard(ctx context.Context, input dashboardReq.R
 		}
 	}
 	if len(enabled) > limits.MaxPanels {
-		return dashboardRes.DashboardResult{}, ErrDashboardLimit
+		return model.DashboardResult{}, ErrDashboardLimit
 	}
 	runCtx, cancel := context.WithTimeout(ctx, time.Duration(limits.DashboardTimeout)*time.Second)
 	defer cancel()
-	results := make([]dashboardRes.PanelResult, len(enabled))
+	results := make([]model.PanelResult, len(enabled))
 	workers := limits.MaxPanelConcurrency
 	if workers > len(enabled) {
 		workers = len(enabled)
@@ -368,67 +366,67 @@ func (s DashboardService) RunDashboard(ctx context.Context, input dashboardReq.R
 		case jobs <- index:
 		case <-runCtx.Done():
 			for remaining := index; remaining < len(enabled); remaining++ {
-				results[remaining] = dashboardRes.PanelResult{PanelID: enabled[remaining].ID, ChartType: enabled[remaining].ChartType, Error: safePanelError(runCtx.Err())}
+				results[remaining] = model.PanelResult{PanelID: enabled[remaining].ID, ChartType: enabled[remaining].ChartType, Error: safePanelError(runCtx.Err())}
 			}
 			close(jobs)
 			wait.Wait()
 			logDashboardRun(ctx, dashboard.ID, results, time.Since(started), runCtx.Err())
-			return dashboardRes.DashboardResult{DashboardID: dashboard.ID, Results: results}, nil
+			return model.DashboardResult{DashboardID: dashboard.ID, Results: results}, nil
 		}
 	}
 	close(jobs)
 	wait.Wait()
 	logDashboardRun(ctx, dashboard.ID, results, time.Since(started), runCtx.Err())
-	return dashboardRes.DashboardResult{DashboardID: dashboard.ID, Results: results}, nil
+	return model.DashboardResult{DashboardID: dashboard.ID, Results: results}, nil
 }
 
-func (s DashboardService) RunPanel(ctx context.Context, input dashboardReq.RunPanel) (dashboardRes.PanelResult, error) {
+func (s DashboardService) RunPanel(ctx context.Context, input model.RunPanel) (model.PanelResult, error) {
 	release, err := acquireDashboardRun(ctx)
 	if err != nil {
-		return dashboardRes.PanelResult{}, err
+		return model.PanelResult{}, err
 	}
 	defer release()
 	started := time.Now()
 	var panel model.DashboardPanel
 	err = global.GVA_DB.WithContext(ctx).First(&panel, input.PanelID).Error
 	if err != nil {
-		return dashboardRes.PanelResult{}, normalizeNotFound(err)
+		return model.PanelResult{}, normalizeNotFound(err)
 	}
 	var dashboard model.Dashboard
 	if err = global.GVA_DB.WithContext(ctx).
 		Preload("Variables", func(db *gorm.DB) *gorm.DB { return db.Order("sort ASC, id ASC") }).
 		First(&dashboard, panel.DashboardID).Error; err != nil {
-		return dashboardRes.PanelResult{}, normalizeNotFound(err)
+		return model.PanelResult{}, normalizeNotFound(err)
 	}
 	permission, err := dashboardPermissionFor(ctx, global.GVA_DB, dashboard.ID)
 	if err != nil {
-		return dashboardRes.PanelResult{}, err
+		return model.PanelResult{}, err
 	}
 	if !permission.CanView {
-		return dashboardRes.PanelResult{}, ErrDashboardForbidden
+		return model.PanelResult{}, ErrDashboardForbidden
 	}
 	if dashboard.Status != model.DashboardStatusEnabled || panel.Status != model.PanelStatusEnabled {
-		return dashboardRes.PanelResult{}, validationError("看板或图表已停用")
+		return model.PanelResult{}, validationError("看板或图表已停用")
 	}
 	runCtx, cancel := dashboardExecutionContext(ctx)
 	defer cancel()
 	result, executeErr := s.executePanelWithSlot(runCtx, panel, dashboard.Variables, input.Variables)
-	logDashboardRun(ctx, dashboard.ID, []dashboardRes.PanelResult{result}, time.Since(started), executeErr)
+	logDashboardRun(ctx, dashboard.ID, []model.PanelResult{result}, time.Since(started), executeErr)
 	return result, executeErr
 }
 
-func (s DashboardService) PreviewPanel(ctx context.Context, input dashboardReq.PreviewPanel) (dashboardRes.PanelResult, error) {
+func (s DashboardService) PreviewPanel(ctx context.Context, input model.PreviewPanel) (model.PanelResult, error) {
 	release, err := acquireDashboardRun(ctx)
 	if err != nil {
-		return dashboardRes.PanelResult{}, err
+		return model.PanelResult{}, err
 	}
 	defer release()
 	panel := input.Panel
 	if err := normalizeAndValidatePanel(&panel); err != nil {
-		return dashboardRes.PanelResult{}, err
+		return model.PanelResult{}, err
 	}
 	if err := s.validatePanelContract(ctx, &panel, nil); err != nil {
-		return dashboardRes.PanelResult{}, err
+		return model.PanelResult{}, err
 	}
 	query := panel.Query
 	query.DatasetCode = panel.DatasetCode
@@ -442,11 +440,11 @@ func (s DashboardService) PreviewPanel(ctx context.Context, input dashboardReq.P
 		return executeErr
 	})
 	truncatePanelResult(&result, dashboardPlugin.GetConfig().MaxPanelResultRows)
-	return dashboardRes.PanelResult{PanelID: panel.ID, ChartType: panel.ChartType, Chart: panel.Chart, Result: result}, err
+	return model.PanelResult{PanelID: panel.ID, ChartType: panel.ChartType, Chart: panel.Chart, Result: result}, err
 }
 
-func (s DashboardService) executePanelWithSlot(ctx context.Context, panel model.DashboardPanel, variables []model.DashboardVariable, values map[string]any) (dashboardRes.PanelResult, error) {
-	var result dashboardRes.PanelResult
+func (s DashboardService) executePanelWithSlot(ctx context.Context, panel model.DashboardPanel, variables []model.DashboardVariable, values map[string]any) (model.PanelResult, error) {
+	var result model.PanelResult
 	err := withDashboardQuerySlot(ctx, func() error {
 		var executeErr error
 		result, executeErr = s.executePanel(ctx, panel, variables, values)
@@ -456,15 +454,15 @@ func (s DashboardService) executePanelWithSlot(ctx context.Context, panel model.
 	return result, err
 }
 
-func (s DashboardService) executePanel(ctx context.Context, panel model.DashboardPanel, variables []model.DashboardVariable, values map[string]any) (dashboardRes.PanelResult, error) {
+func (s DashboardService) executePanel(ctx context.Context, panel model.DashboardPanel, variables []model.DashboardVariable, values map[string]any) (model.PanelResult, error) {
 	var query datasetReq.ExecuteDataset
-	var chart dashboardReq.ChartConfig
+	var chart model.ChartConfig
 	if err := json.Unmarshal(panel.QueryJSON, &query); err != nil {
-		return dashboardRes.PanelResult{PanelID: panel.ID, ChartType: panel.ChartType}, fmt.Errorf("图表查询配置无效: %w", err)
+		return model.PanelResult{PanelID: panel.ID, ChartType: panel.ChartType}, fmt.Errorf("图表查询配置无效: %w", err)
 	}
 	if len(panel.ChartJSON) > 0 {
 		if err := json.Unmarshal(panel.ChartJSON, &chart); err != nil {
-			return dashboardRes.PanelResult{PanelID: panel.ID, ChartType: panel.ChartType}, fmt.Errorf("图表显示配置无效: %w", err)
+			return model.PanelResult{PanelID: panel.ID, ChartType: panel.ChartType}, fmt.Errorf("图表显示配置无效: %w", err)
 		}
 	}
 	query.DatasetCode = panel.DatasetCode
@@ -482,14 +480,14 @@ func (s DashboardService) executePanel(ctx context.Context, panel model.Dashboar
 		}
 		if !supplied || emptyValue(value) {
 			if variable.Required {
-				return dashboardRes.PanelResult{PanelID: panel.ID, ChartType: panel.ChartType, Chart: chart}, validationError(fmt.Sprintf("缺少必填搜索条件 %s", variable.Label))
+				return model.PanelResult{PanelID: panel.ID, ChartType: panel.ChartType, Chart: chart}, validationError(fmt.Sprintf("缺少必填搜索条件 %s", variable.Label))
 			}
 			continue
 		}
 		query.Parameters[variable.Parameter] = value
 	}
 	result, err := datasetService.Service.Dataset.Execute(ctx, query)
-	return dashboardRes.PanelResult{PanelID: panel.ID, ChartType: panel.ChartType, Chart: chart, Result: result}, err
+	return model.PanelResult{PanelID: panel.ID, ChartType: panel.ChartType, Chart: chart, Result: result}, err
 }
 
 type dashboardPermission struct {
@@ -538,7 +536,7 @@ func dashboardPermissionFor(ctx context.Context, db *gorm.DB, dashboardID uint) 
 	return permissionFromGrant(grant), nil
 }
 
-func createGrants(ctx context.Context, grants []dashboardReq.GrantConfig) []dashboardReq.GrantConfig {
+func createGrants(ctx context.Context, grants []model.GrantConfig) []model.GrantConfig {
 	identity, ok := datascope.FromContext(ctx)
 	if !ok || identity == nil || identity.IsSystem || identity.AuthorityID == 0 {
 		return grants
@@ -551,18 +549,18 @@ func createGrants(ctx context.Context, grants []dashboardReq.GrantConfig) []dash
 			return grants
 		}
 	}
-	return append(grants, dashboardReq.GrantConfig{
+	return append(grants, model.GrantConfig{
 		AuthorityID: identity.AuthorityID, CanView: true, CanEdit: true, CanManage: true,
 	})
 }
 
-func normalizeAndValidateGrants(grants *[]dashboardReq.GrantConfig) error {
+func normalizeAndValidateGrants(grants *[]model.GrantConfig) error {
 	limits := dashboardPlugin.GetConfig()
 	if len(*grants) > limits.MaxGrants {
 		return fmt.Errorf("%w: 授权角色最多 %d 个", ErrDashboardLimit, limits.MaxGrants)
 	}
 	seen := make(map[uint]struct{}, len(*grants))
-	normalized := make([]dashboardReq.GrantConfig, 0, len(*grants))
+	normalized := make([]model.GrantConfig, 0, len(*grants))
 	for _, grant := range *grants {
 		if grant.AuthorityID == 0 {
 			return validationError("看板授权角色 ID 不合法")
@@ -678,7 +676,7 @@ func acquireDashboardRun(ctx context.Context) (func(), error) {
 	}, nil
 }
 
-func logDashboardRun(ctx context.Context, dashboardID uint, results []dashboardRes.PanelResult, duration time.Duration, runErr error) {
+func logDashboardRun(ctx context.Context, dashboardID uint, results []model.PanelResult, duration time.Duration, runErr error) {
 	failed := 0
 	rows := 0
 	cacheHits := 0
@@ -746,7 +744,7 @@ func safePanelError(err error) string {
 	return "图表查询失败"
 }
 
-func (s DashboardService) validateContracts(ctx context.Context, input *dashboardReq.SaveDashboard) error {
+func (s DashboardService) validateContracts(ctx context.Context, input *model.SaveDashboard) error {
 	panelDescriptions := make([]datasetRes.DatasetDescription, len(input.Panels))
 	descriptionsByCode := make(map[string][]datasetRes.DatasetDescription, len(input.Panels))
 	for index := range input.Panels {
@@ -812,7 +810,7 @@ func appendDescriptionOnce(descriptions []datasetRes.DatasetDescription, candida
 	return append(descriptions, candidate)
 }
 
-func (s DashboardService) validatePanelContract(ctx context.Context, panel *dashboardReq.PanelConfig, description *datasetRes.DatasetDescription) error {
+func (s DashboardService) validatePanelContract(ctx context.Context, panel *model.PanelConfig, description *datasetRes.DatasetDescription) error {
 	if description == nil {
 		loaded, err := s.describePanelDataset(ctx, panel)
 		if err != nil {
@@ -828,7 +826,7 @@ func (s DashboardService) validatePanelContract(ctx context.Context, panel *dash
 	return nil
 }
 
-func (s DashboardService) describePanelDataset(ctx context.Context, panel *dashboardReq.PanelConfig) (datasetRes.DatasetDescription, error) {
+func (s DashboardService) describePanelDataset(ctx context.Context, panel *model.PanelConfig) (datasetRes.DatasetDescription, error) {
 	description, err := datasetService.Service.Dataset.Describe(ctx, panel.DatasetCode, panel.Revision)
 	if err != nil {
 		return datasetRes.DatasetDescription{}, err
@@ -836,7 +834,7 @@ func (s DashboardService) describePanelDataset(ctx context.Context, panel *dashb
 	return description, nil
 }
 
-func validatePanelDescription(panel *dashboardReq.PanelConfig, description datasetRes.DatasetDescription) error {
+func validatePanelDescription(panel *model.PanelConfig, description datasetRes.DatasetDescription) error {
 	if panel.Query.Mode == datasetModel.QueryModeAggregate && !description.Capabilities.Aggregate {
 		return validationError("当前数据集不支持聚合查询")
 	}
@@ -1066,7 +1064,7 @@ func replaceGrants(tx *gorm.DB, dashboardID uint, grants []model.DashboardGrant)
 	return tx.Create(&grants).Error
 }
 
-func dashboardEntities(input dashboardReq.SaveDashboard) (model.Dashboard, []model.DashboardPanel, []model.DashboardVariable, []model.DashboardGrant, error) {
+func dashboardEntities(input model.SaveDashboard) (model.Dashboard, []model.DashboardPanel, []model.DashboardVariable, []model.DashboardGrant, error) {
 	layout, err := jsonBytes(input.Layout)
 	if err != nil {
 		return model.Dashboard{}, nil, nil, nil, err
@@ -1122,7 +1120,7 @@ func dashboardEntities(input dashboardReq.SaveDashboard) (model.Dashboard, []mod
 	return dashboard, panels, variables, grants, nil
 }
 
-func normalizeAndValidateDashboard(input *dashboardReq.SaveDashboard) error {
+func normalizeAndValidateDashboard(input *model.SaveDashboard) error {
 	limits := dashboardPlugin.GetConfig()
 	input.Name = strings.TrimSpace(input.Name)
 	input.Code = strings.TrimSpace(input.Code)
@@ -1197,7 +1195,7 @@ func normalizeAndValidateDashboard(input *dashboardReq.SaveDashboard) error {
 	return nil
 }
 
-func normalizeAndValidatePanel(panel *dashboardReq.PanelConfig) error {
+func normalizeAndValidatePanel(panel *model.PanelConfig) error {
 	panel.Title = strings.TrimSpace(panel.Title)
 	panel.DatasetCode = strings.TrimSpace(panel.DatasetCode)
 	panel.ChartType = strings.ToLower(strings.TrimSpace(panel.ChartType))
@@ -1255,7 +1253,7 @@ func normalizeAndValidatePanel(panel *dashboardReq.PanelConfig) error {
 	return nil
 }
 
-func normalizeTableColumnConfigs(chart *dashboardReq.ChartConfig) error {
+func normalizeTableColumnConfigs(chart *model.ChartConfig) error {
 	if chart.TableHorizontalScroll == nil {
 		enabled := true
 		chart.TableHorizontalScroll = &enabled
@@ -1322,7 +1320,7 @@ func normalizeChartSeriesColors(colors map[string]string) (map[string]string, er
 	return normalized, nil
 }
 
-func normalizePanelLayout(layout *dashboardReq.PanelLayout) {
+func normalizePanelLayout(layout *model.PanelLayout) {
 	if layout.W <= 0 {
 		layout.W = layout.Span
 	}

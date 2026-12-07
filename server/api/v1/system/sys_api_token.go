@@ -2,10 +2,10 @@ package system
 
 import (
 	"github.com/gin-gonic/gin"
-	"github.com/kumo-group/kmadmin/global/logger"
-	"github.com/kumo-group/kmadmin/model/common/response"
+	"github.com/kumo-group/kmadmin/core/logger"
+	"github.com/kumo-group/kmadmin/model/common"
+	sysReq "github.com/kumo-group/kmadmin/model/request"
 	"github.com/kumo-group/kmadmin/model/system"
-	sysReq "github.com/kumo-group/kmadmin/model/system/request"
 )
 
 type ApiTokenApi struct{}
@@ -17,7 +17,7 @@ type ApiTokenApi struct{}
 // @accept    application/json
 // @Produce   application/json
 // @Param     data  body      object                                       true  "用户ID, 角色ID, 有效天数(-1为永久), 备注"
-// @Success   200   {object}  response.Response{data=object,msg=string}    "签发ApiToken"
+// @Success   200   {object}  common.Response{data=object,msg=string}    "签发ApiToken"
 // @Router    /sysApiToken/createApiToken [post]
 func (s *ApiTokenApi) CreateApiToken(c *gin.Context) {
 	var req struct {
@@ -28,7 +28,7 @@ func (s *ApiTokenApi) CreateApiToken(c *gin.Context) {
 	}
 	err := c.ShouldBindJSON(&req)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 
@@ -41,11 +41,11 @@ func (s *ApiTokenApi) CreateApiToken(c *gin.Context) {
 	jwtStr, err := apiTokenService.CreateApiToken(c.Request.Context(), token, req.Days)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("签发失败!")
-		response.FailWithMessage("签发失败: "+err.Error(), c)
+		common.FailWithMessage("签发失败: "+err.Error(), c)
 		return
 	}
 
-	response.OkWithDetailed(gin.H{"token": jwtStr}, "签发成功", c)
+	common.OkWithDetailed(gin.H{"token": jwtStr}, "签发成功", c)
 }
 
 // GetApiTokenList 获取列表
@@ -55,22 +55,22 @@ func (s *ApiTokenApi) CreateApiToken(c *gin.Context) {
 // @accept    application/json
 // @Produce   application/json
 // @Param     data  body      sysReq.SysApiTokenSearch                            true  "页码, 每页大小, 搜索条件"
-// @Success   200   {object}  response.Response{data=response.PageResult,msg=string}  "分页获取ApiToken列表,返回包括列表,总数,页码,每页数量"
+// @Success   200   {object}  common.Response{data=common.PageResult,msg=string}  "分页获取ApiToken列表,返回包括列表,总数,页码,每页数量"
 // @Router    /sysApiToken/getApiTokenList [post]
 func (s *ApiTokenApi) GetApiTokenList(c *gin.Context) {
 	var pageInfo sysReq.SysApiTokenSearch
 	err := c.ShouldBindJSON(&pageInfo)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	list, total, err := apiTokenService.GetApiTokenList(c.Request.Context(), pageInfo)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("获取失败!")
-		response.FailWithMessage("获取失败", c)
+		common.FailWithMessage("获取失败", c)
 		return
 	}
-	response.OkWithDetailed(response.PageResult{
+	common.OkWithDetailed(common.PageResult{
 		List:     list,
 		Total:    total,
 		Page:     pageInfo.Page,
@@ -85,20 +85,20 @@ func (s *ApiTokenApi) GetApiTokenList(c *gin.Context) {
 // @accept    application/json
 // @Produce   application/json
 // @Param     data  body      system.SysApiToken             true  "ApiToken的ID"
-// @Success   200   {object}  response.Response{msg=string}  "作废ApiToken"
+// @Success   200   {object}  common.Response{msg=string}  "作废ApiToken"
 // @Router    /sysApiToken/deleteApiToken [post]
 func (s *ApiTokenApi) DeleteApiToken(c *gin.Context) {
 	var req system.SysApiToken
 	err := c.ShouldBindJSON(&req)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	err = apiTokenService.DeleteApiToken(c.Request.Context(), req.ID)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("作废失败!")
-		response.FailWithMessage("作废失败", c)
+		common.FailWithMessage("作废失败", c)
 		return
 	}
-	response.OkWithMessage("作废成功", c)
+	common.OkWithMessage("作废成功", c)
 }

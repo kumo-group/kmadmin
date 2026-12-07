@@ -6,7 +6,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/kumo-group/kmadmin/model/system/request"
+	"github.com/kumo-group/kmadmin/model/request"
 )
 
 func TestAutoCodeCreateContextSurvivesRequestCancellation(t *testing.T) {

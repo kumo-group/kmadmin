@@ -16,9 +16,9 @@ import (
 
 	"github.com/kumo-group/kmadmin/utils/autocode"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/model/request"
 	model "github.com/kumo-group/kmadmin/model/system"
-	"github.com/kumo-group/kmadmin/model/system/request"
 	utilsAst "github.com/kumo-group/kmadmin/utils/ast"
 	"github.com/pkg/errors"
 )

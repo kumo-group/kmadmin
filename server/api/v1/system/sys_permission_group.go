@@ -2,10 +2,10 @@ package system
 
 import (
 	"github.com/gin-gonic/gin"
-	"github.com/kumo-group/kmadmin/global/logger"
-	"github.com/kumo-group/kmadmin/model/common/response"
-	"github.com/kumo-group/kmadmin/model/system/request"
-	systemRes "github.com/kumo-group/kmadmin/model/system/response"
+	"github.com/kumo-group/kmadmin/core/logger"
+	"github.com/kumo-group/kmadmin/model/common"
+	"github.com/kumo-group/kmadmin/model/request"
+	systemRes "github.com/kumo-group/kmadmin/model/response"
 )
 
 type PermissionGroupApi struct{}
@@ -17,7 +17,7 @@ type PermissionGroupApi struct{}
 // @Accept json
 // @Produce json
 // @Param data body request.PermissionGroupSearch true "分页与筛选"
-// @Success 200 {object} response.Response{data=response.PageResult{list=[]systemRes.PermissionGroupDetail},msg=string}
+// @Success 200 {object} common.Response{data=common.PageResult{list=[]systemRes.PermissionGroupDetail},msg=string}
 // @Router /permissionGroup/list [post]
 func (a *PermissionGroupApi) List(c *gin.Context) {
 	var req request.PermissionGroupSearch
@@ -39,7 +39,7 @@ func (a *PermissionGroupApi) List(c *gin.Context) {
 		permissionAPIError(c, err)
 		return
 	}
-	response.OkWithDetailed(response.PageResult{List: list, Total: total, Page: req.Page, PageSize: req.PageSize}, "获取成功", c)
+	common.OkWithDetailed(common.PageResult{List: list, Total: total, Page: req.Page, PageSize: req.PageSize}, "获取成功", c)
 }
 
 // Get
@@ -49,7 +49,7 @@ func (a *PermissionGroupApi) List(c *gin.Context) {
 // @Accept json
 // @Produce json
 // @Param data body request.PermissionGroupVersion true "权限组ID"
-// @Success 200 {object} response.Response{data=systemRes.PermissionGroupDetail,msg=string}
+// @Success 200 {object} common.Response{data=systemRes.PermissionGroupDetail,msg=string}
 // @Router /permissionGroup/get [post]
 func (a *PermissionGroupApi) Get(c *gin.Context) {
 	var req request.PermissionGroupVersion
@@ -61,7 +61,7 @@ func (a *PermissionGroupApi) Get(c *gin.Context) {
 		permissionAPIError(c, err)
 		return
 	}
-	response.OkWithDetailed(detail, "获取成功", c)
+	common.OkWithDetailed(detail, "获取成功", c)
 }
 
 // Create
@@ -71,7 +71,7 @@ func (a *PermissionGroupApi) Get(c *gin.Context) {
 // @Accept json
 // @Produce json
 // @Param data body request.PermissionGroupSave true "组定义及成员"
-// @Success 200 {object} response.Response{data=systemRes.PermissionGroupDetail,msg=string}
+// @Success 200 {object} common.Response{data=systemRes.PermissionGroupDetail,msg=string}
 // @Router /permissionGroup/create [post]
 func (a *PermissionGroupApi) Create(c *gin.Context) {
 	var req request.PermissionGroupSave
@@ -84,7 +84,7 @@ func (a *PermissionGroupApi) Create(c *gin.Context) {
 		permissionAPIError(c, err)
 		return
 	}
-	response.OkWithDetailed(detail, "创建成功", c)
+	common.OkWithDetailed(detail, "创建成功", c)
 }
 
 // Update
@@ -94,7 +94,7 @@ func (a *PermissionGroupApi) Create(c *gin.Context) {
 // @Accept json
 // @Produce json
 // @Param data body request.PermissionGroupSave true "组定义及预览版本"
-// @Success 200 {object} response.Response{data=systemRes.PermissionGroupDetail,msg=string}
+// @Success 200 {object} common.Response{data=systemRes.PermissionGroupDetail,msg=string}
 // @Router /permissionGroup/update [put]
 func (a *PermissionGroupApi) Update(c *gin.Context) {
 	var req request.PermissionGroupSave
@@ -107,7 +107,7 @@ func (a *PermissionGroupApi) Update(c *gin.Context) {
 		permissionAPIError(c, err)
 		return
 	}
-	response.OkWithDetailed(detail, "更新成功，引用角色权限已生效", c)
+	common.OkWithDetailed(detail, "更新成功，引用角色权限已生效", c)
 }
 
 // Preview
@@ -117,7 +117,7 @@ func (a *PermissionGroupApi) Update(c *gin.Context) {
 // @Accept json
 // @Produce json
 // @Param data body request.PermissionGroupSave true "组草稿"
-// @Success 200 {object} response.Response{data=systemRes.PermissionGroupPreview,msg=string}
+// @Success 200 {object} common.Response{data=systemRes.PermissionGroupPreview,msg=string}
 // @Router /permissionGroup/preview [post]
 func (a *PermissionGroupApi) Preview(c *gin.Context) {
 	var req request.PermissionGroupSave
@@ -130,7 +130,7 @@ func (a *PermissionGroupApi) Preview(c *gin.Context) {
 		permissionAPIError(c, err)
 		return
 	}
-	response.OkWithDetailed(preview, "预览成功", c)
+	common.OkWithDetailed(preview, "预览成功", c)
 }
 
 // Copy
@@ -140,7 +140,7 @@ func (a *PermissionGroupApi) Preview(c *gin.Context) {
 // @Accept json
 // @Produce json
 // @Param data body request.PermissionGroupCopy true "来源组及新名称编码"
-// @Success 200 {object} response.Response{data=systemRes.PermissionGroupDetail,msg=string}
+// @Success 200 {object} common.Response{data=systemRes.PermissionGroupDetail,msg=string}
 // @Router /permissionGroup/copy [post]
 func (a *PermissionGroupApi) Copy(c *gin.Context) {
 	var req request.PermissionGroupCopy
@@ -153,7 +153,7 @@ func (a *PermissionGroupApi) Copy(c *gin.Context) {
 		permissionAPIError(c, err)
 		return
 	}
-	response.OkWithDetailed(detail, "复制成功", c)
+	common.OkWithDetailed(detail, "复制成功", c)
 }
 
 // Delete
@@ -163,7 +163,7 @@ func (a *PermissionGroupApi) Copy(c *gin.Context) {
 // @Accept json
 // @Produce json
 // @Param data body request.PermissionGroupVersion true "组ID及版本"
-// @Success 200 {object} response.Response{msg=string}
+// @Success 200 {object} common.Response{msg=string}
 // @Router /permissionGroup/delete [delete]
 func (a *PermissionGroupApi) Delete(c *gin.Context) {
 	var req request.PermissionGroupVersion
@@ -174,7 +174,7 @@ func (a *PermissionGroupApi) Delete(c *gin.Context) {
 		permissionAPIError(c, err)
 		return
 	}
-	response.OkWithMessage("删除成功", c)
+	common.OkWithMessage("删除成功", c)
 }
 
 // References
@@ -184,7 +184,7 @@ func (a *PermissionGroupApi) Delete(c *gin.Context) {
 // @Accept json
 // @Produce json
 // @Param data body request.PermissionGroupVersion true "权限组ID"
-// @Success 200 {object} response.Response{data=[]systemRes.PermissionRoleReference,msg=string}
+// @Success 200 {object} common.Response{data=[]systemRes.PermissionRoleReference,msg=string}
 // @Router /permissionGroup/references [post]
 func (a *PermissionGroupApi) References(c *gin.Context) {
 	var req request.PermissionGroupVersion
@@ -196,7 +196,7 @@ func (a *PermissionGroupApi) References(c *gin.Context) {
 		permissionAPIError(c, err)
 		return
 	}
-	response.OkWithDetailed(roles, "获取成功", c)
+	common.OkWithDetailed(roles, "获取成功", c)
 }
 
 func bindPermissionGroupID(c *gin.Context, req *request.PermissionGroupVersion) bool {
@@ -205,7 +205,7 @@ func bindPermissionGroupID(c *gin.Context, req *request.PermissionGroupVersion) 
 		return false
 	}
 	if req.ID == 0 {
-		response.FailWithMessage("权限组ID不能为空", c)
+		common.FailWithMessage("权限组ID不能为空", c)
 		return false
 	}
 	return true
@@ -213,5 +213,5 @@ func bindPermissionGroupID(c *gin.Context, req *request.PermissionGroupVersion) 
 
 func permissionAPIError(c *gin.Context, err error) {
 	logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("权限配置操作失败")
-	response.FailWithMessage(err.Error(), c)
+	common.FailWithMessage(err.Error(), c)
 }

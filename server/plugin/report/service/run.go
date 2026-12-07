@@ -9,16 +9,15 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/plugin/report/model"
-	reportReq "github.com/kumo-group/kmadmin/plugin/report/model/request"
 	"github.com/kumo-group/kmadmin/plugin/report/plugin"
 	"github.com/kumo-group/kmadmin/utils/datascope"
 	"gorm.io/datatypes"
 	"gorm.io/gorm"
 )
 
-func (s ReportService) CreateExport(ctx context.Context, input reportReq.CreateExport) (model.Run, error) {
+func (s ReportService) CreateExport(ctx context.Context, input model.CreateExport) (model.Run, error) {
 	if input.ReportID == 0 {
 		return model.Run{}, validationError("报表 ID 不合法")
 	}
@@ -44,7 +43,7 @@ func (s ReportService) CreateExport(ctx context.Context, input reportReq.CreateE
 	if err = global.GVA_DB.WithContext(ctx).First(&revision, *report.PublishedRevisionID).Error; err != nil {
 		return model.Run{}, normalizeNotFound(err)
 	}
-	var definition reportReq.Definition
+	var definition model.Definition
 	if err = json.Unmarshal(revision.DefinitionJSON, &definition); err != nil {
 		return model.Run{}, validationError("报表发布版本已损坏")
 	}
@@ -103,7 +102,7 @@ func (s ReportService) CreateExport(ctx context.Context, input reportReq.CreateE
 	return run, nil
 }
 
-func (s ReportService) ListRuns(ctx context.Context, input reportReq.RunSearch) ([]model.Run, int64, error) {
+func (s ReportService) ListRuns(ctx context.Context, input model.RunSearch) ([]model.Run, int64, error) {
 	input.NormalizePagination()
 	identity, ok := datascope.FromContext(ctx)
 	if !ok || identity == nil {

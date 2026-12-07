@@ -6,9 +6,8 @@ import (
 	"mime/multipart"
 	"strings"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/model/media"
-	"github.com/kumo-group/kmadmin/model/media/request"
 	"github.com/kumo-group/kmadmin/pkg/fileutil"
 	pgorm "github.com/kumo-group/kmadmin/pkg/gorm"
 	"github.com/kumo-group/kmadmin/pkg/hashutil"
@@ -107,7 +106,7 @@ func (e *FileUploadAndDownloadService) EditFileName(ctx context.Context, file me
 //@param: info request.AttachmentCategorySearch
 //@return: list interface{}, total int64, err error
 
-func (e *FileUploadAndDownloadService) GetFileRecordInfoList(ctx context.Context, info request.AttachmentCategorySearch) (list []media.FileUploadAndDownload, total int64, err error) {
+func (e *FileUploadAndDownloadService) GetFileRecordInfoList(ctx context.Context, info media.AttachmentCategorySearch) (list []media.FileUploadAndDownload, total int64, err error) {
 	limit, offset := info.LimitOffset()
 	db := global.GVA_DB.WithContext(ctx).Model(&media.FileUploadAndDownload{})
 

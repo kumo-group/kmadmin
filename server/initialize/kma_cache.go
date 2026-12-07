@@ -1,8 +1,8 @@
 package initialize
 
 import (
-	"github.com/kumo-group/kmadmin/global"
-	"github.com/kumo-group/kmadmin/global/logger"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/core/logger"
 	"github.com/kumo-group/kmadmin/pkg/kma_cache"
 	"github.com/kumo-group/kmadmin/pkg/timeutil"
 )

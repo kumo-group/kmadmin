@@ -10,7 +10,7 @@ import (
 	"io"
 	"strings"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 )
 
 const secretPrefix = "enc:v1:"

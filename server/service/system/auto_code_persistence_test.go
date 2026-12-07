@@ -6,8 +6,8 @@ import (
 	"testing"
 
 	"github.com/kumo-group/kmadmin/internal/testutil"
+	"github.com/kumo-group/kmadmin/model/request"
 	model "github.com/kumo-group/kmadmin/model/system"
-	"github.com/kumo-group/kmadmin/model/system/request"
 	"gorm.io/gorm"
 )
 

@@ -9,9 +9,7 @@ import (
 	"strings"
 	"text/template"
 
-	autoModel "github.com/kumo-group/kmadmin/plugin/ai/model"
-	autoReq "github.com/kumo-group/kmadmin/plugin/ai/model/request"
-	autoRes "github.com/kumo-group/kmadmin/plugin/ai/model/response"
+	"github.com/kumo-group/kmadmin/plugin/ai/model"
 )
 
 type skillParam struct {
@@ -91,7 +89,7 @@ const skillBodyTemplate = `# {{.Command}} — {{.DisplayName}} 命令行
 `
 
 // buildSkillRenderData 从 CLI 实体与 manifest 派生渲染所需的数据结构。
-func buildSkillRenderData(cli autoModel.SysCli, manifest autoRes.SysCliManifestResponse) skillRenderData {
+func buildSkillRenderData(cli model.SysCli, manifest model.SysCliManifestResponse) skillRenderData {
 	data := skillRenderData{
 		Command:     strings.TrimSpace(cli.Command),
 		DisplayName: strings.TrimSpace(cli.DisplayName),
@@ -187,12 +185,12 @@ func escapeSkillDescription(desc string) string {
 }
 
 // parseCliScenarios 解析 SysCli.ScenariosJSON；空或非法一律返回空切片与 nil，绝不阻塞 skill 生成。
-func parseCliScenarios(raw string) ([]autoModel.CliScenario, error) {
+func parseCliScenarios(raw string) ([]model.CliScenario, error) {
 	raw = strings.TrimSpace(raw)
 	if raw == "" {
 		return nil, nil
 	}
-	var scenarios []autoModel.CliScenario
+	var scenarios []model.CliScenario
 	if err := json.Unmarshal([]byte(raw), &scenarios); err != nil {
 		return nil, nil
 	}
@@ -201,8 +199,8 @@ func parseCliScenarios(raw string) ([]autoModel.CliScenario, error) {
 
 // filterScenarios 过滤图：剔除引用不存在命令的 command 节点（decision 保留），并删除悬空边；
 // 节点全被过滤的场景整体剔除。
-func filterScenarios(scenarios []autoModel.CliScenario, valid map[string]bool) []autoModel.CliScenario {
-	out := make([]autoModel.CliScenario, 0, len(scenarios))
+func filterScenarios(scenarios []model.CliScenario, valid map[string]bool) []model.CliScenario {
+	out := make([]model.CliScenario, 0, len(scenarios))
 	for _, s := range scenarios {
 		s.Nodes, s.Edges = filterScenarioGraph(s.Nodes, s.Edges, valid)
 		if len(s.Nodes) == 0 {
@@ -213,9 +211,9 @@ func filterScenarios(scenarios []autoModel.CliScenario, valid map[string]bool) [
 	return out
 }
 
-func filterScenarioGraph(nodes []autoModel.CliScenarioNode, edges []autoModel.CliScenarioEdge, valid map[string]bool) ([]autoModel.CliScenarioNode, []autoModel.CliScenarioEdge) {
+func filterScenarioGraph(nodes []model.CliScenarioNode, edges []model.CliScenarioEdge, valid map[string]bool) ([]model.CliScenarioNode, []model.CliScenarioEdge) {
 	keep := make(map[string]bool, len(nodes))
-	filtered := make([]autoModel.CliScenarioNode, 0, len(nodes))
+	filtered := make([]model.CliScenarioNode, 0, len(nodes))
 	for _, n := range nodes {
 		switch n.Type {
 		case "command":
@@ -231,7 +229,7 @@ func filterScenarioGraph(nodes []autoModel.CliScenarioNode, edges []autoModel.Cl
 			// 未知类型忽略
 		}
 	}
-	edgeOut := make([]autoModel.CliScenarioEdge, 0, len(edges))
+	edgeOut := make([]model.CliScenarioEdge, 0, len(edges))
 	for _, e := range edges {
 		if keep[e.From] && keep[e.To] {
 			edgeOut = append(edgeOut, e)
@@ -243,7 +241,7 @@ func filterScenarioGraph(nodes []autoModel.CliScenarioNode, edges []autoModel.Cl
 // renderScenariosMarkdown 把每个场景的图按拓扑序渲染为 markdown；空返回空串。
 // withHeading=true 时在顶部拼一个「## 典型场景」一级分组标题（CLI skill 用）；
 // MCP prompt 预览传 false，避免在已带 MCP 上下文的 prompt 里再冒出一个固定标题。
-func renderScenariosMarkdown(scenarios []autoModel.CliScenario, withHeading bool) string {
+func renderScenariosMarkdown(scenarios []model.CliScenario, withHeading bool) string {
 	if len(scenarios) == 0 {
 		return ""
 	}
@@ -269,13 +267,13 @@ func renderScenariosMarkdown(scenarios []autoModel.CliScenario, withHeading bool
 	return strings.TrimRight(b.String(), "\n") + "\n"
 }
 
-func writeScenarioGraph(b *strings.Builder, nodes []autoModel.CliScenarioNode, edges []autoModel.CliScenarioEdge) {
+func writeScenarioGraph(b *strings.Builder, nodes []model.CliScenarioNode, edges []model.CliScenarioEdge) {
 	order := topologicalOrder(nodes, edges)
-	nodeByID := make(map[string]autoModel.CliScenarioNode, len(nodes))
+	nodeByID := make(map[string]model.CliScenarioNode, len(nodes))
 	for _, n := range nodes {
 		nodeByID[n.ID] = n
 	}
-	outEdges := make(map[string][]autoModel.CliScenarioEdge, len(nodes))
+	outEdges := make(map[string][]model.CliScenarioEdge, len(nodes))
 	for _, e := range edges {
 		outEdges[e.From] = append(outEdges[e.From], e)
 	}
@@ -314,7 +312,7 @@ func writeScenarioGraph(b *strings.Builder, nodes []autoModel.CliScenarioNode, e
 // decision 是天然分支点，恒展开；command 仅在出现分支（≥2 条出边）或任一出边带条件时展开，
 // 单条无条件出边保持隐式（靠编号顺序表达线性流转），避免线性链路产生冗余箭头。
 // 不这样处理时，挂在 command 出边上的流转条件会被整段丢弃，场景无法体现该 step 何时被调用。
-func writeOutgoingEdges(b *strings.Builder, n autoModel.CliScenarioNode, edges []autoModel.CliScenarioEdge, nodeByID map[string]autoModel.CliScenarioNode) {
+func writeOutgoingEdges(b *strings.Builder, n model.CliScenarioNode, edges []model.CliScenarioEdge, nodeByID map[string]model.CliScenarioNode) {
 	if len(edges) == 0 {
 		return
 	}
@@ -335,7 +333,7 @@ func writeOutgoingEdges(b *strings.Builder, n autoModel.CliScenarioNode, edges [
 
 // edgeTargetLabel 返回出边目标节点的标签；目标缺失（脏数据/手工编辑 JSON 产生的悬空边，
 // MCP 预览路径不做过滤）时给出可读占位，避免渲染出空的 backtick。
-func edgeTargetLabel(nodeByID map[string]autoModel.CliScenarioNode, id string) string {
+func edgeTargetLabel(nodeByID map[string]model.CliScenarioNode, id string) string {
 	if n, ok := nodeByID[id]; ok {
 		return nodeLabel(n)
 	}
@@ -344,7 +342,7 @@ func edgeTargetLabel(nodeByID map[string]autoModel.CliScenarioNode, id string) s
 
 // edgesCarryFlow 判断一组出边是否携带需要显式表达的流转信息：
 // 存在分支（≥2 条出边）或任一出边带条件，都需要在场景里展开说明。
-func edgesCarryFlow(edges []autoModel.CliScenarioEdge) bool {
+func edgesCarryFlow(edges []model.CliScenarioEdge) bool {
 	if len(edges) >= 2 {
 		return true
 	}
@@ -356,7 +354,7 @@ func edgesCarryFlow(edges []autoModel.CliScenarioEdge) bool {
 	return false
 }
 
-func nodeLabel(n autoModel.CliScenarioNode) string {
+func nodeLabel(n model.CliScenarioNode) string {
 	if n.Type == "decision" {
 		return "判断"
 	}
@@ -365,7 +363,7 @@ func nodeLabel(n autoModel.CliScenarioNode) string {
 
 // topologicalOrder 返回节点 ID 的拓扑序列；入度为 0 的节点优先（按 nodes 顺序入队保证稳定）。
 // 有环时，环内节点按 nodes 顺序降级追加到末尾，保证不阻塞渲染。
-func topologicalOrder(nodes []autoModel.CliScenarioNode, edges []autoModel.CliScenarioEdge) []string {
+func topologicalOrder(nodes []model.CliScenarioNode, edges []model.CliScenarioEdge) []string {
 	indeg := make(map[string]int, len(nodes))
 	adj := make(map[string][]string, len(nodes))
 	for _, n := range nodes {
@@ -416,7 +414,7 @@ func topologicalOrder(nodes []autoModel.CliScenarioNode, edges []autoModel.CliSc
 
 // BuildCliSkill 生成该 CLI 的 AI 使用说明并和编译好的二进制一起打包成 zip：
 // SKILL.md + references/README.md + references/manifest.json + cli 二进制。
-func (s *cliService) BuildCliSkill(ctx context.Context, req autoReq.BuildSysCliBinaryRequest) (string, []byte, error) {
+func (s *cliService) BuildCliSkill(ctx context.Context, req model.BuildSysCliBinaryRequest) (string, []byte, error) {
 	goos, goarch, err := normalizeBuildTarget(req.GOOS, req.GOARCH)
 	if err != nil {
 		return "", nil, err

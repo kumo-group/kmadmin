@@ -3,8 +3,8 @@ package main
 import (
 	"fmt"
 
-	"github.com/kumo-group/kmadmin/global"
-	"github.com/kumo-group/kmadmin/global/logger"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/core/logger"
 	mcpTool "github.com/kumo-group/kmadmin/mcp"
 	_ "go.uber.org/automaxprocs"
 )

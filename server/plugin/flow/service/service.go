@@ -7,10 +7,8 @@ import (
 	"strings"
 
 	"github.com/google/uuid"
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/plugin/flow/model"
-	flowReq "github.com/kumo-group/kmadmin/plugin/flow/model/request"
-	flowResp "github.com/kumo-group/kmadmin/plugin/flow/model/response"
 	"github.com/kumo-group/kmadmin/utils/datascope"
 	"gorm.io/gorm"
 )
@@ -163,16 +161,16 @@ func (flowService *FlowService) GetFlow(ctx context.Context, ID string, uuid str
 	return flow, nil
 }
 
-func (flowService *FlowService) GetFlowDefinitionDetail(ctx context.Context, ID string, uuid string) (flowResp.FlowDefinitionDetail, error) {
+func (flowService *FlowService) GetFlowDefinitionDetail(ctx context.Context, ID string, uuid string) (model.FlowDefinitionDetail, error) {
 	flow, err := flowService.GetFlow(ctx, ID, uuid)
 	if err != nil {
-		return flowResp.FlowDefinitionDetail{}, err
+		return model.FlowDefinitionDetail{}, err
 	}
 	permissions, err := (&GrantService{}).GetPermissions(ctx, flow.UUID)
 	if err != nil {
-		return flowResp.FlowDefinitionDetail{}, err
+		return model.FlowDefinitionDetail{}, err
 	}
-	return flowResp.FlowDefinitionDetail{Reflow: flow, Permissions: permissions}, nil
+	return model.FlowDefinitionDetail{Reflow: flow, Permissions: permissions}, nil
 }
 
 func (flowService *FlowService) FindGraph(ctx context.Context, uuid string) (graph model.Graph, err error) {
@@ -532,7 +530,7 @@ func (flowService *FlowService) validateGraph(graph model.Graph) error {
 
 // GetFlowInfoList 分页获取流程管理记录
 // Author [piexlmax](https://github.com/piexlmax)
-func (flowService *FlowService) GetFlowInfoList(ctx context.Context, info flowReq.FlowSearch) (list []flowResp.FlowDefinitionListItem, total int64, err error) {
+func (flowService *FlowService) GetFlowInfoList(ctx context.Context, info model.FlowSearch) (list []model.FlowDefinitionListItem, total int64, err error) {
 	identity, ok := datascope.FromContext(ctx)
 	if !ok {
 		return nil, 0, errors.New("查询流程定义需要数据权限身份")
@@ -605,9 +603,9 @@ func hydrateFlowDefinitionList(
 	ctx context.Context,
 	identity *datascope.Identity,
 	flows []model.Flow,
-) ([]flowResp.FlowDefinitionListItem, error) {
+) ([]model.FlowDefinitionListItem, error) {
 	if len(flows) == 0 {
-		return []flowResp.FlowDefinitionListItem{}, nil
+		return []model.FlowDefinitionListItem{}, nil
 	}
 	flowUUIDs := make([]uuid.UUID, 0, len(flows))
 	for _, flow := range flows {
@@ -630,10 +628,10 @@ func hydrateFlowDefinitionList(
 		activeByFlow[count.FlowUUID] = count.Count
 	}
 
-	permissionByFlow := make(map[uuid.UUID]flowResp.FlowDefinitionPermissions, len(flows))
+	permissionByFlow := make(map[uuid.UUID]model.FlowDefinitionPermissions, len(flows))
 	if identity.IsSystem || identity.AuthorityID == 888 {
 		for _, flow := range flows {
-			permissionByFlow[flow.UUID] = flowResp.FlowDefinitionPermissions{
+			permissionByFlow[flow.UUID] = model.FlowDefinitionPermissions{
 				CanStart: true, CanView: true, CanEdit: true, CanManage: true,
 			}
 		}
@@ -644,7 +642,7 @@ func hydrateFlowDefinitionList(
 			return nil, err
 		}
 		for _, grant := range grants {
-			permissions := flowResp.FlowDefinitionPermissions{
+			permissions := model.FlowDefinitionPermissions{
 				CanStart:  grant.CanStart,
 				CanView:   grant.CanView,
 				CanEdit:   grant.CanEdit,
@@ -661,13 +659,13 @@ func hydrateFlowDefinitionList(
 		}
 	}
 
-	result := make([]flowResp.FlowDefinitionListItem, 0, len(flows))
+	result := make([]model.FlowDefinitionListItem, 0, len(flows))
 	for _, flow := range flows {
 		errorCount, warningCount, err := flowDefinitionCheckupCounts(ctx, systemDB, flow)
 		if err != nil {
 			return nil, err
 		}
-		result = append(result, flowResp.FlowDefinitionListItem{
+		result = append(result, model.FlowDefinitionListItem{
 			Flow:                flow,
 			ActiveWorkCount:     activeByFlow[flow.UUID],
 			CheckupErrorCount:   errorCount,

@@ -3,10 +3,10 @@ package system
 import (
 	"context"
 
-	"github.com/kumo-group/kmadmin/global"
-	"github.com/kumo-group/kmadmin/model/common/request"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/model/common"
+	systemReq "github.com/kumo-group/kmadmin/model/request"
 	"github.com/kumo-group/kmadmin/model/system"
-	systemReq "github.com/kumo-group/kmadmin/model/system/request"
 )
 
 //@author: [granty1](https://github.com/granty1)
@@ -26,7 +26,7 @@ var OperationRecordServiceApp = new(OperationRecordService)
 //@param: ids request.IdsReq
 //@return: err error
 
-func (operationRecordService *OperationRecordService) DeleteSysOperationRecordByIds(ctx context.Context, ids request.IdsReq) (err error) {
+func (operationRecordService *OperationRecordService) DeleteSysOperationRecordByIds(ctx context.Context, ids common.IdsReq) (err error) {
 	err = global.GVA_DB.WithContext(ctx).Delete(&[]system.SysOperationRecord{}, "id in (?)", ids.Ids).Error
 	return err
 }

@@ -6,7 +6,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/initialize/internal"
 	"github.com/kumo-group/kmadmin/pkg/hashutil"
 	"github.com/pkg/errors"

@@ -2,10 +2,9 @@ package system
 
 import (
 	"github.com/gin-gonic/gin"
-	"github.com/kumo-group/kmadmin/global/logger"
-	"github.com/kumo-group/kmadmin/model/common/request"
-	"github.com/kumo-group/kmadmin/model/common/response"
-	systemReq "github.com/kumo-group/kmadmin/model/system/request"
+	"github.com/kumo-group/kmadmin/core/logger"
+	"github.com/kumo-group/kmadmin/model/common"
+	systemReq "github.com/kumo-group/kmadmin/model/request"
 )
 
 type SysDataAccessLogApi struct{}
@@ -22,16 +21,16 @@ type SysDataAccessLogApi struct{}
 func (a *SysDataAccessLogApi) GetDataAccessLogList(c *gin.Context) {
 	var search systemReq.SysDataAccessLogSearch
 	if err := c.ShouldBindJSON(&search); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	list, total, err := dataAccessLogService.GetDataAccessLogList(c.Request.Context(), search)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("获取失败!")
-		response.FailWithMessage("获取失败:"+err.Error(), c)
+		common.FailWithMessage("获取失败:"+err.Error(), c)
 		return
 	}
-	response.OkWithDetailed(response.PageResult{
+	common.OkWithDetailed(common.PageResult{
 		List:     list,
 		Total:    total,
 		Page:     search.Page,
@@ -49,15 +48,15 @@ func (a *SysDataAccessLogApi) GetDataAccessLogList(c *gin.Context) {
 // @Success   200   {object}  response.Response{msg=string}  "删除成功"
 // @Router    /dataAccessLog/deleteDataAccessLogByIds [delete]
 func (a *SysDataAccessLogApi) DeleteDataAccessLogByIds(c *gin.Context) {
-	var req request.IdsReq
+	var req common.IdsReq
 	if err := c.ShouldBindJSON(&req); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	if err := dataAccessLogService.DeleteDataAccessLogByIds(c.Request.Context(), req.Ids); err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("删除失败!")
-		response.FailWithMessage("删除失败:"+err.Error(), c)
+		common.FailWithMessage("删除失败:"+err.Error(), c)
 		return
 	}
-	response.OkWithMessage("删除成功", c)
+	common.OkWithMessage("删除成功", c)
 }

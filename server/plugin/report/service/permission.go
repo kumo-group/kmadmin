@@ -7,7 +7,6 @@ import (
 
 	"github.com/kumo-group/kmadmin/model/system"
 	"github.com/kumo-group/kmadmin/plugin/report/model"
-	reportReq "github.com/kumo-group/kmadmin/plugin/report/model/request"
 	"github.com/kumo-group/kmadmin/plugin/report/plugin"
 	"github.com/kumo-group/kmadmin/utils/datascope"
 	"gorm.io/gorm"
@@ -57,7 +56,7 @@ func reportPermissionFor(ctx context.Context, db *gorm.DB, reportID uint) (repor
 	return permissionFromGrant(grant), nil
 }
 
-func createGrants(ctx context.Context, grants []reportReq.GrantConfig) []reportReq.GrantConfig {
+func createGrants(ctx context.Context, grants []model.GrantConfig) []model.GrantConfig {
 	identity, ok := datascope.FromContext(ctx)
 	if !ok || identity == nil || identity.IsSystem || identity.AuthorityID == 0 {
 		return grants
@@ -69,19 +68,19 @@ func createGrants(ctx context.Context, grants []reportReq.GrantConfig) []reportR
 			return grants
 		}
 	}
-	return append(grants, reportReq.GrantConfig{
+	return append(grants, model.GrantConfig{
 		AuthorityID: identity.AuthorityID, CanView: true, CanEdit: true, CanManage: true,
 		CanExport: true, CanSchedule: true,
 	})
 }
 
-func normalizeGrants(grants *[]reportReq.GrantConfig) error {
+func normalizeGrants(grants *[]model.GrantConfig) error {
 	limits := plugin.GetConfig()
 	if len(*grants) > limits.MaxGrants {
 		return fmt.Errorf("%w: 授权角色最多 %d 个", ErrReportLimit, limits.MaxGrants)
 	}
 	seen := make(map[uint]struct{}, len(*grants))
-	out := make([]reportReq.GrantConfig, 0, len(*grants))
+	out := make([]model.GrantConfig, 0, len(*grants))
 	for _, grant := range *grants {
 		if grant.AuthorityID == 0 {
 			return validationError("报表授权角色 ID 不合法")

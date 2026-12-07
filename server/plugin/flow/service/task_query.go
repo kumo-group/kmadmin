@@ -7,10 +7,8 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/plugin/flow/model"
-	flowReq "github.com/kumo-group/kmadmin/plugin/flow/model/request"
-	flowResp "github.com/kumo-group/kmadmin/plugin/flow/model/response"
 	"github.com/kumo-group/kmadmin/utils/datascope"
 	"gorm.io/gorm"
 )
@@ -21,19 +19,19 @@ const (
 	taskListCC   = "cc"
 )
 
-func (s *TaskService) GetMyTodoList(ctx context.Context, info flowReq.TaskSearch) ([]flowResp.TaskListItem, int64, error) {
+func (s *TaskService) GetMyTodoList(ctx context.Context, info model.TaskSearch) ([]model.TaskListItem, int64, error) {
 	return s.getMyTaskList(ctx, info, taskListTodo)
 }
 
-func (s *TaskService) GetMyDoneList(ctx context.Context, info flowReq.TaskSearch) ([]flowResp.TaskListItem, int64, error) {
+func (s *TaskService) GetMyDoneList(ctx context.Context, info model.TaskSearch) ([]model.TaskListItem, int64, error) {
 	return s.getMyTaskList(ctx, info, taskListDone)
 }
 
-func (s *TaskService) GetMyCCList(ctx context.Context, info flowReq.TaskSearch) ([]flowResp.TaskListItem, int64, error) {
+func (s *TaskService) GetMyCCList(ctx context.Context, info model.TaskSearch) ([]model.TaskListItem, int64, error) {
 	return s.getMyTaskList(ctx, info, taskListCC)
 }
 
-func (s *TaskService) GetMyStartedList(ctx context.Context, info flowReq.TaskSearch) ([]flowResp.WorkListItem, int64, error) {
+func (s *TaskService) GetMyStartedList(ctx context.Context, info model.TaskSearch) ([]model.WorkListItem, int64, error) {
 	identity, err := taskQueryIdentity(ctx)
 	if err != nil {
 		return nil, 0, err
@@ -75,13 +73,13 @@ func (s *TaskService) GetMyStartedList(ctx context.Context, info flowReq.TaskSea
 	return items, total, err
 }
 
-func (s *TaskService) GetMyCount(ctx context.Context) (flowResp.TaskCounts, error) {
+func (s *TaskService) GetMyCount(ctx context.Context) (model.TaskCounts, error) {
 	identity, err := taskQueryIdentity(ctx)
 	if err != nil {
-		return flowResp.TaskCounts{}, err
+		return model.TaskCounts{}, err
 	}
 	db := global.GVA_DB.WithContext(datascope.WithSystem(ctx))
-	counts := flowResp.TaskCounts{}
+	counts := model.TaskCounts{}
 	if err = myTaskBaseQuery(db, identity.UserID).
 		Where("task.task_type = ? AND task.status = ?", model.TaskTypeApprove, model.TaskStatusPending).
 		Where(afterAddSignVisibleSQL, model.TaskSourceAddSignAfter, model.TaskStatusDone, model.StepActionApprove).
@@ -108,7 +106,7 @@ func (s *TaskService) GetMyCount(ctx context.Context) (flowResp.TaskCounts, erro
 	return counts, nil
 }
 
-func (s *TaskService) getMyTaskList(ctx context.Context, info flowReq.TaskSearch, kind string) ([]flowResp.TaskListItem, int64, error) {
+func (s *TaskService) getMyTaskList(ctx context.Context, info model.TaskSearch, kind string) ([]model.TaskListItem, int64, error) {
 	identity, err := taskQueryIdentity(ctx)
 	if err != nil {
 		return nil, 0, err
@@ -200,9 +198,9 @@ func taskQueryIdentity(ctx context.Context) (*datascope.Identity, error) {
 	return identity, nil
 }
 
-func hydrateTaskListItems(ctx context.Context, tasks []model.FlowTask) ([]flowResp.TaskListItem, error) {
+func hydrateTaskListItems(ctx context.Context, tasks []model.FlowTask) ([]model.TaskListItem, error) {
 	if len(tasks) == 0 {
-		return []flowResp.TaskListItem{}, nil
+		return []model.TaskListItem{}, nil
 	}
 	workUUIDs := make([]uuid.UUID, 0, len(tasks))
 	stepIDs := make([]uint, 0, len(tasks))
@@ -239,7 +237,7 @@ func hydrateTaskListItems(ctx context.Context, tasks []model.FlowTask) ([]flowRe
 	for _, flow := range flows {
 		flowNameByUUID[flow.UUID] = flow.Name
 	}
-	items := make([]flowResp.TaskListItem, 0, len(tasks))
+	items := make([]model.TaskListItem, 0, len(tasks))
 	for _, task := range tasks {
 		work := workByUUID[task.WorkUUID]
 		nodeTitle := task.NodeID
@@ -251,7 +249,7 @@ func hydrateTaskListItems(ctx context.Context, tasks []model.FlowTask) ([]flowRe
 		if err != nil {
 			return nil, err
 		}
-		items = append(items, flowResp.TaskListItem{
+		items = append(items, model.TaskListItem{
 			Task: task, Work: work, FlowName: flowNameByUUID[work.FlowUUID], NodeTitle: nodeTitle, AllowedActions: actions,
 		})
 	}

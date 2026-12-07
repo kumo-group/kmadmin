@@ -7,10 +7,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/kumo-group/kmadmin/global"
-	"github.com/kumo-group/kmadmin/global/logger"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/core/logger"
 	"github.com/kumo-group/kmadmin/plugin/notify/model"
-	notifyRes "github.com/kumo-group/kmadmin/plugin/notify/model/response"
 	"github.com/kumo-group/kmadmin/plugin/notify/service/channel"
 	"gorm.io/gorm"
 )
@@ -34,7 +33,7 @@ type Message struct {
 
 // Send 发送一条消息。同步部分只做落库，外发一律交给 Worker 异步执行，
 // 因此可以安全地在业务事务里调用，不会因为 SMTP 慢而拖长业务事务。
-func Send(ctx context.Context, message Message) (notifyRes.SendResult, error) {
+func Send(ctx context.Context, message Message) (model.SendResult, error) {
 	return sendWithTemplateLoader(ctx, message, func(ctx context.Context) (model.Template, error) {
 		return loadEnabledTemplate(ctx, message.TemplateCode)
 	})
@@ -44,8 +43,8 @@ func sendWithTemplateLoader(
 	ctx context.Context,
 	message Message,
 	loadTemplate func(context.Context) (model.Template, error),
-) (notifyRes.SendResult, error) {
-	result := notifyRes.SendResult{}
+) (model.SendResult, error) {
+	result := model.SendResult{}
 	bizKey := strings.TrimSpace(message.BizKey)
 	if bizKey == "" {
 		return result, errors.New("bizKey 不能为空")

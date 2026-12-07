@@ -5,8 +5,8 @@ import (
 	"strings"
 
 	"github.com/gin-gonic/gin"
-	"github.com/kumo-group/kmadmin/model/common/response"
-	systemReq "github.com/kumo-group/kmadmin/model/system/request"
+	"github.com/kumo-group/kmadmin/model/common"
+	systemReq "github.com/kumo-group/kmadmin/model/request"
 )
 
 // mustChangePwdAllowList 强制改密状态下允许访问的接口后缀
@@ -36,8 +36,8 @@ func MustChangePwdGuard() gin.HandlerFunc {
 				return
 			}
 		}
-		c.JSON(http.StatusConflict, response.Response{
-			Code: response.PASSWORD_CHANGE_REQUIRED,
+		c.JSON(http.StatusConflict, common.Response{
+			Code: common.PASSWORD_CHANGE_REQUIRED,
 			Data: gin.H{"needChangePassword": true},
 			Msg:  "密码已过期，请先修改密码",
 		})

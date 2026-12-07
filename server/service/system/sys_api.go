@@ -8,11 +8,11 @@ import (
 	"strings"
 
 	gormadapter "github.com/casbin/gorm-adapter/v3"
-	"github.com/kumo-group/kmadmin/global"
-	"github.com/kumo-group/kmadmin/model/common/request"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/model/common"
+	systemReq "github.com/kumo-group/kmadmin/model/request"
+	systemRes "github.com/kumo-group/kmadmin/model/response"
 	"github.com/kumo-group/kmadmin/model/system"
-	systemReq "github.com/kumo-group/kmadmin/model/system/request"
-	systemRes "github.com/kumo-group/kmadmin/model/system/response"
 	"gorm.io/gorm"
 )
 
@@ -167,7 +167,7 @@ func (apiService *ApiService) DeleteApi(ctx context.Context, api system.SysApi) 
 //@param: api model.SysApi, info request.PageInfo, order string, desc bool
 //@return: list interface{}, total int64, err error
 
-func (apiService *ApiService) GetAPIInfoList(ctx context.Context, api system.SysApi, info request.PageInfo, order string, desc bool) (list interface{}, total int64, err error) {
+func (apiService *ApiService) GetAPIInfoList(ctx context.Context, api system.SysApi, info common.PageInfo, order string, desc bool) (list interface{}, total int64, err error) {
 	limit, offset := info.LimitOffset()
 	db := global.GVA_DB.WithContext(ctx).Model(&system.SysApi{})
 	var apiList []system.SysApi
@@ -322,7 +322,7 @@ func (apiService *ApiService) UpdateApi(ctx context.Context, api system.SysApi) 
 //@param: apis []model.SysApi
 //@return: err error
 
-func (apiService *ApiService) DeleteApisByIds(ctx context.Context, ids request.IdsReq) error {
+func (apiService *ApiService) DeleteApisByIds(ctx context.Context, ids common.IdsReq) error {
 	apiIDs := make([]uint, 0, len(ids.Ids))
 	for _, id := range ids.Ids {
 		if id <= 0 {

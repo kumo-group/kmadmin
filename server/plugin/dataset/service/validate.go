@@ -7,7 +7,6 @@ import (
 	"strings"
 
 	"github.com/kumo-group/kmadmin/plugin/dataset/model"
-	datasetReq "github.com/kumo-group/kmadmin/plugin/dataset/model/request"
 )
 
 var codePattern = regexp.MustCompile(`^[a-z][a-z0-9_]{1,63}$`)
@@ -40,7 +39,7 @@ var (
 	}
 )
 
-func normalizeAndValidateSave(req datasetReq.SaveDataset) (datasetReq.SaveDataset, error) {
+func normalizeAndValidateSave(req model.SaveDataset) (model.SaveDataset, error) {
 	req.Name = strings.TrimSpace(req.Name)
 	req.Code = strings.TrimSpace(strings.ToLower(req.Code))
 	req.Type = strings.TrimSpace(strings.ToLower(req.Type))
@@ -112,7 +111,7 @@ func normalizeAndValidateSave(req datasetReq.SaveDataset) (datasetReq.SaveDatase
 	return req, nil
 }
 
-func normalizeJoinConfigs(joins []datasetReq.JoinConfig) ([]datasetReq.JoinConfig, error) {
+func normalizeJoinConfigs(joins []model.JoinConfig) ([]model.JoinConfig, error) {
 	if len(joins) > 8 {
 		return nil, fmt.Errorf("关联表不能超过 8 个")
 	}
@@ -151,7 +150,7 @@ func normalizeJoinConfigs(joins []datasetReq.JoinConfig) ([]datasetReq.JoinConfi
 	return joins, nil
 }
 
-func joinAliases(joins []datasetReq.JoinConfig) map[string]struct{} {
+func joinAliases(joins []model.JoinConfig) map[string]struct{} {
 	aliases := map[string]struct{}{"base": {}}
 	for _, join := range joins {
 		aliases[join.Alias] = struct{}{}
@@ -167,7 +166,7 @@ func modelJoinAliases(joins []model.DatasetJoin) map[string]struct{} {
 	return aliases
 }
 
-func normalizeFieldConfigs(fields []datasetReq.FieldConfig, datasetType string, sourceAliases map[string]struct{}) ([]datasetReq.FieldConfig, error) {
+func normalizeFieldConfigs(fields []model.FieldConfig, datasetType string, sourceAliases map[string]struct{}) ([]model.FieldConfig, error) {
 	seen := make(map[string]struct{}, len(fields))
 	for i := range fields {
 		field := &fields[i]
@@ -230,9 +229,9 @@ func normalizeFieldConfigs(fields []datasetReq.FieldConfig, datasetType string, 
 	return fields, nil
 }
 
-func normalizeParameterConfigs(parameters []datasetReq.ParameterConfig, datasetType string, fields []datasetReq.FieldConfig) ([]datasetReq.ParameterConfig, error) {
+func normalizeParameterConfigs(parameters []model.ParameterConfig, datasetType string, fields []model.FieldConfig) ([]model.ParameterConfig, error) {
 	seen := make(map[string]struct{}, len(parameters))
-	fieldMap := make(map[string]datasetReq.FieldConfig, len(fields))
+	fieldMap := make(map[string]model.FieldConfig, len(fields))
 	for _, field := range fields {
 		fieldMap[field.Name] = field
 	}
@@ -306,7 +305,7 @@ func defaultParameterOperator(parameterType string) string {
 	}
 }
 
-func validateSQLParameterSet(sql string, parameters []datasetReq.ParameterConfig) error {
+func validateSQLParameterSet(sql string, parameters []model.ParameterConfig) error {
 	parsed, optional, err := analyzeDatasetSQL(sql)
 	if err != nil {
 		return err

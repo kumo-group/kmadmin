@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 )
 
 // TestMain 环境门禁: 本包测试依赖自动化代码生成产物(server/plugin/gva)存在,

@@ -7,16 +7,15 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/kumo-group/kmadmin/config"
+	"github.com/kumo-group/kmadmin/core/config"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/docs"
-	"github.com/kumo-group/kmadmin/global"
 	sysModel "github.com/kumo-group/kmadmin/model/system"
-	autoModel "github.com/kumo-group/kmadmin/plugin/ai/model"
-	autoRes "github.com/kumo-group/kmadmin/plugin/ai/model/response"
+	"github.com/kumo-group/kmadmin/plugin/ai/model"
 )
 
 type sysCliManifestBinding struct {
-	Binding autoModel.SysCliApi
+	Binding model.SysCliApi
 	Api     sysModel.SysApi
 }
 
@@ -68,23 +67,23 @@ var (
 	sysCliCamelBoundaryExpr = regexp.MustCompile(`([a-z0-9])([A-Z])`)
 )
 
-func buildSysCliManifest(cli autoModel.SysCli, bindings []sysCliManifestBinding) (autoRes.SysCliManifestResponse, error) {
+func buildSysCliManifest(cli model.SysCli, bindings []sysCliManifestBinding) (model.SysCliManifestResponse, error) {
 	enabled := enabledSysCliManifestBindings(bindings)
 	spec, err := loadSysCliSwaggerSpec()
 	if err != nil {
-		return autoRes.SysCliManifestResponse{}, err
+		return model.SysCliManifestResponse{}, err
 	}
 	applySysCliDefaults(&cli)
-	commands := make([]autoRes.SysCliManifestCommand, 0, len(enabled))
+	commands := make([]model.SysCliManifestCommand, 0, len(enabled))
 	usedNames := make(map[string]int)
 	for _, binding := range enabled {
 		command, err := buildSysCliManifestCommand(cli, spec, binding, usedNames)
 		if err != nil {
-			return autoRes.SysCliManifestResponse{}, err
+			return model.SysCliManifestResponse{}, err
 		}
 		commands = append(commands, command)
 	}
-	return autoRes.SysCliManifestResponse{
+	return model.SysCliManifestResponse{
 		Name:     strings.TrimSpace(cli.Command),
 		Version:  strings.TrimSpace(cli.Version),
 		Server:   buildSysCliManifestServer(spec.BasePath),
@@ -112,7 +111,7 @@ func enabledSysCliManifestBindings(bindings []sysCliManifestBinding) []sysCliMan
 	return enabled
 }
 
-func buildSysCliManifestServer(basePath string) autoRes.SysCliManifestServer {
+func buildSysCliManifestServer(basePath string) model.SysCliManifestServer {
 	authHeader := strings.TrimSpace(global.GVA_CONFIG.MCP.AuthHeader)
 	if authHeader == "" {
 		authHeader = "x-token"
@@ -124,7 +123,7 @@ func buildSysCliManifestServer(basePath string) autoRes.SysCliManifestServer {
 	if baseURL == "" {
 		baseURL = buildDefaultServerBaseURL(basePath)
 	}
-	return autoRes.SysCliManifestServer{
+	return model.SysCliManifestServer{
 		BaseURL:    strings.TrimRight(baseURL, "/"),
 		AuthHeader: authHeader,
 	}
@@ -146,7 +145,7 @@ func buildDefaultServerBaseURL(basePath string) string {
 	return fmt.Sprintf("http://127.0.0.1:%d%s", global.GVA_CONFIG.System.Addr, path)
 }
 
-func buildSysCliManifestCommand(cli autoModel.SysCli, spec *swaggerSpec, binding sysCliManifestBinding, usedNames map[string]int) (autoRes.SysCliManifestCommand, error) {
+func buildSysCliManifestCommand(cli model.SysCli, spec *swaggerSpec, binding sysCliManifestBinding, usedNames map[string]int) (model.SysCliManifestCommand, error) {
 	operation, resolvedPath, warnings := resolveSwaggerOperation(spec, binding.Api.Path, binding.Api.Method)
 	name := uniqueSysCliCommandName(sysCliCommandName(binding), usedNames)
 	summary := strings.TrimSpace(binding.Api.Description)
@@ -171,7 +170,7 @@ func buildSysCliManifestCommand(cli autoModel.SysCli, spec *swaggerSpec, binding
 		contentType = strings.TrimSpace(operation.Consumes[0])
 	}
 	// 用户自定义的参数定义覆盖 Swagger 派生；无覆盖时回退自动派生
-	var params []autoRes.SysCliManifestParameter
+	var params []model.SysCliManifestParameter
 	if override, ok := parseParamsOverride(binding.Binding.ParamsOverride); ok && len(override) > 0 {
 		params = override
 	} else {
@@ -180,7 +179,7 @@ func buildSysCliManifestCommand(cli autoModel.SysCli, spec *swaggerSpec, binding
 		warnings = append(warnings, paramWarnings...)
 	}
 	// 返回字段：用户覆盖优先，否则从 Swagger 响应派生
-	var responseFields []autoRes.SysCliManifestResponseField
+	var responseFields []model.SysCliManifestResponseField
 	if override, ok := parseResponseOverride(binding.Binding.ResponseOverride); ok && len(override) > 0 {
 		responseFields = override
 	} else {
@@ -190,7 +189,7 @@ func buildSysCliManifestCommand(cli autoModel.SysCli, spec *swaggerSpec, binding
 	}
 	fullPath := normalizeManifestPath(spec.BasePath, resolvedPath)
 	examples := []string{buildSysCliExample(cli, name, params)}
-	return autoRes.SysCliManifestCommand{
+	return model.SysCliManifestCommand{
 		Name:        name,
 		Summary:     summary,
 		Description: description,
@@ -198,7 +197,7 @@ func buildSysCliManifestCommand(cli autoModel.SysCli, spec *swaggerSpec, binding
 		Method:      strings.ToUpper(strings.TrimSpace(binding.Api.Method)),
 		Path:        fullPath,
 		ContentType: contentType,
-		Source: autoRes.SysCliManifestSource{
+		Source: model.SysCliManifestSource{
 			ApiID:    binding.Binding.ApiID,
 			ApiGroup: binding.Api.ApiGroup,
 			From:     "mcp+swagger",
@@ -323,8 +322,8 @@ func normalizeManifestPath(basePath string, path string) string {
 	return base + body
 }
 
-func swaggerParamsToManifest(params []swaggerParameter, spec *swaggerSpec) ([]autoRes.SysCliManifestParameter, []string) {
-	result := make([]autoRes.SysCliManifestParameter, 0, len(params))
+func swaggerParamsToManifest(params []swaggerParameter, spec *swaggerSpec) ([]model.SysCliManifestParameter, []string) {
+	result := make([]model.SysCliManifestParameter, 0, len(params))
 	warnings := make([]string, 0)
 	for _, param := range params {
 		if strings.EqualFold(param.Name, "x-token") {
@@ -335,7 +334,7 @@ func swaggerParamsToManifest(params []swaggerParameter, spec *swaggerSpec) ([]au
 			continue
 		}
 		typeName := detectSwaggerType(param)
-		result = append(result, autoRes.SysCliManifestParameter{
+		result = append(result, model.SysCliManifestParameter{
 			Name:        param.Name,
 			Flag:        sanitizeSingleSegmentSlug(param.Name),
 			Type:        typeName,
@@ -369,7 +368,7 @@ func detectSwaggerType(param swaggerParameter) string {
 
 // expandBodySchemaParameters 把 body/formData 中引用模型的参数按模型字段展开为多个 CLI 入参，
 // 让 --help 能看到具体字段而非一个笼统的 JSON 入参。无法展开时返回 nil。
-func expandBodySchemaParameters(param swaggerParameter, spec *swaggerSpec) []autoRes.SysCliManifestParameter {
+func expandBodySchemaParameters(param swaggerParameter, spec *swaggerSpec) []model.SysCliManifestParameter {
 	if spec == nil || len(param.Schema) == 0 {
 		return nil
 	}
@@ -386,10 +385,10 @@ func expandBodySchemaParameters(param swaggerParameter, spec *swaggerSpec) []aut
 		propNames = append(propNames, name)
 	}
 	sort.Strings(propNames)
-	result := make([]autoRes.SysCliManifestParameter, 0, len(propNames))
+	result := make([]model.SysCliManifestParameter, 0, len(propNames))
 	for _, name := range propNames {
 		prop := def.Properties[name]
-		result = append(result, autoRes.SysCliManifestParameter{
+		result = append(result, model.SysCliManifestParameter{
 			Name:        name,
 			Flag:        sanitizeSingleSegmentSlug(name),
 			Type:        detectPropertyType(prop),
@@ -404,7 +403,7 @@ func expandBodySchemaParameters(param swaggerParameter, spec *swaggerSpec) []aut
 // swaggerResponseToFields 从操作的 2xx 响应解析返回字段：
 // GVA 响应为 allOf[response.Response 信封, {data: $ref|object|array}]，
 // 只展开内层 data 一层。无法解析时返回空。
-func swaggerResponseToFields(operation swaggerOperation, spec *swaggerSpec) ([]autoRes.SysCliManifestResponseField, []string) {
+func swaggerResponseToFields(operation swaggerOperation, spec *swaggerSpec) ([]model.SysCliManifestResponseField, []string) {
 	if spec == nil {
 		return nil, nil
 	}
@@ -460,12 +459,12 @@ func extractSysCliResponseData(schema map[string]interface{}) map[string]interfa
 const sysCliResponseMaxDepth = 3
 
 // expandSysCliResponseFields 把 data schema 递归展开为点路径返回字段（最大 3 段，数组下钻一层）。
-func expandSysCliResponseFields(dataSchema map[string]interface{}, spec *swaggerSpec) ([]autoRes.SysCliManifestResponseField, []string) {
+func expandSysCliResponseFields(dataSchema map[string]interface{}, spec *swaggerSpec) ([]model.SysCliManifestResponseField, []string) {
 	return expandResponseNode(dataSchema, spec, "", 1), nil
 }
 
 // expandResponseNode 展开单个 schema 节点的子属性；无子属性（标量/空）返回 nil。
-func expandResponseNode(schema map[string]interface{}, spec *swaggerSpec, prefix string, depth int) []autoRes.SysCliManifestResponseField {
+func expandResponseNode(schema map[string]interface{}, spec *swaggerSpec, prefix string, depth int) []model.SysCliManifestResponseField {
 	props := resolveResponseProps(schema, spec)
 	if len(props) == 0 {
 		return nil
@@ -474,7 +473,7 @@ func expandResponseNode(schema map[string]interface{}, spec *swaggerSpec, prefix
 }
 
 // expandResponseProperties 生成属性级字段：path 段数 == depth；depth < maxDepth 时对子对象/数组下钻。
-func expandResponseProperties(props map[string]interface{}, spec *swaggerSpec, prefix string, depth int) []autoRes.SysCliManifestResponseField {
+func expandResponseProperties(props map[string]interface{}, spec *swaggerSpec, prefix string, depth int) []model.SysCliManifestResponseField {
 	if depth > sysCliResponseMaxDepth {
 		return nil
 	}
@@ -483,7 +482,7 @@ func expandResponseProperties(props map[string]interface{}, spec *swaggerSpec, p
 		names = append(names, name)
 	}
 	sort.Strings(names)
-	fields := make([]autoRes.SysCliManifestResponseField, 0, len(names))
+	fields := make([]model.SysCliManifestResponseField, 0, len(names))
 	for _, name := range names {
 		propMap, _ := props[name].(map[string]interface{})
 		path := joinResponsePath(prefix, name)
@@ -493,7 +492,7 @@ func expandResponseProperties(props map[string]interface{}, spec *swaggerSpec, p
 				continue
 			}
 		}
-		fields = append(fields, autoRes.SysCliManifestResponseField{
+		fields = append(fields, model.SysCliManifestResponseField{
 			Name:        path,
 			Description: strings.TrimSpace(stringFromMap(propMap, "description")),
 		})
@@ -584,12 +583,12 @@ func detectPropertyType(prop swaggerProperty) string {
 }
 
 // parseParamsOverride 解析用户自定义的参数定义 JSON，空或非法时返回 false 以回退自动派生。
-func parseParamsOverride(raw string) ([]autoRes.SysCliManifestParameter, bool) {
+func parseParamsOverride(raw string) ([]model.SysCliManifestParameter, bool) {
 	raw = strings.TrimSpace(raw)
 	if raw == "" {
 		return nil, false
 	}
-	var params []autoRes.SysCliManifestParameter
+	var params []model.SysCliManifestParameter
 	if err := json.Unmarshal([]byte(raw), &params); err != nil {
 		return nil, false
 	}
@@ -597,19 +596,19 @@ func parseParamsOverride(raw string) ([]autoRes.SysCliManifestParameter, bool) {
 }
 
 // parseResponseOverride 解析用户自定义的返回字段 JSON，空或非法时返回 false 以回退自动派生。
-func parseResponseOverride(raw string) ([]autoRes.SysCliManifestResponseField, bool) {
+func parseResponseOverride(raw string) ([]model.SysCliManifestResponseField, bool) {
 	raw = strings.TrimSpace(raw)
 	if raw == "" {
 		return nil, false
 	}
-	var fields []autoRes.SysCliManifestResponseField
+	var fields []model.SysCliManifestResponseField
 	if err := json.Unmarshal([]byte(raw), &fields); err != nil {
 		return nil, false
 	}
 	return fields, true
 }
 
-func buildSysCliExample(cli autoModel.SysCli, commandName string, params []autoRes.SysCliManifestParameter) string {
+func buildSysCliExample(cli model.SysCli, commandName string, params []model.SysCliManifestParameter) string {
 	applySysCliDefaults(&cli)
 	parts := []string{strings.TrimSpace(cli.Command), commandName}
 	for _, param := range params {
@@ -637,7 +636,7 @@ func sampleManifestValue(flag string) string {
 	}
 }
 
-func sysCliManifestFileName(cli autoModel.SysCli) string {
+func sysCliManifestFileName(cli model.SysCli) string {
 	applySysCliDefaults(&cli)
 	name := sanitizeSingleSegmentSlug(cli.Command)
 	if name == "" {
@@ -646,7 +645,7 @@ func sysCliManifestFileName(cli autoModel.SysCli) string {
 	return name + ".manifest.json"
 }
 
-func marshalSysCliManifest(manifest autoRes.SysCliManifestResponse) ([]byte, error) {
+func marshalSysCliManifest(manifest model.SysCliManifestResponse) ([]byte, error) {
 	return json.MarshalIndent(manifest, "", "  ")
 }
 
@@ -690,7 +689,7 @@ func uniqueStrings(items []string) []string {
 }
 
 // applyCliBuildBaseURL 用编译时指定的 baseURL 覆盖 manifest 的服务地址，空值保留原值。
-func applyCliBuildBaseURL(manifest *autoRes.SysCliManifestResponse, baseURL string) {
+func applyCliBuildBaseURL(manifest *model.SysCliManifestResponse, baseURL string) {
 	baseURL = strings.TrimSpace(baseURL)
 	if baseURL == "" {
 		return

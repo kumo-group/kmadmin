@@ -7,9 +7,8 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/plugin/flow/model"
-	flowResp "github.com/kumo-group/kmadmin/plugin/flow/model/response"
 	"github.com/kumo-group/kmadmin/utils/datascope"
 	"gorm.io/gorm"
 )
@@ -104,12 +103,12 @@ func (s *DelegationService) ListMine(ctx context.Context) ([]model.FlowDelegatio
 	return rules, err
 }
 
-func (s *DelegationService) ListFlowOptions(ctx context.Context) ([]flowResp.FlowOption, error) {
+func (s *DelegationService) ListFlowOptions(ctx context.Context) ([]model.FlowOption, error) {
 	identity, ok := datascope.FromContext(ctx)
 	if !ok || identity.IsSystem || identity.UserID == 0 {
 		return nil, errors.New("查询委托流程选项需要登录用户身份")
 	}
-	var options []flowResp.FlowOption
+	var options []model.FlowOption
 	err := global.GVA_DB.WithContext(datascope.WithSystem(ctx)).
 		Table("gva_flow AS flow").
 		Joins("JOIN gva_flow_version AS version ON version.id = flow.current_version_id AND version.deleted_at IS NULL").

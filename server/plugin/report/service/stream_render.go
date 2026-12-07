@@ -12,24 +12,23 @@ import (
 	"strings"
 	"time"
 
-	datasetRes "github.com/kumo-group/kmadmin/plugin/dataset/model/response"
+	datasetRes "github.com/kumo-group/kmadmin/plugin/dataset/model"
 	datasetService "github.com/kumo-group/kmadmin/plugin/dataset/service"
 	"github.com/kumo-group/kmadmin/plugin/report/model"
-	reportReq "github.com/kumo-group/kmadmin/plugin/report/model/request"
 	"github.com/kumo-group/kmadmin/plugin/report/plugin"
 	"github.com/xuri/excelize/v2"
 )
 
 type exportRenderer interface {
-	Static(reportReq.BlockConfig) error
-	BeginBlock(reportReq.BlockConfig, []datasetRes.Column) error
+	Static(model.BlockConfig) error
+	BeginBlock(model.BlockConfig, []datasetRes.Column) error
 	Rows([]map[string]any) error
 	EndBlock() error
 	Finish(context.Context) (string, string, error)
 	Abort()
 }
 
-func streamExportFile(ctx context.Context, run model.Run, report model.Report, definition reportReq.Definition, parameters map[string]any) (string, string, string, int64, error) {
+func streamExportFile(ctx context.Context, run model.Run, report model.Report, definition model.Definition, parameters map[string]any) (string, string, string, int64, error) {
 	renderer, contentType, err := newExportRenderer(run.Format, report, definition)
 	if err != nil {
 		return "", "", "", 0, err
@@ -129,7 +128,7 @@ func streamExportFile(ctx context.Context, run model.Run, report model.Report, d
 	return path, fileName, contentType, total, nil
 }
 
-func newExportRenderer(format string, report model.Report, definition reportReq.Definition) (exportRenderer, string, error) {
+func newExportRenderer(format string, report model.Report, definition model.Definition) (exportRenderer, string, error) {
 	switch format {
 	case model.ExportFormatCSV:
 		renderer, err := newCSVRenderer(report)
@@ -149,7 +148,7 @@ func newExportRenderer(format string, report model.Report, definition reportReq.
 type csvRenderer struct {
 	file    *os.File
 	writer  *csv.Writer
-	columns []reportReq.ColumnConfig
+	columns []model.ColumnConfig
 	path    string
 }
 
@@ -171,7 +170,7 @@ func newCSVRenderer(report model.Report) (*csvRenderer, error) {
 	return r, nil
 }
 
-func (r *csvRenderer) Static(block reportReq.BlockConfig) error {
+func (r *csvRenderer) Static(block model.BlockConfig) error {
 	if err := r.writer.Write(nil); err != nil {
 		return err
 	}
@@ -183,7 +182,7 @@ func (r *csvRenderer) Static(block reportReq.BlockConfig) error {
 	}
 	return nil
 }
-func (r *csvRenderer) BeginBlock(block reportReq.BlockConfig, columns []datasetRes.Column) error {
+func (r *csvRenderer) BeginBlock(block model.BlockConfig, columns []datasetRes.Column) error {
 	r.columns = resolvedExportColumns(block, columns)
 	if err := r.writer.Write(nil); err != nil {
 		return err
@@ -234,7 +233,7 @@ func (r *csvRenderer) Abort() {
 type xlsxRenderer struct {
 	file         *excelize.File
 	stream       *excelize.StreamWriter
-	columns      []reportReq.ColumnConfig
+	columns      []model.ColumnConfig
 	sheet        string
 	sheetIndex   int
 	splitSheets  bool
@@ -242,7 +241,7 @@ type xlsxRenderer struct {
 	headerRow    int
 	dataStartRow int
 	dataEndRow   int
-	block        reportReq.BlockConfig
+	block        model.BlockConfig
 	blockOpen    bool
 	headerStyle  int
 	styleReady   bool
@@ -253,8 +252,8 @@ type xlsxRenderer struct {
 }
 
 type xlsxChartSpec struct {
-	block        reportReq.BlockConfig
-	columns      []reportReq.ColumnConfig
+	block        model.BlockConfig
+	columns      []model.ColumnConfig
 	sheet        string
 	headerRow    int
 	dataStartRow int
@@ -275,7 +274,7 @@ func newXLSXRendererMode(report model.Report, splitSheets bool) *xlsxRenderer {
 	}
 	return &xlsxRenderer{file: file, report: report, sheet: sheet, splitSheets: splitSheets, columnWidths: make(map[string]float64)}
 }
-func (r *xlsxRenderer) Static(block reportReq.BlockConfig) error {
+func (r *xlsxRenderer) Static(block model.BlockConfig) error {
 	if block.Type != "text" {
 		return nil
 	}
@@ -287,7 +286,7 @@ func (r *xlsxRenderer) Static(block reportReq.BlockConfig) error {
 	}
 	return r.EndBlock()
 }
-func (r *xlsxRenderer) BeginBlock(block reportReq.BlockConfig, columns []datasetRes.Column) error {
+func (r *xlsxRenderer) BeginBlock(block model.BlockConfig, columns []datasetRes.Column) error {
 	if r.blockOpen {
 		return fmt.Errorf("上一个 Excel 数据块尚未结束")
 	}
@@ -380,7 +379,7 @@ func (r *xlsxRenderer) EndBlock() error {
 	if r.block.Type == "chart" && r.dataEndRow >= r.dataStartRow {
 		r.charts = append(r.charts, xlsxChartSpec{
 			block:        r.block,
-			columns:      append([]reportReq.ColumnConfig(nil), r.columns...),
+			columns:      append([]model.ColumnConfig(nil), r.columns...),
 			sheet:        r.sheet,
 			headerRow:    r.headerRow,
 			dataStartRow: r.dataStartRow,
@@ -524,7 +523,7 @@ func xlsxChartType(value string) (excelize.ChartType, bool) {
 	}
 }
 
-func xlsxColumnIndex(columns []reportReq.ColumnConfig, field string) int {
+func xlsxColumnIndex(columns []model.ColumnConfig, field string) int {
 	for index, column := range columns {
 		if column.Field == field {
 			return index
@@ -549,15 +548,15 @@ func (r *xlsxRenderer) Abort() {
 type pdfRenderer struct {
 	file      *os.File
 	path      string
-	columns   []reportReq.ColumnConfig
+	columns   []model.ColumnConfig
 	blockOpen bool
-	block     reportReq.BlockConfig
+	block     model.BlockConfig
 	chartRows []map[string]any
 	chartMode bool
 	footer    string
 }
 
-func newPDFRenderer(report model.Report, definition reportReq.Definition) (*pdfRenderer, error) {
+func newPDFRenderer(report model.Report, definition model.Definition) (*pdfRenderer, error) {
 	file, err := os.CreateTemp("", "gva-report-stream-*.html")
 	if err != nil {
 		return nil, err
@@ -570,7 +569,7 @@ func newPDFRenderer(report model.Report, definition reportReq.Definition) (*pdfR
 	}
 	return r, nil
 }
-func (r *pdfRenderer) Static(block reportReq.BlockConfig) error {
+func (r *pdfRenderer) Static(block model.BlockConfig) error {
 	class := "block"
 	if block.PageBreak {
 		class += " page-break"
@@ -578,7 +577,7 @@ func (r *pdfRenderer) Static(block reportReq.BlockConfig) error {
 	_, err := fmt.Fprintf(r.file, `<section class="%s"><div class="title">%s</div><div class="text">%s</div></section>`, class, html.EscapeString(block.Title), html.EscapeString(block.Content))
 	return err
 }
-func (r *pdfRenderer) BeginBlock(block reportReq.BlockConfig, columns []datasetRes.Column) error {
+func (r *pdfRenderer) BeginBlock(block model.BlockConfig, columns []datasetRes.Column) error {
 	r.columns = resolvedExportColumns(block, columns)
 	r.block = block
 	r.chartMode = block.Type == "stat" || block.Type == "chart"
@@ -717,13 +716,13 @@ func (r *pdfRenderer) Abort() {
 	}
 }
 
-func resolvedExportColumns(block reportReq.BlockConfig, columns []datasetRes.Column) []reportReq.ColumnConfig {
+func resolvedExportColumns(block model.BlockConfig, columns []datasetRes.Column) []model.ColumnConfig {
 	if block.Type != "pivot" && len(block.Columns) > 0 {
 		return block.Columns
 	}
-	result := make([]reportReq.ColumnConfig, 0, len(columns))
+	result := make([]model.ColumnConfig, 0, len(columns))
 	for _, column := range columns {
-		result = append(result, reportReq.ColumnConfig{Field: column.Name, Label: column.Label, Width: 140, Align: defaultColumnAlign(column.Type)})
+		result = append(result, model.ColumnConfig{Field: column.Name, Label: column.Label, Width: 140, Align: defaultColumnAlign(column.Type)})
 	}
 	return result
 }

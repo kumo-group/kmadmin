@@ -7,10 +7,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/pkg/sse"
 	"github.com/kumo-group/kmadmin/plugin/notify/model"
-	notifyRes "github.com/kumo-group/kmadmin/plugin/notify/model/response"
 	"gorm.io/gorm"
 )
 
@@ -20,8 +19,8 @@ import (
 //   - 已读站内信：保留并标记，前端展示为"该消息已被撤回"
 //   - 仍在队列中的外发投递：置为 suppressed，不再发出
 //   - 已送达的外发投递：无法收回，只记录撤回时间并在返回值中如实告知
-func Recall(ctx context.Context, messageID uint, operatorID uint, isAdmin bool, reason string) (notifyRes.RecallResult, error) {
-	result := notifyRes.RecallResult{MessageID: messageID}
+func Recall(ctx context.Context, messageID uint, operatorID uint, isAdmin bool, reason string) (model.RecallResult, error) {
+	result := model.RecallResult{MessageID: messageID}
 	if messageID == 0 {
 		return result, ErrMessageNotFound
 	}

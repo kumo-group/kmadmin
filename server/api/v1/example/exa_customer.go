@@ -2,13 +2,10 @@ package example
 
 import (
 	"github.com/gin-gonic/gin"
-	"github.com/kumo-group/kmadmin/global/logger"
-	"github.com/kumo-group/kmadmin/model/common/request"
-	comReq "github.com/kumo-group/kmadmin/model/common/request"
-	"github.com/kumo-group/kmadmin/model/common/response"
+	"github.com/kumo-group/kmadmin/core/logger"
+	"github.com/kumo-group/kmadmin/model/common"
 	"github.com/kumo-group/kmadmin/model/example"
-	exampleRes "github.com/kumo-group/kmadmin/model/example/response"
-	sysReq "github.com/kumo-group/kmadmin/model/system/request"
+	sysReq "github.com/kumo-group/kmadmin/model/request"
 )
 
 type CustomerApi struct{}
@@ -26,12 +23,12 @@ func (e *CustomerApi) CreateExaCustomer(c *gin.Context) {
 	var customer example.ExaCustomer
 	err := c.ShouldBindJSON(&customer)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
-	err = comReq.Verify(customer, comReq.CustomerVerify)
+	err = common.Verify(customer, common.CustomerVerify)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	customer.SysUserID = sysReq.GetUserID(c)
@@ -39,10 +36,10 @@ func (e *CustomerApi) CreateExaCustomer(c *gin.Context) {
 	err = customerService.CreateExaCustomer(c.Request.Context(), customer)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("创建失败!")
-		response.FailWithMessage("创建失败", c)
+		common.FailWithMessage("创建失败", c)
 		return
 	}
-	response.OkWithMessage("创建成功", c)
+	common.OkWithMessage("创建成功", c)
 }
 
 // DeleteExaCustomer
@@ -58,21 +55,21 @@ func (e *CustomerApi) DeleteExaCustomer(c *gin.Context) {
 	var customer example.ExaCustomer
 	err := c.ShouldBindJSON(&customer)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
-	err = comReq.Verify(customer.KMA_MODEL, comReq.IdVerify)
+	err = common.Verify(customer.KMA_MODEL, common.IdVerify)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	err = customerService.DeleteExaCustomer(c.Request.Context(), customer)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("删除失败!")
-		response.FailWithMessage("删除失败", c)
+		common.FailWithMessage("删除失败", c)
 		return
 	}
-	response.OkWithMessage("删除成功", c)
+	common.OkWithMessage("删除成功", c)
 }
 
 // UpdateExaCustomer
@@ -88,26 +85,26 @@ func (e *CustomerApi) UpdateExaCustomer(c *gin.Context) {
 	var customer example.ExaCustomer
 	err := c.ShouldBindJSON(&customer)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
-	err = comReq.Verify(customer.KMA_MODEL, comReq.IdVerify)
+	err = common.Verify(customer.KMA_MODEL, common.IdVerify)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
-	err = comReq.Verify(customer, comReq.CustomerVerify)
+	err = common.Verify(customer, common.CustomerVerify)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	err = customerService.UpdateExaCustomer(c.Request.Context(), &customer)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("更新失败!")
-		response.FailWithMessage("更新失败", c)
+		common.FailWithMessage("更新失败", c)
 		return
 	}
-	response.OkWithMessage("更新成功", c)
+	common.OkWithMessage("更新成功", c)
 }
 
 // GetExaCustomer
@@ -123,21 +120,21 @@ func (e *CustomerApi) GetExaCustomer(c *gin.Context) {
 	var customer example.ExaCustomer
 	err := c.ShouldBindQuery(&customer)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
-	err = comReq.Verify(customer.KMA_MODEL, comReq.IdVerify)
+	err = common.Verify(customer.KMA_MODEL, common.IdVerify)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	data, err := customerService.GetExaCustomer(c.Request.Context(), customer.ID)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("获取失败!")
-		response.FailWithMessage("获取失败", c)
+		common.FailWithMessage("获取失败", c)
 		return
 	}
-	response.OkWithDetailed(exampleRes.ExaCustomerResponse{Customer: data}, "获取成功", c)
+	common.OkWithDetailed(example.ExaCustomerResponse{Customer: data}, "获取成功", c)
 }
 
 // GetExaCustomerList
@@ -146,28 +143,28 @@ func (e *CustomerApi) GetExaCustomer(c *gin.Context) {
 // @Security  ApiKeyAuth
 // @accept    application/json
 // @Produce   application/json
-// @Param     data  query     request.PageInfo                                        true  "页码, 每页大小"
-// @Success   200   {object}  response.Response{data=response.PageResult,msg=string}  "分页获取权限客户列表,返回包括列表,总数,页码,每页数量"
+// @Param     data  query     common.PageInfo                                        true  "页码, 每页大小"
+// @Success   200   {object}  common.Response{data=response.PageResult,msg=string}  "分页获取权限客户列表,返回包括列表,总数,页码,每页数量"
 // @Router    /customer/customerList [get]
 func (e *CustomerApi) GetExaCustomerList(c *gin.Context) {
-	var pageInfo request.PageInfo
+	var pageInfo common.PageInfo
 	err := c.ShouldBindQuery(&pageInfo)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
-	err = comReq.Verify(pageInfo, comReq.PageInfoVerify)
+	err = common.Verify(pageInfo, common.PageInfoVerify)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	customerList, total, err := customerService.GetCustomerInfoList(c.Request.Context(), sysReq.GetUserAuthorityId(c), pageInfo)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("获取失败!")
-		response.FailWithMessage("获取失败"+err.Error(), c)
+		common.FailWithMessage("获取失败"+err.Error(), c)
 		return
 	}
-	response.OkWithDetailed(response.PageResult{
+	common.OkWithDetailed(common.PageResult{
 		List:     customerList,
 		Total:    total,
 		Page:     pageInfo.Page,

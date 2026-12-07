@@ -4,7 +4,7 @@ import (
 	"errors"
 	"time"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 )
 
 // defaultCaptchaExpiration 验证码答案默认有效期。

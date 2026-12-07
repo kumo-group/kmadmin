@@ -7,12 +7,12 @@ import (
 	"path/filepath"
 
 	"github.com/gookit/color"
-	"github.com/kumo-group/kmadmin/config"
+	"github.com/kumo-group/kmadmin/core/config"
 	"github.com/kumo-group/kmadmin/model/common"
 
 	"github.com/google/uuid"
-	"github.com/kumo-group/kmadmin/global"
-	"github.com/kumo-group/kmadmin/model/system/request"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/model/request"
 	"gorm.io/driver/mysql"
 	"gorm.io/gorm"
 )

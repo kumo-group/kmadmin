@@ -10,17 +10,16 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	pgorm "github.com/kumo-group/kmadmin/pkg/gorm"
 	"github.com/kumo-group/kmadmin/plugin/flow/model"
-	flowResp "github.com/kumo-group/kmadmin/plugin/flow/model/response"
 	"gorm.io/datatypes"
 	"gorm.io/gorm"
 )
 
 type VersionService struct{}
 
-func (s *VersionService) GetList(ctx context.Context, flowUUID uuid.UUID) ([]flowResp.VersionListItem, error) {
+func (s *VersionService) GetList(ctx context.Context, flowUUID uuid.UUID) ([]model.VersionListItem, error) {
 	if err := requireFlowPermission(ctx, flowUUID, PermissionView); err != nil {
 		return nil, err
 	}
@@ -44,9 +43,9 @@ func (s *VersionService) GetList(ctx context.Context, flowUUID uuid.UUID) ([]flo
 	for _, count := range counts {
 		countByVersion[count.FlowVersionID] = count.WorkCount
 	}
-	result := make([]flowResp.VersionListItem, 0, len(versions))
+	result := make([]model.VersionListItem, 0, len(versions))
 	for _, version := range versions {
-		result = append(result, flowResp.VersionListItem{Version: version, WorkCount: countByVersion[version.ID]})
+		result = append(result, model.VersionListItem{Version: version, WorkCount: countByVersion[version.ID]})
 	}
 	return result, nil
 }

@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 )
 
 // TestNewRedisOrSkip_NoServerSkips 验证：连不上 Redis 时返回 t.Skipf 而非 fail。

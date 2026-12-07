@@ -6,10 +6,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/plugin/notify/model"
-	notifyReq "github.com/kumo-group/kmadmin/plugin/notify/model/request"
-	notifyRes "github.com/kumo-group/kmadmin/plugin/notify/model/response"
 	"gorm.io/gorm"
 )
 
@@ -45,7 +43,7 @@ func inboxQuery(ctx context.Context, userID uint) *gorm.DB {
 }
 
 // List 我的站内信
-func (s *inboxService) List(ctx context.Context, userID uint, search notifyReq.InboxSearch) ([]notifyRes.InboxItem, int64, error) {
+func (s *inboxService) List(ctx context.Context, userID uint, search model.InboxSearch) ([]model.InboxItem, int64, error) {
 	limit, offset := search.LimitOffset()
 	db := inboxQuery(ctx, userID)
 	if search.Category != "" {
@@ -97,10 +95,10 @@ func (s *inboxService) List(ctx context.Context, userID uint, search notifyReq.I
 		return nil, 0, err
 	}
 
-	items := make([]notifyRes.InboxItem, 0, len(rows))
+	items := make([]model.InboxItem, 0, len(rows))
 	templates := map[string]model.Template{}
 	for _, row := range rows {
-		item := notifyRes.InboxItem{
+		item := model.InboxItem{
 			ID: row.ID, MessageID: row.MessageID, Category: row.Category,
 			TemplateCode: row.TemplateCode, Title: row.Title, Link: row.Link,
 			Priority: row.Priority, SenderID: row.SenderID, BizType: row.BizType, BizID: row.BizID,
@@ -131,8 +129,8 @@ func renderInboxBody(ctx context.Context, cache map[string]model.Template, row i
 }
 
 // UnreadCount 未读数，总数与分类分组，供菜单角标消费
-func (s *inboxService) UnreadCount(ctx context.Context, userID uint) (notifyRes.UnreadCount, error) {
-	result := notifyRes.UnreadCount{Categories: map[string]int64{}}
+func (s *inboxService) UnreadCount(ctx context.Context, userID uint) (model.UnreadCount, error) {
+	result := model.UnreadCount{Categories: map[string]int64{}}
 	type groupRow struct {
 		Category string
 		Total    int64

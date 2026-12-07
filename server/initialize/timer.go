@@ -5,7 +5,7 @@ import (
 	"context"
 	"encoding/json"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	mediaService "github.com/kumo-group/kmadmin/service/media"
 	"github.com/kumo-group/kmadmin/task"
 )

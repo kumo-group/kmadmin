@@ -9,48 +9,46 @@ import (
 	"time"
 
 	"github.com/kumo-group/kmadmin/plugin/dataset/model"
-	datasetReq "github.com/kumo-group/kmadmin/plugin/dataset/model/request"
-	datasetRes "github.com/kumo-group/kmadmin/plugin/dataset/model/response"
 	"gorm.io/gorm"
 )
 
-func executeSQLDataset(ctx context.Context, db *gorm.DB, revision model.DatasetRevision, query datasetReq.ExecuteDataset) (datasetRes.DatasetResult, error) {
+func executeSQLDataset(ctx context.Context, db *gorm.DB, revision model.DatasetRevision, query model.ExecuteDataset) (model.DatasetResult, error) {
 	if query.Mode == model.QueryModeAggregate {
-		return datasetRes.DatasetResult{}, fmt.Errorf("SQL Dataset 第一阶段请在 SQL 内完成聚合")
+		return model.DatasetResult{}, fmt.Errorf("SQL Dataset 第一阶段请在 SQL 内完成聚合")
 	}
 	parameters, err := prepareSQLParameters(revision.Parameters, query.Parameters)
 	if err != nil {
-		return datasetRes.DatasetResult{}, err
+		return model.DatasetResult{}, err
 	}
 	rendered, err := renderDatasetSQL(revision.SQL, parameters)
 	if err != nil {
-		return datasetRes.DatasetResult{}, err
+		return model.DatasetResult{}, err
 	}
 	if _, err = ValidateReadOnlySQL(rendered); err != nil {
-		return datasetRes.DatasetResult{}, err
+		return model.DatasetResult{}, err
 	}
 	compiled, args, err := CompileNamedSQL(rendered, parameters)
 	if err != nil {
-		return datasetRes.DatasetResult{}, err
+		return model.DatasetResult{}, err
 	}
 
 	tx := db.WithContext(ctx).Begin(&sql.TxOptions{ReadOnly: true})
 	if tx.Error != nil {
-		return datasetRes.DatasetResult{}, fmt.Errorf("无法开启只读事务: %w", tx.Error)
+		return model.DatasetResult{}, fmt.Errorf("无法开启只读事务: %w", tx.Error)
 	}
 	defer tx.Rollback()
 	rows, err := tx.Raw(compiled, args...).Rows()
 	if err != nil {
-		return datasetRes.DatasetResult{}, err
+		return model.DatasetResult{}, err
 	}
 	defer rows.Close()
 	columnNames, err := rows.Columns()
 	if err != nil {
-		return datasetRes.DatasetResult{}, err
+		return model.DatasetResult{}, err
 	}
 	columnTypes, err := rows.ColumnTypes()
 	if err != nil {
-		return datasetRes.DatasetResult{}, err
+		return model.DatasetResult{}, err
 	}
 	maxRows := revision.MaxRows
 	if maxRows <= 0 {
@@ -69,7 +67,7 @@ func executeSQLDataset(ctx context.Context, db *gorm.DB, revision model.DatasetR
 			pointers[i] = &values[i]
 		}
 		if err = rows.Scan(pointers...); err != nil {
-			return datasetRes.DatasetResult{}, err
+			return model.DatasetResult{}, err
 		}
 		row := make(map[string]any, len(columnNames))
 		for i, name := range columnNames {
@@ -82,27 +80,27 @@ func executeSQLDataset(ctx context.Context, db *gorm.DB, revision model.DatasetR
 		resultRows = append(resultRows, row)
 	}
 	if err = rows.Err(); err != nil {
-		return datasetRes.DatasetResult{}, err
+		return model.DatasetResult{}, err
 	}
-	return datasetRes.DatasetResult{
+	return model.DatasetResult{
 		Columns: sqlResultColumns(revision.Fields, columnNames, columnTypes, resultRows), Rows: resultRows,
 		Total: int64(len(resultRows)), Page: 1, PageSize: len(resultRows),
 		Revision: revision.Revision, Truncated: truncated,
 	}, nil
 }
 
-func sqlResultColumns(fields []model.DatasetField, names []string, columnTypes []*sql.ColumnType, rows []map[string]any) []datasetRes.Column {
+func sqlResultColumns(fields []model.DatasetField, names []string, columnTypes []*sql.ColumnType, rows []map[string]any) []model.Column {
 	if len(fields) > 0 {
 		return resultColumns(fields, names)
 	}
-	columns := make([]datasetRes.Column, 0, len(names))
+	columns := make([]model.Column, 0, len(names))
 	for index, name := range names {
 		databaseType := ""
 		if index < len(columnTypes) && columnTypes[index] != nil {
 			databaseType = columnTypes[index].DatabaseTypeName()
 		}
 		semanticType, role, aggregation := inferSQLColumnType(databaseType, sampleColumnValue(rows, name))
-		columns = append(columns, datasetRes.Column{
+		columns = append(columns, model.Column{
 			Name: name, Label: name, Type: semanticType, Role: role, DefaultAggregation: aggregation,
 		})
 	}
