@@ -94,7 +94,7 @@ hua-wei-obs:
     access-key: you-access-key
     secret-key: you-secret-key
 jwt:
-    signing-key: aaae6e50-2e1e-408b-9b6e-7e06d355d0b3
+    signing-key: 3d69cc44-1e99-4430-a98c-8d401d07ed29
     expires-time: 7d
     buffer-time: 1d
     issuer: qmPlus
