@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="gva-table-box">
+    <div class="kma-table-box">
       <div class="flex items-center mb-4">
         <span class="text-base font-medium">安全配置</span>
       </div>

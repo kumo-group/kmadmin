@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="gva-form-box">
+    <div class="kma-form-box">
       <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div>
           <div class="text-base font-medium">运行配置</div>

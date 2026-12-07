@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="gva-table-box">
+    <div class="kma-table-box">
       <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div>
           <div class="text-base font-medium">委托设置</div>

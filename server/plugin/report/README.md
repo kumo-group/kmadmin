@@ -37,14 +37,14 @@ PDF 运行节点需要 Chrome/Chromium 与中文字体，可通过 `REPORT_CHROM
 
 | 表名 | 用途 |
 | --- | --- |
-| `gva_reports` | 报表主记录、状态、乐观锁和草稿/发布版本指针 |
-| `gva_report_revisions` | 不可变定义快照、契约哈希和发布时间 |
-| `gva_report_grants` | 角色级对象授权 |
-| `gva_report_runs` | 手工/调度导出任务、状态、行数和错误 |
-| `gva_report_artifacts` | 导出产物位置、校验和、大小和过期时间 |
-| `gva_report_schedules` | Cron、时区、格式、参数、收件人和运行身份 |
-| `gva_report_delivery_logs` | 邮件 outbox、重试和投递结果 |
-| `gva_report_configs` | 单行运行限制 |
+| `kma_reports` | 报表主记录、状态、乐观锁和草稿/发布版本指针 |
+| `kma_report_revisions` | 不可变定义快照、契约哈希和发布时间 |
+| `kma_report_grants` | 角色级对象授权 |
+| `kma_report_runs` | 手工/调度导出任务、状态、行数和错误 |
+| `kma_report_artifacts` | 导出产物位置、校验和、大小和过期时间 |
+| `kma_report_schedules` | Cron、时区、格式、参数、收件人和运行身份 |
+| `kma_report_delivery_logs` | 邮件 outbox、重试和投递结果 |
+| `kma_report_configs` | 单行运行限制 |
 
 ## 4. 配置说明
 

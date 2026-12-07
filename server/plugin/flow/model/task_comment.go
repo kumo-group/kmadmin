@@ -16,5 +16,5 @@ type FlowTaskComment struct {
 }
 
 func (FlowTaskComment) TableName() string {
-	return "gva_flow_task_comment"
+	return "kma_flow_task_comment"
 }

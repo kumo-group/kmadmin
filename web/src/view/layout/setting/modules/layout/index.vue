@@ -1,23 +1,23 @@
 <template>
-  <div class="gva-theme-font">
+  <div class="kma-theme-font">
     <!-- 布局模式 -->
     <div class="mb-6">
-      <div class="gva-theme-section-header">
-        <span class="gva-theme-section-title">布局模式</span>
+      <div class="kma-theme-section-header">
+        <span class="kma-theme-section-title">布局模式</span>
       </div>
-      <div class="gva-theme-section-content">
+      <div class="kma-theme-section-content">
         <LayoutModeCard v-model="settings.layout.mode" />
       </div>
     </div>
 
     <!-- 菜单风格 -->
     <div class="mb-6">
-      <div class="gva-theme-section-header">
-        <span class="gva-theme-section-title">菜单风格</span>
+      <div class="kma-theme-section-header">
+        <span class="kma-theme-section-title">菜单风格</span>
       </div>
-      <div class="gva-theme-section-content">
+      <div class="kma-theme-section-content">
         <MenuThemeSelector v-model="settings.menu.theme" />
-        <div v-if="showDarkSider" class="gva-theme-card-bg mt-3">
+        <div v-if="showDarkSider" class="kma-theme-card-bg mt-3">
           <SettingItem label="深色侧边栏">
             <g-switch v-model="settings.menu.darkSider" aria-label="深色侧边栏" />
           </SettingItem>
@@ -27,11 +27,11 @@
 
     <!-- 顶栏：可见性 + 配色 -->
     <div class="mb-6">
-      <div class="gva-theme-section-header">
-        <span class="gva-theme-section-title">顶栏</span>
+      <div class="kma-theme-section-header">
+        <span class="kma-theme-section-title">顶栏</span>
       </div>
-      <div class="gva-theme-section-content">
-        <div class="gva-theme-card-bg">
+      <div class="kma-theme-section-content">
+        <div class="kma-theme-card-bg">
           <SettingItem label="显示面包屑">
             <g-switch v-model="settings.header.breadcrumb.visible" aria-label="显示面包屑" />
           </SettingItem>
@@ -108,11 +108,11 @@
 
     <!-- 界面 -->
     <div class="mb-6">
-      <div class="gva-theme-section-header">
-        <span class="gva-theme-section-title">界面</span>
+      <div class="kma-theme-section-header">
+        <span class="kma-theme-section-title">界面</span>
       </div>
-      <div class="gva-theme-section-content">
-        <div class="gva-theme-card-bg">
+      <div class="kma-theme-section-content">
+        <div class="kma-theme-card-bg">
           <SettingItem label="显示标签页">
             <g-switch v-model="settings.tab.visible" aria-label="显示标签页" />
           </SettingItem>
@@ -134,11 +134,11 @@
 
     <!-- 侧栏配置 -->
     <div class="mb-6">
-      <div class="gva-theme-section-header">
-        <span class="gva-theme-section-title">侧栏配置</span>
+      <div class="kma-theme-section-header">
+        <span class="kma-theme-section-title">侧栏配置</span>
       </div>
-      <div class="gva-theme-section-content">
-        <div class="gva-theme-card-bg">
+      <div class="kma-theme-section-content">
+        <div class="kma-theme-card-bg">
           <SettingItem label="展开宽度">
             <g-number-field v-model="settings.layout.sideWidth" :min="150" :max="400" :step="10" class="w-28" />
           </SettingItem>

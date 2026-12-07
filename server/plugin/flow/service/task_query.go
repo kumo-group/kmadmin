@@ -169,7 +169,7 @@ func (s *TaskService) getMyTaskList(ctx context.Context, info model.TaskSearch, 
 }
 
 const afterAddSignVisibleSQL = `(task.source <> ? OR EXISTS (
-	SELECT 1 FROM gva_flow_task AS parent
+	SELECT 1 FROM kma_flow_task AS parent
 	WHERE parent.id = task.source_task_id
 		AND parent.status = ?
 		AND parent.action = ?
@@ -177,7 +177,7 @@ const afterAddSignVisibleSQL = `(task.source <> ? OR EXISTS (
 ))`
 
 const beforeAddSignUnblockedSQL = `NOT EXISTS (
-	SELECT 1 FROM gva_flow_task AS before_child
+	SELECT 1 FROM kma_flow_task AS before_child
 	WHERE before_child.source_task_id = task.id
 		AND before_child.source = ?
 		AND before_child.status = ?
@@ -185,8 +185,8 @@ const beforeAddSignUnblockedSQL = `NOT EXISTS (
 )`
 
 func myTaskBaseQuery(db *gorm.DB, userID uint) *gorm.DB {
-	return db.Table("gva_flow_task AS task").
-		Joins("JOIN gva_flow_transition_example AS work ON work.work_uuid = task.work_uuid AND work.deleted_at IS NULL").
+	return db.Table("kma_flow_task AS task").
+		Joins("JOIN kma_flow_transition_example AS work ON work.work_uuid = task.work_uuid AND work.deleted_at IS NULL").
 		Where("task.deleted_at IS NULL AND task.assignee_id = ?", userID)
 }
 

@@ -63,7 +63,7 @@ type CleanupInfo struct {
 
 // New 创建GVA分析器工具
 func (g *GVAAnalyzer) New() mcp.Tool {
-	return mcp.NewTool("gva_analyze",
+	return mcp.NewTool("kma_analyze",
 		mcp.WithDescription("返回当前系统中有效的包、模块与字典清单（快照），供调用方对照 requirement 自行判断需要新建哪些包/模块/字典；同时检查并清理空包，保持系统整洁。注意：本工具只提供现状快照，不对 requirement 内容做过滤或匹配，返回结果与 requirement 文本无关。"),
 		mcp.WithString("requirement",
 			mcp.Description("用户需求描述，可选，仅作为调用方分析的上下文；本工具返回全量快照，不依赖也不解析其内容"),

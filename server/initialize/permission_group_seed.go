@@ -62,7 +62,7 @@ func ensurePermissionGroupData(db *gorm.DB) error {
 		menu := system.SysBaseMenu{
 			MenuLevel: 1, ParentId: parent.ID, Path: "permissionGroup", Name: "permissionGroup",
 			Component: "view/superAdmin/permissionGroup/index.vue", Sort: 5,
-			Meta: system.Meta{Title: "权限组", Icon: "role-gva"},
+			Meta: system.Meta{Title: "权限组", Icon: "role-kma"},
 		}
 		result := tx.Where("name = ?", menu.Name).Attrs(menu).FirstOrCreate(&menu)
 		if result.Error != nil {

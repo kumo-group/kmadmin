@@ -21,49 +21,49 @@ CLI 的程序名、可用命令都由 manifest 决定，所以同一份程序可
 
 ```bash
 cd server
-go build -o gva ./cmd/gva
+go build -o kma ./cmd/kma
 ```
 
 手动编译的版本**不带内嵌 manifest**，运行时需要用 `--manifest` 指定清单文件（可从「预览命令 → 下载 Manifest」获取）。
 
 ## 二、使用
 
-下面以程序名 `gva` 为例；后台编译版的程序名是你 CLI 的主命令（如 `opsctl`），把 `gva` 换成它即可。
+下面以程序名 `kma` 为例；后台编译版的程序名是你 CLI 的主命令（如 `opsctl`），把 `kma` 换成它即可。
 
 ### 1. 登录（保存登录态）
 
 ```bash
-gva --manifest xxx.manifest.json login --token <你的JWT>
+kma --manifest xxx.manifest.json login --token <你的JWT>
 ```
 
-JWT 在 Kumo-Admin 登录后获得（也可用系统工具里的 API Token）。登录信息写入 `~/.gva/config.json`，**只需执行一次**。
+JWT 在 Kumo-Admin 登录后获得（也可用系统工具里的 API Token）。登录信息写入 `~/.kma/config.json`，**只需执行一次**。
 
 > 后台编译版（内嵌 manifest）不用带 `--manifest`：`opsctl login --token <JWT>`
 
 ### 2. 查看可用命令
 
 ```bash
-gva --help            # 列出所有动态命令
-gva <命令> --help      # 查看某个命令需要哪些参数
+kma --help            # 列出所有动态命令
+kma <命令> --help      # 查看某个命令需要哪些参数
 ```
 
 ### 3. 调用命令
 
 ```bash
-gva <命令> [--参数 值 ...]
+kma <命令> [--参数 值 ...]
 ```
 
 例如：
 
 ```bash
-gva user-list --page 1 --pageSize 10
+kma user-list --page 1 --pageSize 10
 ```
 
 命令会按 manifest 里定义的 `method + path` 去请求配置好的服务地址，返回体原样打印到终端。
 
 ## 三、配置文件
 
-登录和运行参数都存在 `~/.gva/config.json`：
+登录和运行参数都存在 `~/.kma/config.json`：
 
 | 字段           | 说明                                   |
 | ------------ | ------------------------------------ |
@@ -82,7 +82,7 @@ gva user-list --page 1 --pageSize 10
 
 ## 五、两种运行模式
 
-- **内嵌模式**（后台编译版）：manifest 已编进二进制，直接 `gva login` → `gva <命令>`。
+- **内嵌模式**（后台编译版）：manifest 已编进二进制，直接 `kma login` → `kma <命令>`。
 - **文件模式**（手动编译版）：需 `--manifest xxx.manifest.json` 加载清单；第一次带 `--manifest login` 后路径会写入配置，之后可省略。
 
 ## 六、典型完整流程

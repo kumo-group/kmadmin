@@ -23,7 +23,7 @@ func menuEntities() []system.SysBaseMenu {
 		},
 		{
 			Path: "dashboardConfig", Name: "dashboardConfig", Component: "plugin/dashboard/view/config.vue", Sort: 30,
-			Meta: system.Meta{Title: "看板配置", Icon: "config-gva"},
+			Meta: system.Meta{Title: "看板配置", Icon: "config-kma"},
 		},
 	}
 }

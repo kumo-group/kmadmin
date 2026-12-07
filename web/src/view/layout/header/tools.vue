@@ -31,7 +31,7 @@
 
     <notify-bell />
 
-    <gva-setting v-model:drawer="showSettingDrawer"></gva-setting>
+    <kma-setting v-model:drawer="showSettingDrawer"></kma-setting>
     <command-menu ref="command" />
   </div>
 </template>

@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="gva-search-box pb-4">
+    <div class="kma-search-box pb-4">
       <div class="flex flex-wrap items-start justify-between gap-4">
         <div class="flex min-w-0 items-start gap-3">
           <el-button title="返回" circle @click="goBack">
@@ -70,7 +70,7 @@
     </el-alert>
     <el-skeleton v-if="loading && !loaded" :rows="10" animated />
     <template v-else-if="loaded">
-      <div class="gva-table-box mb-4">
+      <div class="kma-table-box mb-4">
         <el-descriptions :column="4" border class="max-lg:[&_.el-descriptions__body]:overflow-x-auto">
           <el-descriptions-item label="流程">{{ detail.flow?.name || '-' }}</el-descriptions-item>
           <el-descriptions-item label="版本">#{{ work.flowVersionID || 0 }}</el-descriptions-item>
@@ -95,7 +95,7 @@
         </el-descriptions>
       </div>
 
-      <div class="gva-table-box">
+      <div class="kma-table-box">
         <el-tabs v-model="activeTab">
           <el-tab-pane label="表单快照" name="form">
             <div class="pt-4">

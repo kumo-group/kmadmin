@@ -44,7 +44,7 @@ type Report struct {
 	CanSchedule         bool    `json:"canSchedule" gorm:"-"`
 }
 
-func (Report) TableName() string { return "gva_reports" }
+func (Report) TableName() string { return "kma_reports" }
 
 type Revision struct {
 	gorm.KMA_MODEL
@@ -57,7 +57,7 @@ type Revision struct {
 	PublishedAt    *time.Time     `json:"publishedAt" gorm:"index"`
 }
 
-func (Revision) TableName() string { return "gva_report_revisions" }
+func (Revision) TableName() string { return "kma_report_revisions" }
 
 type Grant struct {
 	gorm.KMA_MODEL
@@ -70,7 +70,7 @@ type Grant struct {
 	CanSchedule bool `json:"canSchedule"`
 }
 
-func (Grant) TableName() string { return "gva_report_grants" }
+func (Grant) TableName() string { return "kma_report_grants" }
 
 type Run struct {
 	gorm.KMA_MODEL
@@ -98,7 +98,7 @@ type Run struct {
 	Deliveries         []DeliveryLog  `json:"deliveries,omitempty" gorm:"foreignKey:RunID"`
 }
 
-func (Run) TableName() string { return "gva_report_runs" }
+func (Run) TableName() string { return "kma_report_runs" }
 
 type Artifact struct {
 	gorm.KMA_MODEL
@@ -113,7 +113,7 @@ type Artifact struct {
 	ExpiresAt   *time.Time `json:"expiresAt" gorm:"index"`
 }
 
-func (Artifact) TableName() string { return "gva_report_artifacts" }
+func (Artifact) TableName() string { return "kma_report_artifacts" }
 
 type Schedule struct {
 	gorm.KMA_MODEL
@@ -131,7 +131,7 @@ type Schedule struct {
 	NextRunAt      *time.Time     `json:"nextRunAt" gorm:"index"`
 }
 
-func (Schedule) TableName() string { return "gva_report_schedules" }
+func (Schedule) TableName() string { return "kma_report_schedules" }
 
 type DeliveryLog struct {
 	gorm.KMA_MODEL
@@ -147,7 +147,7 @@ type DeliveryLog struct {
 	Error       string     `json:"error,omitempty" gorm:"size:1024"`
 }
 
-func (DeliveryLog) TableName() string { return "gva_report_delivery_logs" }
+func (DeliveryLog) TableName() string { return "kma_report_delivery_logs" }
 
 func AllModels() []any {
 	return []any{&Report{}, &Revision{}, &Grant{}, &Run{}, &Artifact{}, &Schedule{}, &DeliveryLog{}, &ReportConfig{}}

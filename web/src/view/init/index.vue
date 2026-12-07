@@ -289,7 +289,7 @@ const form = reactive({
   port: '3306',
   userName: 'root',
   password: '',
-  dbName: 'gva',
+  dbName: 'kma',
   dbPath: ''
 })
 
@@ -304,7 +304,7 @@ const changeDB = (val) => {
         port: '3306',
         userName: 'root',
         password: '',
-        dbName: 'gva',
+        dbName: 'kma',
         dbPath: ''
       })
       break
@@ -316,7 +316,7 @@ const changeDB = (val) => {
         port: '5432',
         userName: 'postgres',
         password: '',
-        dbName: 'gva',
+        dbName: 'kma',
         dbPath: '',
         template: 'template0'
       })
@@ -329,7 +329,7 @@ const changeDB = (val) => {
         port: '1521',
         userName: 'oracle',
         password: '',
-        dbName: 'gva',
+        dbName: 'kma',
         dbPath: ''
       })
       break
@@ -341,7 +341,7 @@ const changeDB = (val) => {
         port: '1433',
         userName: 'mssql',
         password: '',
-        dbName: 'gva',
+        dbName: 'kma',
         dbPath: ''
       })
       break
@@ -353,7 +353,7 @@ const changeDB = (val) => {
         port: '',
         userName: '',
         password: '',
-        dbName: 'gva',
+        dbName: 'kma',
         dbPath: ''
       })
       break
@@ -377,7 +377,7 @@ const changeDB = (val) => {
         port: '54321',
         userName: 'system',
         password: '',
-        dbName: 'gva',
+        dbName: 'kma',
         dbPath: ''
       })
       break
@@ -389,7 +389,7 @@ const changeDB = (val) => {
         port: '3306',
         userName: 'root',
         password: '',
-        dbName: 'gva',
+        dbName: 'kma',
         dbPath: ''
       })
   }

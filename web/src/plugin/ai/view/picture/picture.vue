@@ -1,6 +1,6 @@
 <template>
   <div>
-<div class="gva-search-box">
+<div class="kma-search-box">
       <div class="text-xl mb-2 text-gray-600 dark:text-slate-300">
         AI前端工程师
       </div>

@@ -114,7 +114,7 @@ func TestRunTaskHTTP(t *testing.T) {
 	tk := sysModel.SysTimedTask{
 		Name: "http任务", ExecutorType: sysModel.TimedTaskExecutorHTTP,
 		HttpUrl: srv.URL, HttpMethod: "POST",
-		HttpHeader: []byte(`{"X-Biz":"gva"}`), HttpBody: `{"ping":1}`,
+		HttpHeader: []byte(`{"X-Biz":"kma"}`), HttpBody: `{"ping":1}`,
 		HttpAllowPrivate: true, // httptest 在 127.0.0.1, 需豁免
 	}
 	tk.ID = 5
@@ -123,7 +123,7 @@ func TestRunTaskHTTP(t *testing.T) {
 	if row.Status != sysModel.TimedTaskStatusSuccess || !strings.Contains(row.Output, "200") || !strings.Contains(row.Output, "pong") {
 		t.Fatalf("http 成功日志不符: %+v", row)
 	}
-	if gotMethod != "POST" || gotHeader != "gva" || gotBody != `{"ping":1}` {
+	if gotMethod != "POST" || gotHeader != "kma" || gotBody != `{"ping":1}` {
 		t.Fatalf("请求未按配置发出: %s %s %s", gotMethod, gotHeader, gotBody)
 	}
 }

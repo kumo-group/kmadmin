@@ -21,13 +21,13 @@ aws-s3:
     endpoint: ""
     secret-id: your-secret-id
     secret-key: your-secret-key
-    base-url: https://gin.vue.admin
+    base-url: https://admin.kumose.cc
     path-prefix: github.com/kumo-group/kmadmin
     s3-force-path-style: false
     disable-ssl: false
 cloudflare-r2:
     bucket: xxxx0bucket
-    base-url: https://gin.vue.admin.com
+    base-url: https://admin.kumose.cc
     path: uploads
     account-id: xxx_account_id
     access-key-id: xxx_key_id
@@ -167,12 +167,12 @@ mssql:
     singular: false
 mysql:
     prefix: ""
-    port: "3306"
-    config: charset=utf8mb4&parseTime=True&loc=Local
-    db-name: gva
-    username: root
-    password: "123456"
-    path: 127.0.0.1
+    port: ""
+    config: ""
+    db-name: ""
+    username: ""
+    password: ""
+    path: ""
     engine: ""
     log-mode: error
     max-idle-conns: 10

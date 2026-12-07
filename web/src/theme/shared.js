@@ -4,7 +4,7 @@ import { GVA_MAIN_VERSION, PRESET_FALLBACK_MIN_VERSION } from './version'
 import { themeVars } from './vars'
 import { defu, isObject, liteClone } from 'arcdash'
 
-export const THEME_SETTINGS_STORAGE_KEY = 'gva-theme-settings'
+export const THEME_SETTINGS_STORAGE_KEY = 'kma-theme-settings'
 
 // 颜色统一小写：项目内部所有颜色字符串以小写为单一形态，避免默认值「#2264f2」
 // 与预设「#2264f2」因大小写不等而出现选中态丢失。任何外部数据进入运行态前都过一遍。
@@ -185,9 +185,9 @@ const getCssVarByTokens = (tokens) => {
 export const addThemeVarsToGlobal = (tokens, darkTokens) => {
   const css = `:root { ${getCssVarByTokens(tokens)} }`
   const darkCss = `html.dark { ${getCssVarByTokens(darkTokens)} }`
-  // 作用域暗色：浅色主题下给侧栏容器加 .gva-sider-dark，即让其子树的语义 token 翻成暗色。
+  // 作用域暗色：浅色主题下给侧栏容器加 .kma-sider-dark，即让其子树的语义 token 翻成暗色。
   // 与 html.dark 共用同一套 darkTokens，保证「浅色 + 深色侧栏」与「全局暗色侧栏」观感一致。
-  const scopedDarkCss = `.gva-sider-dark { ${getCssVarByTokens(darkTokens)} }`
+  const scopedDarkCss = `.kma-sider-dark { ${getCssVarByTokens(darkTokens)} }`
   const styleId = 'theme-vars'
   const style = document.querySelector(`#${styleId}`) || document.createElement('style')
 

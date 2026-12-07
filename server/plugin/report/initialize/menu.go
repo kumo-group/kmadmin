@@ -15,7 +15,7 @@ func menuEntities() []system.SysBaseMenu {
 	return []system.SysBaseMenu{
 		{ParentId: 0, Path: "reportCenter", Name: "reportCenter", Component: "view/routerHolder.vue", Sort: 90, Meta: system.Meta{Title: "报表中心", Icon: "data-analysis"}},
 		{Path: "customReport", Name: "customReport", Component: "plugin/report/view/index.vue", Sort: 4, Meta: system.Meta{Title: "报表设计", Icon: "data-analysis"}, MenuBtn: reportMenuButtons()},
-		{Path: "reportConfig", Name: "reportConfig", Component: "plugin/report/view/config.vue", Sort: 40, Meta: system.Meta{Title: "报表配置", Icon: "config-gva"}},
+		{Path: "reportConfig", Name: "reportConfig", Component: "plugin/report/view/config.vue", Sort: 40, Meta: system.Meta{Title: "报表配置", Icon: "config-kma"}},
 	}
 }
 

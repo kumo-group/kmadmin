@@ -34,12 +34,12 @@ type inboxRow struct {
 func inboxQuery(ctx context.Context, userID uint) *gorm.DB {
 	return global.KMA_DB.WithContext(ctx).
 		Model(new(model.Delivery)).
-		Joins("JOIN gva_notify_messages ON gva_notify_messages.id = gva_notify_deliveries.message_id AND gva_notify_messages.deleted_at IS NULL").
-		Where("gva_notify_deliveries.channel = ?", model.ChannelInApp).
-		Where("gva_notify_deliveries.receiver_id = ?", userID).
-		Where("gva_notify_deliveries.status <> ?", model.DeliverySuppressed).
+		Joins("JOIN kma_notify_messages ON kma_notify_messages.id = kma_notify_deliveries.message_id AND kma_notify_messages.deleted_at IS NULL").
+		Where("kma_notify_deliveries.channel = ?", model.ChannelInApp).
+		Where("kma_notify_deliveries.receiver_id = ?", userID).
+		Where("kma_notify_deliveries.status <> ?", model.DeliverySuppressed).
 		// 已撤回且未读的条目直接不再出现在收件箱；已读的保留并在前端标注
-		Where("gva_notify_deliveries.recalled_at IS NULL OR gva_notify_deliveries.read_at IS NOT NULL")
+		Where("kma_notify_deliveries.recalled_at IS NULL OR kma_notify_deliveries.read_at IS NOT NULL")
 }
 
 // List 我的站内信
@@ -47,23 +47,23 @@ func (s *inboxService) List(ctx context.Context, userID uint, search model.Inbox
 	limit, offset := search.LimitOffset()
 	db := inboxQuery(ctx, userID)
 	if search.Category != "" {
-		db = db.Where("gva_notify_messages.category = ?", search.Category)
+		db = db.Where("kma_notify_messages.category = ?", search.Category)
 	}
 	if search.Unread != nil {
 		if *search.Unread {
-			db = db.Where("gva_notify_deliveries.read_at IS NULL")
+			db = db.Where("kma_notify_deliveries.read_at IS NULL")
 		} else {
-			db = db.Where("gva_notify_deliveries.read_at IS NOT NULL")
+			db = db.Where("kma_notify_deliveries.read_at IS NOT NULL")
 		}
 	}
 	if search.StartAt != nil {
-		db = db.Where("gva_notify_deliveries.created_at >= ?", search.StartAt)
+		db = db.Where("kma_notify_deliveries.created_at >= ?", search.StartAt)
 	}
 	if search.EndAt != nil {
-		db = db.Where("gva_notify_deliveries.created_at <= ?", search.EndAt)
+		db = db.Where("kma_notify_deliveries.created_at <= ?", search.EndAt)
 	}
 	if keyword := strings.TrimSpace(search.Keyword); keyword != "" {
-		db = db.Where("gva_notify_messages.title LIKE ?", "%"+keyword+"%")
+		db = db.Where("kma_notify_messages.title LIKE ?", "%"+keyword+"%")
 	}
 
 	var total int64
@@ -76,21 +76,21 @@ func (s *inboxService) List(ctx context.Context, userID uint, search model.Inbox
 
 	var rows []inboxRow
 	err := db.Select(
-		"gva_notify_deliveries.id AS id",
-		"gva_notify_deliveries.message_id AS message_id",
-		"gva_notify_deliveries.read_at AS read_at",
-		"gva_notify_deliveries.recalled_at AS recalled_at",
-		"gva_notify_deliveries.created_at AS created_at",
-		"gva_notify_messages.category AS category",
-		"gva_notify_messages.template_code AS template_code",
-		"gva_notify_messages.title AS title",
-		"gva_notify_messages.link AS link",
-		"gva_notify_messages.priority AS priority",
-		"gva_notify_messages.sender_id AS sender_id",
-		"gva_notify_messages.biz_type AS biz_type",
-		"gva_notify_messages.biz_id AS biz_id",
-		"gva_notify_messages.payload AS payload",
-	).Order("gva_notify_deliveries.id DESC").Find(&rows).Error
+		"kma_notify_deliveries.id AS id",
+		"kma_notify_deliveries.message_id AS message_id",
+		"kma_notify_deliveries.read_at AS read_at",
+		"kma_notify_deliveries.recalled_at AS recalled_at",
+		"kma_notify_deliveries.created_at AS created_at",
+		"kma_notify_messages.category AS category",
+		"kma_notify_messages.template_code AS template_code",
+		"kma_notify_messages.title AS title",
+		"kma_notify_messages.link AS link",
+		"kma_notify_messages.priority AS priority",
+		"kma_notify_messages.sender_id AS sender_id",
+		"kma_notify_messages.biz_type AS biz_type",
+		"kma_notify_messages.biz_id AS biz_id",
+		"kma_notify_messages.payload AS payload",
+	).Order("kma_notify_deliveries.id DESC").Find(&rows).Error
 	if err != nil {
 		return nil, 0, err
 	}
@@ -137,9 +137,9 @@ func (s *inboxService) UnreadCount(ctx context.Context, userID uint) (model.Unre
 	}
 	var rows []groupRow
 	err := inboxQuery(ctx, userID).
-		Where("gva_notify_deliveries.read_at IS NULL").
-		Select("gva_notify_messages.category AS category", "COUNT(*) AS total").
-		Group("gva_notify_messages.category").
+		Where("kma_notify_deliveries.read_at IS NULL").
+		Select("kma_notify_messages.category AS category", "COUNT(*) AS total").
+		Group("kma_notify_messages.category").
 		Find(&rows).Error
 	if err != nil {
 		return result, err

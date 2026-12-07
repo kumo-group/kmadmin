@@ -15,7 +15,7 @@
           >保存成员</el-button
         >
       </div>
-      <div class="gva-search-box !mb-2 flex-none">
+      <div class="kma-search-box !mb-2 flex-none">
         <el-form :inline="true" :model="search">
           <el-form-item label="用户名">
             <el-input

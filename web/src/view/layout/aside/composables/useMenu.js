@@ -46,7 +46,7 @@ export function useMenuActive(menus, theme) {
   const readMenus = () => (typeof menus === 'function' ? menus() : menus.value) || []
 
   watchEffect(() => {
-    if (route.name === 'gvaLayoutIframe') {
+    if (route.name === 'kmaLayoutIframe') {
       activeKey.value = decodeURIComponent(route.query.url)
       return
     }

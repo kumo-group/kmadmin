@@ -9,7 +9,7 @@
       aria-label="全局圆角"
       class="flex-1"
     />
-    <span class="text-xs font-mono gva-theme-text-main w-14 text-right">{{ modelValue }}rem</span>
+    <span class="text-xs font-mono kma-theme-text-main w-14 text-right">{{ modelValue }}rem</span>
   </div>
 </template>
 

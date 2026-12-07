@@ -118,7 +118,7 @@ watch(topItems, () => nextTick(measure))
               />
             </NavigationMenuTrigger>
             <NavigationMenuContent
-              class="gva-nav-content absolute left-0 top-full z-[3000] mt-1.5 rounded-lg border border-border bg-container p-1.5 shadow-sider"
+              class="kma-nav-content absolute left-0 top-full z-[3000] mt-1.5 rounded-lg border border-border bg-container p-1.5 shadow-sider"
             >
               <NavMenuPanel
                 :items="visibleItems(item.children)"
@@ -188,13 +188,13 @@ watch(topItems, () => nextTick(measure))
 
 <style>
   /* 下拉展开 / 关闭过渡：下滑 + 淡入淡出 */
-  .gva-nav-content[data-state='open'] {
-    animation: gva-nav-in 220ms ease;
+  .kma-nav-content[data-state='open'] {
+    animation: kma-nav-in 220ms ease;
   }
-  .gva-nav-content[data-state='closed'] {
-    animation: gva-nav-out 160ms ease forwards;
+  .kma-nav-content[data-state='closed'] {
+    animation: kma-nav-out 160ms ease forwards;
   }
-  @keyframes gva-nav-in {
+  @keyframes kma-nav-in {
     from {
       opacity: 0;
       transform: translateY(-6px);
@@ -204,7 +204,7 @@ watch(topItems, () => nextTick(measure))
       transform: translateY(0);
     }
   }
-  @keyframes gva-nav-out {
+  @keyframes kma-nav-out {
     from {
       opacity: 1;
       transform: translateY(0);

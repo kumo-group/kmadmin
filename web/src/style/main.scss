@@ -9,15 +9,15 @@
   filter: invert(80%);
 }
 
-.gva-table-box {
-  @apply gva-surface;
+.kma-table-box {
+  @apply kma-surface;
   .el-table {
     @apply border-x border-t border-b-0 border-table-border border-solid -mx-[1px];
-    border-radius: var(--gva-radius, 0.75rem);
+    border-radius: var(--kma-radius, 0.75rem);
   }
 }
 
-.gva-btn-list {
+.kma-btn-list {
   @apply mb-3 flex items-center flex-wrap gap-2;
   .el-button+.el-button{
     @apply ml-0 !important;
@@ -32,7 +32,7 @@
 #nprogress .bar {
   background: #29d !important;
 }
-.gva-customer-icon {
+.kma-customer-icon {
   @apply w-4 h-4;
 }
 
@@ -40,16 +40,16 @@
   @apply hidden;
 }
 
-.gva-search-box {
-  @apply gva-surface pb-0;
+.kma-search-box {
+  @apply kma-surface pb-0;
 }
 
-.gva-content-box {
-  @apply gva-surface;
+.kma-content-box {
+  @apply kma-surface;
 }
 
-.gva-form-box {
-  @apply gva-surface;
+.kma-form-box {
+  @apply kma-surface;
 }
 
 /* 树节点：统一圆角 + 柔和悬浮/选中背景，观感与全站一致（作用于所有 el-tree）。
@@ -58,7 +58,7 @@
   background: transparent;
   .el-tree-node__content {
     height: 34px;
-    border-radius: var(--gva-radius, 8px);
+    border-radius: var(--kma-radius, 8px);
     transition: background-color 0.2s ease;
     &:hover {
       background: #{'rgb(var(--primary-color) / 0.08)'};

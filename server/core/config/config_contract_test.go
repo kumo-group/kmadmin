@@ -16,7 +16,7 @@ func TestShippedServerConfigsMatchSchema(t *testing.T) {
 	}{
 		{name: "default", path: "../config.yaml"},
 		{name: "docker", path: "../config.docker.yaml"},
-		{name: "kubernetes", path: "../../deploy/kubernetes/server/gva-server-configmap.yaml", kubernetes: true},
+		{name: "kubernetes", path: "../../deploy/kubernetes/server/kma-server-configmap.yaml", kubernetes: true},
 	}
 
 	for _, tt := range tests {

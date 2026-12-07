@@ -1,7 +1,7 @@
 ﻿<template>
-  <div class="h-full gva-container2 overflow-auto bg-main">
+  <div class="h-full kma-container2 overflow-auto bg-main">
     <div class="space-y-2 py-2">
-      <gva-card
+      <kma-card
         class="relative overflow-hidden rounded-xl border border-slate-200/80 bg-white px-5 py-6 shadow-sm dark:border-slate-700 dark:bg-slate-900"
       >
         
@@ -16,45 +16,45 @@
             </p>
           </div>
         </div>
-      </gva-card>
+      </kma-card>
 
       <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
-        <gva-card>
-          <gva-chart :type="1" title="访问人数" />
-        </gva-card>
-        <gva-card>
-          <gva-chart :type="2" title="新增客户" />
-        </gva-card>
-        <gva-card>
-          <gva-chart :type="3" title="解决数量" />
-        </gva-card>
+        <kma-card>
+          <kma-chart :type="1" title="访问人数" />
+        </kma-card>
+        <kma-card>
+          <kma-chart :type="2" title="新增客户" />
+        </kma-card>
+        <kma-card>
+          <kma-chart :type="3" title="解决数量" />
+        </kma-card>
       </div>
 
       <div class="grid grid-cols-1 items-stretch gap-2 xl:grid-cols-12">
         <div class="grid grid-cols-1 gap-2 content-start xl:col-span-8 xl:h-full">
-          <gva-card title="内容数据">
-            <gva-chart :type="4" />
-          </gva-card>
+          <kma-card title="内容数据">
+            <kma-chart :type="4" />
+          </kma-card>
 
-          <gva-card title="最新插件">
-            <gva-plugin-table />
-          </gva-card>
+          <kma-card title="最新插件">
+            <kma-plugin-table />
+          </kma-card>
 
-          <gva-card title="最新更新">
-            <gva-table />
-          </gva-card>
+          <kma-card title="最新更新">
+            <kma-table />
+          </kma-card>
         </div>
 
         <div class="flex flex-col gap-2 xl:col-span-4 xl:h-full">
-          <gva-card title="快捷功能" show-action custom-class="min-h-[300px]">
-            <gva-quick-link />
-          </gva-card>
-          <gva-card title="公告" show-action custom-class="min-h-[300px]">
-            <gva-notice />
-          </gva-card>
-          <gva-card title="文档" show-action custom-class="min-h-[120px]">
-            <gva-wiki />
-          </gva-card>
+          <kma-card title="快捷功能" show-action custom-class="min-h-[300px]">
+            <kma-quick-link />
+          </kma-card>
+          <kma-card title="公告" show-action custom-class="min-h-[300px]">
+            <kma-notice />
+          </kma-card>
+          <kma-card title="文档" show-action custom-class="min-h-[120px]">
+            <kma-wiki />
+          </kma-card>
         </div>
       </div>
     </div>

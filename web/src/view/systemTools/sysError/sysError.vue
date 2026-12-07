@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="gva-search-box">
+    <div class="kma-search-box">
       <el-form
         ref="elSearchFormRef"
         :inline="true"
@@ -66,8 +66,8 @@
         </el-form-item>
       </el-form>
     </div>
-    <div class="gva-table-box">
-      <div class="gva-btn-list">
+    <div class="kma-table-box">
+      <div class="kma-btn-list">
         <el-button
           icon="delete"
           style="margin-left: 10px"
@@ -167,7 +167,7 @@
               class="table-button"
               @click="getSolution(scope.row.ID)"
             >
-              <el-icon><ai-gva /></el-icon>方案
+              <el-icon><ai-kma /></el-icon>方案
             </el-button>
             <el-button
               type="primary"
@@ -187,7 +187,7 @@
           </template>
         </el-table-column>
       </el-table>
-      <div class="gva-pagination">
+      <div class="kma-pagination">
         <el-pagination
           layout="total, sizes, prev, pager, next, jumper"
           :current-page="page"

@@ -1,11 +1,11 @@
 <template>
-  <div class="gva-theme-font">
+  <div class="kma-theme-font">
     <!-- 主题模式 -->
     <div class="mb-6">
-      <div class="gva-theme-section-header">
-        <span class="gva-theme-section-title">主题模式</span>
+      <div class="kma-theme-section-header">
+        <span class="kma-theme-section-title">主题模式</span>
       </div>
-      <div class="gva-theme-section-content">
+      <div class="kma-theme-section-content">
         <ThemeModeSelector
           :model-value="settings.themeScheme"
           @update:modelValue="themeStore.setThemeScheme"
@@ -15,10 +15,10 @@
 
     <!-- 主题色 -->
     <div class="mb-6">
-      <div class="gva-theme-section-header">
-        <span class="gva-theme-section-title">主题色</span>
+      <div class="kma-theme-section-header">
+        <span class="kma-theme-section-title">主题色</span>
       </div>
-      <div class="gva-theme-section-content">
+      <div class="kma-theme-section-content">
         <ThemeColorPicker
           :model-value="settings.themeColor"
           @update:modelValue="(value) => themeStore.updateThemeColors('primary', value)"
@@ -28,12 +28,12 @@
 
     <!-- 标签栏风格 -->
     <div class="mb-6">
-      <div class="gva-theme-section-header">
-        <span class="gva-theme-section-title">标签栏风格</span>
+      <div class="kma-theme-section-header">
+        <span class="kma-theme-section-title">标签栏风格</span>
       </div>
-      <div class="gva-theme-section-content">
+      <div class="kma-theme-section-content">
         <TabModeSelector v-model="settings.tab.mode" />
-        <div class="gva-theme-card-bg mt-3">
+        <div class="kma-theme-card-bg mt-3">
           <SettingItem label="展示图标">
             <g-switch v-model="settings.tab.showIcon" aria-label="展示图标" />
           </SettingItem>
@@ -43,11 +43,11 @@
 
     <!-- 外观细节：圆角 / 卡片 / 语义色 -->
     <div class="mb-6">
-      <div class="gva-theme-section-header">
-        <span class="gva-theme-section-title">外观细节</span>
+      <div class="kma-theme-section-header">
+        <span class="kma-theme-section-title">外观细节</span>
       </div>
-      <div class="gva-theme-section-content">
-        <div class="gva-theme-card-bg">
+      <div class="kma-theme-section-content">
+        <div class="kma-theme-card-bg">
           <SettingItem label="全局圆角">
             <RadiusSelector v-model="settings.themeRadius" />
           </SettingItem>
@@ -64,11 +64,11 @@
 
     <!-- 偏好：尺寸 / 视觉辅助 -->
     <div class="mb-6">
-      <div class="gva-theme-section-header">
-        <span class="gva-theme-section-title">偏好</span>
+      <div class="kma-theme-section-header">
+        <span class="kma-theme-section-title">偏好</span>
       </div>
-      <div class="gva-theme-section-content">
-        <div class="gva-theme-card-bg">
+      <div class="kma-theme-section-content">
+        <div class="kma-theme-card-bg">
           <SettingItem label="全局尺寸">
             <g-select
               v-model="settings.size"

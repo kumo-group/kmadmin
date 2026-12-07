@@ -7,7 +7,7 @@
   >
     <div class="flex gap-4 pt-2 flex-1 min-h-0">
       <div
-        class="flex-none w-64 gva-table-box !my-0 h-full flex flex-col overflow-hidden"
+        class="flex-none w-64 kma-table-box !my-0 h-full flex flex-col overflow-hidden"
       >
         <el-scrollbar class="flex-1">
           <el-tree
@@ -54,11 +54,11 @@
         </el-scrollbar>
       </div>
       <div class="flex-1 min-w-0 h-full overflow-hidden">
-        <div class="gva-table-box !my-0 h-full flex flex-col overflow-hidden">
+        <div class="kma-table-box !my-0 h-full flex flex-col overflow-hidden">
           <warning-bar
             title="点击“文件名”可以编辑；选择的类别即是上传的类别。"
           />
-          <div class="gva-btn-list gap-3">
+          <div class="kma-btn-list gap-3">
             <upload-common
               :image-common="imageCommon"
               :classId="search.classId"
@@ -155,7 +155,7 @@
             </el-table-column>
           </el-table>
           </div>
-          <div class="gva-pagination">
+          <div class="kma-pagination">
             <el-pagination
               :current-page="page"
               :page-size="pageSize"

@@ -73,5 +73,5 @@ type FlowTask struct {
 }
 
 func (FlowTask) TableName() string {
-	return "gva_flow_task"
+	return "kma_flow_task"
 }

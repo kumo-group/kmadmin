@@ -28,16 +28,16 @@ type ReviewResponse struct {
 
 // New 创建GVA代码审查工具
 func (g *GVAReviewer) New() mcp.Tool {
-	return mcp.NewTool("gva_review",
-		mcp.WithDescription(`**GVA代码审查引导工具 - 在gva_execute调用后使用**
+	return mcp.NewTool("kma_review",
+		mcp.WithDescription(`**GVA代码审查引导工具 - 在kma_execute调用后使用**
 
 **核心功能：**
-- 接收经过requirement_analyze处理的用户需求和gva_execute生成的文件列表
+- 接收经过requirement_analyze处理的用户需求和kma_execute生成的文件列表
 - 把二者拼装成一段结构化的"代码调整/自查 prompt"，交由调用方(AI)据此逐项检查并完善代码
 - 注意：本工具自身不读取文件内容、不做静态覆盖度/关联分析；分析工作由 AI 依据输出的 prompt 完成
 
 **使用场景：**
-- 在gva_execute成功执行后调用，获得一份针对本次生成的自查清单
+- 在kma_execute成功执行后调用，获得一份针对本次生成的自查清单
 - 提示 AI 关注：需求覆盖度、模块间关联、用户交互、业务流程完整性、前后端对接
 
 **输出内容：**
@@ -51,7 +51,7 @@ func (g *GVAReviewer) New() mcp.Tool {
 			mcp.Required(),
 		),
 		mcp.WithString("generatedFiles",
-			mcp.Description("gva_execute创建的文件列表，JSON字符串格式，包含所有生成的后端和前端文件路径"),
+			mcp.Description("kma_execute创建的文件列表，JSON字符串格式，包含所有生成的后端和前端文件路径"),
 			mcp.Required(),
 		),
 	)

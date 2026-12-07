@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="gva-search-box">
+    <div class="kma-search-box">
       <el-form :inline="true" :model="filters" @keyup.enter="search">
         <el-form-item label="流程名称">
           <el-input v-model="filters.name" clearable />
@@ -52,7 +52,7 @@
       </el-form>
     </div>
 
-    <div class="gva-table-box">
+    <div class="kma-table-box">
       <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div class="text-base font-medium">流程定义</div>
         <div class="flex gap-2">
@@ -151,7 +151,7 @@
           </template>
         </el-table-column>
       </el-table>
-      <div v-if="list.length" class="gva-pagination">
+      <div v-if="list.length" class="kma-pagination">
         <el-pagination
           v-model:current-page="page"
           v-model:page-size="pageSize"

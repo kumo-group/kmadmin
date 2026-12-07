@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="gva-search-box">
+    <div class="kma-search-box">
       <el-form :inline="true" :model="search">
         <el-form-item label="名称或编码">
           <el-input v-model="search.keyword" clearable placeholder="搜索权限组" @keyup.enter="query" />
@@ -11,8 +11,8 @@
         </el-form-item>
       </el-form>
     </div>
-    <div class="gva-table-box">
-      <div class="gva-btn-list">
+    <div class="kma-table-box">
+      <div class="kma-btn-list">
         <el-button type="primary" @click="openCreate">
           <svg-icon icon="lucide:plus" class="mr-1" />新增权限组
         </el-button>

@@ -14,8 +14,8 @@ import (
 )
 
 const (
-	cliSourceDir            = "cmd/gva"
-	cliBuildDir             = ".gva-build"
+	cliSourceDir            = "cmd/kma"
+	cliBuildDir             = ".kma-build"
 	cliBuildTimeout         = 5 * time.Minute
 	cliEmbeddedGoName       = "embedded.go"
 	cliEmbeddedManifestName = "manifest.embed.json"
@@ -53,7 +53,7 @@ func cliBinaryExt(goos string) string {
 	return ""
 }
 
-// BuildCliBinary 把指定 CLI 的 manifest 内嵌进 gva 源码副本，交叉编译出一个开箱即用的二进制。
+// BuildCliBinary 把指定 CLI 的 manifest 内嵌进 kma 源码副本，交叉编译出一个开箱即用的二进制。
 func (s *cliService) BuildCliBinary(ctx context.Context, req model.BuildSysCliBinaryRequest) (string, []byte, error) {
 	goos, goarch, err := normalizeBuildTarget(req.GOOS, req.GOARCH)
 	if err != nil {
@@ -75,7 +75,7 @@ func (s *cliService) BuildCliBinary(ctx context.Context, req model.BuildSysCliBi
 	return s.compileCliBinary(cli, manifestBytes, goos, goarch)
 }
 
-// compileCliBinary 把 manifest 内嵌进 gva 源码副本并交叉编译，返回二进制文件名与内容。
+// compileCliBinary 把 manifest 内嵌进 kma 源码副本并交叉编译，返回二进制文件名与内容。
 func (s *cliService) compileCliBinary(cli model.SysCli, manifestBytes []byte, goos, goarch string) (string, []byte, error) {
 	if _, err := exec.LookPath("go"); err != nil {
 		return "", nil, fmt.Errorf("服务器未安装 Go 工具链，无法编译: %w", err)
@@ -118,7 +118,7 @@ func (s *cliService) compileCliBinary(cli model.SysCli, manifestBytes []byte, go
 	return binaryName, binary, nil
 }
 
-// copyCliSources 复制 gva 源码到编译目录，跳过测试文件和默认的 embedded.go。
+// copyCliSources 复制 kma 源码到编译目录，跳过测试文件和默认的 embedded.go。
 func copyCliSources(srcDir, destDir string) error {
 	entries, err := os.ReadDir(srcDir)
 	if err != nil {
@@ -155,7 +155,7 @@ func writeEmbeddedManifest(destDir string, manifestBytes []byte) error {
 	return os.WriteFile(filepath.Join(destDir, cliEmbeddedGoName), []byte(embedded), 0o644)
 }
 
-// runGoBuild 在编译目录里交叉编译 gva。
+// runGoBuild 在编译目录里交叉编译 kma。
 func runGoBuild(buildDir, binaryPath, goos, goarch string) error {
 	ctx, cancel := context.WithTimeout(context.Background(), cliBuildTimeout)
 	defer cancel()

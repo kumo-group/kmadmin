@@ -3,8 +3,8 @@
     class="flex justify-between fixed top-0 right-0 z-20 h-16 text-base-text items-center px-2"
     :style="{
       left: isVertical ? headerSideWidth + 'px' : '0px',
-      background: 'var(--gva-header-bg)',
-      boxShadow: 'var(--gva-header-shadow)'
+      background: 'var(--kma-header-bg)',
+      boxShadow: 'var(--kma-header-shadow)'
     }"
   >
     <div class="flex items-center cursor-pointer flex-1">
@@ -60,11 +60,11 @@
           </span>
         </el-breadcrumb-item>
       </el-breadcrumb>
-      <gva-aside
+      <kma-aside
         v-if="effectiveMode === 'head' && !isMobile"
         class="flex-1"
       />
-      <gva-aside
+      <kma-aside
         v-if="effectiveMode === 'combination' && !isMobile"
         mode="head"
         class="flex-1"
@@ -81,10 +81,10 @@
       <!-- hover 触发：鼠标移上用户胶囊即展开操作菜单；点击胶囊则钉住展开（移出也保持），点击面板外或选择菜单项收起 -->
       <HoverCardRoot :open="menuOpen" :open-delay="100" :close-delay="120" @update:open="onHoverChange">
         <HoverCardTrigger as-child>
-          <!-- 用户信息聚合为胶囊组件：圆角跟随全局 --gva-radius + 内边距，hover 时出现浅色反馈 -->
+          <!-- 用户信息聚合为胶囊组件：圆角跟随全局 --kma-radius + 内边距，hover 时出现浅色反馈 -->
           <div
             ref="triggerEl"
-            class="flex items-center gap-2 px-2 py-1 rounded-[var(--gva-radius)] outline-none cursor-pointer transition-colors hover:bg-black/10 dark:hover:bg-white/10"
+            class="flex items-center gap-2 px-2 py-1 rounded-[var(--kma-radius)] outline-none cursor-pointer transition-colors hover:bg-black/10 dark:hover:bg-white/10"
             @pointerdown="pinMenu"
           >
             <CustomPic />
@@ -109,7 +109,7 @@
             @pointer-down-outside="onPointerDownOutside"
           >
             <!-- 用户身份信息（label，非交互） -->
-            <div class="gva-menu-label">
+            <div class="kma-menu-label">
               <div class="min-w-0">
                 <div class="truncate text-[15px] font-semibold text-base-text">
                   {{ userStore.userInfo.nickName }}
@@ -121,35 +121,35 @@
             </div>
 
             <!-- 分隔线：身份信息 / 角色切换 -->
-            <div class="gva-menu-sep" />
+            <div class="kma-menu-sep" />
 
             <!-- 角色切换组 -->
             <template v-if="otherAuthorities.length">
               <div
                 v-for="item in otherAuthorities"
                 :key="item.authorityId"
-                class="gva-menu-item"
+                class="kma-menu-item"
                 @click="handleSelect(() => changeUserAuth(item.authorityId))"
               >
                 <svg-icon icon="lucide:repeat" class="h-4 w-4 shrink-0 text-muted-foreground" />
                 <span>切换为：{{ item.authorityName }}</span>
               </div>
               <!-- 分隔线：角色切换 / 账户操作 -->
-              <div class="gva-menu-sep" />
+              <div class="kma-menu-sep" />
             </template>
 
             <!-- 账户操作组 -->
-            <div class="gva-menu-item" @click="handleSelect(toPerson)">
+            <div class="kma-menu-item" @click="handleSelect(toPerson)">
               <svg-icon icon="lucide:user" class="h-4 w-4 shrink-0 text-muted-foreground" />
               <span>个人信息</span>
             </div>
 
             <!-- 分隔线：个人信息 / 登出 -->
-            <div class="gva-menu-sep" />
+            <div class="kma-menu-sep" />
 
             <!-- 退出登录（红色语义色） -->
             <div
-              class="gva-menu-item gva-menu-item-danger"
+              class="kma-menu-item kma-menu-item-danger"
               @click="handleSelect(userStore.LoginOut)"
             >
               <svg-icon icon="lucide:log-out" class="h-4 w-4 shrink-0" />
@@ -172,7 +172,7 @@
   import { computed, ref, watch } from 'vue'
   import { setUserAuthority } from '@/api/user'
   import { fmtTitle } from '@/utils/fmtRouterTitle'
-  import gvaAside from '@/view/layout/aside/index.vue'
+  import kmaAside from '@/view/layout/aside/index.vue'
   import Logo from '@/components/logo/index.vue'
   import { useLayoutMode } from '@/hooks/useLayoutMode'
   import { useSideWidth } from '@/hooks/useSideWidth'

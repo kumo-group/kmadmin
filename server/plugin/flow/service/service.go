@@ -539,7 +539,7 @@ func (flowService *FlowService) GetFlowInfoList(ctx context.Context, info model.
 	db := global.KMA_DB.WithContext(datascope.WithSystem(ctx)).Model(new(model.Flow))
 	if !identity.IsSystem && identity.AuthorityID != 888 {
 		db = db.Joins(
-			"JOIN gva_flow_grants AS access_grant ON access_grant.flow_uuid = gva_flow.uuid AND access_grant.deleted_at IS NULL",
+			"JOIN kma_flow_grants AS access_grant ON access_grant.flow_uuid = kma_flow.uuid AND access_grant.deleted_at IS NULL",
 		).Where(
 			"access_grant.authority_id = ? AND (access_grant.can_view = ? OR access_grant.can_edit = ? OR access_grant.can_manage = ?)",
 			identity.AuthorityID, true, true, true,
@@ -547,36 +547,36 @@ func (flowService *FlowService) GetFlowInfoList(ctx context.Context, info model.
 	}
 	var flows []model.Flow
 	if info.StartCreatedAt != nil && info.EndCreatedAt != nil {
-		db = db.Where("gva_flow.created_at BETWEEN ? AND ?", info.StartCreatedAt, info.EndCreatedAt)
+		db = db.Where("kma_flow.created_at BETWEEN ? AND ?", info.StartCreatedAt, info.EndCreatedAt)
 	}
 	if info.StartUpdatedAt != nil {
-		db = db.Where("gva_flow.updated_at >= ?", info.StartUpdatedAt)
+		db = db.Where("kma_flow.updated_at >= ?", info.StartUpdatedAt)
 	}
 	if info.EndUpdatedAt != nil {
-		db = db.Where("gva_flow.updated_at < ?", info.EndUpdatedAt)
+		db = db.Where("kma_flow.updated_at < ?", info.EndUpdatedAt)
 	}
 	if name := strings.TrimSpace(info.Name); name != "" {
-		db = db.Where("gva_flow.name LIKE ?", "%"+name+"%")
+		db = db.Where("kma_flow.name LIKE ?", "%"+name+"%")
 	}
 	if flowUUID := strings.TrimSpace(info.UUID); flowUUID != "" {
-		db = db.Where("gva_flow.uuid = ?", flowUUID)
+		db = db.Where("kma_flow.uuid = ?", flowUUID)
 	}
 	switch status := strings.TrimSpace(info.PublishStatus); status {
 	case "":
 	case "published":
-		db = db.Where("gva_flow.current_version_id > 0")
+		db = db.Where("v_flow.current_version_id > 0")
 	case "unpublished":
-		db = db.Where("gva_flow.current_version_id = 0")
+		db = db.Where("kma_flow.current_version_id = 0")
 	default:
 		return nil, 0, errors.New("发布状态必须为 published 或 unpublished")
 	}
 	if info.Enabled != nil {
-		db = db.Where("gva_flow.enabled = ?", *info.Enabled)
+		db = db.Where("kma_flow.enabled = ?", *info.Enabled)
 	}
 	if info.AuthorityID > 0 {
 		db = db.Where(`EXISTS (
-			SELECT 1 FROM gva_flow_grants AS filter_grant
-			WHERE filter_grant.flow_uuid = gva_flow.uuid
+			SELECT 1 FROM kma_flow_grants AS filter_grant
+			WHERE filter_grant.flow_uuid = kma_flow.uuid
 				AND filter_grant.authority_id = ?
 				AND filter_grant.deleted_at IS NULL
 		)`, info.AuthorityID)
@@ -588,7 +588,7 @@ func (flowService *FlowService) GetFlowInfoList(ctx context.Context, info model.
 	if limit != 0 {
 		db = db.Limit(limit).Offset(offset)
 	}
-	if err = db.Order("gva_flow.updated_at DESC, gva_flow.id DESC").Find(&flows).Error; err != nil {
+	if err = db.Order("kma_flow.updated_at DESC, kma_flow.id DESC").Find(&flows).Error; err != nil {
 		return nil, 0, err
 	}
 	list, err = hydrateFlowDefinitionList(ctx, identity, flows)

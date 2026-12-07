@@ -228,7 +228,7 @@ emitter.on('permission-version-changed', refreshPermissions)
 
 // 移除加载动画
 const removeLoading = () => {
-  const element = document.getElementById('gva-loading-box')
+  const element = document.getElementById('kma-loading-box')
   element?.remove()
 }
 

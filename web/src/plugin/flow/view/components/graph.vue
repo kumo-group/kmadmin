@@ -1,7 +1,7 @@
 <template>
   <div class="h-full flex flex-col">
     <div class="flex flex-wrap justify-between gap-2 mb-2">
-      <div class="gva-flow-tool-bar">
+      <div class="kma-flow-tool-bar">
         <span @click="copy">复制(ctrl+c)</span>
         <span @click="cut">剪切(ctrl+x)</span>
         <span @click="paste">粘贴(ctrl+v)</span>
@@ -2104,7 +2104,7 @@ onMounted(()=>{
 .x6-widget-stencil-group-content {
   @apply px-2 pb-3;
 }
-.gva-flow-tool-bar{
+.kma-flow-tool-bar{
   @apply flex flex-wrap gap-1;
   span{
     @apply border border-solid px-2 py-1 rounded cursor-pointer text-sm flex items-center leading-3;

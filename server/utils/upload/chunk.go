@@ -97,7 +97,7 @@ func BuildFileHeader(localPath, fieldName, fileName string) (*multipart.FileHead
 	}
 	defer src.Close()
 
-	body, err := os.CreateTemp("", "gva-multipart-*")
+	body, err := os.CreateTemp("", "kma-multipart-*")
 	if err != nil {
 		return nil, nil, err
 	}

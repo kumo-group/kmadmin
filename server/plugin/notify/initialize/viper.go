@@ -11,7 +11,7 @@ import (
 )
 
 // Viper 加载 config.yaml 中 notify 段的默认值。
-// 这些值只作为 gva_notify_configs 单行记录的初始值，运行期以数据库为准。
+// 这些值只作为 kma_notify_configs 单行记录的初始值，运行期以数据库为准。
 //
 // bool 无法区分"未配置"和"显式 false"，因此这里用 viper 的 IsSet 判定。
 func Viper() {

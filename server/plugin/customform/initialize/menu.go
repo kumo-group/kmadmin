@@ -15,11 +15,11 @@ func menuEntities() []system.SysBaseMenu {
 	return []system.SysBaseMenu{
 		system.SysBaseMenu{
 			ParentId: 0, Path: "customFormCenter", Name: "customFormCenter", Component: "view/routerHolder.vue", Sort: 89,
-			Meta: system.Meta{Title: "表单中心", Icon: "customform-forms-gva"},
+			Meta: system.Meta{Title: "表单中心", Icon: "customform-forms-kma"},
 		},
 		system.SysBaseMenu{
 			Path: "customFormList", Name: "customFormList", Component: "plugin/customform/view/index.vue", Sort: 1,
-			Meta: system.Meta{Title: "表单管理", Icon: "customform-forms-gva"},
+			Meta: system.Meta{Title: "表单管理", Icon: "customform-forms-kma"},
 		},
 		system.SysBaseMenu{
 			Path: "customFormEditor", Name: "customFormEditor", Hidden: true, Component: "plugin/customform/form/editor.vue", Sort: 2,

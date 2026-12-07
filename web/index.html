@@ -16,7 +16,7 @@
           // 必须与 THEME_SETTINGS_VERSION 保持一致：首屏防闪脚本无法 import 常量，
           // 缓存形态为版本信封 { version, settings }，版本不匹配时与 store 一样回落默认。
           const VERSION = 1
-          const raw = localStorage.getItem('gva-theme-settings')
+          const raw = localStorage.getItem('kma-theme-settings')
           const parsed = raw ? JSON.parse(raw) : null
           const settings =
             parsed && parsed.version === VERSION && parsed.settings ? parsed.settings : null
@@ -34,18 +34,18 @@
       :root {
         --loading-blue: #2264f2;
         /* 首屏 loading 背景/文字：默认浅色，与 App 的 bg-gray-50 对齐 */
-        --gva-loading-bg: #f9fafb;
-        --gva-loading-text: #6b7280;
+        --kma-loading-bg: #f9fafb;
+        --kma-loading-text: #6b7280;
       }
       /* 暗黑下与 App 的 dark:bg-slate-800 对齐，避免首屏 loading 白屏闪烁
          （class 由 head 内联 bootstrap 脚本在首次绘制前写入） */
       html.dark {
-        --gva-loading-bg: #1e293b;
-        --gva-loading-text: #94a3b8;
+        --kma-loading-bg: #1e293b;
+        --kma-loading-text: #94a3b8;
       }
       html,
       body {
-        background-color: var(--gva-loading-bg);
+        background-color: var(--kma-loading-bg);
       }
       .transition-colors {
         transition-property: color, background-color, border-color,
@@ -56,14 +56,14 @@
       body {
         margin: 0;
       }
-      #gva-loading-box {
+      #kma-loading-box {
         position: relative;
         display: flex;
         align-items: center;
         justify-content: center;
         height: 100vh;
         width: 100vw;
-        background-color: var(--gva-loading-bg);
+        background-color: var(--kma-loading-bg);
       }
       #loading-text {
         position: absolute;
@@ -71,7 +71,7 @@
         left: 0;
         width: 100%;
         text-align: center;
-        color: var(--gva-loading-text);
+        color: var(--kma-loading-text);
         font-size: 14px;
       }
       #loading {
@@ -138,7 +138,7 @@
   </head>
 
   <body>
-    <div id="gva-loading-box">
+    <div id="kma-loading-box">
       <div id="loading">
         <div id="shadow"></div>
         <div id="box"></div>

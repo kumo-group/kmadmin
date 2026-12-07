@@ -37,13 +37,13 @@ import (
 
 | 表名 | 用途 |
 | --- | --- |
-| `gva_notify_templates` | 模板：分类、允许通道、标题正文、通道覆盖、变量声明 |
-| `gva_notify_messages` | 消息：业务幂等键、渲染变量、业务对象绑定、撤回状态 |
-| `gva_notify_deliveries` | 投递记录，`channel = inapp` 的即站内信收件箱条目 |
-| `gva_notify_preferences` | 用户按分类与通道的接收偏好 |
-| `gva_notify_quiet_hours` | 用户级免打扰时段 |
-| `gva_notify_channels` | 通道配置，密钥字段加密存储 |
-| `gva_notify_configs` | 单行运行限制 |
+| `kma_notify_templates` | 模板：分类、允许通道、标题正文、通道覆盖、变量声明 |
+| `kma_notify_messages` | 消息：业务幂等键、渲染变量、业务对象绑定、撤回状态 |
+| `kma_notify_deliveries` | 投递记录，`channel = inapp` 的即站内信收件箱条目 |
+| `kma_notify_preferences` | 用户按分类与通道的接收偏好 |
+| `kma_notify_quiet_hours` | 用户级免打扰时段 |
+| `kma_notify_channels` | 通道配置，密钥字段加密存储 |
+| `kma_notify_configs` | 单行运行限制 |
 
 站内信收件箱不单独建表：一条消息 = 1 行 `messages` + N 行 `deliveries`，已读状态就是投递记录的 `read_at`。
 

@@ -45,9 +45,9 @@ export const applyChromeTheme = ({ settings, isDark }) => {
   const headerBg = isDark ? autoDarkColor(settings.header.bg) : settings.header.bg
   const tabBg = isDark ? autoDarkColor(settings.tab.bg) : settings.tab.bg
 
-  setOrClear(style, '--gva-header-bg', headerBg)
-  setOrClear(style, '--gva-tabs-bg', tabBg)
-  setOrClear(style, '--gva-header-shadow', HEADER_SHADOWS[mode][settings.header.shadow])
-  setOrClear(style, '--gva-tabs-shadow', TAB_SHADOWS[mode][settings.tab.shadow])
+  setOrClear(style, '--kma-header-bg', headerBg)
+  setOrClear(style, '--kma-tabs-bg', tabBg)
+  setOrClear(style, '--kma-header-shadow', HEADER_SHADOWS[mode][settings.header.shadow])
+  setOrClear(style, '--kma-tabs-shadow', TAB_SHADOWS[mode][settings.tab.shadow])
 }
 

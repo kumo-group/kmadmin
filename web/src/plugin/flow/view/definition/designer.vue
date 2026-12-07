@@ -1,6 +1,6 @@
 <template>
   <div class="flex h-[calc(100vh-130px)] min-h-[640px] flex-col">
-    <div class="gva-search-box mb-3 pb-4">
+    <div class="kma-search-box mb-3 pb-4">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="flex min-w-0 items-center gap-3">
           <el-button title="返回定义详情" circle @click="goBack">

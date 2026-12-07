@@ -7,7 +7,7 @@
     <el-splitter class="flex-1 min-h-0">
       <el-splitter-panel size="380px" min="260px" max="700px" collapsible>
         <div
-          class="gva-table-box !my-0 mr-2 h-full flex flex-col overflow-hidden"
+          class="kma-table-box !my-0 mr-2 h-full flex flex-col overflow-hidden"
         >
           <div class="flex justify-between items-center flex-none">
             <span class="font-bold">部门列表</span>
@@ -70,7 +70,7 @@
         </div>
       </el-splitter-panel>
       <el-splitter-panel :min="300">
-        <div class="gva-table-box !my-0 ml-2 h-full overflow-hidden">
+        <div class="kma-table-box !my-0 ml-2 h-full overflow-hidden">
           <org-member-assign
             kind="department"
             :target-id="selectedDept.ID || 0"

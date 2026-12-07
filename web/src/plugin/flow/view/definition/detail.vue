@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="gva-search-box pb-4">
+    <div class="kma-search-box pb-4">
       <div class="flex flex-wrap items-start justify-between gap-4">
         <div class="flex min-w-0 items-start gap-3">
           <el-button title="返回" circle @click="goBack">
@@ -32,7 +32,7 @@
 
     <el-alert v-if="error" class="mb-4" type="error" :closable="false" :title="error" />
     <el-skeleton v-if="loading && !loaded" :rows="10" animated />
-    <div v-else class="gva-table-box">
+    <div v-else class="kma-table-box">
       <el-tabs v-model="activeTab">
         <el-tab-pane label="基本信息" name="basic">
           <div class="max-w-3xl pt-4">

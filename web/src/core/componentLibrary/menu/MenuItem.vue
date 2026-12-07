@@ -15,7 +15,7 @@ const props = defineProps({
 })
 
 // 由 Menu.vue provide 的运行时上下文（全为 ref + 回调）
-const ctx = inject('gvaMenuCtx')
+const ctx = inject('kmaMenuCtx')
 
 const children = computed(() => visibleItems(props.node.children))
 const hasChildren = computed(() => children.value.length > 0)
@@ -80,7 +80,7 @@ const onToggle = () => ctx.toggle(props.node)
         :class="isOpen ? 'rotate-180' : ''"
       />
     </CollapsibleTrigger>
-    <CollapsibleContent class="gva-collapsible-content">
+    <CollapsibleContent class="kma-collapsible-content">
       <MenuItem
         v-for="child in children"
         :key="child.name"
@@ -121,16 +121,16 @@ const onToggle = () => ctx.toggle(props.node)
 
 <style>
   /* 展开 / 收起过渡：高度取 reka 提供的 --reka-collapsible-content-height */
-  .gva-collapsible-content {
+  .kma-collapsible-content {
     overflow: hidden;
   }
-  .gva-collapsible-content[data-state='open'] {
-    animation: gva-collapse-down 200ms ease-out;
+  .kma-collapsible-content[data-state='open'] {
+    animation: kma-collapse-down 200ms ease-out;
   }
-  .gva-collapsible-content[data-state='closed'] {
-    animation: gva-collapse-up 200ms ease-out;
+  .kma-collapsible-content[data-state='closed'] {
+    animation: kma-collapse-up 200ms ease-out;
   }
-  @keyframes gva-collapse-down {
+  @keyframes kma-collapse-down {
     from {
       height: 0;
     }
@@ -138,7 +138,7 @@ const onToggle = () => ctx.toggle(props.node)
       height: var(--reka-collapsible-content-height);
     }
   }
-  @keyframes gva-collapse-up {
+  @keyframes kma-collapse-up {
     from {
       height: var(--reka-collapsible-content-height);
     }

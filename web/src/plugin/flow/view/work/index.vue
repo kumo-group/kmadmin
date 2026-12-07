@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="gva-search-box pb-4">
+    <div class="kma-search-box pb-4">
       <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
         <el-radio-group v-model="filters.view" @change="changeView">
           <el-radio-button value="related">与我相关</el-radio-button>
@@ -65,7 +65,7 @@
       </el-form>
     </div>
 
-    <div class="gva-table-box">
+    <div class="kma-table-box">
       <el-alert
         v-if="filters.view === 'management'"
         class="mb-4"
@@ -137,7 +137,7 @@
           </template>
         </el-table-column>
       </el-table>
-      <div v-if="list.length" class="gva-pagination">
+      <div v-if="list.length" class="kma-pagination">
         <el-pagination
           v-model:current-page="page"
           v-model:page-size="pageSize"

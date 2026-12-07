@@ -40,7 +40,7 @@ func (a *ApiCreator) New() mcp.Tool {
 - 批量：传 apis（JSON数组字符串），一次创建多条；此模式下不需要 path/description/apiGroup
 
 **重要限制：**
-- 当使用gva_auto_generate工具且needCreatedModules=true时，模块创建会自动生成API权限，不应调用此工具
+- 当使用kma_auto_generate工具且needCreatedModules=true时，模块创建会自动生成API权限，不应调用此工具
 - 仅在以下情况使用：1) 单独创建API（不涉及模块创建）；2) AI编辑器自动添加API；3) router下的文件产生路径变化时`),
 		mcp.WithString("path",
 			mcp.Description("API路径，如：/user/create（单条模式必填；批量模式忽略）"),

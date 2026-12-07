@@ -1,43 +1,43 @@
 /* ============================================================
  * 主题扩展样式：卡片盒子模式 / 全局圆角
- * 由 <html> 上的 gva-card--* 类驱动（见 pinia/modules/theme.js）
+ * 由 <html> 上的 kma-card--* 类驱动（见 pinia/modules/theme.js）
  * ============================================================ */
 
 /* ---------- 顶栏 / 标签栏配色与阴影默认值（按明暗自适应，可被内联变量覆盖） ---------- */
 :root {
-  --gva-header-bg: #ffffff;
-  --gva-header-shadow: 0 1px 0 rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
-  --gva-tabs-bg: #ffffff;
-  --gva-tabs-shadow: 0 1px 2px rgba(0, 21, 41, 0.08);
+  --kma-header-bg: #ffffff;
+  --kma-header-shadow: 0 1px 0 rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
+  --kma-tabs-bg: #ffffff;
+  --kma-tabs-shadow: 0 1px 2px rgba(0, 21, 41, 0.08);
 }
 
 html.dark {
-  --gva-header-bg: rgb(15, 23, 42);
-  --gva-header-shadow: 0 1px 0 rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.35);
-  --gva-tabs-bg: rgb(15, 23, 42);
-  --gva-tabs-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --kma-header-bg: rgb(15, 23, 42);
+  --kma-header-shadow: 0 1px 0 rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.35);
+  --kma-tabs-bg: rgb(15, 23, 42);
+  --kma-tabs-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
 }
 
 /* ---------- 卡片盒子模式：作用于 ElCard / GvaCard / 各类盒子容器 / 警告条 ---------- */
-.gva-card--border {
+.kma-card--border {
   .el-card,
-  .gva-card,
-  .gva-form-box,
-  .gva-search-box,
-  .gva-table-box,
-  .gva-warning-bar {
+  .kma-card,
+  .kma-form-box,
+  .kma-search-box,
+  .kma-table-box,
+  .kma-warning-bar {
     border: 1px solid var(--el-border-color-light) !important;
     box-shadow: none !important;
   }
 }
 
-.gva-card--shadow {
+.kma-card--shadow {
   .el-card,
-  .gva-card,
-  .gva-form-box,
-  .gva-search-box,
-  .gva-table-box,
-  .gva-warning-bar {
+  .kma-card,
+  .kma-form-box,
+  .kma-search-box,
+  .kma-table-box,
+  .kma-warning-bar {
     border-color: transparent !important;
     box-shadow:
       0 1px 2px rgba(0, 0, 0, 0.04),
@@ -45,12 +45,12 @@ html.dark {
   }
 }
 
-/* 全局圆角：卡片与各类盒子容器统一跟随 --gva-radius */
+/* 全局圆角：卡片与各类盒子容器统一跟随 --kma-radius */
 .el-card,
-.gva-card,
-.gva-form-box,
-.gva-search-box,
-.gva-table-box,
-.gva-warning-bar {
-  border-radius: var(--gva-radius, 0.75rem);
+.kma-card,
+.kma-form-box,
+.kma-search-box,
+.kma-table-box,
+.kma-warning-bar {
+  border-radius: var(--kma-radius, 0.75rem);
 }

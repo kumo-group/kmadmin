@@ -1,6 +1,6 @@
 <template>
-  <div class="gva-container">
-    <div class="gva-table-box">
+  <div class="kma-container">
+    <div class="kma-table-box">
       <el-upload drag :auto-upload="false" :show-file-list="false" multiple :on-change="onChange">
         <el-icon class="el-icon--upload"><upload-filled /></el-icon>
         <div class="el-upload__text">拖拽文件到此处,或 <em>点击选择</em>(支持大文件分片/断点续传)</div>

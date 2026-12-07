@@ -2,7 +2,7 @@ import {
   normalizeThemePreset
 } from './shared'
 
-const STORAGE_KEY = 'gva-theme-presets'
+const STORAGE_KEY = 'kma-theme-presets'
 
 export {
   buildThemePreset,

@@ -67,20 +67,20 @@
 
 ### 图标
 
-- **菜单图标**(`server/source/system/menu.go` 的 `Icon` 字段)优先用空心(线框)风格,避免填充式/实心款(如 Element Plus 的 `*-filled`,及 `avatar`/`platform`/`management`/`lock` 等视觉实心款);**找不到合适的空心图标时,去 Iconify(优先 `lucide`)挑一个合适的空心 svg、规整后存为本地 `web/src/assets/icons/<name>-gva.svg`(不要手画自己发挥,也不要将就用实心款)**;由 `web/src/core/global.js` 自动注册、菜单按名引用,新增后需重启/重新构建前端以重生成 sprite(线宽统一由 `svgIcon.vue` 提供,**根 svg 勿写 `stroke-width`**——构建插件会破坏它)
+- **菜单图标**(`server/source/system/menu.go` 的 `Icon` 字段)优先用空心(线框)风格,避免填充式/实心款(如 Element Plus 的 `*-filled`,及 `avatar`/`platform`/`management`/`lock` 等视觉实心款);**找不到合适的空心图标时,去 Iconify(优先 `lucide`)挑一个合适的空心 svg、规整后存为本地 `web/src/assets/icons/<name>-kma.svg`(不要手画自己发挥,也不要将就用实心款)**;由 `web/src/core/global.js` 自动注册、菜单按名引用,新增后需重启/重新构建前端以重生成 sprite(线宽统一由 `svgIcon.vue` 提供,**根 svg 勿写 `stroke-width`**——构建插件会破坏它)
 - **其它系统 / 业务开发的图标**:只要语义合适即可,**不必在意空心还是实心**;优先复用现有图标集(lucide 等),确实没有合适的再自建 svg
 - 自定义 SVG 的规格、机制与现有图标清单见 `aiDoc/frontend-backend/frontend-rules.md` 的「图标规范」
 
 ### 页面点触测试(AI 驱动浏览器验证)
 
-- 前端页面改动需要真实浏览器点触验证时,登录态获取按 `aiDoc/frontend-backend/page-click-testing.md` 执行:优先静默读取 `.local/gva-test-token`(已 gitignore);没有或失效时按该文档的标准话术向用户索取 token,注入 localStorage 后点触
+- 前端页面改动需要真实浏览器点触验证时,登录态获取按 `aiDoc/frontend-backend/page-click-testing.md` 执行:优先静默读取 `.local/kma-test-token`(已 gitignore);没有或失效时按该文档的标准话术向用户索取 token,注入 localStorage 后点触
 - 点触依赖浏览器自动化能力:当前环境不具备时,**主动建议用户安装**(按该文档「环境前置」一节的话术给出推荐项,首选 Playwright),经用户确认后再装,不要不问就装;用户拒绝则回退为"给出人工目测清单"
 - 需要覆盖登录链路本身(验证码/锁定)时,用「系统设置 → 安全配置」的验证码阈值临时直登,测完改回
 - token 是真实凭证:不写入任何会提交的文件、不出现在截图/日志/commit 信息里;点触造成的破坏性数据操作先征得用户同意
 
 ### 后端测试
 
-- 后端单元测试需要 gva 全局单例(`global.KMA_DB`/`KMA_LOG`/`KMA_CACHE`/`KMA_REDIS`/`KMA_CONFIG`)时，统一复用 `server/internal/testutil`，不要在各 `_test.go` 里重复手写 sqlite `:memory:`、`AutoMigrate`、nop logger、存旧值/赋值/`t.Cleanup` 还原这套样板
+- 后端单元测试需要 kma 全局单例(`global.KMA_DB`/`KMA_LOG`/`KMA_CACHE`/`KMA_REDIS`/`KMA_CONFIG`)时，统一复用 `server/internal/testutil`，不要在各 `_test.go` 里重复手写 sqlite `:memory:`、`AutoMigrate`、nop logger、存旧值/赋值/`t.Cleanup` 还原这套样板
 - 常用入口：`testutil.NewMemoryDB(t, models...)`(内存库 + AutoMigrate + 赋值 `KMA_DB` + cleanup 还原，可选 `WithDataScopeCallbacks()`/`WithoutAutoMigrate()`)、`InitMemoryCache(t, 0)`、`InitNopLogger()`、`NewRedisOrSkip(t)`(无 Redis 自动 skip)、`LoadConfig(t, path)` / `LoadDefaultTestConfig(t)`；每个 helper 的语义与选项以包内 godoc 为准
 - 约定：helper 默认把新建实例赋值到对应全局单例并在 `t.Cleanup` 还原(个别如 Redis 需显式开启)；`t.Parallel()` 并行测试改用 `*WithoutGlobal` 变体或直接持有局部实例，避免全局单例数据竞争
 - `testutil` 仅供测试使用，置于 `server/internal/` 下，只有 server 模块内可 import；新增测试优先向 `testutil` 补 helper，不要另起一套内联样板

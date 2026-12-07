@@ -1,12 +1,12 @@
 <template>
   <div class="search-component items-center">
     <div
-      class="gvaIcon gvaIcon-refresh"
+      class="kmaIcon kmaIcon-refresh"
       :class="[reload ? 'reloading' : '']"
       @click="handleReload"
     />
     <Screenfull class="search-icon" />
-    <div class="gvaIcon gvaIcon-customer-service" @click="toService" />
+    <div class="kmaIcon kmaIcon-customer-service" @click="toService" />
     <el-switch
       v-model="isDark"
       :active-action-icon="Moon"

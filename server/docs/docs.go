@@ -28598,8 +28598,8 @@ const docTemplate = `{
                     "type": "boolean",
                     "example": true
                 },
-                "gvaModel": {
-                    "description": "是否使用gva默认Model",
+                "kmaModel": {
+                    "description": "是否使用kma默认Model",
                     "type": "boolean",
                     "example": false
                 },

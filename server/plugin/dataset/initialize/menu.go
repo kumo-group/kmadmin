@@ -26,7 +26,7 @@ func menuEntities() []system.SysBaseMenu {
 		},
 		{
 			Path: "datasetGuide", Name: "datasetGuide", Component: "plugin/dataset/view/guide.vue", Sort: 2,
-			Meta: system.Meta{Title: "使用说明", Icon: "file-code-2-gva"},
+			Meta: system.Meta{Title: "使用说明", Icon: "file-code-2-kma"},
 		},
 		{
 			Path: "datasetEditor", Name: "datasetEditor", Hidden: true, Component: "plugin/dataset/form/editor.vue", Sort: 3,

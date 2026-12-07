@@ -17,4 +17,4 @@ type DashboardConfig struct {
 	MaxPanelResultRows   int    `json:"maxPanelResultRows" gorm:"not null"`
 }
 
-func (DashboardConfig) TableName() string { return "gva_dashboard_configs" }
+func (DashboardConfig) TableName() string { return "kma_dashboard_configs" }

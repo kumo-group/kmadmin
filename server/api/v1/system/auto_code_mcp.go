@@ -228,5 +228,5 @@ func mcpServerName() string {
 	if name := strings.TrimSpace(global.KMA_CONFIG.MCP.Name); name != "" {
 		return name
 	}
-	return "gva"
+	return "kma"
 }

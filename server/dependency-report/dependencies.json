@@ -99,9 +99,9 @@
       ],
       "errors": []
     },
-    "github.com/kumo-group/kmadmin/cmd/gva": {
-      "import_path": "github.com/kumo-group/kmadmin/cmd/gva",
-      "directory": "cmd/gva",
+    "github.com/kumo-group/kmadmin/cmd/kma": {
+      "import_path": "github.com/kumo-group/kmadmin/cmd/kma",
+      "directory": "cmd/kma",
       "name": "main",
       "go_files": [
         "config.go",
@@ -338,9 +338,9 @@
         "dynamic_register.go",
         "dynamic_schema.go",
         "enter.go",
-        "gva_analyze.go",
-        "gva_execute.go",
-        "gva_review.go",
+        "kma_analyze.go",
+        "kma_execute.go",
+        "kma_review.go",
         "http_client.go",
         "menu_creator.go",
         "menu_lister.go",
@@ -4015,7 +4015,7 @@
       "api/v1/example",
       "api/v1/media",
       "api/v1/system",
-      "cmd/gva",
+      "cmd/kma",
       "cmd/mcp",
       "core",
       "core/config",
@@ -8576,7 +8576,7 @@
       "sync",
       "time"
     ],
-    "github.com/kumo-group/kmadmin/cmd/gva": [
+    "github.com/kumo-group/kmadmin/cmd/kma": [
       "bytes",
       "encoding/json",
       "fmt",

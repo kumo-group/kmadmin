@@ -21,5 +21,5 @@ type Flow struct {
 
 // TableName 流程管理 Flow自定义表名 ai_flow
 func (Flow) TableName() string {
-	return "gva_flow"
+	return "kma_flow"
 }

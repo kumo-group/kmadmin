@@ -8,7 +8,7 @@ func TestSanitizeProgramName(t *testing.T) {
 		want  string
 	}{
 		{"", ""},
-		{"gva", "gva"},
+		{"kma", "kma"},
 		{"opsctl", "opsctl"},
 		{"My Cool CLI", "my-cool-cli"},
 		{"user_manager", "user-manager"},

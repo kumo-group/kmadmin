@@ -68,18 +68,18 @@
 | `shadow-tab` | 标签栏投影 |
 | `shadow-card` | 卡片投影 |
 
-## 五、组合快捷类（shortcuts，`gva-*`）
+## 五、组合快捷类（shortcuts，`kma-*`）
 
 定义在 `uno.config.js`，把常用的 token 串固化下来，避免复制粘贴：
 
 | 快捷类 | 等价内容 / 用途 |
 | --- | --- |
-| `gva-surface` | `p-4 my-2 bg-container text-base-text`——业务卡片盒子的统一表面 |
-| `gva-tool-btn` | 顶栏工具图标按钮（36px 扁平点击区，hover 叠加灰底） |
-| `gva-menu-item` | 顶栏用户菜单项（图标+文案，hover / 键盘聚焦 / 展开高亮） |
-| `gva-menu-item-danger` | 菜单项危险态（退出登录等，`text-error` + 红色淡底） |
-| `gva-menu-sep` | 菜单分隔线（0.5px `bg-border`） |
-| `gva-menu-label` | 菜单内不可交互的身份信息 label |
+| `kma-surface` | `p-4 my-2 bg-container text-base-text`——业务卡片盒子的统一表面 |
+| `kma-tool-btn` | 顶栏工具图标按钮（36px 扁平点击区，hover 叠加灰底） |
+| `kma-menu-item` | 顶栏用户菜单项（图标+文案，hover / 键盘聚焦 / 展开高亮） |
+| `kma-menu-item-danger` | 菜单项危险态（退出登录等，`text-error` + 红色淡底） |
+| `kma-menu-sep` | 菜单分隔线（0.5px `bg-border`） |
+| `kma-menu-label` | 菜单内不可交互的身份信息 label |
 
 ## 六、例外：hover / 高亮用「半透明叠加」而非 `bg-muted`
 

@@ -5,7 +5,7 @@
     :size="width"
     append-to-body
     :show-close="false"
-    class="gva-theme-drawer"
+    class="kma-theme-drawer"
   >
     <template #header>
       <div class="flex items-center justify-between">
@@ -111,7 +111,7 @@
 </script>
 
 <style lang="scss">
-.gva-theme-drawer {
+.kma-theme-drawer {
   .el-drawer {
     @apply bg-container;
   }
@@ -121,59 +121,59 @@
   }
 }
 
-.gva-theme-font {
+.kma-theme-font {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
-.gva-theme-card-bg {
+.kma-theme-card-bg {
   @apply bg-layout border border-border rounded-lg px-3.5 py-0.5;
 }
 
-.gva-theme-card-white {
+.kma-theme-card-white {
   @apply bg-container border border-border rounded-lg px-3 py-2.5 transition-colors duration-150;
 }
 
-.gva-theme-section-header {
+.kma-theme-section-header {
   @apply flex items-center mb-2 mt-0.5;
 }
 
-.gva-theme-section-title {
+.kma-theme-section-title {
   @apply text-xs font-semibold tracking-wide text-muted-foreground;
 }
 
-.gva-theme-divider {
+.kma-theme-divider {
   @apply hidden;
 }
 
-.gva-theme-text-main {
+.kma-theme-text-main {
   @apply text-base-text;
 }
 
-.gva-theme-text-sub {
+.kma-theme-text-sub {
   @apply text-muted-foreground;
 }
 
-.gva-theme-section-content {
+.kma-theme-section-content {
   animation: fadeInUp 0.3s ease;
 }
 
-.gva-theme-setting-item {
-  @apply flex items-center justify-between py-2.5 gva-theme-font border-0 border-b border-solid border-border last:border-b-0;
+.kma-theme-setting-item {
+  @apply flex items-center justify-between py-2.5 kma-theme-font border-0 border-b border-solid border-border last:border-b-0;
 }
 
-.gva-theme-setting-label {
-  @apply text-[13px] font-medium gva-theme-text-main;
+.kma-theme-setting-label {
+  @apply text-[13px] font-medium kma-theme-text-main;
 }
 
-.gva-theme-mode-selector {
+.kma-theme-mode-selector {
   @apply inline-flex bg-layout border border-border rounded-lg p-1 gap-1;
 }
 
-.gva-theme-mode-item {
+.kma-theme-mode-item {
   @apply flex flex-col items-center justify-center px-3 py-2 rounded-md cursor-pointer transition-all duration-150 ease-in-out min-w-[64px];
 }
 
-.gva-theme-layout-card {
+.kma-theme-layout-card {
   @apply bg-container border border-border rounded-lg p-2 cursor-pointer transition-colors duration-150 ease-in-out hover:border-primary;
 }
 
@@ -190,16 +190,16 @@
 }
 
 /* Custom scrollbar for webkit browsers */
-.gva-theme-drawer ::-webkit-scrollbar {
+.kma-theme-drawer ::-webkit-scrollbar {
   width: 6px;
 }
 
-.gva-theme-drawer ::-webkit-scrollbar-track {
+.kma-theme-drawer ::-webkit-scrollbar-track {
   background: #f3f4f6;
   border-radius: 3px;
 }
 
-.gva-theme-drawer ::-webkit-scrollbar-thumb {
+.kma-theme-drawer ::-webkit-scrollbar-thumb {
   background: #d1d5db;
   border-radius: 3px;
 
@@ -208,11 +208,11 @@
   }
 }
 
-.dark .gva-theme-drawer ::-webkit-scrollbar-track {
+.dark .kma-theme-drawer ::-webkit-scrollbar-track {
   background: #1f2937;
 }
 
-.dark .gva-theme-drawer ::-webkit-scrollbar-thumb {
+.dark .kma-theme-drawer ::-webkit-scrollbar-thumb {
   background: #4b5563;
 
   &:hover {

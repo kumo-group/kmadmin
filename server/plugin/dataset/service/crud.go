@@ -25,7 +25,7 @@ func (s DatasetService) List(ctx context.Context, info datasetReq.DatasetSearch)
 		db = db.Where("status = ?", info.Status)
 	}
 	if info.Type != "" {
-		db = db.Joins("JOIN gva_dataset_revisions dataset_revision ON dataset_revision.id = gva_datasets.draft_revision_id").
+		db = db.Joins("JOIN kma_dataset_revisions dataset_revision ON dataset_revision.id = kma_datasets.draft_revision_id").
 			Where("dataset_revision.type = ?", info.Type)
 	}
 	if err = db.Count(&total).Error; err != nil {

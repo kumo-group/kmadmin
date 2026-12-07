@@ -1,5 +1,5 @@
 <template>
-  <div class="gva-table-box">
+  <div class="kma-table-box">
     <div class="flex flex-wrap items-start justify-between gap-4 border-b border-border pb-5">
       <div class="max-w-3xl">
         <div class="flex items-center gap-2">

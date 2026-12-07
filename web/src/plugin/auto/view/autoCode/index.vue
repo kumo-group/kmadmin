@@ -4,7 +4,7 @@
       href="https://www.bilibili.com/video/BV1kv4y1g7nT?p=3"
       title="此功能为开发环境使用，不建议发布到生产，具体使用效果请点我观看。"
     />
-    <div class="gva-content-box" v-if="!isAdd">
+    <div class="kma-content-box" v-if="!isAdd">
       <div class="text-lg mb-2 text-gray-600">
         使用AI创建
       </div>
@@ -27,7 +27,7 @@
               @click="eyeFunc()"
           >
             <el-icon size="18">
-              <ai-gva />
+              <ai-kma />
             </el-icon>
             识图
           </el-button>
@@ -35,7 +35,7 @@
       </div>
     </div>
     <!-- 从数据库直接获取字段 -->
-    <div class="gva-content-box" v-if="!isAdd">
+    <div class="kma-content-box" v-if="!isAdd">
       <div class="text-lg mb-2 text-gray-600">从数据库创建</div>
       <el-form
         ref="getTableForm"
@@ -131,7 +131,7 @@
         </el-row>
       </el-form>
     </div>
-    <div class="gva-content-box">
+    <div class="kma-content-box">
       <!-- 初始版本自动化代码工具 -->
       <div class="text-lg mb-2 text-gray-600">自动化结构</div>
       <el-form
@@ -156,7 +156,7 @@
                   @click="llmAutoFunc(true)"
                 >
                   <el-icon size="18">
-                    <ai-gva />
+                    <ai-kma />
                   </el-icon>
                   生成
                 </el-button>
@@ -254,7 +254,7 @@
             <el-form-item label="业务库" prop="businessDB" class="w-full">
               <template #label>
                 <el-tooltip
-                  content="注：需要提前到db-list自行配置多数据库，此项为空则会使用gva本库创建自动化代码(global.KMA_DB),填写后则会创建指定库的代码(global.MustGetGlobalDBByDBName(dbname))"
+                  content="注：需要提前到db-list自行配置多数据库，此项为空则会使用kma本库创建自动化代码(global.KMA_DB),填写后则会创建指定库的代码(global.MustGetGlobalDBByDBName(dbname))"
                   placement="bottom"
                   effect="light"
                 >
@@ -290,7 +290,7 @@
         </el-row>
       </el-form>
     </div>
-    <div class="gva-content-box">
+    <div class="kma-content-box">
       <el-collapse class="no-border-collapse">
         <el-collapse-item>
           <template #title>
@@ -315,7 +315,7 @@
                       effect="light"
                   >
                     <el-form-item label="使用GVA结构">
-                      <el-checkbox v-model="form.gvaModel" @change="useGva" />
+                      <el-checkbox v-model="form.kmaModel" @change="useGva" />
                     </el-form-item>
                   </el-tooltip>
                 </el-col>
@@ -442,8 +442,8 @@
       </el-collapse>
     </div>
     <!-- 组件列表 -->
-    <div class="gva-table-box">
-      <div class="gva-btn-list">
+    <div class="kma-table-box">
+      <div class="kma-btn-list">
         <el-button
           type="primary"
           @click="editAndAddField()"
@@ -692,7 +692,7 @@
         </el-table>
       </div>
       <!-- 组件列表 -->
-      <div class="gva-btn-list justify-end mt-4 mb-0">
+      <div class="kma-btn-list justify-end mt-4 mb-0">
         <el-button type="primary" :disabled="isAdd" @click="exportJson()">
           导出json
         </el-button>
@@ -1092,7 +1092,7 @@
     autoCreateMenuToSql: true,
     autoCreateBtnAuth: false,
     autoMigrate: true,
-    gvaModel: true,
+    kmaModel: true,
     autoCreateResource: false,
     onlyTemplate: false,
     isTree: false,
@@ -1143,7 +1143,7 @@
           )
         })
         .catch(() => {
-          form.value.gvaModel = false
+          form.value.kmaModel = false
         })
     }
   }
@@ -1236,7 +1236,7 @@
       }
 
       if (
-        !form.value.gvaModel &&
+        !form.value.kmaModel &&
         form.value.fields.every((item) => !item.primaryKey)
       ) {
         ElMessage({
@@ -1382,7 +1382,7 @@
         const dbraw = toRaw(dbtmp)
         dbtype = dbraw.dbtype
       }
-      form.value.gvaModel = false
+      form.value.kmaModel = false
       const tbHump = toHump(dbform.value.tableName)
       form.value.structName = toUpperCase(tbHump)
       form.value.tableName = dbform.value.tableName
@@ -1439,7 +1439,7 @@
   const needAppend = (item) => {
     let isAppend = true
     if (
-      form.value.gvaModel &&
+      form.value.kmaModel &&
       gormModelList.some((gormfd) => gormfd === item.columnName)
     ) {
       isAppend = false
@@ -1539,7 +1539,7 @@
       autoCreateMenuToSql: true,
       autoCreateBtnAuth: false,
       autoMigrate: true,
-      gvaModel: true,
+      kmaModel: true,
       autoCreateResource: false,
       onlyTemplate: false,
       isTree: false,

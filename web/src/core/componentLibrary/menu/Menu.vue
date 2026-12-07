@@ -60,7 +60,7 @@ const toggle = (node) => {
   }
 }
 
-provide('gvaMenuCtx', {
+provide('kmaMenuCtx', {
   theme: toRef(props, 'theme'),
   collapsed: toRef(props, 'collapsed'),
   collapsedShowTitle: toRef(props, 'collapsedShowTitle'),

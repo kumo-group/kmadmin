@@ -49,7 +49,7 @@ func (t *RequirementAnalyzer) New() mcp.Tool {
 - 想要快速搭建生产级业务系统
 
 ** 推荐工作流：**
- requirement_analyzer → gva_analyze → gva_execute → 其他辅助工具
+ requirement_analyzer → kma_analyze → kma_execute → 其他辅助工具
  
  `),
 		mcp.WithString("userRequirement",

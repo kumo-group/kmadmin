@@ -1,12 +1,12 @@
 <template>
   <div v-loading="dashboardLoading || saving" class="flex flex-col">
     <template v-if="dashboardMode === 'list'">
-      <section class="gva-table-box">
+      <section class="kma-table-box">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div class="text-sm text-[var(--el-text-color-secondary)]">
             共 {{ dashboardPagination.total }} 个看板
           </div>
-          <div class="gva-btn-list">
+          <div class="kma-btn-list">
             <el-button v-if="btnAuth.dashboardCreate" type="primary" @click="openDashboardSettings(true)">
               <svg-icon icon="lucide:plus" class="mr-1 h-4 w-4" />
               新建看板
@@ -51,7 +51,7 @@
             </template>
           </el-table-column>
         </el-table>
-        <div class="gva-pagination">
+        <div class="kma-pagination">
           <el-pagination
             v-model:current-page="dashboardPagination.page"
             v-model:page-size="dashboardPagination.pageSize"
@@ -66,7 +66,7 @@
     </template>
 
     <template v-else-if="currentDashboard">
-      <section class="gva-table-box sticky top-0 z-20">
+      <section class="kma-table-box sticky top-0 z-20">
         <div class="flex min-w-0 flex-wrap items-center justify-between gap-3">
           <div class="flex min-w-0 items-center gap-2">
             <el-button title="返回看板列表" @click="returnToDashboardList">
@@ -105,7 +105,7 @@
         </div>
       </section>
 
-      <section v-if="currentDashboard.variables?.length" class="gva-search-box dashboard-variable-bar">
+      <section v-if="currentDashboard.variables?.length" class="kma-search-box dashboard-variable-bar">
         <div class="flex flex-wrap items-end gap-3 pb-4">
           <div
             v-for="variable in currentDashboard.variables"
@@ -1059,7 +1059,7 @@
     overflow: hidden;
     background: var(--el-bg-color);
     border: 1px solid var(--el-border-color-light);
-    border-radius: var(--gva-radius, 8px);
+    border-radius: var(--kma-radius, 8px);
   }
 
   .layout-editing .dashboard-panel {
@@ -1161,7 +1161,7 @@
     justify-content: center;
     background: var(--el-bg-color);
     border: 1px solid var(--el-border-color-light);
-    border-radius: var(--gva-radius, 8px);
+    border-radius: var(--kma-radius, 8px);
   }
 
   .dashboard-empty-page {

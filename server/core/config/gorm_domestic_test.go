@@ -22,13 +22,13 @@ func TestKingbaseDsn(t *testing.T) {
 	config := Kingbase{GeneralDB: GeneralDB{
 		Path:     "127.0.0.1",
 		Port:     "54321",
-		Dbname:   "gva",
+		Dbname:   "kma",
 		Username: "system",
 		Password: "p@ss:word",
 		Config:   "sslmode=disable",
 	}}
 
-	want := "kingbase://system:p%40ss%3Aword@127.0.0.1:54321/gva?sslmode=disable"
+	want := "kingbase://system:p%40ss%3Aword@127.0.0.1:54321/kma?sslmode=disable"
 	if got := config.Dsn(); got != want {
 		t.Fatalf("Kingbase.Dsn() = %q, want %q", got, want)
 	}

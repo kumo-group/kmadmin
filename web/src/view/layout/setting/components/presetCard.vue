@@ -18,7 +18,7 @@
       </div>
     </div>
     <div class="flex items-center justify-between gap-2">
-      <span class="text-sm font-semibold gva-theme-text-main truncate">{{ preset.name }}</span>
+      <span class="text-sm font-semibold kma-theme-text-main truncate">{{ preset.name }}</span>
       <el-tag
         v-if="!compatible"
         size="small"

@@ -26,7 +26,7 @@ type FlowVersion struct {
 }
 
 func (FlowVersion) TableName() string {
-	return "gva_flow_version"
+	return "kma_flow_version"
 }
 
 type FlowGrant struct {
@@ -40,7 +40,7 @@ type FlowGrant struct {
 }
 
 func (FlowGrant) TableName() string {
-	return "gva_flow_grants"
+	return "kma_flow_grants"
 }
 
 type FlowConfig struct {
@@ -71,7 +71,7 @@ type FlowConfig struct {
 }
 
 func (FlowConfig) TableName() string {
-	return "gva_flow_configs"
+	return "kma_flow_configs"
 }
 
 type FlowDelegation struct {
@@ -89,7 +89,7 @@ type FlowDelegation struct {
 }
 
 func (FlowDelegation) TableName() string {
-	return "gva_flow_delegations"
+	return "kma_flow_delegations"
 }
 
 type FlowSerialSequence struct {
@@ -100,5 +100,5 @@ type FlowSerialSequence struct {
 }
 
 func (FlowSerialSequence) TableName() string {
-	return "gva_flow_serial_sequences"
+	return "kma_flow_serial_sequences"
 }

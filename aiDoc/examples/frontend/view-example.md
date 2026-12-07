@@ -15,7 +15,7 @@
 ```vue
 <template>
   <div>
-    <div class="gva-search-box">
+    <div class="kma-search-box">
       <el-form :inline="true" :model="searchInfo">
         <el-form-item label="名称">
           <el-input v-model="searchInfo.name" placeholder="请输入名称" />
@@ -27,7 +27,7 @@
       </el-form>
     </div>
 
-    <div class="gva-table-box">
+    <div class="kma-table-box">
       <el-table :data="tableData" row-key="ID">
         <el-table-column label="ID" prop="ID" width="80" />
         <el-table-column label="名称" prop="name" />

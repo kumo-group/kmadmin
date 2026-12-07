@@ -8,9 +8,9 @@
       class="flex-none"
       title="获取字典且缓存方法已在前端utils/dictionary 已经封装完成 不必自己书写 使用方法查看文件内注释"
     />
-    <el-splitter class="flex-1 min-h-0 gva-dict-splitter">
+    <el-splitter class="flex-1 min-h-0 kma-dict-splitter">
       <el-splitter-panel size="300px" min="200px" max="800px" collapsible>
-        <div class="gva-table-box !my-0 mr-2 h-full flex flex-col overflow-hidden">
+        <div class="kma-table-box !my-0 mr-2 h-full flex flex-col overflow-hidden">
           <div class="flex justify-between items-center relative flex-none">
             <span class="text font-bold">字典列表</span>
             <el-input
@@ -320,7 +320,7 @@
             </template>
             <el-button type="primary" @click="eyeFunc">
                 <el-icon size="18">
-                <ai-gva />
+                <ai-kma />
               </el-icon>
               识图
             </el-button>

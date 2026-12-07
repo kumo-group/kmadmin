@@ -16,8 +16,8 @@ import (
 
 // gin context 缓存键（供 operation.go 复用，避免重复读 body / 包装 writer）
 const (
-	ctxReqBodyKey    = "gva_req_body"
-	ctxRespBufferKey = "gva_resp_buffer"
+	ctxReqBodyKey    = "kma_req_body"
+	ctxRespBufferKey = "kma_resp_buffer"
 )
 
 // respCaptureLimit 响应捕获缓冲上限:SSE 等长/无界流的响应体只捕获前 1MB,

@@ -4,8 +4,8 @@
   >
     <iframe
         v-if="reloadFlag"
-        id="gva-base-load-dom"
-        class="gva-body-h bg-main w-full border-t border-border"
+        id="kma-base-load-dom"
+        class="kma-body-h bg-main w-full border-t border-border"
         :src="url"
     ></iframe>
   </div>

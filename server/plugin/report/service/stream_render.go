@@ -153,7 +153,7 @@ type csvRenderer struct {
 }
 
 func newCSVRenderer(report model.Report) (*csvRenderer, error) {
-	file, err := os.CreateTemp("", "gva-report-stream-*.csv")
+	file, err := os.CreateTemp("", "kma-report-stream-*.csv")
 	if err != nil {
 		return nil, err
 	}
@@ -419,7 +419,7 @@ func (r *xlsxRenderer) Finish(context.Context) (string, string, error) {
 			return "", "", err
 		}
 	}
-	file, err := os.CreateTemp("", "gva-report-stream-*.xlsx")
+	file, err := os.CreateTemp("", "kma-report-stream-*.xlsx")
 	if err != nil {
 		r.Abort()
 		return "", "", err
@@ -557,7 +557,7 @@ type pdfRenderer struct {
 }
 
 func newPDFRenderer(report model.Report, definition model.Definition) (*pdfRenderer, error) {
-	file, err := os.CreateTemp("", "gva-report-stream-*.html")
+	file, err := os.CreateTemp("", "kma-report-stream-*.html")
 	if err != nil {
 		return nil, err
 	}
@@ -672,7 +672,7 @@ func (r *pdfRenderer) Finish(ctx context.Context) (string, string, error) {
 		r.Abort()
 		return "", "", err
 	}
-	outputFile, err := os.CreateTemp("", "gva-report-stream-*.pdf")
+	outputFile, err := os.CreateTemp("", "kma-report-stream-*.pdf")
 	if err != nil {
 		r.Abort()
 		return "", "", err
@@ -680,7 +680,7 @@ func (r *pdfRenderer) Finish(ctx context.Context) (string, string, error) {
 	pdfPath := outputFile.Name()
 	_ = outputFile.Close()
 	_ = os.Remove(pdfPath)
-	userDataDir, err := os.MkdirTemp("", "gva-report-chromium-*")
+	userDataDir, err := os.MkdirTemp("", "kma-report-chromium-*")
 	if err != nil {
 		r.Abort()
 		return "", "", err

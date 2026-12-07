@@ -30,7 +30,7 @@ type Dashboard struct {
 	CanManage       bool                `json:"canManage" gorm:"-"`
 }
 
-func (Dashboard) TableName() string { return "gva_dashboards" }
+func (Dashboard) TableName() string { return "kma_dashboards" }
 
 type DashboardPanel struct {
 	gorm.KMA_MODEL
@@ -47,7 +47,7 @@ type DashboardPanel struct {
 	Status      string         `json:"status" gorm:"size:16;not null;default:enabled;index"`
 }
 
-func (DashboardPanel) TableName() string { return "gva_dashboard_panels" }
+func (DashboardPanel) TableName() string { return "kma_dashboard_panels" }
 
 type DashboardVariable struct {
 	gorm.KMA_MODEL
@@ -63,7 +63,7 @@ type DashboardVariable struct {
 	Sort             int            `json:"sort" gorm:"not null;default:0;index"`
 }
 
-func (DashboardVariable) TableName() string { return "gva_dashboard_variables" }
+func (DashboardVariable) TableName() string { return "kma_dashboard_variables" }
 
 type DashboardGrant struct {
 	gorm.KMA_MODEL
@@ -74,7 +74,7 @@ type DashboardGrant struct {
 	CanManage   bool `json:"canManage"`
 }
 
-func (DashboardGrant) TableName() string { return "gva_dashboard_grants" }
+func (DashboardGrant) TableName() string { return "kma_dashboard_grants" }
 
 func AllModels() []any {
 	return []any{&Dashboard{}, &DashboardPanel{}, &DashboardVariable{}, &DashboardGrant{}, &DashboardConfig{}}

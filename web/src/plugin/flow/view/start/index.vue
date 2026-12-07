@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="gva-search-box pb-4">
+    <div class="kma-search-box pb-4">
       <el-form :inline="true" :model="filters" @keyup.enter="applyFilters">
         <el-form-item label="关键字">
           <el-input v-model="filters.keyword" clearable placeholder="名称、编码或说明" />
@@ -23,7 +23,7 @@
       </el-form>
     </div>
 
-    <div class="gva-table-box">
+    <div class="kma-table-box">
       <div class="mb-4 flex items-center justify-between gap-3">
         <div>
           <div class="text-base font-medium text-[var(--el-text-color-primary)]">可发起流程</div>

@@ -46,7 +46,7 @@ func menuEntities() []system.SysBaseMenu {
 		},
 		{
 			Path: "config", Name: "flowConfig", Component: "plugin/flow/view/config/index.vue", Sort: 6,
-			Meta:    system.Meta{Title: "运行配置", Icon: "config-gva"},
+			Meta:    system.Meta{Title: "运行配置", Icon: "config-kma"},
 			MenuBtn: []system.SysBaseMenuBtn{{Name: "flowConfigUpdate", Desc: "更新运行配置"}},
 		},
 		{

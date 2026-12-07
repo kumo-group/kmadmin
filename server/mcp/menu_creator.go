@@ -57,7 +57,7 @@ func (m *MenuCreator) New() mcp.Tool {
 		mcp.WithDescription(`创建前端菜单记录，用于AI编辑器自动添加前端页面时自动创建对应的菜单项。
 
 **重要限制：**
-- 当使用gva_auto_generate工具且needCreatedModules=true时，模块创建会自动生成菜单项，不应调用此工具
+- 当使用kma_auto_generate工具且needCreatedModules=true时，模块创建会自动生成菜单项，不应调用此工具
 - 仅在以下情况使用：1) 单独创建菜单（不涉及模块创建）；2) AI编辑器自动添加前端页面时`),
 		mcp.WithNumber("parentId",
 			mcp.Description("父菜单ID，0表示根菜单"),

@@ -1,9 +1,9 @@
 <template>
-  <div class="grid grid-cols-2 max-[480px]:grid-cols-1 gap-2.5 px-1 gva-theme-font">
+  <div class="grid grid-cols-2 max-[480px]:grid-cols-1 gap-2.5 px-1 kma-theme-font">
     <div
       v-for="layout in layoutModes"
       :key="layout.value"
-      class="gva-theme-layout-card"
+      class="kma-theme-layout-card"
       :style="modelValue === layout.value ? {
         borderColor: primaryColor,
         boxShadow: `0 0 0 1px ${primaryColor}`
@@ -43,7 +43,7 @@
       </div>
 
       <div class="text-center">
-        <span class="block text-[13px] font-semibold gva-theme-text-main" :style="modelValue === layout.value ? { color: primaryColor } : {}">{{ layout.label }}</span>
+        <span class="block text-[13px] font-semibold kma-theme-text-main" :style="modelValue === layout.value ? { color: primaryColor } : {}">{{ layout.label }}</span>
         <span class="block text-[11px] text-muted-foreground mt-0.5 leading-tight">{{ layout.description }}</span>
       </div>
     </div>

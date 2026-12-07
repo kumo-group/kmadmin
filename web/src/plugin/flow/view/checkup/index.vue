@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="gva-search-box">
+    <div class="kma-search-box">
       <el-tabs v-model="activeScope" @tab-change="handleScopeChange">
         <el-tab-pane label="定义问题" name="graph" />
         <el-tab-pane label="运行问题" name="runtime" />
@@ -41,7 +41,7 @@
       </el-form>
     </div>
 
-    <div class="gva-table-box">
+    <div class="kma-table-box">
       <div class="mb-4 flex items-center justify-between gap-3">
         <div class="text-base font-medium">{{ activeScope === 'graph' ? '流程定义体检' : '流程运行体检' }}</div>
         <el-button circle title="刷新" :loading="current.loading" @click="load(activeScope)">
@@ -90,7 +90,7 @@
         </el-table-column>
       </el-table>
 
-      <div v-if="current.list.length" class="gva-pagination">
+      <div v-if="current.list.length" class="kma-pagination">
         <el-pagination
           v-model:current-page="current.page"
           v-model:page-size="current.pageSize"

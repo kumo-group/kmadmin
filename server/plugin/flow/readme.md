@@ -43,18 +43,18 @@ JWTAuth -> MustChangePwdGuard -> CasbinHandler -> DataScope
 
 | 表 | 职责 |
 | --- | --- |
-| `gva_flow` | 流程定义、草稿/发布版本指针与启用状态 |
-| `gva_flow_graph*` | 当前草稿画布的节点、连线和配置 |
-| `gva_flow_version` | 不可变发布快照、checksum 与发布审计 |
-| `gva_flow_transition_example` | 实例、锁定版本、编号、业务绑定、乐观锁和归属字段 |
-| `gva_flow_transition_example_step` | 节点轮次、签署聚合、历史表单快照与超时摘要 |
-| `gva_flow_task` | 每个办理人/抄送人的独立任务、来源链、幂等键、通知与超时租约 |
-| `gva_flow_grants` | 流程与角色的对象授权 |
-| `gva_flow_configs` | 单行运行配置与乐观锁版本 |
-| `gva_flow_delegations` | 本人委托规则及生效时间范围 |
-| `gva_flow_serial_sequences` | 数据库原子实例流水号 |
+| `kma_flow` | 流程定义、草稿/发布版本指针与启用状态 |
+| `kma_flow_graph*` | 当前草稿画布的节点、连线和配置 |
+| `kma_flow_version` | 不可变发布快照、checksum 与发布审计 |
+| `kma_flow_transition_example` | 实例、锁定版本、编号、业务绑定、乐观锁和归属字段 |
+| `kma_flow_transition_example_step` | 节点轮次、签署聚合、历史表单快照与超时摘要 |
+| `kma_flow_task` | 每个办理人/抄送人的独立任务、来源链、幂等键、通知与超时租约 |
+| `kma_flow_grants` | 流程与角色的对象授权 |
+| `kma_flow_configs` | 单行运行配置与乐观锁版本 |
+| `kma_flow_delegations` | 本人委托规则及生效时间范围 |
+| `kma_flow_serial_sequences` | 数据库原子实例流水号 |
 
-`gva_flow_task` 不带 `created_by` 或 `dept_id`。个人任务接口固定按当前用户的 `assignee_id` 查询；管理视角通过父实例执行对象授权和 DataScope。
+`kma_flow_task` 不带 `created_by` 或 `dept_id`。个人任务接口固定按当前用户的 `assignee_id` 查询；管理视角通过父实例执行对象授权和 DataScope。
 
 任务唯一性由确定性 SHA-256 `task_key` 保证。`round` 区分回退轮次，`operation_key` 区分转办、加签和委托等业务操作；`(step_id, assignee_id)` 仅为普通查询索引。
 
@@ -64,7 +64,7 @@ Flow 同时执行四层校验：
 
 1. 菜单权限决定页面是否可见。
 2. Casbin API 权限决定接口是否可调用。
-3. `gva_flow_grants` 决定当前角色能否操作具体流程对象。
+3. `kma_flow_grants` 决定当前角色能否操作具体流程对象。
 4. DataScope 只约束流程实例的管理视角。
 
 对象授权含义：

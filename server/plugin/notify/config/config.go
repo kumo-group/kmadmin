@@ -2,7 +2,7 @@ package config
 
 const MaxWorkerConcurrency = 64
 
-// Config notify 插件的运行配置。默认值同时作为 gva_notify_configs 单行记录的初始值。
+// Config notify 插件的运行配置。默认值同时作为 kma_notify_configs 单行记录的初始值。
 type Config struct {
 	MaxReceiversPerMessage    int    `mapstructure:"max-receivers-per-message" json:"maxReceiversPerMessage" yaml:"max-receivers-per-message"`
 	MaxAttempts               int    `mapstructure:"max-attempts" json:"maxAttempts" yaml:"max-attempts"`

@@ -24,4 +24,4 @@ type ReportConfig struct {
 	MaxFileSizeMB         int    `json:"maxFileSizeMB" gorm:"column:max_file_size_mb;not null"`
 }
 
-func (ReportConfig) TableName() string { return "gva_report_configs" }
+func (ReportConfig) TableName() string { return "kma_report_configs" }

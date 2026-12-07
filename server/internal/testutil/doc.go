@@ -1,6 +1,6 @@
 // Package testutil 提供 kumo-admin 测试用例共享的单例初始化 helper。
 //
-// gva 本体大量使用裸全局变量（global.KMA_DB / KMA_LOG / KMA_CACHE / KMA_REDIS /
+// kma 本体大量使用裸全局变量（global.KMA_DB / KMA_LOG / KMA_CACHE / KMA_REDIS /
 // KMA_CONFIG 等），各 _test.go 在 setup 阶段需要重复写样板代码：
 // 打开 sqlite :memory:、AutoMigrate、KMA_LOG = zap.NewNop()、赋值并 t.Cleanup 还原。
 // 本包把这些样板收敛为幂等、带 cleanup 的函数式 helper，写测试时一行即可完成初始化。

@@ -1,6 +1,6 @@
 ﻿<template>
   <div
-    class="gva-card bg-container text-base-text"
+    class="kma-card bg-container text-base-text"
     :class="[customClass || '', withoutPadding ? 'p-0' : 'p-4']"
   >
     <div v-if="title" class="flex justify-between items-center">

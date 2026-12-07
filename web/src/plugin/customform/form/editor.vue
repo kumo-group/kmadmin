@@ -1,5 +1,5 @@
 <template>
-  <div class="gva-form-box">
+  <div class="kma-form-box">
     <div class="mb-4 flex flex-wrap items-start justify-between gap-3">
       <div>
         <div class="text-lg font-semibold">

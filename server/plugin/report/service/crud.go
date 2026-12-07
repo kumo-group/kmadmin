@@ -357,17 +357,17 @@ func (s ReportService) List(ctx context.Context, input model.ReportSearch) ([]mo
 	db := global.KMA_DB.WithContext(ctx).Model(&model.Report{})
 	admin := identity.IsSystem || identity.AuthorityID == reportAdminAuthorityID
 	if !admin {
-		db = db.Joins("JOIN gva_report_grants report_grant ON report_grant.report_id = gva_reports.id AND report_grant.deleted_at IS NULL").
+		db = db.Joins("JOIN kma_report_grants report_grant ON report_grant.report_id = kma_reports.id AND report_grant.deleted_at IS NULL").
 			Where("report_grant.authority_id = ? AND (report_grant.can_view = ? OR report_grant.can_edit = ? OR report_grant.can_manage = ? OR report_grant.can_export = ? OR report_grant.can_schedule = ?)", identity.AuthorityID, true, true, true, true, true)
 	}
 	if name := strings.TrimSpace(input.Name); name != "" {
-		db = db.Where("gva_reports.name LIKE ?", "%"+name+"%")
+		db = db.Where("kma_reports.name LIKE ?", "%"+name+"%")
 	}
 	if code := strings.TrimSpace(input.Code); code != "" {
-		db = db.Where("gva_reports.code LIKE ?", "%"+code+"%")
+		db = db.Where("kma_reports.code LIKE ?", "%"+code+"%")
 	}
 	if input.Status != "" {
-		db = db.Where("gva_reports.status = ?", input.Status)
+		db = db.Where("kma_reports.status = ?", input.Status)
 	}
 	var total int64
 	if err := db.Count(&total).Error; err != nil {
@@ -375,7 +375,7 @@ func (s ReportService) List(ctx context.Context, input model.ReportSearch) ([]mo
 	}
 	var list []model.Report
 	limit, offset := input.PageInfo.LimitOffset()
-	if err := db.Order("gva_reports.updated_at DESC, gva_reports.id DESC").Limit(limit).Offset(offset).Find(&list).Error; err != nil {
+	if err := db.Order("kma_reports.updated_at DESC, kma_reports.id DESC").Limit(limit).Offset(offset).Find(&list).Error; err != nil {
 		return nil, 0, err
 	}
 	if admin {
@@ -421,8 +421,8 @@ func (s ReportService) Delete(ctx context.Context, reportID uint) error {
 	}
 	var artifacts []model.Artifact
 	if err = global.KMA_DB.WithContext(ctx).Model(&model.Artifact{}).
-		Joins("JOIN gva_report_runs ON gva_report_runs.id = gva_report_artifacts.run_id AND gva_report_runs.deleted_at IS NULL").
-		Where("gva_report_runs.report_id = ?", reportID).Find(&artifacts).Error; err != nil {
+		Joins("JOIN kma_report_runs ON kma_report_runs.id = kma_report_artifacts.run_id AND kma_report_runs.deleted_at IS NULL").
+		Where("kma_report_runs.report_id = ?", reportID).Find(&artifacts).Error; err != nil {
 		return err
 	}
 	err = global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {

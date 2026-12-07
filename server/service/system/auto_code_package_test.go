@@ -26,7 +26,7 @@ func Test_autoCodePackage_Create(t *testing.T) {
 				ctx: context.Background(),
 				info: &request.SysAutoCodePackageCreate{
 					Template:    "package",
-					PackageName: "gva",
+					PackageName: "kma",
 				},
 			},
 			wantErr: false,
@@ -37,7 +37,7 @@ func Test_autoCodePackage_Create(t *testing.T) {
 				ctx: context.Background(),
 				info: &request.SysAutoCodePackageCreate{
 					Template:    "plugin",
-					PackageName: "gva",
+					PackageName: "kma",
 				},
 			},
 			wantErr: false,

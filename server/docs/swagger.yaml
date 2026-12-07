@@ -4798,8 +4798,8 @@ definitions:
         description: 是否生成web
         example: true
         type: boolean
-      gvaModel:
-        description: 是否使用gva默认Model
+      kmaModel:
+        description: 是否使用kma默认Model
         example: false
         type: boolean
       humpPackageName:

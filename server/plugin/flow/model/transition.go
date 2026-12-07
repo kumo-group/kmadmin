@@ -120,12 +120,12 @@ type NextFlow struct {
 	Next   []NextFlow `json:"next" form:"next" gorm:"column:next;comment:下一步;"`          // 下一步节点
 }
 
-// TableName 流转示例 TransitionExample自定义表名 gva_flow_transition_example
+// TableName 流转示例 TransitionExample自定义表名 kma_flow_transition_example
 func (TransitionExample) TableName() string {
-	return "gva_flow_transition_example"
+	return "kma_flow_transition_example"
 }
 
-// TableName 流转示例 TransitionExample自定义表名 gva_flow_transition_example
+// TableName 流转示例 TransitionExample自定义表名 kma_flow_transition_example
 func (TransitionExampleStep) TableName() string {
-	return "gva_flow_transition_example_step"
+	return "kma_flow_transition_example_step"
 }

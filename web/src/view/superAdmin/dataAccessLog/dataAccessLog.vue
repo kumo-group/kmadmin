@@ -3,7 +3,7 @@
     <warning-bar
       title="注：no_identity=无身份访问受控表（旁路盲区，需补 ctx 或 WithSystem）；blocked_write=数据范围过滤后写操作影响 0 行（疑似越权尝试，启发式信号）"
     />
-    <div class="gva-search-box">
+    <div class="kma-search-box">
       <el-form :inline="true" :model="searchInfo">
         <el-form-item label="事件类型">
           <el-select
@@ -26,8 +26,8 @@
       </el-form>
     </div>
 
-    <div class="gva-table-box">
-      <div class="gva-btn-list">
+    <div class="kma-table-box">
+      <div class="kma-btn-list">
         <el-button
           type="danger"
           icon="delete"
@@ -73,7 +73,7 @@
         </el-table-column>
         <el-table-column align="left" label="详情" min-width="240" prop="detail" show-overflow-tooltip />
       </el-table>
-      <div class="gva-pagination">
+      <div class="kma-pagination">
         <el-pagination
           :current-page="page"
           :page-size="pageSize"

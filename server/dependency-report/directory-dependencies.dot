@@ -7,7 +7,7 @@ digraph DirectoryDependencies {
   "api/v1/example";
   "api/v1/media";
   "api/v1/system";
-  "cmd/gva";
+  "cmd/kma";
   "cmd/mcp";
   "core";
   "core/config";

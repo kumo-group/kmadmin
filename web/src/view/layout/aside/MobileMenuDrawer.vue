@@ -4,7 +4,7 @@
     direction="ltr"
     :size="sideWidth"
     :with-header="false"
-    class="gva-mobile-menu-drawer"
+    class="kma-mobile-menu-drawer"
   >
     <div class="flex h-full flex-col" :class="[surfaceClass, siderDarkClass]">
       <!-- Logo -->
@@ -70,7 +70,7 @@
 
 <!-- 非 scoped：抽屉 body 被 teleport 到 body 外层，scoped :deep 触达不到，用类名限定的全局样式 -->
 <style>
-  .gva-mobile-menu-drawer .el-drawer__body {
+  .kma-mobile-menu-drawer .el-drawer__body {
     padding: 0;
   }
 </style>

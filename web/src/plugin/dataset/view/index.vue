@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="gva-search-box">
+    <div class="kma-search-box">
       <el-form
         ref="searchFormRef"
         :inline="true"
@@ -56,8 +56,8 @@
       </el-form>
     </div>
 
-    <div class="gva-table-box">
-      <div class="gva-btn-list">
+    <div class="kma-table-box">
+      <div class="kma-btn-list">
         <el-button type="primary" @click="openEditor()">
           <svg-icon icon="lucide:plus" class="mr-1 h-4 w-4" />
           新增数据集
@@ -128,7 +128,7 @@
         </el-table-column>
       </el-table>
 
-      <div class="gva-pagination">
+      <div class="kma-pagination">
         <el-pagination
           layout="total, sizes, prev, pager, next, jumper"
           :current-page="page"
@@ -173,7 +173,7 @@
         </el-table-column>
         <el-table-column label="错误摘要" prop="errorSummary" min-width="200" show-overflow-tooltip />
       </el-table>
-      <div class="gva-pagination">
+      <div class="kma-pagination">
         <el-pagination
           layout="total, prev, pager, next"
           :current-page="logsPage"

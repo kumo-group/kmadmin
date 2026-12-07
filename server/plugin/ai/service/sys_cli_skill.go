@@ -85,7 +85,7 @@ const skillBodyTemplate = `# {{.Command}} — {{.DisplayName}} 命令行
 ## 说明
 
 - 用 {{.Command}} --help 查看所有命令；用 {{.Command}} <命令> --help 查看单个命令的完整参数。
-- 登录态保存在 ~/.gva/config.json，更换账号时重新执行 login。
+- 登录态保存在 ~/.kma/config.json，更换账号时重新执行 login。
 `
 
 // buildSkillRenderData 从 CLI 实体与 manifest 派生渲染所需的数据结构。

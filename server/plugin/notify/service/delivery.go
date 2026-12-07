@@ -17,30 +17,30 @@ func (s *deliveryService) List(ctx context.Context, search model.DeliverySearch)
 	limit, offset := search.LimitOffset()
 	db := global.KMA_DB.WithContext(ctx).
 		Model(new(model.Delivery)).
-		Joins("JOIN gva_notify_messages ON gva_notify_messages.id = gva_notify_deliveries.message_id AND gva_notify_messages.deleted_at IS NULL").
-		Joins("LEFT JOIN sys_users AS receiver_user ON gva_notify_deliveries.channel = ? AND receiver_user.id = gva_notify_deliveries.receiver_id AND receiver_user.deleted_at IS NULL", model.ChannelInApp)
+		Joins("JOIN kma_notify_messages ON kma_notify_messages.id = kma_notify_deliveries.message_id AND kma_notify_messages.deleted_at IS NULL").
+		Joins("LEFT JOIN sys_users AS receiver_user ON kma_notify_deliveries.channel = ? AND receiver_user.id = kma_notify_deliveries.receiver_id AND receiver_user.deleted_at IS NULL", model.ChannelInApp)
 
 	if search.MessageID != 0 {
-		db = db.Where("gva_notify_deliveries.message_id = ?", search.MessageID)
+		db = db.Where("kma_notify_deliveries.message_id = ?", search.MessageID)
 	}
 	if search.Channel != "" {
-		db = db.Where("gva_notify_deliveries.channel = ?", search.Channel)
+		db = db.Where("kma_notify_deliveries.channel = ?", search.Channel)
 	}
 	if search.Status != "" {
-		db = db.Where("gva_notify_deliveries.status = ?", search.Status)
+		db = db.Where("kma_notify_deliveries.status = ?", search.Status)
 	}
 	if receiver := strings.TrimSpace(search.Receiver); receiver != "" {
 		like := "%" + receiver + "%"
-		db = db.Where("gva_notify_deliveries.receiver_addr LIKE ? OR gva_notify_deliveries.receiver_key LIKE ?", like, like)
+		db = db.Where("kma_notify_deliveries.receiver_addr LIKE ? OR kma_notify_deliveries.receiver_key LIKE ?", like, like)
 	}
 	if search.StartAt != nil {
-		db = db.Where("gva_notify_deliveries.created_at >= ?", search.StartAt)
+		db = db.Where("kma_notify_deliveries.created_at >= ?", search.StartAt)
 	}
 	if search.EndAt != nil {
-		db = db.Where("gva_notify_deliveries.created_at <= ?", search.EndAt)
+		db = db.Where("kma_notify_deliveries.created_at <= ?", search.EndAt)
 	}
 	if keyword := strings.TrimSpace(search.Keyword); keyword != "" {
-		db = db.Where("gva_notify_messages.title LIKE ?", "%"+keyword+"%")
+		db = db.Where("kma_notify_messages.title LIKE ?", "%"+keyword+"%")
 	}
 
 	var total int64
@@ -53,12 +53,12 @@ func (s *deliveryService) List(ctx context.Context, search model.DeliverySearch)
 
 	var items []model.DeliveryItem
 	err := db.Select(
-		"gva_notify_deliveries.*",
-		"gva_notify_messages.title AS title",
-		"gva_notify_messages.category AS category",
-		"gva_notify_messages.template_code AS template_code",
+		"kma_notify_deliveries.*",
+		"kma_notify_messages.title AS title",
+		"kma_notify_messages.category AS category",
+		"kma_notify_messages.template_code AS template_code",
 		"COALESCE(NULLIF(receiver_user.nick_name, ''), receiver_user.username, '') AS receiver_name",
-	).Order("gva_notify_deliveries.id DESC").Find(&items).Error
+	).Order("kma_notify_deliveries.id DESC").Find(&items).Error
 	return items, total, err
 }
 

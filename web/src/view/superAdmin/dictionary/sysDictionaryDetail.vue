@@ -1,7 +1,7 @@
 <template>
   <div class="h-full">
-    <div class="gva-table-box !my-0 h-full flex flex-col overflow-hidden">
-      <div class="gva-btn-list justify-between flex items-center flex-none">
+    <div class="kma-table-box !my-0 h-full flex flex-col overflow-hidden">
+      <div class="kma-btn-list justify-between flex items-center flex-none">
         <span class="text font-bold">字典详细内容</span>
         <div class="flex items-center gap-2">
           <el-input

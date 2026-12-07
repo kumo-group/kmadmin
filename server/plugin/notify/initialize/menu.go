@@ -40,7 +40,7 @@ func menuEntities() []system.SysBaseMenu {
 		},
 		{
 			Path: "notifyTemplate", Name: "notifyTemplate", Component: "plugin/notify/view/template.vue", Sort: 3,
-			Meta: system.Meta{Title: "消息模板", Icon: "file-chart-column-gva"},
+			Meta: system.Meta{Title: "消息模板", Icon: "file-chart-column-kma"},
 		},
 		{
 			Path: "notifyChannel", Name: "notifyChannel", Component: "plugin/notify/view/channel.vue", Sort: 4,
@@ -52,7 +52,7 @@ func menuEntities() []system.SysBaseMenu {
 		},
 		{
 			Path: "notifyConfig", Name: "notifyConfig", Component: "plugin/notify/view/config.vue", Sort: 6,
-			Meta: system.Meta{Title: "运行配置", Icon: "config-gva"},
+			Meta: system.Meta{Title: "运行配置", Icon: "config-kma"},
 		},
 	}
 }

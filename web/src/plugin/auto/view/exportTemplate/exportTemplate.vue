@@ -4,7 +4,7 @@
       title="本功能提供同步的表格导出功能，大数据量的异步表格导出功能，可以选择点我定制"
       href="https://flipped-aurora.feishu.cn/docx/KwjxdnvatozgwIxGV0rcpkZSn4d"
     />
-    <div class="gva-search-box">
+    <div class="kma-search-box">
       <el-form
         ref="elSearchFormRef"
         :inline="true"
@@ -65,8 +65,8 @@
         </el-form-item>
       </el-form>
     </div>
-    <div class="gva-table-box">
-      <div class="gva-btn-list">
+    <div class="kma-table-box">
+      <div class="kma-btn-list">
         <el-button type="primary" icon="plus" @click="openDialog"
           >新增</el-button
         >
@@ -159,7 +159,7 @@
           </template>
         </el-table-column>
       </el-table>
-      <div class="gva-pagination">
+      <div class="kma-pagination">
         <el-pagination
           layout="total, sizes, prev, pager, next, jumper"
           :current-page="page"
@@ -256,13 +256,13 @@
               v-model="prompt"
               :clearable="true"
               :rows="5"
-              placeholder="试试描述你要做的导出功能让AI帮你完成，在此之前请选择你需要导出的表所在的业务库，如不做选择，则默认使用gva库"
+              placeholder="试试描述你要做的导出功能让AI帮你完成，在此之前请选择你需要导出的表所在的业务库，如不做选择，则默认使用kma库"
             />
             <el-button
               class="absolute bottom-2 right-2"
               type="primary"
               @click="autoExport"
-              ><el-icon><ai-gva /></el-icon>帮写</el-button
+              ><el-icon><ai-kma /></el-icon>帮写</el-button
             >
           </div>
         </el-form-item>
@@ -286,7 +286,7 @@
               :disabled="!formData.tableName"
               type="primary"
               @click="getColumnFunc(true)"
-              ><el-icon><ai-gva /></el-icon>自动补全</el-button
+              ><el-icon><ai-kma /></el-icon>自动补全</el-button
             >
             <el-button
               :disabled="!formData.tableName"

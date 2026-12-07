@@ -310,12 +310,12 @@ func applySuppressWindow(ctx context.Context, templateCode string, deliveries []
 	var rows []recentRow
 	err := global.KMA_DB.WithContext(ctx).
 		Model(new(model.Delivery)).
-		Select("gva_notify_deliveries.channel", "gva_notify_deliveries.receiver_key").
-		Joins("JOIN gva_notify_messages ON gva_notify_messages.id = gva_notify_deliveries.message_id").
-		Where("gva_notify_messages.template_code = ?", templateCode).
-		Where("gva_notify_deliveries.receiver_key IN ?", keys).
-		Where("gva_notify_deliveries.created_at >= ?", since).
-		Where("gva_notify_deliveries.status IN ?", []string{model.DeliveryQueued, model.DeliveryRunning, model.DeliverySuccess}).
+		Select("kma_notify_deliveries.channel", "kma_notify_deliveries.receiver_key").
+		Joins("JOIN kma_notify_messages ON kma_notify_messages.id = kma_notify_deliveries.message_id").
+		Where("kma_notify_messages.template_code = ?", templateCode).
+		Where("kma_notify_deliveries.receiver_key IN ?", keys).
+		Where("kma_notify_deliveries.created_at >= ?", since).
+		Where("kma_notify_deliveries.status IN ?", []string{model.DeliveryQueued, model.DeliveryRunning, model.DeliverySuccess}).
 		Find(&rows).Error
 	if err != nil {
 		return 0, err

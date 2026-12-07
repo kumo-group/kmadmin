@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="gva-search-box">
+    <div class="kma-search-box">
       <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
         <el-tabs v-model="activeTab" class="min-w-0 flex-1" @tab-change="handleTabChange">
           <el-tab-pane v-for="tab in tabs" :key="tab.key" :name="tab.key">
@@ -72,7 +72,7 @@
       </el-form>
     </div>
 
-    <div class="gva-table-box">
+    <div class="kma-table-box">
       <el-alert
         v-if="current.error"
         class="mb-4"
@@ -185,7 +185,7 @@
         </el-table-column>
       </el-table>
 
-      <div v-if="current.list.length" class="gva-pagination">
+      <div v-if="current.list.length" class="kma-pagination">
         <el-pagination
           v-model:current-page="current.page"
           v-model:page-size="current.pageSize"

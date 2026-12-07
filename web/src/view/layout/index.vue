@@ -10,16 +10,16 @@
       class="!absolute !inset-0 !pointer-events-none"
       :content="userStore.userInfo.nickName"
     />
-    <gva-header />
+    <kma-header />
     <div
-      class="flex flex-row w-full gva-container pt-16 box-border !h-full"
+      class="flex flex-row w-full kma-container pt-16 box-border !h-full"
       :style="
         effectiveMode === 'vertical' && !isMobile
           ? { paddingLeft: verticalSideWidth + 'px' }
           : {}
       "
     >
-      <gva-aside
+      <kma-aside
         v-if="
           !isMobile &&
           (effectiveMode === 'normal' ||
@@ -27,22 +27,22 @@
             effectiveMode === 'vertical')
         "
       />
-      <gva-aside
+      <kma-aside
         v-if="!isMobile && effectiveMode === 'combination'"
         mode="normal"
         class="z-10"
       />
       <mobile-menu-drawer v-if="isMobile" />
       <div class="flex-1 w-0 h-full">
-        <gva-tabs v-if="settings.tab.visible" />
+        <kma-tabs v-if="settings.tab.visible" />
         <div
           class="overflow-auto px-2"
-          :class="settings.tab.visible ? 'gva-container2' : 'gva-container pt-1'"
+          :class="settings.tab.visible ? 'kma-container2' : 'kma-container pt-1'"
         >
           <router-view v-if="reloadFlag" v-slot="{ Component, route }">
             <div
-              id="gva-base-load-dom"
-              class="gva-body-h bg-main"
+              id="kma-base-load-dom"
+              class="kma-body-h bg-main"
             >
               <transition
                 mode="out-in"

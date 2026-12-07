@@ -1,5 +1,5 @@
 <template>
-  <div class="gva-theme-card-bg py-3">
+  <div class="kma-theme-card-bg py-3">
     <div class="flex items-center flex-wrap gap-2.5">
       <button
         v-for="colorItem in presetColors"

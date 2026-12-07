@@ -28,7 +28,7 @@ type Delivery struct {
 	Error        string     `json:"error" gorm:"size:1024;comment:失败原因"`
 }
 
-func (Delivery) TableName() string { return "gva_notify_deliveries" }
+func (Delivery) TableName() string { return "kma_notify_deliveries" }
 
 // Preference 用户按分类与通道的接收偏好。未配置时按运行配置默认策略。
 //
@@ -42,7 +42,7 @@ type Preference struct {
 	Enabled  bool   `json:"enabled" gorm:"not null;comment:是否接收"`
 }
 
-func (Preference) TableName() string { return "gva_notify_preferences" }
+func (Preference) TableName() string { return "kma_notify_preferences" }
 
 // QuietHours 用户级免打扰时段。免打扰只延迟外发通道，inapp 不受影响。
 type QuietHours struct {
@@ -54,7 +54,7 @@ type QuietHours struct {
 	Timezone string `json:"timezone" gorm:"size:64;not null;default:Asia/Shanghai;comment:时区"`
 }
 
-func (QuietHours) TableName() string { return "gva_notify_quiet_hours" }
+func (QuietHours) TableName() string { return "kma_notify_quiet_hours" }
 
 // ChannelConfig 通道配置。同一 type 可以有多个实例，例如多个企微群各一个 webhook。
 type ChannelConfig struct {
@@ -79,7 +79,7 @@ type ChannelConfig struct {
 	LastTestSucceeded bool       `json:"lastTestSucceeded" gorm:"not null;default:false;comment:最近一次测试是否成功"`
 }
 
-func (ChannelConfig) TableName() string { return "gva_notify_channels" }
+func (ChannelConfig) TableName() string { return "kma_notify_channels" }
 
 // AllModels 供 AutoMigrate 与测试建表使用
 func AllModels() []any {

@@ -35,7 +35,7 @@ func Gorm(ctx context.Context) {
 func verifySchema(db *gorm.DB) error {
 	migrator := db.Migrator()
 	if migrator.HasColumn(&model.Report{}, "creator_user_id") {
-		return fmt.Errorf("Report 遗留字段 gva_reports.creator_user_id 尚未迁移")
+		return fmt.Errorf("Report 遗留字段 kma_reports.creator_user_id 尚未迁移")
 	}
 	for _, entity := range model.AllModels() {
 		if !migrator.HasTable(entity) {
@@ -62,11 +62,11 @@ func verifySchema(db *gorm.DB) error {
 		entity any
 		index  string
 	}{
-		{&model.Report{}, "idx_gva_reports_code"},
+		{&model.Report{}, "idx_kma_reports_code"},
 		{&model.Revision{}, "idx_report_revision"},
 		{&model.Grant{}, "idx_report_authority"},
-		{&model.Run{}, "idx_gva_report_runs_idempotency_key"},
-		{&model.Artifact{}, "idx_gva_report_artifacts_run_id"},
+		{&model.Run{}, "idx_kma_report_runs_idempotency_key"},
+		{&model.Artifact{}, "idx_kma_report_artifacts_run_id"},
 		{&model.DeliveryLog{}, "idx_report_delivery_recipient"},
 	} {
 		if !migrator.HasIndex(item.entity, item.index) {
@@ -81,7 +81,7 @@ func migrateLegacySchema(db *gorm.DB) error {
 	if !migrator.HasColumn(&model.Report{}, "creator_user_id") {
 		return nil
 	}
-	if err := db.Exec("ALTER TABLE gva_reports DROP COLUMN creator_user_id").Error; err != nil {
+	if err := db.Exec("ALTER TABLE kma_reports DROP COLUMN creator_user_id").Error; err != nil {
 		return fmt.Errorf("删除 Report 遗留字段 creator_user_id 失败: %w", err)
 	}
 	return nil

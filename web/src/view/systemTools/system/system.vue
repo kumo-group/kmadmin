@@ -1,5 +1,5 @@
 <template>
-  <div class="gva-table-box config-layout">
+  <div class="kma-table-box config-layout">
     <aside class="config-menu">
       <div class="menu-group">
         <div class="menu-group-title">系统设置</div>

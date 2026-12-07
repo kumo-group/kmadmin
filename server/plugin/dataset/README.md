@@ -44,13 +44,13 @@ import (
 
 | 表名 | 用途 |
 | --- | --- |
-| `gva_datasets` | 数据集主记录、状态、草稿版本和当前发布版本指针 |
-| `gva_dataset_revisions` | 草稿与历史版本的数据源、缓存、超时和最大行数配置 |
-| `gva_dataset_fields` | 版本字段契约、语义角色和可查询能力 |
-| `gva_dataset_joins` | 数据表模式的关联关系 |
-| `gva_dataset_parameters` | 数据集运行参数及其字段映射 |
-| `gva_dataset_grants` | 数据集角色授权 |
-| `gva_dataset_query_logs` | 查询执行审计、耗时、行数和缓存命中记录 |
+| `kma_datasets` | 数据集主记录、状态、草稿版本和当前发布版本指针 |
+| `kma_dataset_revisions` | 草稿与历史版本的数据源、缓存、超时和最大行数配置 |
+| `kma_dataset_fields` | 版本字段契约、语义角色和可查询能力 |
+| `kma_dataset_joins` | 数据表模式的关联关系 |
+| `kma_dataset_parameters` | 数据集运行参数及其字段映射 |
+| `kma_dataset_grants` | 数据集角色授权 |
+| `kma_dataset_query_logs` | 查询执行审计、耗时、行数和缓存命中记录 |
 
 版本、字段、关联和参数均绑定到具体 revision；发布新版本不会改写旧版本。
 

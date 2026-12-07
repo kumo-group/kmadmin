@@ -45,7 +45,7 @@ func (s *autoCodePlugin) Install(file *multipart.FileHeader, parentPlugin string
 
 // Install 插件安装
 func (s *autoCodePlugin) installTopLevel(file *multipart.FileHeader) (web, server int, err error) {
-	const GVAPLUGPINATH = "./gva-plug-temp/"
+	const GVAPLUGPINATH = "./kma-plug-temp/"
 	defer os.RemoveAll(GVAPLUGPINATH)
 	_, err = os.Stat(GVAPLUGPINATH)
 	if os.IsNotExist(err) {
@@ -167,7 +167,7 @@ func (s *autoCodePlugin) installSubPlugin(file *multipart.FileHeader, parentPlug
 	if err = os.MkdirAll(serverRoot, 0755); err != nil {
 		return -1, -1, err
 	}
-	tempDir, err := os.MkdirTemp(serverRoot, "gva-plugin-")
+	tempDir, err := os.MkdirTemp(serverRoot, "kma-plugin-")
 	if err != nil {
 		return -1, -1, err
 	}

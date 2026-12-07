@@ -67,7 +67,7 @@ const handleClose = (e) => {
           v-if="closable"
           type="button"
           aria-label="关闭标签"
-          class="-mr-1 ml-0.5 inline-flex h-4 w-4 shrink-0 appearance-none items-center justify-center rounded-full bg-transparent text-muted-foreground transition-colors hover:text-base-text gva-tab-close-btn"
+          class="-mr-1 ml-0.5 inline-flex h-4 w-4 shrink-0 appearance-none items-center justify-center rounded-full bg-transparent text-muted-foreground transition-colors hover:text-base-text kma-tab-close-btn"
           @click.stop="handleClose"
           @mousedown.stop
           @pointerdown.stop
@@ -82,7 +82,7 @@ const handleClose = (e) => {
 <style scoped>
   /* 关闭按钮 hover 圆：用 muted-foreground 淡色替代 control-track（与标签 hover 底色同色），
      亮/暗模式下都与 control-track 形成可见反差。 */
-  .gva-tab-close-btn:hover {
+  .kma-tab-close-btn:hover {
     background-color: rgb(var(--muted-foreground-color) / 0.2);
   }
 </style>

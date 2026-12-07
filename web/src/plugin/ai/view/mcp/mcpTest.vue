@@ -386,7 +386,7 @@ const apiDialogResponse = ref(null)
 const statusLoading = ref(false)
 const actionLoading = reactive({ start: false, stop: false })
 const mcpServiceStatus = ref(emptyStatus())
-const serverName = ref('gva')
+const serverName = ref('kma')
 const activeConfigTab = ref('claude-code')
 
 // 各常用 AI 工具的 MCP 配置示例（server 名 / 地址 / 鉴权头 / token 均取自当前服务状态）

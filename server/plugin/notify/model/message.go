@@ -23,7 +23,7 @@ type Template struct {
 	Version          uint64         `json:"version" gorm:"not null;default:1;comment:乐观锁版本"`
 }
 
-func (Template) TableName() string { return "gva_notify_templates" }
+func (Template) TableName() string { return "kma_notify_templates" }
 
 // TemplateVar 模板变量声明，存于 Template.Vars
 type TemplateVar struct {
@@ -61,7 +61,7 @@ type Message struct {
 	DeptId       uint           `json:"deptId" gorm:"column:dept_id;comment:归属部门(数据权限)"`
 }
 
-func (Message) TableName() string { return "gva_notify_messages" }
+func (Message) TableName() string { return "kma_notify_messages" }
 
 // Recalled 消息是否已撤回
 func (m Message) Recalled() bool { return m.RecalledAt != nil }

@@ -14,7 +14,7 @@ type Info struct {
 	Attachments datatypes.JSON `json:"attachments" form:"attachments" gorm:"column:attachments;comment:相关附件;" swaggertype:"array,object"` //附件
 }
 
-// TableName 公告 Info自定义表名 gva_announcements_info
+// TableName 公告 Info自定义表名 kma_announcements_info
 func (Info) TableName() string {
-	return "gva_announcements_info"
+	return "kma_announcements_info"
 }

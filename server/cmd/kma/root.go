@@ -23,7 +23,7 @@ func newRootCmd() *cobra.Command {
 		path = cfg.ManifestPath
 	}
 
-	programName := "gva"
+	programName := "kma"
 	var loadedManifest *Manifest
 	manifest, embedded, manifestOK := loadActiveManifest(path)
 	if manifestOK {

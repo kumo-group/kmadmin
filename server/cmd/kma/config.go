@@ -9,9 +9,9 @@ import (
 func defaultConfigPath() string {
 	home, err := os.UserHomeDir()
 	if err != nil || home == "" {
-		return ".gva/config.json"
+		return ".kma/config.json"
 	}
-	return filepath.Join(home, ".gva", "config.json")
+	return filepath.Join(home, ".kma", "config.json")
 }
 
 func loadConfig(path string) (CliConfig, error) {

@@ -33,7 +33,7 @@ func Menu(ctx context.Context) {
 			Hidden:    false,
 			Component: "plugin/auto/view/autoCodeAdmin/index.vue",
 			Sort:      2,
-			Meta:      model.Meta{Title: "自动代码管理", Icon: "file-code-2-gva"},
+			Meta:      model.Meta{Title: "自动代码管理", Icon: "file-code-2-kma"},
 		},
 		{
 			Path:      "autoPkg",

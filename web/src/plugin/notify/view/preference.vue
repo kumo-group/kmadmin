@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="gva-table-box">
+    <div class="kma-table-box">
       <el-alert
         type="info"
         :closable="false"

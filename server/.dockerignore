@@ -6,12 +6,12 @@
 *.exe~
 __debug_bin*
 /server
-/gva
-/gvaai
+/kma
+/kmaai
 /mcp
 /mcp-cli
-/.gva-build/
-/gvaruntime/
+/.kma-build/
+/kmaruntime/
 
 # 日志与运行时数据
 /log/

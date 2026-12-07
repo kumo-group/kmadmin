@@ -1,6 +1,6 @@
 <template>
   <div
-    class="isolate flex h-11 w-full items-stretch bg-[var(--gva-tabs-bg)] shadow-[var(--gva-tabs-shadow)]"
+    class="isolate flex h-11 w-full items-stretch bg-[var(--kma-tabs-bg)] shadow-[var(--kma-tabs-shadow)]"
   >
     <g-button
       v-show="hasOverflow"
@@ -17,7 +17,7 @@
 
     <div
       ref="scrollRef"
-      class="gva-tabs flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto px-3 pt-1.5"
+      class="kma-tabs flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto px-3 pt-1.5"
       :class="containerClass"
       @scroll="updateScrollState"
       @wheel="handleWheel"
@@ -33,7 +33,7 @@
             :mode="tabMode"
             :active="isActive(item)"
             :closable="isClosable(item)"
-            class="gva-tab-sortable shrink-0 !cursor-grab active:!cursor-grabbing"
+            class="kma-tab-sortable shrink-0 !cursor-grab active:!cursor-grabbing"
             @click="switchTo(item)"
             @mousedown="middleCloseTab($event, item)"
             @close="removeTab(getFmtString(item))"
@@ -464,13 +464,13 @@
   onMounted(() => {
     sortable = Sortable.create(scrollRef.value, {
       animation: 180,
-      draggable: '.gva-tab-sortable',
-      handle: '.gva-tab-sortable',
-      filter: '.gva-tab-close-btn',
+      draggable: '.kma-tab-sortable',
+      handle: '.kma-tab-sortable',
+      filter: '.kma-tab-close-btn',
       preventOnFilter: false,
-      ghostClass: 'gva-tab-ghost',
-      chosenClass: 'gva-tab-chosen',
-      dragClass: 'gva-tab-dragging',
+      ghostClass: 'kma-tab-ghost',
+      chosenClass: 'kma-tab-chosen',
+      dragClass: 'kma-tab-dragging',
       onEnd: ({ oldIndex, newIndex }) => {
         historys.value = reorderTabs(historys.value, oldIndex, newIndex)
       }
@@ -493,20 +493,20 @@
 
 <style scoped>
   /* 横向滚动条不占位（保留可滚动，仅隐藏滚动条本体） */
-  .gva-tabs::-webkit-scrollbar {
+  .kma-tabs::-webkit-scrollbar {
     height: 0;
   }
 
-  .gva-tabs {
+  .kma-tabs {
     scrollbar-width: none;
   }
 
-  :deep(.gva-tab-ghost) {
+  :deep(.kma-tab-ghost) {
     opacity: 0.35;
   }
 
-  :deep(.gva-tab-chosen),
-  :deep(.gva-tab-dragging) {
+  :deep(.kma-tab-chosen),
+  :deep(.kma-tab-dragging) {
     cursor: grabbing !important;
   }
 </style>

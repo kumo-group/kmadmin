@@ -4,10 +4,10 @@
 
 .el-button {
   @apply font-normal;
-  border-radius: var(--gva-radius, 2px);
+  border-radius: var(--kma-radius, 2px);
 }
 
-.gva-pagination {
+.kma-pagination {
   @apply flex justify-end;
   .el-pagination__editor {
     .el-input__inner {
@@ -17,7 +17,7 @@
 
   .is-active {
     @apply bg-primary;
-    border-radius: var(--gva-radius, 2px);
+    border-radius: var(--kma-radius, 2px);
     color: #ffffff !important;
   }
 }
@@ -79,12 +79,12 @@
   .btn-prev,
   .btn-next {
     @apply border border-solid border-border;
-    border-radius: var(--gva-radius, 2px);
+    border-radius: var(--kma-radius, 2px);
   }
   .el-pager {
     li {
       @apply border border-solid border-border text-gray-600 text-sm mx-1;
-      border-radius: var(--gva-radius, 2px);
+      border-radius: var(--kma-radius, 2px);
     }
   }
 }
@@ -98,11 +98,11 @@
   /* 叶子菜单项与子菜单标题共用全局圆角，保证一级/二级菜单 hover、选中背景圆角一致 */
   .el-menu-item,
   .el-sub-menu__title {
-    border-radius: var(--gva-radius, 2px);
+    border-radius: var(--kma-radius, 2px);
   }
   .el-menu-item.is-active {
-    background-color: var(--gva-menu-active-bg, var(--el-color-primary)) !important;
-    color: var(--gva-menu-active-text, #fff) !important;
+    background-color: var(--kma-menu-active-bg, var(--el-color-primary)) !important;
+    color: var(--kma-menu-active-text, #fff) !important;
   }
 }
 

@@ -461,9 +461,9 @@ func managedProcessMetaPath() string {
 
 func managedBinaryName() string {
 	if runtime.GOOS == "windows" {
-		return "gva-mcp-standalone.exe"
+		return "kma-mcp-standalone.exe"
 	}
-	return "gva-mcp-standalone"
+	return "kma-mcp-standalone"
 }
 
 func fileExists(path string) bool {

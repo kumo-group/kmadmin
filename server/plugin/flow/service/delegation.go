@@ -110,8 +110,8 @@ func (s *DelegationService) ListFlowOptions(ctx context.Context) ([]model.FlowOp
 	}
 	var options []model.FlowOption
 	err := global.KMA_DB.WithContext(datascope.WithSystem(ctx)).
-		Table("gva_flow AS flow").
-		Joins("JOIN gva_flow_version AS version ON version.id = flow.current_version_id AND version.deleted_at IS NULL").
+		Table("kma_flow AS flow").
+		Joins("JOIN kma_flow_version AS version ON version.id = flow.current_version_id AND version.deleted_at IS NULL").
 		Where("flow.deleted_at IS NULL AND flow.enabled = ? AND version.status = ?", true, model.VersionStatusPublished).
 		Select("flow.uuid, flow.name, flow.code, flow.category").
 		Order("flow.category asc, flow.name asc, flow.id asc").Find(&options).Error

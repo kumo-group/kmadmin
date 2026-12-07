@@ -583,8 +583,8 @@ func activateAfterAddSignChildren(db *gorm.DB, sourceTaskID uint) error {
 
 func countBlockingAfterAddSignTasks(db *gorm.DB, stepID uint) (int64, error) {
 	var count int64
-	err := db.Table("gva_flow_task AS child").
-		Joins("JOIN gva_flow_task AS parent ON parent.id = child.source_task_id").
+	err := db.Table("kma_flow_task AS child").
+		Joins("JOIN kma_flow_task AS parent ON parent.id = child.source_task_id").
 		Where("child.step_id = ? AND child.source = ? AND child.status = ?", stepID, model.TaskSourceAddSignAfter, model.TaskStatusPending).
 		Where("parent.status = ? AND parent.action = ?", model.TaskStatusDone, model.StepActionApprove).
 		Where("child.deleted_at IS NULL AND parent.deleted_at IS NULL").

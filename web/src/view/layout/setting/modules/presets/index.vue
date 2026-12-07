@@ -1,13 +1,13 @@
 <template>
-  <div class="gva-theme-font">
+  <div class="kma-theme-font">
     <!-- 内置预设 -->
     <div class="mb-10">
-      <div class="gva-theme-section-header">
-        <div class="gva-theme-divider"></div>
-        <span class="gva-theme-section-title">内置预设</span>
-        <div class="gva-theme-divider"></div>
+      <div class="kma-theme-section-header">
+        <div class="kma-theme-divider"></div>
+        <span class="kma-theme-section-title">内置预设</span>
+        <div class="kma-theme-divider"></div>
       </div>
-      <div class="gva-theme-section-content">
+      <div class="kma-theme-section-content">
         <div class="grid grid-cols-2 gap-4">
           <PresetCard
             v-for="p in builtinPresets"
@@ -22,12 +22,12 @@
 
     <!-- 我的预设 -->
     <div class="mb-10">
-      <div class="gva-theme-section-header">
-        <div class="gva-theme-divider"></div>
-        <span class="gva-theme-section-title">我的预设</span>
-        <div class="gva-theme-divider"></div>
+      <div class="kma-theme-section-header">
+        <div class="kma-theme-divider"></div>
+        <span class="kma-theme-section-title">我的预设</span>
+        <div class="kma-theme-divider"></div>
       </div>
-      <div class="gva-theme-section-content">
+      <div class="kma-theme-section-content">
         <div v-if="customPresets.length" class="grid grid-cols-2 gap-4 mb-4">
           <PresetCard
             v-for="p in customPresets"
@@ -40,7 +40,7 @@
         </div>
         <div
           v-else
-          class="gva-theme-card-bg text-center text-sm text-muted-foreground py-6 mb-4"
+          class="kma-theme-card-bg text-center text-sm text-muted-foreground py-6 mb-4"
         >
           暂无自定义预设，点击下方「保存当前为预设」
         </div>
@@ -52,13 +52,13 @@
 
     <!-- 导入导出 -->
     <div class="mb-10">
-      <div class="gva-theme-section-header">
-        <div class="gva-theme-divider"></div>
-        <span class="gva-theme-section-title">导入导出</span>
-        <div class="gva-theme-divider"></div>
+      <div class="kma-theme-section-header">
+        <div class="kma-theme-divider"></div>
+        <span class="kma-theme-section-title">导入导出</span>
+        <div class="kma-theme-divider"></div>
       </div>
-      <div class="gva-theme-section-content">
-        <div class="gva-theme-card-bg flex gap-3">
+      <div class="kma-theme-section-content">
+        <div class="kma-theme-card-bg flex gap-3">
           <g-button
             variant="outline-primary"
             class="flex-1 rounded-lg"

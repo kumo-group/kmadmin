@@ -22,4 +22,4 @@ type NotifyConfig struct {
 	WebhookDenyPrivateNetwork bool   `json:"webhookDenyPrivateNetwork" gorm:"not null"`
 }
 
-func (NotifyConfig) TableName() string { return "gva_notify_configs" }
+func (NotifyConfig) TableName() string { return "kma_notify_configs" }

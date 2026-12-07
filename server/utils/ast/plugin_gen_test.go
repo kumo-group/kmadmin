@@ -25,8 +25,8 @@ func TestPluginGenModel_Injection(t *testing.T) {
 			name: "测试 KmaUser 结构体注入",
 			fields: fields{
 				Type:        TypePluginGen,
-				Path:        filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "plugin", "gva", "gen", "main.go"),
-				ImportPath:  `"github.com/kumo-group/kmadmin/plugin/gva/model"`,
+				Path:        filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "plugin", "kma", "gen", "main.go"),
+				ImportPath:  `"github.com/kumo-group/kmadmin/plugin/kma/model"`,
 				PackageName: "model",
 				StructName:  "User",
 				IsNew:       false,
@@ -36,8 +36,8 @@ func TestPluginGenModel_Injection(t *testing.T) {
 			name: "测试 KmaUser 结构体注入",
 			fields: fields{
 				Type:        TypePluginGen,
-				Path:        filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "plugin", "gva", "gen", "main.go"),
-				ImportPath:  `"github.com/kumo-group/kmadmin/plugin/gva/model"`,
+				Path:        filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "plugin", "kma", "gen", "main.go"),
+				ImportPath:  `"github.com/kumo-group/kmadmin/plugin/kma/model"`,
 				PackageName: "model",
 				StructName:  "User",
 				IsNew:       true,
@@ -85,8 +85,8 @@ func TestPluginGenModel_Rollback(t *testing.T) {
 			name: "测试 KmaUser 回滚",
 			fields: fields{
 				Type:        TypePluginGen,
-				Path:        filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "plugin", "gva", "gen", "main.go"),
-				ImportPath:  `"github.com/kumo-group/kmadmin/plugin/gva/model"`,
+				Path:        filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "plugin", "kma", "gen", "main.go"),
+				ImportPath:  `"github.com/kumo-group/kmadmin/plugin/kma/model"`,
 				PackageName: "model",
 				StructName:  "User",
 				IsNew:       false,
@@ -96,8 +96,8 @@ func TestPluginGenModel_Rollback(t *testing.T) {
 			name: "测试 KmaUser 回滚",
 			fields: fields{
 				Type:        TypePluginGen,
-				Path:        filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "plugin", "gva", "gen", "main.go"),
-				ImportPath:  `"github.com/kumo-group/kmadmin/plugin/gva/model"`,
+				Path:        filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "plugin", "kma", "gen", "main.go"),
+				ImportPath:  `"github.com/kumo-group/kmadmin/plugin/kma/model"`,
 				PackageName: "model",
 				StructName:  "User",
 				IsNew:       true,

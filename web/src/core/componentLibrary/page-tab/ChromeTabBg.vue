@@ -12,18 +12,18 @@ defineOptions({ name: 'PageTabChromeBg' })
   <svg class="h-full w-full">
     <defs>
       <symbol
-        id="gva-chrome-geometry-left"
+        id="kma-chrome-geometry-left"
         viewBox="0 0 214 36"
         preserveAspectRatio="none"
       >
         <path d="M17 0h197v36H0v-2c4.5 0 9-3.5 9-8V8c0-4.5 3.5-8 8-8z" />
       </symbol>
       <symbol
-        id="gva-chrome-geometry-right"
+        id="kma-chrome-geometry-right"
         viewBox="0 0 214 36"
         preserveAspectRatio="none"
       >
-        <use xlink:href="#gva-chrome-geometry-left" />
+        <use xlink:href="#kma-chrome-geometry-left" />
       </symbol>
       <clipPath>
         <rect x="0" width="100%" height="100%" />
@@ -31,7 +31,7 @@ defineOptions({ name: 'PageTabChromeBg' })
     </defs>
     <svg width="51%" height="100%">
       <use
-        xlink:href="#gva-chrome-geometry-left"
+        xlink:href="#kma-chrome-geometry-left"
         width="214"
         height="100%"
         fill="currentColor"
@@ -40,7 +40,7 @@ defineOptions({ name: 'PageTabChromeBg' })
     <g transform="scale(-1, 1)">
       <svg x="-100%" y="0" width="51%" height="100%">
         <use
-          xlink:href="#gva-chrome-geometry-right"
+          xlink:href="#kma-chrome-geometry-right"
           width="214"
           height="100%"
           fill="currentColor"

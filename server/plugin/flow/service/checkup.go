@@ -291,11 +291,11 @@ func manageableFlows(ctx context.Context, filter uuid.UUID) ([]model.Flow, error
 	}
 	db := global.KMA_DB.WithContext(datascope.WithSystem(ctx)).Model(new(model.Flow))
 	if filter != uuid.Nil {
-		db = db.Where("gva_flow.uuid = ?", filter)
+		db = db.Where("kma_flow.uuid = ?", filter)
 	}
 	if !identity.IsSystem && identity.AuthorityID != 888 {
 		db = db.Joins(
-			"JOIN gva_flow_grants grant_row ON grant_row.flow_uuid = gva_flow.uuid AND grant_row.deleted_at IS NULL",
+			"JOIN kma_flow_grants grant_row ON grant_row.flow_uuid = kma_flow.uuid AND grant_row.deleted_at IS NULL",
 		).Where("grant_row.authority_id = ? AND grant_row.can_manage = ?", identity.AuthorityID, true)
 	}
 	var count int64
@@ -303,7 +303,7 @@ func manageableFlows(ctx context.Context, filter uuid.UUID) ([]model.Flow, error
 		return []model.Flow{}, err
 	}
 	var flows []model.Flow
-	if err := db.Order("gva_flow.id ASC").Find(&flows).Error; err != nil {
+	if err := db.Order("kma_flow.id ASC").Find(&flows).Error; err != nil {
 		return nil, err
 	}
 	return flows, nil

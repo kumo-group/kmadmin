@@ -16,7 +16,7 @@ func TestGormMigratesReportTables(t *testing.T) {
 	for _, entity := range model.AllModels() {
 		require.True(t, db.Migrator().HasTable(entity))
 	}
-	require.True(t, db.Migrator().HasIndex(&model.Run{}, "idx_gva_report_runs_idempotency_key"))
+	require.True(t, db.Migrator().HasIndex(&model.Run{}, "idx_kma_report_runs_idempotency_key"))
 	require.True(t, db.Migrator().HasIndex(&model.DeliveryLog{}, "idx_report_delivery_recipient"))
 }
 
@@ -44,7 +44,7 @@ func TestGormRemovesLegacyCreatorColumn(t *testing.T) {
 	for _, entity := range model.AllModels() {
 		require.NoError(t, db.Migrator().CreateTable(entity))
 	}
-	require.NoError(t, db.Exec("ALTER TABLE gva_reports ADD COLUMN creator_user_id integer NOT NULL DEFAULT 0").Error)
+	require.NoError(t, db.Exec("ALTER TABLE kma_reports ADD COLUMN creator_user_id integer NOT NULL DEFAULT 0").Error)
 	require.True(t, db.Migrator().HasColumn(&model.Report{}, "creator_user_id"))
 
 	old := global.KMA_CONFIG.System.DisableAutoMigrate

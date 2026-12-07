@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="gva-search-box">
+    <div class="kma-search-box">
       <div class="flex flex-wrap items-start justify-between gap-3 pb-4">
         <div>
           <div class="text-lg font-semibold">{{ definition.name || '提交记录' }}</div>
@@ -29,7 +29,7 @@
       </div>
     </div>
 
-    <div class="gva-table-box">
+    <div class="kma-table-box">
       <el-table v-loading="loading" :data="tableData" row-key="ID">
         <el-table-column label="提交ID" prop="ID" width="100" />
         <el-table-column label="版本" width="90">
@@ -52,7 +52,7 @@
         </el-table-column>
       </el-table>
 
-      <div class="gva-pagination">
+      <div class="kma-pagination">
         <el-pagination
           layout="total, sizes, prev, pager, next, jumper"
           :current-page="page"

@@ -2,7 +2,7 @@ import { cva } from 'class-variance-authority'
 import { cn, FOCUS_RING } from '../utils'
 
 // 菜单项配色变体：三种菜单风格 × 选中态 × 角色（普通项 / 分组标题）。
-// 深浅由侧栏容器的语义 token 决定（见 useSidebarTheme 的 .gva-sider-dark 作用域）。
+// 深浅由侧栏容器的语义 token 决定（见 useSidebarTheme 的 .kma-sider-dark 作用域）。
 // 配色只用语义 token + 主色弱底 rgb(var(--primary-color)/α)。
 export const menuItemVariants = cva(
   'group/mi relative flex w-full items-center gap-2 appearance-none bg-transparent cursor-pointer select-none whitespace-nowrap text-[14px] leading-none transition-colors outline-none',
@@ -10,7 +10,7 @@ export const menuItemVariants = cva(
     variants: {
       theme: {
         design: 'rounded-none',
-        light: 'rounded-[var(--gva-radius)]',
+        light: 'rounded-[var(--kma-radius)]',
         group: 'rounded-lg'
       },
       active: { true: '', false: '' },
@@ -51,7 +51,7 @@ export const menuItemVariants = cva(
   }
 )
 
-// 侧栏容器底色：统一跟随 container（随全局明暗 / .gva-sider-dark 作用域自适应）。
+// 侧栏容器底色：统一跟随 container（随全局明暗 / .kma-sider-dark 作用域自适应）。
 export const SIDEBAR_SURFACE = 'bg-container text-base-text'
 
 // 菜单角标：文本胶囊 / 纯圆点两种形态 × 五档语义色 × 行内 / 浮于右上角两种定位。

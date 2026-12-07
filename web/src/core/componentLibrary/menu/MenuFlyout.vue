@@ -12,7 +12,7 @@ const props = defineProps({
   node: { type: Object, required: true }
 })
 
-const ctx = inject('gvaMenuCtx')
+const ctx = inject('kmaMenuCtx')
 const open = ref(false)
 let timer = null
 const enter = () => {
@@ -35,7 +35,7 @@ const flyoutToggle = (node) => {
     ? flyoutOpen.value.filter((k) => k !== node.name)
     : [...flyoutOpen.value, node.name]
 }
-provide('gvaMenuCtx', {
+provide('kmaMenuCtx', {
   ...ctx,
   collapsed: ref(false),
   openKeys: flyoutOpen,

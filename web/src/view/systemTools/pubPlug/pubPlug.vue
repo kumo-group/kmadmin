@@ -1,5 +1,5 @@
 <template>
-  <div class="gva-form-box">
+  <div class="kma-form-box">
     <div class="p-4 bg-white dark:bg-slate-900">
       <WarningBar
         title="仅支持「全栈标准插件」（由插件模板生成、同时含 web 与 server 目录）。下面依次为插件定义要随包一起安装的菜单 / API / 字典，点击「生成」会写入该插件 initialize 目录下对应的初始化代码，安装插件时自动注册、无需再手动配置。纯前端 / 纯后端 / 非标准插件请自行打包。"

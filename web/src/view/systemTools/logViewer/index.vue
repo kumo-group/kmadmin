@@ -4,18 +4,18 @@
     class="p-2 flex flex-col overflow-hidden bg-main text-base-text"
     :style="{ height: rootHeight }"
   >
-    <section class="gva-table-box !my-0 !p-0 h-full min-h-0 flex-1 overflow-hidden rounded-[var(--gva-radius)] border border-border shadow-card md:grid md:grid-cols-[240px_minmax(0,1fr)]">
+    <section class="kma-table-box !my-0 !p-0 h-full min-h-0 flex-1 overflow-hidden rounded-[var(--kma-radius)] border border-border shadow-card md:grid md:grid-cols-[240px_minmax(0,1fr)]">
       <aside class="hidden min-h-0 border-r border-border md:flex md:flex-col">
         <div class="border-b border-border p-3">
           <div class="mb-3 flex items-center justify-between">
             <el-tooltip content="上个月" placement="top">
-              <button type="button" class="gva-tool-btn h-8 w-8" aria-label="上个月" @click="changeMonth(-1)">
+              <button type="button" class="kma-tool-btn h-8 w-8" aria-label="上个月" @click="changeMonth(-1)">
                 <svg-icon icon="lucide:chevron-left" class="h-4 w-4" />
               </button>
             </el-tooltip>
             <strong class="text-sm font-semibold tracking-wide">{{ monthLabel }}</strong>
             <el-tooltip content="下个月" placement="top">
-              <button type="button" class="gva-tool-btn h-8 w-8" aria-label="下个月" @click="changeMonth(1)">
+              <button type="button" class="kma-tool-btn h-8 w-8" aria-label="下个月" @click="changeMonth(1)">
                 <svg-icon icon="lucide:chevron-right" class="h-4 w-4" />
               </button>
             </el-tooltip>
@@ -78,11 +78,11 @@
       <main class="flex h-full min-h-0 min-w-0 flex-col">
         <div class="border-b border-border p-3 md:hidden">
           <div class="mb-3 flex items-center justify-between">
-            <button type="button" class="gva-tool-btn h-8 w-8" aria-label="上个月" @click="changeMonth(-1)">
+            <button type="button" class="kma-tool-btn h-8 w-8" aria-label="上个月" @click="changeMonth(-1)">
               <svg-icon icon="lucide:chevron-left" class="h-4 w-4" />
             </button>
             <strong class="text-sm">{{ monthLabel }}</strong>
-            <button type="button" class="gva-tool-btn h-8 w-8" aria-label="下个月" @click="changeMonth(1)">
+            <button type="button" class="kma-tool-btn h-8 w-8" aria-label="下个月" @click="changeMonth(1)">
               <svg-icon icon="lucide:chevron-right" class="h-4 w-4" />
             </button>
           </div>
@@ -141,14 +141,14 @@
           <div class="flex items-center gap-1">
             <span class="mr-2 hidden rounded-full bg-muted px-2.5 py-1 text-[11px] text-muted-foreground sm:inline">{{ contentMeta }}</span>
             <el-tooltip content="复制已加载日志" placement="top">
-              <button type="button" class="gva-tool-btn h-8 w-8" aria-label="复制已加载日志" :disabled="!content" @click="copyContent">
+              <button type="button" class="kma-tool-btn h-8 w-8" aria-label="复制已加载日志" :disabled="!content" @click="copyContent">
                 <svg-icon icon="lucide:copy" class="h-4 w-4" />
               </button>
             </el-tooltip>
             <el-tooltip content="刷新当前日志" placement="top">
               <button
                 type="button"
-                class="gva-tool-btn h-8 w-8"
+                class="kma-tool-btn h-8 w-8"
                 aria-label="刷新当前日志"
                 :disabled="!activePath || contentBusy"
                 @click="refreshContent"

@@ -41,7 +41,7 @@ export const applyElementPlusTheme = ({ themeColors: colors, settings, isDark })
   setElementPlusColor('error', colors.error, mode)
   setElementPlusColor('info', colors.info, mode)
 
-  root.setProperty('--gva-radius', radius)
+  root.setProperty('--kma-radius', radius)
   root.setProperty('--el-border-radius-base', radius)
   root.setProperty('--el-card-border-radius', radius)
 }

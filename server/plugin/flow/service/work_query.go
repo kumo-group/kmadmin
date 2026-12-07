@@ -21,11 +21,11 @@ func (s *WorkService) GetStartableList(ctx context.Context) ([]model.StartableFl
 		return nil, errors.New("查询可发起流程需要登录用户身份")
 	}
 	db := global.KMA_DB.WithContext(datascope.WithSystem(ctx)).
-		Table("gva_flow AS flow").
-		Joins("JOIN gva_flow_version AS version ON version.id = flow.current_version_id AND version.deleted_at IS NULL").
+		Table("kma_flow AS flow").
+		Joins("JOIN kma_flow_version AS version ON version.id = flow.current_version_id AND version.deleted_at IS NULL").
 		Where("flow.deleted_at IS NULL AND flow.enabled = ? AND version.status = ?", true, model.VersionStatusPublished)
 	if identity.AuthorityID != 888 {
-		db = db.Joins("JOIN gva_flow_grants AS start_grant ON start_grant.flow_uuid = flow.uuid AND start_grant.deleted_at IS NULL").
+		db = db.Joins("JOIN kma_flow_grants AS start_grant ON start_grant.flow_uuid = flow.uuid AND start_grant.deleted_at IS NULL").
 			Where("start_grant.authority_id = ? AND (start_grant.can_start = ? OR start_grant.can_manage = ?)", identity.AuthorityID, true, true)
 	}
 	var flows []model.Flow
@@ -146,15 +146,15 @@ func (s *WorkService) GetFlowOptions(ctx context.Context, view string) ([]model.
 		return nil, errors.New("查询实例流程选项需要登录用户身份")
 	}
 	db := global.KMA_DB.WithContext(datascope.WithSystem(ctx)).
-		Table("gva_flow AS flow").Where("flow.deleted_at IS NULL")
+		Table("kma_flow AS flow").Where("flow.deleted_at IS NULL")
 	switch strings.ToLower(strings.TrimSpace(view)) {
 	case "", "related":
 		db = db.Where(`EXISTS (
-			SELECT 1 FROM gva_flow_transition_example AS work
+			SELECT 1 FROM kma_flow_transition_example AS work
 			WHERE work.flow_uuid = flow.uuid
 				AND work.deleted_at IS NULL
 				AND (work.starter = ? OR EXISTS (
-					SELECT 1 FROM gva_flow_task AS participant
+					SELECT 1 FROM kma_flow_task AS participant
 					WHERE participant.work_uuid = work.work_uuid
 						AND participant.assignee_id = ?
 						AND participant.deleted_at IS NULL
@@ -163,7 +163,7 @@ func (s *WorkService) GetFlowOptions(ctx context.Context, view string) ([]model.
 	case "manage", "management":
 		if identity.AuthorityID != 888 {
 			db = db.Joins(
-				"JOIN gva_flow_grants AS access_grant ON access_grant.flow_uuid = flow.uuid AND access_grant.deleted_at IS NULL",
+				"JOIN kma_flow_grants AS access_grant ON access_grant.flow_uuid = flow.uuid AND access_grant.deleted_at IS NULL",
 			).Where(
 				"access_grant.authority_id = ? AND (access_grant.can_view = ? OR access_grant.can_edit = ? OR access_grant.can_manage = ?)",
 				identity.AuthorityID, true, true, true,
@@ -189,8 +189,8 @@ func (s *WorkService) GetList(ctx context.Context, info model.WorkSearch) ([]mod
 	case "", "related":
 		db = global.KMA_DB.WithContext(datascope.WithSystem(ctx)).Model(new(model.TransitionExample)).
 			Where(`starter = ? OR EXISTS (
-				SELECT 1 FROM gva_flow_task AS participant
-				WHERE participant.work_uuid = gva_flow_transition_example.work_uuid
+				SELECT 1 FROM kma_flow_task AS participant
+				WHERE participant.work_uuid = kma_flow_transition_example.work_uuid
 					AND participant.assignee_id = ?
 					AND participant.deleted_at IS NULL
 			)`, identity.UserID, identity.UserID)
@@ -198,8 +198,8 @@ func (s *WorkService) GetList(ctx context.Context, info model.WorkSearch) ([]mod
 		db = global.KMA_DB.WithContext(ctx).Model(new(model.TransitionExample))
 		if identity.AuthorityID != 888 {
 			db = db.Where(`EXISTS (
-				SELECT 1 FROM gva_flow_grants AS management_grant
-				WHERE management_grant.flow_uuid = gva_flow_transition_example.flow_uuid
+				SELECT 1 FROM kma_flow_grants AS management_grant
+				WHERE management_grant.flow_uuid = kma_flow_transition_example.flow_uuid
 					AND management_grant.authority_id = ?
 					AND (management_grant.can_view = ? OR management_grant.can_edit = ? OR management_grant.can_manage = ?)
 					AND management_grant.deleted_at IS NULL

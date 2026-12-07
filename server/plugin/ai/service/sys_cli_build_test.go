@@ -69,7 +69,7 @@ func TestBuildCliBinaryCompilesBinary(t *testing.T) {
 	}
 	_, testFile, _, _ := runtime.Caller(0)
 	serverRoot := filepath.Join(filepath.Dir(testFile), "..", "..", "..")
-	absRoot := filepath.Join(serverRoot, ".gva-build-test")
+	absRoot := filepath.Join(serverRoot, ".kma-build-test")
 	if err := os.MkdirAll(absRoot, 0o755); err != nil {
 		t.Fatalf("mkdirall: %v", err)
 	}
@@ -79,7 +79,7 @@ func TestBuildCliBinaryCompilesBinary(t *testing.T) {
 	if err != nil {
 		t.Fatalf("mkdirtemp: %v", err)
 	}
-	if err := copyCliSources(filepath.Join(serverRoot, "cmd", "gva"), buildDir); err != nil {
+	if err := copyCliSources(filepath.Join(serverRoot, "cmd", "kma"), buildDir); err != nil {
 		t.Fatalf("copyCliSources: %v", err)
 	}
 	manifest := []byte(`{"name":"cpt","version":"v1","server":{"baseURL":"http://127.0.0.1:8888/api","authHeader":"x-token"},"commands":[]}`)

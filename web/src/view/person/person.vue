@@ -484,7 +484,7 @@
     /* ===== 卡片通用 ===== */
     .profile-card {
       @apply bg-white dark:bg-slate-800 border border-gray-100 dark:border-slate-700 shadow-sm;
-      border-radius: var(--gva-radius, 0.75rem);
+      border-radius: var(--kma-radius, 0.75rem);
     }
 
     /* ===== 左侧卡片 ===== */

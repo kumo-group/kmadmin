@@ -1,5 +1,5 @@
 <template>
-  <div class="gva-form-box mx-auto max-w-3xl">
+  <div class="kma-form-box mx-auto max-w-3xl">
     <div class="mb-5 flex flex-wrap items-start justify-between gap-3">
       <div>
         <div class="text-xl font-semibold">{{ runtime.name || '填写表单' }}</div>

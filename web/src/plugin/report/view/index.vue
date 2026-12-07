@@ -1,12 +1,12 @@
 <template>
   <div v-loading="loading || saving" class="flex flex-col gap-3">
     <template v-if="reportMode === 'list'">
-      <section class="gva-table-box">
+      <section class="kma-table-box">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div class="text-sm text-[var(--el-text-color-secondary)]">
             共 {{ reportPagination.total }} 个报表
           </div>
-          <div class="gva-btn-list">
+          <div class="kma-btn-list">
             <el-button v-if="btnAuth.reportCreate" type="primary" @click="createNew">
               <svg-icon icon="lucide:plus" class="mr-1 h-4 w-4" />
               新建报表
@@ -51,7 +51,7 @@
             </template>
           </el-table-column>
         </el-table>
-        <div class="gva-pagination">
+        <div class="kma-pagination">
           <el-pagination
             v-model:current-page="reportPagination.page"
             v-model:page-size="reportPagination.pageSize"
@@ -66,7 +66,7 @@
     </template>
     <template v-else>
     <header
-      class="sticky top-0 z-20 flex items-center justify-between gap-3.5 rounded-[var(--gva-radius,8px)] border border-[var(--el-border-color-light)] bg-[var(--el-bg-color)] px-3.5 py-3 max-[720px]:flex-col max-[720px]:items-stretch"
+      class="sticky top-0 z-20 flex items-center justify-between gap-3.5 rounded-[var(--kma-radius,8px)] border border-[var(--el-border-color-light)] bg-[var(--el-bg-color)] px-3.5 py-3 max-[720px]:flex-col max-[720px]:items-stretch"
     >
       <div
         class="flex flex-wrap items-center gap-2.5 [&>.el-select]:w-60 max-[720px]:[&>.el-select]:w-full"
@@ -183,7 +183,7 @@
 
     <section
       v-if="current?.definition.parameters?.length"
-      class="flex flex-wrap items-center justify-start gap-3.5 rounded-[var(--gva-radius,8px)] border border-[var(--el-border-color-light)] bg-[var(--el-bg-color)] px-3.5 py-3"
+      class="flex flex-wrap items-center justify-start gap-3.5 rounded-[var(--kma-radius,8px)] border border-[var(--el-border-color-light)] bg-[var(--el-bg-color)] px-3.5 py-3"
     >
       <div
         v-for="parameter in current.definition.parameters"

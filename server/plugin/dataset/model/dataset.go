@@ -29,7 +29,7 @@ type Dataset struct {
 	PublishedRevision   *DatasetRevision `json:"publishedRevision,omitempty" form:"-" gorm:"foreignKey:PublishedRevisionID"`
 }
 
-func (Dataset) TableName() string { return "gva_datasets" }
+func (Dataset) TableName() string { return "kma_datasets" }
 
 type DatasetRevision struct {
 	gorm.KMA_MODEL
@@ -49,7 +49,7 @@ type DatasetRevision struct {
 	Joins           []DatasetJoin      `json:"joins" form:"-" gorm:"foreignKey:RevisionID;constraint:OnDelete:CASCADE"`
 }
 
-func (DatasetRevision) TableName() string { return "gva_dataset_revisions" }
+func (DatasetRevision) TableName() string { return "kma_dataset_revisions" }
 
 type DatasetField struct {
 	gorm.KMA_MODEL
@@ -74,7 +74,7 @@ type DatasetField struct {
 	Description        string `json:"description" gorm:"size:512"`
 }
 
-func (DatasetField) TableName() string { return "gva_dataset_fields" }
+func (DatasetField) TableName() string { return "kma_dataset_fields" }
 
 type DatasetJoin struct {
 	gorm.KMA_MODEL
@@ -88,7 +88,7 @@ type DatasetJoin struct {
 	Sort        int    `json:"sort" gorm:"index"`
 }
 
-func (DatasetJoin) TableName() string { return "gva_dataset_joins" }
+func (DatasetJoin) TableName() string { return "kma_dataset_joins" }
 
 type DatasetParameter struct {
 	gorm.KMA_MODEL
@@ -105,7 +105,7 @@ type DatasetParameter struct {
 	Sort         int    `json:"sort" gorm:"index"`
 }
 
-func (DatasetParameter) TableName() string { return "gva_dataset_parameters" }
+func (DatasetParameter) TableName() string { return "kma_dataset_parameters" }
 
 type DatasetGrant struct {
 	gorm.KMA_MODEL
@@ -115,7 +115,7 @@ type DatasetGrant struct {
 	CanExecute  bool `json:"canExecute"`
 }
 
-func (DatasetGrant) TableName() string { return "gva_dataset_grants" }
+func (DatasetGrant) TableName() string { return "kma_dataset_grants" }
 
 type DatasetQueryLog struct {
 	gorm.KMA_MODEL
@@ -132,7 +132,7 @@ type DatasetQueryLog struct {
 	ErrorSummary   string `json:"errorSummary" gorm:"size:512"`
 }
 
-func (DatasetQueryLog) TableName() string { return "gva_dataset_query_logs" }
+func (DatasetQueryLog) TableName() string { return "kma_dataset_query_logs" }
 
 func AllModels() []any {
 	return []any{

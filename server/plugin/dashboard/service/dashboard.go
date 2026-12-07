@@ -266,7 +266,7 @@ func (s DashboardService) List(ctx context.Context, input model.DashboardSearch)
 	}
 	admin := identity.IsSystem || identity.AuthorityID == dashboardAdminAuthorityID
 	if !admin {
-		db = db.Joins("JOIN gva_dashboard_grants dashboard_grant ON dashboard_grant.dashboard_id = gva_dashboards.id AND dashboard_grant.deleted_at IS NULL").
+		db = db.Joins("JOIN kma_dashboard_grants dashboard_grant ON dashboard_grant.dashboard_id = kma_dashboards.id AND dashboard_grant.deleted_at IS NULL").
 			Where("dashboard_grant.authority_id = ? AND (dashboard_grant.can_view = ? OR dashboard_grant.can_edit = ? OR dashboard_grant.can_manage = ?)", identity.AuthorityID, true, true, true)
 	}
 	if name := strings.TrimSpace(input.Name); name != "" {
@@ -284,7 +284,7 @@ func (s DashboardService) List(ctx context.Context, input model.DashboardSearch)
 	if limit > 0 {
 		db = db.Limit(limit).Offset(offset)
 	}
-	err = db.Order("gva_dashboards.updated_at DESC, gva_dashboards.id DESC").Find(&list).Error
+	err = db.Order("kma_dashboards.updated_at DESC, kma_dashboards.id DESC").Find(&list).Error
 	if err != nil {
 		return nil, 0, err
 	}

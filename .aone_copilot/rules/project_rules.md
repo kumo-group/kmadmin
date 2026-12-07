@@ -458,7 +458,7 @@ API函数的Swagger注释不仅用于生成API文档，也是前端开发的重�
 - **规范**:
   ```vue
   <template>
-    <div class="gva-table">
+    <div class="kma-table">
       <!-- 组件内容 -->
     </div>
   </template>

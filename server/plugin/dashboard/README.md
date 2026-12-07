@@ -36,11 +36,11 @@ import (
 
 | 表名 | 用途 |
 | --- | --- |
-| `gva_dashboards` | 看板基本信息、状态、刷新周期、布局和乐观锁版本 |
-| `gva_dashboard_panels` | 面板数据集查询、图表配置和网格布局 |
-| `gva_dashboard_variables` | 全局变量及 Dataset 参数绑定 |
-| `gva_dashboard_grants` | 角色级对象授权 |
-| `gva_dashboard_configs` | 单行运行限制和版本号 |
+| `kma_dashboards` | 看板基本信息、状态、刷新周期、布局和乐观锁版本 |
+| `kma_dashboard_panels` | 面板数据集查询、图表配置和网格布局 |
+| `kma_dashboard_variables` | 全局变量及 Dataset 参数绑定 |
+| `kma_dashboard_grants` | 角色级对象授权 |
+| `kma_dashboard_configs` | 单行运行限制和版本号 |
 
 ## 4. 配置说明
 

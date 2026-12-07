@@ -1,14 +1,14 @@
 <template>
   <div class="space-y-2 pt-2">
     <!-- 首载骨架 -->
-    <div v-if="!loaded" class="gva-card bg-container p-4">
+    <div v-if="!loaded" class="kma-card bg-container p-4">
       <el-skeleton :rows="6" animated />
     </div>
 
     <template v-else>
       <!-- KPI 行 -->
       <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
-        <div v-for="tile in kpiTiles" :key="tile.key" class="gva-card bg-container px-4 py-3">
+        <div v-for="tile in kpiTiles" :key="tile.key" class="kma-card bg-container px-4 py-3">
           <div class="text-xs text-muted-foreground tracking-wide">{{ tile.label }}</div>
           <div class="mt-0.5 text-2xl font-semibold leading-snug" :class="tile.valueClass">
             {{ tile.value }}<span v-if="tile.suffix" class="text-xs font-normal text-muted-foreground ml-1">{{
@@ -27,7 +27,7 @@
       <!-- 双栏面板 -->
       <div class="grid grid-cols-1 lg:grid-cols-5 gap-3">
         <!-- CPU 每核负载 -->
-        <div class="lg:col-span-3 gva-card bg-container px-4 py-3">
+        <div class="lg:col-span-3 kma-card bg-container px-4 py-3">
           <div class="flex items-baseline justify-between mb-2.5">
             <span class="text-sm font-semibold tracking-tight text-base-text">CPU 每核负载</span>
             <span class="text-xs text-muted-foreground">{{ coreSummary }}</span>
@@ -44,7 +44,7 @@
         </div>
 
         <!-- 磁盘 -->
-        <div class="lg:col-span-2 gva-card bg-container px-4 py-3">
+        <div class="lg:col-span-2 kma-card bg-container px-4 py-3">
           <div class="flex items-baseline justify-between mb-2.5">
             <span class="text-sm font-semibold tracking-tight text-base-text">磁盘</span>
             <span class="text-xs text-muted-foreground">{{ disks.length }} 个挂载点</span>

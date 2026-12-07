@@ -28,8 +28,8 @@ func TestPluginEnter_Injection(t *testing.T) {
 			name: "测试 Gva插件UserApi 注入",
 			fields: fields{
 				Type:            TypePluginApiEnter,
-				Path:            filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "plugin", "gva", "api", "enter.go"),
-				ImportPath:      `"github.com/kumo-group/kmadmin/plugin/gva/service"`,
+				Path:            filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "plugin", "kma", "api", "enter.go"),
+				ImportPath:      `"github.com/kumo-group/kmadmin/plugin/kma/service"`,
 				StructName:      "User",
 				StructCamelName: "user",
 				ModuleName:      "serviceUser",
@@ -43,8 +43,8 @@ func TestPluginEnter_Injection(t *testing.T) {
 			name: "测试 Gva插件UserRouter 注入",
 			fields: fields{
 				Type:            TypePluginRouterEnter,
-				Path:            filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "plugin", "gva", "router", "enter.go"),
-				ImportPath:      `"github.com/kumo-group/kmadmin/plugin/gva/api"`,
+				Path:            filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "plugin", "kma", "router", "enter.go"),
+				ImportPath:      `"github.com/kumo-group/kmadmin/plugin/kma/api"`,
 				StructName:      "User",
 				StructCamelName: "user",
 				ModuleName:      "userApi",
@@ -58,7 +58,7 @@ func TestPluginEnter_Injection(t *testing.T) {
 			name: "测试 Gva插件UserService 注入",
 			fields: fields{
 				Type:            TypePluginServiceEnter,
-				Path:            filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "plugin", "gva", "service", "enter.go"),
+				Path:            filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "plugin", "kma", "service", "enter.go"),
 				ImportPath:      "",
 				StructName:      "User",
 				StructCamelName: "user",
@@ -70,10 +70,10 @@ func TestPluginEnter_Injection(t *testing.T) {
 			wantErr: false,
 		},
 		{
-			name: "测试 gva的User 注入",
+			name: "测试 kma 的User 注入",
 			fields: fields{
 				Type:            TypePluginServiceEnter,
-				Path:            filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "plugin", "gva", "service", "enter.go"),
+				Path:            filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "plugin", "kma", "service", "enter.go"),
 				ImportPath:      "",
 				StructName:      "User",
 				StructCamelName: "user",
@@ -132,8 +132,8 @@ func TestPluginEnter_Rollback(t *testing.T) {
 			name: "测试 Gva插件UserRouter 回滚",
 			fields: fields{
 				Type:            TypePluginRouterEnter,
-				Path:            filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "plugin", "gva", "router", "enter.go"),
-				ImportPath:      `"github.com/kumo-group/kmadmin/plugin/gva/api"`,
+				Path:            filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "plugin", "kma", "router", "enter.go"),
+				ImportPath:      `"github.com/kumo-group/kmadmin/plugin/kma/api"`,
 				StructName:      "User",
 				StructCamelName: "user",
 				ModuleName:      "userApi",
@@ -147,8 +147,8 @@ func TestPluginEnter_Rollback(t *testing.T) {
 			name: "测试 Gva插件UserApi 回滚",
 			fields: fields{
 				Type:            TypePluginApiEnter,
-				Path:            filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "plugin", "gva", "api", "enter.go"),
-				ImportPath:      `"github.com/kumo-group/kmadmin/plugin/gva/service"`,
+				Path:            filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "plugin", "kma", "api", "enter.go"),
+				ImportPath:      `"github.com/kumo-group/kmadmin/plugin/kma/service"`,
 				StructName:      "User",
 				StructCamelName: "user",
 				ModuleName:      "serviceUser",
@@ -162,7 +162,7 @@ func TestPluginEnter_Rollback(t *testing.T) {
 			name: "测试 Gva插件UserService 回滚",
 			fields: fields{
 				Type:            TypePluginServiceEnter,
-				Path:            filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "plugin", "gva", "service", "enter.go"),
+				Path:            filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "plugin", "kma", "service", "enter.go"),
 				ImportPath:      "",
 				StructName:      "User",
 				StructCamelName: "user",

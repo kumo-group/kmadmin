@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="gva-search-box">
+    <div class="kma-search-box">
       <el-form :inline="true" :model="searchInfo" @keyup.enter="onSearch">
         <el-form-item label="关键词">
           <el-input
@@ -59,8 +59,8 @@
       </el-form>
     </div>
 
-    <div class="gva-table-box">
-      <div class="gva-btn-list">
+    <div class="kma-table-box">
+      <div class="kma-btn-list">
         <el-button
           type="primary"
           :disabled="selection.length === 0"
@@ -126,7 +126,7 @@
         </el-table-column>
       </el-table>
 
-      <div class="gva-pagination">
+      <div class="kma-pagination">
         <el-pagination
           :current-page="page"
           :page-size="pageSize"

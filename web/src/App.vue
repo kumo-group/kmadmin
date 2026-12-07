@@ -32,15 +32,15 @@
     font-weight: 400 !important;
   }
 
-  .gva-body-h {
+  .kma-body-h {
     min-height: calc(100% - 3rem);
   }
 
-  .gva-container {
+  .kma-container {
     height: calc(100% - 2.5rem);
   }
 
-  .gva-container2 {
+  .kma-container2 {
     height: calc(100% - 2.5rem);
   }
 </style>
