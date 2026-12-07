@@ -5,11 +5,11 @@ import (
 	"net/http"
 
 	"github.com/gin-gonic/gin"
+	"github.com/kumo-group/kmadmin/global/logger"
 	"github.com/kumo-group/kmadmin/model/common/response"
 	"github.com/kumo-group/kmadmin/plugin/customform/model"
 	customRequest "github.com/kumo-group/kmadmin/plugin/customform/model/request"
 	customResponse "github.com/kumo-group/kmadmin/plugin/customform/model/response"
-	"github.com/kumo-group/kmadmin/utils/logger"
 )
 
 type formAPI struct{}

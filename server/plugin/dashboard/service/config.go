@@ -8,11 +8,12 @@ import (
 	"time"
 
 	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/global/logger"
+	pgorm "github.com/kumo-group/kmadmin/pkg/gorm"
 	dashboardConfig "github.com/kumo-group/kmadmin/plugin/dashboard/config"
 	"github.com/kumo-group/kmadmin/plugin/dashboard/model"
 	dashboardReq "github.com/kumo-group/kmadmin/plugin/dashboard/model/request"
 	"github.com/kumo-group/kmadmin/plugin/dashboard/plugin"
-	"github.com/kumo-group/kmadmin/utils/logger"
 	"gorm.io/gorm"
 )
 
@@ -25,7 +26,7 @@ type ConfigService struct{}
 func defaultDashboardConfig() model.DashboardConfig {
 	value := dashboardConfig.Config{}.WithDefaults()
 	return model.DashboardConfig{
-		GVA_MODEL:            global.GVA_MODEL{ID: dashboardConfigID},
+		KMA_MODEL:            pgorm.KMA_MODEL{ID: dashboardConfigID},
 		Version:              1,
 		MaxPanels:            value.MaxPanels,
 		MaxVariables:         value.MaxVariables,

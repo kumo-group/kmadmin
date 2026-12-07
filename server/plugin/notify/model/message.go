@@ -3,13 +3,13 @@ package model
 import (
 	"time"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/pkg/gorm"
 	"gorm.io/datatypes"
 )
 
 // Template 消息模板。code 是业务方引用的稳定标识。
 type Template struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	Code             string         `json:"code" gorm:"size:128;not null;uniqueIndex;comment:模板编码"`
 	Name             string         `json:"name" gorm:"size:128;not null;comment:模板名称"`
 	Category         string         `json:"category" gorm:"size:32;not null;index;comment:消息分类"`
@@ -42,7 +42,7 @@ type ChannelOverride struct {
 
 // Message 一次业务事件产生的消息。biz_key 唯一，承担幂等职责。
 type Message struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	BizKey       string         `json:"bizKey" gorm:"size:191;not null;uniqueIndex;comment:业务幂等键"`
 	TemplateCode string         `json:"templateCode" gorm:"size:128;not null;index;comment:模板编码"`
 	Category     string         `json:"category" gorm:"size:32;not null;index;comment:消息分类"`

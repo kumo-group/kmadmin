@@ -7,8 +7,8 @@ import (
 	"time"
 
 	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/global/logger"
 	"github.com/kumo-group/kmadmin/model/system"
-	"github.com/kumo-group/kmadmin/utils/logger"
 	"gorm.io/gorm"
 )
 
@@ -55,7 +55,7 @@ func (s *SecurityConfigService) Set(ctx context.Context, cfg system.SysSecurityC
 	if err != nil {
 		return err
 	}
-	cfg.GVA_MODEL = prev.GVA_MODEL
+	cfg.KMA_MODEL = prev.KMA_MODEL
 	if err = global.GVA_DB.WithContext(ctx).Save(&cfg).Error; err != nil {
 		return err
 	}

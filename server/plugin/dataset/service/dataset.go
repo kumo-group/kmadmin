@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"github.com/kumo-group/kmadmin/global"
+	pgorm "github.com/kumo-group/kmadmin/pkg/gorm"
 	"github.com/kumo-group/kmadmin/plugin/dataset/model"
 	datasetReq "github.com/kumo-group/kmadmin/plugin/dataset/model/request"
 	datasetRes "github.com/kumo-group/kmadmin/plugin/dataset/model/response"
@@ -149,7 +150,7 @@ func (s DatasetService) Publish(ctx context.Context, datasetID uint) (dataset mo
 			return err
 		}
 		next := draft
-		next.GVA_MODEL = global.GVA_MODEL{}
+		next.KMA_MODEL = pgorm.KMA_MODEL{}
 		next.Revision = draft.Revision + 1
 		next.PublishedAt = nil
 		next.Fields = nil
@@ -298,7 +299,7 @@ func replaceGrants(tx *gorm.DB, datasetID uint, grants []datasetReq.GrantConfig)
 func cloneFields(revisionID uint, source []model.DatasetField) []model.DatasetField {
 	result := make([]model.DatasetField, 0, len(source))
 	for _, field := range source {
-		field.GVA_MODEL = global.GVA_MODEL{}
+		field.KMA_MODEL = pgorm.KMA_MODEL{}
 		field.RevisionID = revisionID
 		result = append(result, field)
 	}
@@ -308,7 +309,7 @@ func cloneFields(revisionID uint, source []model.DatasetField) []model.DatasetFi
 func cloneParameters(revisionID uint, source []model.DatasetParameter) []model.DatasetParameter {
 	result := make([]model.DatasetParameter, 0, len(source))
 	for _, parameter := range source {
-		parameter.GVA_MODEL = global.GVA_MODEL{}
+		parameter.KMA_MODEL = pgorm.KMA_MODEL{}
 		parameter.RevisionID = revisionID
 		result = append(result, parameter)
 	}
@@ -318,7 +319,7 @@ func cloneParameters(revisionID uint, source []model.DatasetParameter) []model.D
 func cloneJoins(revisionID uint, source []model.DatasetJoin) []model.DatasetJoin {
 	result := make([]model.DatasetJoin, 0, len(source))
 	for _, join := range source {
-		join.GVA_MODEL = global.GVA_MODEL{}
+		join.KMA_MODEL = pgorm.KMA_MODEL{}
 		join.RevisionID = revisionID
 		result = append(result, join)
 	}

@@ -5,9 +5,9 @@ import (
 
 	"github.com/kumo-group/kmadmin/config"
 	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/global/logger"
 	"github.com/kumo-group/kmadmin/model/system"
 	"github.com/kumo-group/kmadmin/utils"
-	"github.com/kumo-group/kmadmin/utils/logger"
 )
 
 //@author: [piexlmax](https://github.com/piexlmax)

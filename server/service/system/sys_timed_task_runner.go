@@ -13,11 +13,11 @@ import (
 	"time"
 
 	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/global/logger"
 	"github.com/kumo-group/kmadmin/model/system"
+	"github.com/kumo-group/kmadmin/pkg/sse"
 	"github.com/kumo-group/kmadmin/task"
 	"github.com/kumo-group/kmadmin/utils/datascope"
-	"github.com/kumo-group/kmadmin/utils/logger"
-	"github.com/kumo-group/kmadmin/utils/sse"
 )
 
 // 超时用 var 而非 const: 单测需收窄

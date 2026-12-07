@@ -10,12 +10,12 @@ import (
 	"time"
 
 	"github.com/gin-gonic/gin"
+	"github.com/kumo-group/kmadmin/global/logger"
 	commonRes "github.com/kumo-group/kmadmin/model/common/response"
 	"github.com/kumo-group/kmadmin/plugin/report/model"
 	reportReq "github.com/kumo-group/kmadmin/plugin/report/model/request"
 	reportRes "github.com/kumo-group/kmadmin/plugin/report/model/response"
 	reportSvc "github.com/kumo-group/kmadmin/plugin/report/service"
-	"github.com/kumo-group/kmadmin/utils/logger"
 )
 
 type reportAPI struct{}

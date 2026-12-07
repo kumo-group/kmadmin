@@ -9,6 +9,7 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/pkg/gorm"
 	"github.com/kumo-group/kmadmin/plugin/flow/model"
 	"github.com/kumo-group/kmadmin/plugin/flow/service"
 	"github.com/kumo-group/kmadmin/utils/datascope"
@@ -749,7 +750,7 @@ func onlyDefaultAuthority(ids []uint) bool {
 }
 
 func resetGraphPersistenceIDs(graph *model.Graph) {
-	graph.GVA_MODEL = global.GVA_MODEL{}
+	graph.KMA_MODEL = gorm.KMA_MODEL{}
 	for index := range graph.Nodes {
 		graph.Nodes[index].PID = 0
 		graph.Nodes[index].GraphID = 0

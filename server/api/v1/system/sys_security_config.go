@@ -2,9 +2,9 @@ package system
 
 import (
 	"github.com/gin-gonic/gin"
+	"github.com/kumo-group/kmadmin/global/logger"
 	"github.com/kumo-group/kmadmin/model/common/response"
 	"github.com/kumo-group/kmadmin/model/system"
-	"github.com/kumo-group/kmadmin/utils/logger"
 )
 
 type SecurityConfigApi struct{}

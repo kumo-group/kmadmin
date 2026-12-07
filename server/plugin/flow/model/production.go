@@ -4,7 +4,7 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/pkg/gorm"
 	"gorm.io/datatypes"
 )
 
@@ -15,7 +15,7 @@ const (
 )
 
 type FlowVersion struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	FlowUUID      uuid.UUID      `json:"flowUUID" gorm:"column:flow_uuid;type:char(36);not null;uniqueIndex:ux_flow_version_number,priority:1;index"`
 	VersionNumber uint           `json:"versionNumber" gorm:"column:version_number;not null;uniqueIndex:ux_flow_version_number,priority:2"`
 	Status        string         `json:"status" gorm:"column:status;size:20;not null;index"`
@@ -30,7 +30,7 @@ func (FlowVersion) TableName() string {
 }
 
 type FlowGrant struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	FlowUUID    uuid.UUID `json:"flowUUID" gorm:"column:flow_uuid;type:char(36);not null;uniqueIndex:ux_flow_grant_authority,priority:1"`
 	AuthorityID uint      `json:"authorityID" gorm:"column:authority_id;not null;uniqueIndex:ux_flow_grant_authority,priority:2;index"`
 	CanStart    bool      `json:"canStart" gorm:"column:can_start;not null"`
@@ -44,7 +44,7 @@ func (FlowGrant) TableName() string {
 }
 
 type FlowConfig struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	Version                   uint64         `json:"version" gorm:"column:version;not null"`
 	MaxNodesPerGraph          int            `json:"maxNodesPerGraph" gorm:"column:max_nodes_per_graph;not null"`
 	MaxParallelBranches       int            `json:"maxParallelBranches" gorm:"column:max_parallel_branches;not null"`
@@ -75,7 +75,7 @@ func (FlowConfig) TableName() string {
 }
 
 type FlowDelegation struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	OwnerUserID    uint       `json:"ownerUserID" gorm:"column:owner_user_id;not null;index:idx_flow_delegation_owner_flow_time,priority:1"`
 	DelegateUserID uint       `json:"delegateUserID" gorm:"column:delegate_user_id;not null;index"`
 	FlowUUID       *uuid.UUID `json:"flowUUID" gorm:"column:flow_uuid;type:char(36);index:idx_flow_delegation_owner_flow_time,priority:2"`
@@ -93,7 +93,7 @@ func (FlowDelegation) TableName() string {
 }
 
 type FlowSerialSequence struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	Prefix   string `json:"prefix" gorm:"column:prefix;size:32;not null;uniqueIndex:ux_flow_serial_sequence,priority:1"`
 	DatePart string `json:"datePart" gorm:"column:date_part;size:16;not null;uniqueIndex:ux_flow_serial_sequence,priority:2"`
 	Value    uint64 `json:"value" gorm:"column:value;not null"`

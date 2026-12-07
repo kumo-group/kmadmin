@@ -12,7 +12,9 @@ import (
 	"unicode/utf8"
 
 	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/global/logger"
 	"github.com/kumo-group/kmadmin/model/system"
+	pgorm "github.com/kumo-group/kmadmin/pkg/gorm"
 	"github.com/kumo-group/kmadmin/plugin/dashboard/model"
 	dashboardReq "github.com/kumo-group/kmadmin/plugin/dashboard/model/request"
 	dashboardRes "github.com/kumo-group/kmadmin/plugin/dashboard/model/response"
@@ -22,7 +24,6 @@ import (
 	datasetRes "github.com/kumo-group/kmadmin/plugin/dataset/model/response"
 	datasetService "github.com/kumo-group/kmadmin/plugin/dataset/service"
 	"github.com/kumo-group/kmadmin/utils/datascope"
-	"github.com/kumo-group/kmadmin/utils/logger"
 	"gorm.io/datatypes"
 	"gorm.io/gorm"
 )
@@ -1089,7 +1090,7 @@ func dashboardEntities(input dashboardReq.SaveDashboard) (model.Dashboard, []mod
 			return model.Dashboard{}, nil, nil, nil, marshalErr
 		}
 		panels = append(panels, model.DashboardPanel{
-			GVA_MODEL: global.GVA_MODEL{ID: item.ID},
+			KMA_MODEL: pgorm.KMA_MODEL{ID: item.ID},
 			Title:     item.Title, Description: item.Description, ChartType: item.ChartType,
 			DatasetCode: item.DatasetCode, Revision: item.Revision, QueryJSON: query,
 			ChartJSON: chart, LayoutJSON: panelLayout, Sort: item.Sort, Status: item.Status,
@@ -1106,7 +1107,7 @@ func dashboardEntities(input dashboardReq.SaveDashboard) (model.Dashboard, []mod
 			return model.Dashboard{}, nil, nil, nil, marshalErr
 		}
 		variables = append(variables, model.DashboardVariable{
-			GVA_MODEL: global.GVA_MODEL{ID: item.ID},
+			KMA_MODEL: pgorm.KMA_MODEL{ID: item.ID},
 			Name:      item.Name, Label: item.Label, Type: item.Type, DatasetCode: item.DatasetCode,
 			Parameter: item.Parameter, DefaultValueJSON: defaultValue, OptionsJSON: options,
 			Required: item.Required, Sort: item.Sort,

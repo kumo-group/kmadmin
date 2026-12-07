@@ -13,8 +13,8 @@ import (
 	"time"
 
 	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/global/logger"
 	"github.com/kumo-group/kmadmin/utils"
-	"github.com/kumo-group/kmadmin/utils/logger"
 )
 
 var mu sync.Mutex

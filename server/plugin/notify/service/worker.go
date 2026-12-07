@@ -10,11 +10,11 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/global/logger"
 	notifyConfig "github.com/kumo-group/kmadmin/plugin/notify/config"
 	"github.com/kumo-group/kmadmin/plugin/notify/model"
 	"github.com/kumo-group/kmadmin/plugin/notify/service/channel"
 	"github.com/kumo-group/kmadmin/utils/datascope"
-	"github.com/kumo-group/kmadmin/utils/logger"
 	"gorm.io/gorm"
 )
 

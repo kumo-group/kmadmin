@@ -2,12 +2,12 @@ package system
 
 import (
 	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/global/logger"
 	"github.com/kumo-group/kmadmin/model/common/response"
 	"github.com/kumo-group/kmadmin/model/system"
 	systemReq "github.com/kumo-group/kmadmin/model/system/request"
 	systemRes "github.com/kumo-group/kmadmin/model/system/response"
 	"github.com/kumo-group/kmadmin/utils"
-	"github.com/kumo-group/kmadmin/utils/logger"
 
 	"github.com/gin-gonic/gin"
 )

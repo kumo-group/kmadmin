@@ -4,13 +4,13 @@ import (
 	"fmt"
 	"sync"
 
+	"github.com/kumo-group/kmadmin/pkg/kma_cache"
 	"github.com/mark3labs/mcp-go/server"
 
 	"github.com/gin-gonic/gin"
 	"github.com/qiniu/qmgo"
 
-	"github.com/kumo-group/kmadmin/utils/gva_cache"
-	"github.com/kumo-group/kmadmin/utils/timer"
+	"github.com/kumo-group/kmadmin/pkg/timer"
 
 	"golang.org/x/sync/singleflight"
 
@@ -38,7 +38,7 @@ var (
 	GVA_ROUTERS             gin.RoutesInfo
 	GVA_ACTIVE_DBNAME       *string
 	GVA_MCP_SERVER          *server.MCPServer
-	GVA_CACHE               gva_cache.Cache
+	GVA_CACHE               kma_cache.Cache
 	lock                    sync.RWMutex
 )
 

@@ -5,12 +5,12 @@ import (
 
 	adapter "github.com/casbin/gorm-adapter/v3"
 	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/global/logger"
 	"github.com/kumo-group/kmadmin/model/example"
 	"github.com/kumo-group/kmadmin/model/media"
 	"github.com/kumo-group/kmadmin/model/system"
 	systemService "github.com/kumo-group/kmadmin/service/system"
 	"github.com/kumo-group/kmadmin/utils"
-	"github.com/kumo-group/kmadmin/utils/logger"
 	"gorm.io/gorm"
 )
 

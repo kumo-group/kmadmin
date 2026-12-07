@@ -4,12 +4,12 @@ import (
 	"strconv"
 
 	"github.com/gin-gonic/gin"
+	"github.com/kumo-group/kmadmin/global/logger"
 	commonReq "github.com/kumo-group/kmadmin/model/common/request"
 	commonRes "github.com/kumo-group/kmadmin/model/common/response"
 	"github.com/kumo-group/kmadmin/plugin/dataset/model"
 	datasetReq "github.com/kumo-group/kmadmin/plugin/dataset/model/request"
 	datasetRes "github.com/kumo-group/kmadmin/plugin/dataset/model/response"
-	"github.com/kumo-group/kmadmin/utils/logger"
 )
 
 type datasetAPI struct{}

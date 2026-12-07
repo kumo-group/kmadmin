@@ -2,12 +2,12 @@ package system
 
 import (
 	"github.com/gin-gonic/gin"
+	"github.com/kumo-group/kmadmin/global/logger"
 	"github.com/kumo-group/kmadmin/model/common/request"
 	"github.com/kumo-group/kmadmin/model/common/response"
 	"github.com/kumo-group/kmadmin/model/system"
 	systemReq "github.com/kumo-group/kmadmin/model/system/request"
 	"github.com/kumo-group/kmadmin/utils"
-	"github.com/kumo-group/kmadmin/utils/logger"
 )
 
 type OperationRecordApi struct{}

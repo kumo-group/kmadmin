@@ -64,7 +64,7 @@ func WithAssignGlobal() RedisOption {
 // NewRedisOrSkip 尝试连接 Redis；连不上则 t.Skipf（不阻塞 CI / 本地无 Redis 环境）。
 // 返回新建的 redis.UniversalClient 供调用方直接使用。
 //
-// 复用 utils/gva_cache/redis_cache_test.go 中的 ping-or-skip 模式并泛化为通用 helper。
+// 复用 pkg/kma_cache/redis_cache_test.go 中的 ping-or-skip 模式并泛化为通用 helper。
 //
 // 用法：
 //

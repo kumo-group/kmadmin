@@ -10,7 +10,7 @@ import (
 
 	"github.com/huaweicloud/huaweicloud-sdk-go-obs/obs"
 	"github.com/kumo-group/kmadmin/global"
-	"github.com/kumo-group/kmadmin/utils/logger"
+	"github.com/kumo-group/kmadmin/global/logger"
 	pkgerrors "github.com/pkg/errors"
 )
 

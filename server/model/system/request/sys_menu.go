@@ -1,8 +1,8 @@
 package request
 
 import (
-	"github.com/kumo-group/kmadmin/global"
 	"github.com/kumo-group/kmadmin/model/system"
+	"github.com/kumo-group/kmadmin/pkg/gorm"
 )
 
 // AddMenuAuthorityInfo Add menu authority info structure
@@ -21,7 +21,7 @@ type SetMenuAuthorities struct {
 
 func DefaultMenu() []system.SysBaseMenu {
 	return []system.SysBaseMenu{{
-		GVA_MODEL: global.GVA_MODEL{ID: 1},
+		KMA_MODEL: gorm.KMA_MODEL{ID: 1},
 		ParentId:  0,
 		Path:      "dashboard",
 		Name:      "dashboard",

@@ -3,7 +3,7 @@ package model
 import (
 	"time"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/pkg/gorm"
 )
 
 const (
@@ -18,7 +18,7 @@ const (
 )
 
 type Dataset struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	Name                string           `json:"name" gorm:"size:128;not null;comment:数据集名称"`
 	Code                string           `json:"code" gorm:"size:64;not null;uniqueIndex;comment:稳定标识"`
 	Description         string           `json:"description" gorm:"size:1024;comment:数据集描述"`
@@ -32,7 +32,7 @@ type Dataset struct {
 func (Dataset) TableName() string { return "gva_datasets" }
 
 type DatasetRevision struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	DatasetID       uint               `json:"datasetID" gorm:"not null;uniqueIndex:idx_dataset_revision;index"`
 	Revision        int                `json:"revision" gorm:"not null;uniqueIndex:idx_dataset_revision"`
 	Type            string             `json:"type" gorm:"size:16;not null"`
@@ -52,7 +52,7 @@ type DatasetRevision struct {
 func (DatasetRevision) TableName() string { return "gva_dataset_revisions" }
 
 type DatasetField struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	RevisionID         uint   `json:"revisionID" gorm:"not null;uniqueIndex:idx_revision_field;index"`
 	Name               string `json:"name" gorm:"size:128;not null;uniqueIndex:idx_revision_field"`
 	SourceAlias        string `json:"sourceAlias" gorm:"size:64;comment:来源表别名，base 表示主表"`
@@ -77,7 +77,7 @@ type DatasetField struct {
 func (DatasetField) TableName() string { return "gva_dataset_fields" }
 
 type DatasetJoin struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	RevisionID  uint   `json:"revisionID" gorm:"not null;index;uniqueIndex:idx_revision_join_alias"`
 	Type        string `json:"type" gorm:"size:16;not null"`
 	SourceTable string `json:"tableName" gorm:"column:table_name;size:128;not null"`
@@ -91,7 +91,7 @@ type DatasetJoin struct {
 func (DatasetJoin) TableName() string { return "gva_dataset_joins" }
 
 type DatasetParameter struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	RevisionID   uint   `json:"revisionID" gorm:"not null;uniqueIndex:idx_revision_parameter;index"`
 	Name         string `json:"name" gorm:"size:64;not null;uniqueIndex:idx_revision_parameter"`
 	Label        string `json:"label" gorm:"size:128;not null"`
@@ -108,7 +108,7 @@ type DatasetParameter struct {
 func (DatasetParameter) TableName() string { return "gva_dataset_parameters" }
 
 type DatasetGrant struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	DatasetID   uint `json:"datasetID" gorm:"not null;uniqueIndex:idx_dataset_authority;index"`
 	AuthorityID uint `json:"authorityID" gorm:"not null;uniqueIndex:idx_dataset_authority;index"`
 	CanDescribe bool `json:"canDescribe"`
@@ -118,7 +118,7 @@ type DatasetGrant struct {
 func (DatasetGrant) TableName() string { return "gva_dataset_grants" }
 
 type DatasetQueryLog struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	DatasetID      uint   `json:"datasetID" gorm:"index"`
 	RevisionID     uint   `json:"revisionID" gorm:"index"`
 	DatasetCode    string `json:"datasetCode" gorm:"size:64;index"`

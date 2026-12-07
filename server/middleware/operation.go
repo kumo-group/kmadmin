@@ -9,8 +9,8 @@ import (
 	"strings"
 	"time"
 
+	"github.com/kumo-group/kmadmin/global/logger"
 	"github.com/kumo-group/kmadmin/utils"
-	"github.com/kumo-group/kmadmin/utils/logger"
 
 	"github.com/gin-gonic/gin"
 	"github.com/kumo-group/kmadmin/global"

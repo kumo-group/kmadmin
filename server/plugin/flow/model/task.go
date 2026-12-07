@@ -4,7 +4,7 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/pkg/gorm"
 	"gorm.io/datatypes"
 )
 
@@ -40,7 +40,7 @@ const (
 
 // FlowTask is the indexed, per-assignee runtime unit for approvals and CC reads.
 type FlowTask struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	TaskKey           string         `json:"taskKey" gorm:"column:task_key;size:64;not null;uniqueIndex:ux_flow_task_key"`
 	WorkUUID          uuid.UUID      `json:"workUUID" gorm:"column:work_uuid;type:char(36);not null;index:idx_flow_task_work_step_round,priority:1"`
 	StepID            uint           `json:"stepID" gorm:"column:step_id;not null;index:idx_flow_task_work_step_round,priority:2;index:idx_flow_task_step_assignee,priority:1"`

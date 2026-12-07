@@ -4,10 +4,10 @@ import (
 	"context"
 
 	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/global/logger"
 	systemService "github.com/kumo-group/kmadmin/service/system"
 	"github.com/kumo-group/kmadmin/utils"
 	"github.com/kumo-group/kmadmin/utils/datascope"
-	"github.com/kumo-group/kmadmin/utils/logger"
 	"gorm.io/gorm"
 )
 

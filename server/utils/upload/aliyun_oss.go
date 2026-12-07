@@ -8,7 +8,7 @@ import (
 
 	"github.com/aliyun/aliyun-oss-go-sdk/oss"
 	"github.com/kumo-group/kmadmin/global"
-	"github.com/kumo-group/kmadmin/utils/logger"
+	"github.com/kumo-group/kmadmin/global/logger"
 )
 
 type AliyunOSS struct{}

@@ -2,9 +2,9 @@ package api
 
 import (
 	"github.com/gin-gonic/gin"
+	"github.com/kumo-group/kmadmin/global/logger"
 	"github.com/kumo-group/kmadmin/model/common/response"
 	autoReq "github.com/kumo-group/kmadmin/plugin/ai/model/request"
-	"github.com/kumo-group/kmadmin/utils/logger"
 
 	"github.com/kumo-group/kmadmin/global"
 )

@@ -14,11 +14,11 @@ import (
 	"github.com/pkg/errors"
 
 	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/global/logger"
 	common "github.com/kumo-group/kmadmin/model/common/request"
 	model "github.com/kumo-group/kmadmin/model/system"
 	request "github.com/kumo-group/kmadmin/model/system/request"
 	"github.com/kumo-group/kmadmin/utils"
-	"github.com/kumo-group/kmadmin/utils/logger"
 )
 
 var AutocodeHistory = new(autoCodeHistory)

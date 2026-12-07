@@ -11,9 +11,9 @@ import (
 	"github.com/gin-contrib/sse"
 	"github.com/gin-gonic/gin"
 	"github.com/goccy/go-json"
+	"github.com/kumo-group/kmadmin/global/logger"
 	"github.com/kumo-group/kmadmin/model/common"
 	"github.com/kumo-group/kmadmin/model/common/response"
-	"github.com/kumo-group/kmadmin/utils/logger"
 )
 
 // LLMAutoSSE

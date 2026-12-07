@@ -2,10 +2,10 @@ package api
 
 import (
 	"github.com/gin-gonic/gin"
+	"github.com/kumo-group/kmadmin/global/logger"
 	"github.com/kumo-group/kmadmin/model/common/response"
 	"github.com/kumo-group/kmadmin/plugin/announcement/model"
 	"github.com/kumo-group/kmadmin/plugin/announcement/model/request"
-	"github.com/kumo-group/kmadmin/utils/logger"
 )
 
 var Info = new(info)

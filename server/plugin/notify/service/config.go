@@ -8,12 +8,13 @@ import (
 	"time"
 
 	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/global/logger"
+	pgorm "github.com/kumo-group/kmadmin/pkg/gorm"
 	notifyConfig "github.com/kumo-group/kmadmin/plugin/notify/config"
 	"github.com/kumo-group/kmadmin/plugin/notify/model"
 	notifyReq "github.com/kumo-group/kmadmin/plugin/notify/model/request"
 	"github.com/kumo-group/kmadmin/plugin/notify/plugin"
 	"github.com/kumo-group/kmadmin/utils/datascope"
-	"github.com/kumo-group/kmadmin/utils/logger"
 	"gorm.io/gorm"
 )
 
@@ -38,7 +39,7 @@ func RuntimeConfig() notifyConfig.Config {
 func defaultConfigRecord() model.NotifyConfig {
 	value := plugin.Config.WithDefaults()
 	return model.NotifyConfig{
-		GVA_MODEL:                 global.GVA_MODEL{ID: notifyConfigID},
+		KMA_MODEL:                 pgorm.KMA_MODEL{ID: notifyConfigID},
 		Version:                   1,
 		MaxReceiversPerMessage:    value.MaxReceiversPerMessage,
 		MaxAttempts:               value.MaxAttempts,

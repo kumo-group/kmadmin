@@ -3,7 +3,7 @@ package system
 import (
 	"time"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/pkg/gorm"
 )
 
 const (
@@ -16,7 +16,7 @@ const (
 
 // SysSecurityConfig 安全配置 单行表 固定 id=1 启动加载入内存缓存 保存即热更新
 type SysSecurityConfig struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	// 验证码
 	CaptchaOpen    int `json:"captchaOpen" gorm:"default:0;comment:错误N次后出验证码 0=每次都要"`
 	CaptchaTimeout int `json:"captchaTimeout" gorm:"default:3600;comment:防爆破计数缓存超时(秒)"`

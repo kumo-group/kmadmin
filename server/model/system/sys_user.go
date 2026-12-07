@@ -4,8 +4,8 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/kumo-group/kmadmin/global"
 	"github.com/kumo-group/kmadmin/model/common"
+	"github.com/kumo-group/kmadmin/pkg/gorm"
 )
 
 type Login interface {
@@ -21,7 +21,7 @@ type Login interface {
 var _ Login = new(SysUser)
 
 type SysUser struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	UUID               uuid.UUID       `json:"uuid" gorm:"index;comment:用户UUID"`                                                                   // 用户UUID
 	Username           string          `json:"userName" gorm:"index;comment:用户登录名"`                                                                // 用户登录名
 	Password           string          `json:"-"  gorm:"comment:用户登录密码"`                                                                           // 用户登录密码

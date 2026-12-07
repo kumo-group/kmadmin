@@ -8,7 +8,7 @@ import (
 	"net/url"
 	"time"
 
-	"github.com/kumo-group/kmadmin/utils/logger"
+	"github.com/kumo-group/kmadmin/global/logger"
 )
 
 func HttpRequest(

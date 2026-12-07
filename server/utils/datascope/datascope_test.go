@@ -44,9 +44,9 @@ type sysFake struct {
 
 func (sysFake) TableName() string { return "sys_fakes" }
 
-// embDoc 生产真实形态: 嵌入 global.GVA_MODEL + 生成器四列
+// embDoc 生产真实形态: 嵌入 gorm.KMA_MODEL + 生成器四列
 type embDoc struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	Title     string
 	CreatedBy uint `gorm:"column:created_by"`
 	UpdatedBy uint `gorm:"column:updated_by"`
@@ -439,7 +439,7 @@ func TestSelectRestrictedUpdateStillStamps(t *testing.T) {
 	}
 }
 
-// TestEmbeddedGVAModelStamps 生产真实形态(嵌入 global.GVA_MODEL)全链路盖章
+// TestEmbeddedGVAModelStamps 生产真实形态(嵌入 gorm.KMA_MODEL)全链路盖章
 func TestEmbeddedGVAModelStamps(t *testing.T) {
 	db := newTestDB(t)
 	ctx := ctxAs(5, 3, ScopeAll)

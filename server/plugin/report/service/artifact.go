@@ -9,11 +9,11 @@ import (
 	"strings"
 
 	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/global/logger"
 	reportConfig "github.com/kumo-group/kmadmin/plugin/report/config"
 	"github.com/kumo-group/kmadmin/plugin/report/model"
 	"github.com/kumo-group/kmadmin/plugin/report/plugin"
 	"github.com/kumo-group/kmadmin/utils/datascope"
-	"github.com/kumo-group/kmadmin/utils/logger"
 	"github.com/kumo-group/kmadmin/utils/upload"
 )
 

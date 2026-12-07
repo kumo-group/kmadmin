@@ -4,12 +4,12 @@ import (
 	"strconv"
 
 	"github.com/gin-gonic/gin"
+	"github.com/kumo-group/kmadmin/global/logger"
 	"github.com/kumo-group/kmadmin/model/common/response"
 	"github.com/kumo-group/kmadmin/model/media"
 	"github.com/kumo-group/kmadmin/model/media/request"
 	exampleRes "github.com/kumo-group/kmadmin/model/media/response"
 	"github.com/kumo-group/kmadmin/utils"
-	"github.com/kumo-group/kmadmin/utils/logger"
 )
 
 type FileUploadAndDownloadApi struct{}

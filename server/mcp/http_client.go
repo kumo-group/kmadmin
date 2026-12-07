@@ -14,7 +14,7 @@ import (
 	"time"
 
 	"github.com/kumo-group/kmadmin/global"
-	"github.com/kumo-group/kmadmin/utils/logger"
+	"github.com/kumo-group/kmadmin/global/logger"
 )
 
 type upstreamEnvelope[T any] struct {

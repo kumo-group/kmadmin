@@ -4,8 +4,8 @@ import (
 	"context"
 
 	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/global/logger"
 	"github.com/kumo-group/kmadmin/plugin/dataset/model"
-	"github.com/kumo-group/kmadmin/utils/logger"
 )
 
 func Gorm(ctx context.Context) {

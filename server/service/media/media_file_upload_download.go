@@ -9,6 +9,7 @@ import (
 	"github.com/kumo-group/kmadmin/global"
 	"github.com/kumo-group/kmadmin/model/media"
 	"github.com/kumo-group/kmadmin/model/media/request"
+	pgorm "github.com/kumo-group/kmadmin/pkg/gorm"
 	"github.com/kumo-group/kmadmin/utils"
 	"github.com/kumo-group/kmadmin/utils/upload"
 	"gorm.io/gorm"
@@ -75,7 +76,7 @@ func (e *FileUploadAndDownloadService) DeleteFile(ctx context.Context, file medi
 // 任一失败收集到 failedIDs 返回，不中断其余删除。
 func (e *FileUploadAndDownloadService) DeleteFiles(ctx context.Context, ids []uint) (failedIDs []uint, err error) {
 	for _, id := range ids {
-		if delErr := e.DeleteFile(ctx, media.FileUploadAndDownload{GVA_MODEL: global.GVA_MODEL{ID: id}}); delErr != nil {
+		if delErr := e.DeleteFile(ctx, media.FileUploadAndDownload{KMA_MODEL: pgorm.KMA_MODEL{ID: id}}); delErr != nil {
 			failedIDs = append(failedIDs, id)
 		}
 	}

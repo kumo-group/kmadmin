@@ -14,9 +14,10 @@ import (
 	"unicode"
 
 	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/global/logger"
+	pgorm "github.com/kumo-group/kmadmin/pkg/gorm"
 	"github.com/kumo-group/kmadmin/plugin/flow/model"
 	"github.com/kumo-group/kmadmin/utils/datascope"
-	"github.com/kumo-group/kmadmin/utils/logger"
 	"gorm.io/datatypes"
 	"gorm.io/gorm"
 )
@@ -36,7 +37,7 @@ type ConfigService struct{}
 
 func DefaultFlowConfig() model.FlowConfig {
 	return model.FlowConfig{
-		GVA_MODEL:                 global.GVA_MODEL{ID: flowConfigID},
+		KMA_MODEL:                 pgorm.KMA_MODEL{ID: flowConfigID},
 		Version:                   1,
 		MaxNodesPerGraph:          200,
 		MaxParallelBranches:       20,

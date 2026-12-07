@@ -65,7 +65,7 @@ func validatePermissionGroup(db *gorm.DB, actorID uint, draft req.PermissionGrou
 		if old.Revision != draft.Revision || old.BindingRevision != draft.BindingRevision {
 			return res.PermissionGroupDetail{}, ErrPermissionRevisionConflict
 		}
-		group.GVA_MODEL = old.GVA_MODEL
+		group.KMA_MODEL = old.KMA_MODEL
 		group.Revision = old.Revision + 1
 		group.BindingRevision = old.BindingRevision
 	}

@@ -10,10 +10,10 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/global/logger"
 	"github.com/kumo-group/kmadmin/plugin/flow/model"
 	flowReq "github.com/kumo-group/kmadmin/plugin/flow/model/request"
 	"github.com/kumo-group/kmadmin/utils/datascope"
-	"github.com/kumo-group/kmadmin/utils/logger"
 	"gorm.io/gorm"
 )
 

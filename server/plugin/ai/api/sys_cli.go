@@ -5,10 +5,10 @@ import (
 	"net/http"
 
 	"github.com/gin-gonic/gin"
+	"github.com/kumo-group/kmadmin/global/logger"
 	commonReq "github.com/kumo-group/kmadmin/model/common/request"
 	"github.com/kumo-group/kmadmin/model/common/response"
 	autoReq "github.com/kumo-group/kmadmin/plugin/ai/model/request"
-	"github.com/kumo-group/kmadmin/utils/logger"
 )
 
 type CliApi struct{}

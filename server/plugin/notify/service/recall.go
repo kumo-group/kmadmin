@@ -8,9 +8,9 @@ import (
 	"time"
 
 	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/pkg/sse"
 	"github.com/kumo-group/kmadmin/plugin/notify/model"
 	notifyRes "github.com/kumo-group/kmadmin/plugin/notify/model/response"
-	"github.com/kumo-group/kmadmin/utils/sse"
 	"gorm.io/gorm"
 )
 

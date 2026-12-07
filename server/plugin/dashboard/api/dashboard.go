@@ -6,12 +6,12 @@ import (
 	"strconv"
 
 	"github.com/gin-gonic/gin"
+	"github.com/kumo-group/kmadmin/global/logger"
 	commonRes "github.com/kumo-group/kmadmin/model/common/response"
 	"github.com/kumo-group/kmadmin/plugin/dashboard/model"
 	dashboardReq "github.com/kumo-group/kmadmin/plugin/dashboard/model/request"
 	dashboardRes "github.com/kumo-group/kmadmin/plugin/dashboard/model/response"
 	dashboardSvc "github.com/kumo-group/kmadmin/plugin/dashboard/service"
-	"github.com/kumo-group/kmadmin/utils/logger"
 )
 
 type dashboardAPI struct{}

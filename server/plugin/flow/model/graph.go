@@ -1,7 +1,7 @@
 package model
 
 import (
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/pkg/gorm"
 	"gorm.io/datatypes"
 )
 
@@ -33,7 +33,7 @@ func IsEndNodeShape(shape string) bool {
 
 // Graph 表示流程图的结构，包括流程UUID，节点和边
 type Graph struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	FlowUUID string `json:"flowUUID" form:"flowUUID" gorm:"column:flow_uuid;comment:流程uuid;"` //流程uuid
 	Nodes    []Node `json:"nodes" form:"nodes" binding:"required"`                            //节点
 	Edges    []Edge `json:"edges" form:"edges" binding:"required"`                            //边

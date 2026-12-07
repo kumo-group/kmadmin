@@ -7,12 +7,12 @@ import (
 	"sync"
 	"time"
 
+	"github.com/kumo-group/kmadmin/global/logger"
 	datasetReq "github.com/kumo-group/kmadmin/plugin/dataset/model/request"
 	datasetService "github.com/kumo-group/kmadmin/plugin/dataset/service"
 	reportReq "github.com/kumo-group/kmadmin/plugin/report/model/request"
 	reportRes "github.com/kumo-group/kmadmin/plugin/report/model/response"
 	"github.com/kumo-group/kmadmin/plugin/report/plugin"
-	"github.com/kumo-group/kmadmin/utils/logger"
 )
 
 const maxPreviewConcurrency = 4

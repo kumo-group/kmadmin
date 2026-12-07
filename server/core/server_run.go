@@ -10,7 +10,7 @@ import (
 	"time"
 
 	"github.com/gin-gonic/gin"
-	"github.com/kumo-group/kmadmin/utils/sse"
+	"github.com/kumo-group/kmadmin/pkg/sse"
 	"go.uber.org/zap"
 )
 

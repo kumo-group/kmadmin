@@ -8,7 +8,7 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/kumo-group/kmadmin/global"
-	"github.com/kumo-group/kmadmin/utils/logger"
+	"github.com/kumo-group/kmadmin/global/logger"
 )
 
 type mcpContextKey string

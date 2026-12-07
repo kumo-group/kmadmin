@@ -7,12 +7,13 @@ import (
 	"strings"
 
 	"github.com/kumo-group/kmadmin/global"
+	pgorm "github.com/kumo-group/kmadmin/pkg/gorm"
 	"gorm.io/gorm"
 )
 
 // SysAutoCodeHistory 自动迁移代码记录,用于回滚,重放使用
 type SysAutoCodeHistory struct {
-	global.GVA_MODEL
+	pgorm.KMA_MODEL
 	Table            string             `json:"tableName" gorm:"column:table_name;comment:表名"`
 	Package          string             `json:"package" gorm:"column:package;comment:模块名/插件名"`
 	Request          string             `json:"request" gorm:"type:text;column:request;comment:前端传入的结构化信息"`

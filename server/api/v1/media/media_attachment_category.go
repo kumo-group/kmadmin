@@ -2,10 +2,10 @@ package media
 
 import (
 	"github.com/gin-gonic/gin"
+	"github.com/kumo-group/kmadmin/global/logger"
 	common "github.com/kumo-group/kmadmin/model/common/request"
 	"github.com/kumo-group/kmadmin/model/common/response"
 	"github.com/kumo-group/kmadmin/model/media"
-	"github.com/kumo-group/kmadmin/utils/logger"
 )
 
 type AttachmentCategoryApi struct{}

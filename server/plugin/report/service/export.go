@@ -19,6 +19,7 @@ import (
 	"time"
 
 	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/global/logger"
 	"github.com/kumo-group/kmadmin/model/system"
 	reportConfig "github.com/kumo-group/kmadmin/plugin/report/config"
 	"github.com/kumo-group/kmadmin/plugin/report/model"
@@ -26,7 +27,6 @@ import (
 	"github.com/kumo-group/kmadmin/plugin/report/plugin"
 	systemService "github.com/kumo-group/kmadmin/service/system"
 	"github.com/kumo-group/kmadmin/utils/datascope"
-	"github.com/kumo-group/kmadmin/utils/logger"
 	"github.com/kumo-group/kmadmin/utils/upload"
 	"github.com/xuri/excelize/v2"
 	"gorm.io/gorm"

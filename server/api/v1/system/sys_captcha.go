@@ -6,10 +6,10 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/global/logger"
 	"github.com/kumo-group/kmadmin/model/common/response"
 	systemRes "github.com/kumo-group/kmadmin/model/system/response"
 	"github.com/kumo-group/kmadmin/utils/captcha"
-	"github.com/kumo-group/kmadmin/utils/logger"
 	"github.com/mojocn/base64Captcha"
 )
 

@@ -11,12 +11,13 @@ import (
 	"time"
 
 	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/global/logger"
+	pgorm "github.com/kumo-group/kmadmin/pkg/gorm"
 	reportConfig "github.com/kumo-group/kmadmin/plugin/report/config"
 	"github.com/kumo-group/kmadmin/plugin/report/model"
 	reportReq "github.com/kumo-group/kmadmin/plugin/report/model/request"
 	"github.com/kumo-group/kmadmin/plugin/report/plugin"
 	"github.com/kumo-group/kmadmin/utils/datascope"
-	"github.com/kumo-group/kmadmin/utils/logger"
 	"gorm.io/gorm"
 )
 
@@ -29,7 +30,7 @@ type ConfigService struct{}
 func defaultReportConfig() model.ReportConfig {
 	value := reportConfig.Default()
 	return model.ReportConfig{
-		GVA_MODEL:             global.GVA_MODEL{ID: reportConfigID},
+		KMA_MODEL:             pgorm.KMA_MODEL{ID: reportConfigID},
 		Version:               1,
 		ArtifactLocalPath:     value.ArtifactLocalPath,
 		MaxBlocks:             value.MaxBlocks,

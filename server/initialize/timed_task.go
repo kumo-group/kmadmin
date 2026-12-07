@@ -5,9 +5,9 @@ import (
 	"context"
 
 	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/global/logger"
 	"github.com/kumo-group/kmadmin/service/system"
 	"github.com/kumo-group/kmadmin/utils/datascope"
-	"github.com/kumo-group/kmadmin/utils/logger"
 )
 
 // LoadTimedTasks 从 sys_timed_tasks 恢复调度(仅 enabled; 幂等, 可在启动/重载/initdb 后重复调用)。

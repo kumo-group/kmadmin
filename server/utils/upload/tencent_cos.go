@@ -10,7 +10,7 @@ import (
 	"time"
 
 	"github.com/kumo-group/kmadmin/global"
-	"github.com/kumo-group/kmadmin/utils/logger"
+	"github.com/kumo-group/kmadmin/global/logger"
 
 	"github.com/tencentyun/cos-go-sdk-v5"
 )

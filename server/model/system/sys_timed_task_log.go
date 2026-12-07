@@ -3,7 +3,7 @@ package system
 import (
 	"time"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/pkg/gorm"
 )
 
 const (
@@ -17,7 +17,7 @@ const (
 
 // SysTimedTaskLog 定时任务执行日志
 type SysTimedTaskLog struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	TaskId      uint      `json:"taskId" form:"taskId" gorm:"index;column:task_id;comment:任务ID"`
 	TaskName    string    `json:"taskName" form:"taskName" gorm:"column:task_name;comment:任务名快照(任务删除后日志仍可读)"`
 	TriggerType string    `json:"triggerType" form:"triggerType" gorm:"column:trigger_type;comment:触发方式 auto/manual"`

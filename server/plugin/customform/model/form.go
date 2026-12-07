@@ -3,7 +3,7 @@ package model
 import (
 	"time"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/pkg/gorm"
 	"gorm.io/datatypes"
 )
 
@@ -15,7 +15,7 @@ const (
 
 // Definition stores the mutable draft and points to the active immutable version.
 type Definition struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	Name                 string         `json:"name" gorm:"size:120;not null;comment:表单名称"`
 	Code                 string         `json:"code" gorm:"size:64;not null;uniqueIndex;comment:表单编码"`
 	Description          string         `json:"description" gorm:"size:500;comment:表单说明"`
@@ -39,7 +39,7 @@ func (Definition) TableName() string {
 
 // Version is append-only. Existing submissions always retain their original schema.
 type Version struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	FormID         uint           `json:"formID" gorm:"not null;uniqueIndex:idx_custom_form_version;index;comment:表单ID"`
 	Version        uint           `json:"version" gorm:"not null;uniqueIndex:idx_custom_form_version;comment:版本号"`
 	SourceRevision uint           `json:"sourceRevision" gorm:"not null;comment:来源草稿修订号"`
@@ -59,7 +59,7 @@ func (Version) TableName() string {
 
 // Submission stores values as JSON and binds them to one immutable version.
 type Submission struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	FormID        uint           `json:"formID" gorm:"not null;index;comment:表单ID"`
 	VersionID     uint           `json:"versionID" gorm:"not null;index;comment:表单版本ID"`
 	VersionNumber uint           `json:"versionNumber" gorm:"not null;comment:表单版本号"`

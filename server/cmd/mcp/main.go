@@ -4,8 +4,8 @@ import (
 	"fmt"
 
 	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/global/logger"
 	mcpTool "github.com/kumo-group/kmadmin/mcp"
-	"github.com/kumo-group/kmadmin/utils/logger"
 	_ "go.uber.org/automaxprocs"
 )
 

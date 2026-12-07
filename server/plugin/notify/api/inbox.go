@@ -3,11 +3,11 @@ package api
 import (
 	"github.com/gin-gonic/gin"
 	"github.com/kumo-group/kmadmin/model/common/response"
+	"github.com/kumo-group/kmadmin/pkg/sse"
 	notifyReq "github.com/kumo-group/kmadmin/plugin/notify/model/request"
 	notifyRes "github.com/kumo-group/kmadmin/plugin/notify/model/response"
 	"github.com/kumo-group/kmadmin/plugin/notify/service"
 	"github.com/kumo-group/kmadmin/utils"
-	"github.com/kumo-group/kmadmin/utils/sse"
 )
 
 type inboxAPI struct{}

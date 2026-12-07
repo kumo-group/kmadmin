@@ -1,4 +1,4 @@
-package gva_cache
+package kma_cache
 
 import (
 	"context"
@@ -26,7 +26,7 @@ func newTestRedis(t *testing.T) redis.UniversalClient {
 func TestRedisCache_RoundTrip(t *testing.T) {
 	client := newTestRedis(t)
 	c := NewRedisCache(client)
-	key := "gva_cache_test:rt"
+	key := "kma_cache_test:rt"
 	c.Delete(key)
 
 	c.Set(key, "v", time.Minute)
@@ -46,7 +46,7 @@ func TestRedisCache_RoundTrip(t *testing.T) {
 func TestRedisCache_Increment(t *testing.T) {
 	client := newTestRedis(t)
 	c := NewRedisCache(client)
-	key := "gva_cache_test:cnt"
+	key := "kma_cache_test:cnt"
 	c.Delete(key)
 
 	n, err := c.IncrementWithExpire(key, 1, time.Minute)

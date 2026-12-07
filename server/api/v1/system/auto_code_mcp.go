@@ -5,11 +5,11 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/global/logger"
 	mcpTool "github.com/kumo-group/kmadmin/mcp"
 	"github.com/kumo-group/kmadmin/mcp/client"
 	"github.com/kumo-group/kmadmin/model/common/response"
 	"github.com/kumo-group/kmadmin/model/system/request"
-	"github.com/kumo-group/kmadmin/utils/logger"
 	"github.com/mark3labs/mcp-go/mcp"
 )
 

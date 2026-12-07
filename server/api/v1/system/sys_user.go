@@ -6,15 +6,16 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/global/logger"
 	"github.com/kumo-group/kmadmin/model/common"
 	"github.com/kumo-group/kmadmin/model/common/request"
 	"github.com/kumo-group/kmadmin/model/common/response"
 	"github.com/kumo-group/kmadmin/model/system"
 	systemReq "github.com/kumo-group/kmadmin/model/system/request"
 	systemRes "github.com/kumo-group/kmadmin/model/system/response"
+	"github.com/kumo-group/kmadmin/pkg/gorm"
 	systemSvc "github.com/kumo-group/kmadmin/service/system"
 	"github.com/kumo-group/kmadmin/utils"
-	"github.com/kumo-group/kmadmin/utils/logger"
 	"github.com/redis/go-redis/v9"
 )
 
@@ -225,7 +226,7 @@ func (b *BaseApi) ChangePassword(c *gin.Context) {
 		return
 	}
 	uid := utils.GetUserID(c)
-	u := &system.SysUser{GVA_MODEL: global.GVA_MODEL{ID: uid}, Password: req.Password}
+	u := &system.SysUser{KMA_MODEL: gorm.KMA_MODEL{ID: uid}, Password: req.Password}
 	err = userService.ChangePassword(c.Request.Context(), u, req.NewPassword)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("修改失败!")
@@ -457,7 +458,7 @@ func (b *BaseApi) SetUserInfo(c *gin.Context) {
 		}
 	}
 	err = userService.SetUserInfo(c.Request.Context(), system.SysUser{
-		GVA_MODEL: global.GVA_MODEL{
+		KMA_MODEL: gorm.KMA_MODEL{
 			ID: user.ID,
 		},
 		NickName:  user.NickName,
@@ -492,7 +493,7 @@ func (b *BaseApi) SetSelfInfo(c *gin.Context) {
 	}
 	user.ID = utils.GetUserID(c)
 	err = userService.SetSelfInfo(c.Request.Context(), system.SysUser{
-		GVA_MODEL: global.GVA_MODEL{
+		KMA_MODEL: gorm.KMA_MODEL{
 			ID: user.ID,
 		},
 		NickName:  user.NickName,

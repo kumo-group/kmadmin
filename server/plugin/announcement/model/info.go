@@ -1,13 +1,13 @@
 package model
 
 import (
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/pkg/gorm"
 	"gorm.io/datatypes"
 )
 
 // Info 公告 结构体
 type Info struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	Title       string         `json:"title" form:"title" gorm:"column:title;comment:公告标题;"`                                              //标题
 	Content     string         `json:"content" form:"content" gorm:"column:content;comment:公告内容;type:text;"`                              //内容
 	UserID      *int           `json:"userID" form:"userID" gorm:"column:user_id;comment:发布者;"`                                           //作者

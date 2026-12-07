@@ -42,7 +42,7 @@ func TestVerify(t *testing.T) {
 	}
 }
 
-// InnerID 模拟内嵌 global.GVA_MODEL 提供的 ID 字段(导出,与 GVA_MODEL 一致,
+// InnerID 模拟内嵌 gorm.KMA_MODEL 提供的 ID 字段(导出,与 GVA_MODEL 一致,
 // 否则 reflect 对未导出匿名字段取 Interface() 会 panic)
 type InnerID struct {
 	ID uint

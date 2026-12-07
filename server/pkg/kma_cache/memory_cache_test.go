@@ -1,4 +1,4 @@
-package gva_cache
+package kma_cache
 
 import (
 	"testing"

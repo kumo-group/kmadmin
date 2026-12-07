@@ -5,7 +5,7 @@ import (
 
 	"github.com/kumo-group/kmadmin/config"
 	"github.com/kumo-group/kmadmin/global"
-	"github.com/kumo-group/kmadmin/utils/logger"
+	"github.com/kumo-group/kmadmin/global/logger"
 
 	"github.com/redis/go-redis/v9"
 )

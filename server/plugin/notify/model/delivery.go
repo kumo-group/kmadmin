@@ -3,13 +3,13 @@ package model
 import (
 	"time"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/pkg/gorm"
 )
 
 // Delivery 一条消息对某个接收人在某个通道上的投递记录。
 // channel = inapp 的记录同时就是站内信收件箱条目，read_at 即已读时间。
 type Delivery struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	MessageID    uint       `json:"messageID" gorm:"not null;uniqueIndex:idx_notify_delivery_unique;index;comment:所属消息"`
 	Channel      string     `json:"channel" gorm:"size:32;not null;uniqueIndex:idx_notify_delivery_unique;comment:投递通道"`
 	ReceiverKey  string     `json:"receiverKey" gorm:"size:191;not null;uniqueIndex:idx_notify_delivery_unique;comment:接收人去重键"`
@@ -35,7 +35,7 @@ func (Delivery) TableName() string { return "gva_notify_deliveries" }
 // Enabled 刻意不加 gorm default 标签：GORM 会在插入时跳过带 default 的零值字段，
 // 让数据库默认值生效，那样"显式关闭某通道"会被静默写成开启。
 type Preference struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	UserID   uint   `json:"userID" gorm:"not null;uniqueIndex:idx_notify_pref_unique;comment:用户ID"`
 	Category string `json:"category" gorm:"size:32;not null;uniqueIndex:idx_notify_pref_unique;comment:消息分类"`
 	Channel  string `json:"channel" gorm:"size:32;not null;uniqueIndex:idx_notify_pref_unique;comment:投递通道"`
@@ -46,7 +46,7 @@ func (Preference) TableName() string { return "gva_notify_preferences" }
 
 // QuietHours 用户级免打扰时段。免打扰只延迟外发通道，inapp 不受影响。
 type QuietHours struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	UserID   uint   `json:"userID" gorm:"not null;uniqueIndex;comment:用户ID"`
 	Enabled  bool   `json:"enabled" gorm:"not null;default:false;comment:是否开启免打扰"`
 	Start    string `json:"start" gorm:"size:5;comment:开始时间 HH:MM"`
@@ -58,7 +58,7 @@ func (QuietHours) TableName() string { return "gva_notify_quiet_hours" }
 
 // ChannelConfig 通道配置。同一 type 可以有多个实例，例如多个企微群各一个 webhook。
 type ChannelConfig struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	Code              string     `json:"code" gorm:"size:128;not null;uniqueIndex;comment:通道编码"`
 	Name              string     `json:"name" gorm:"size:128;not null;comment:通道名称"`
 	Type              string     `json:"type" gorm:"size:32;not null;index;comment:通道类型"`

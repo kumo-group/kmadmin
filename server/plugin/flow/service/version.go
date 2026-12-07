@@ -11,6 +11,7 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/kumo-group/kmadmin/global"
+	pgorm "github.com/kumo-group/kmadmin/pkg/gorm"
 	"github.com/kumo-group/kmadmin/plugin/flow/model"
 	flowResp "github.com/kumo-group/kmadmin/plugin/flow/model/response"
 	"gorm.io/datatypes"
@@ -262,7 +263,7 @@ func (s *VersionService) saveDraftSnapshotTx(tx *gorm.DB, flowUUID uuid.UUID, gr
 
 func snapshotGraph(graph model.Graph) (datatypes.JSON, string, error) {
 	clone := graph
-	clone.GVA_MODEL = global.GVA_MODEL{}
+	clone.KMA_MODEL = pgorm.KMA_MODEL{}
 	for index := range clone.Nodes {
 		clone.Nodes[index].PID = 0
 		clone.Nodes[index].GraphID = 0
