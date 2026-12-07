@@ -4,12 +4,12 @@ import (
 	"testing"
 
 	"github.com/gin-gonic/gin"
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 )
 
 func TestRouterRegistersDatasetPrivateEndpoints(t *testing.T) {
 	gin.SetMode(gin.TestMode)
-	global.GVA_CONFIG.System.RouterPrefix = "/api"
+	global.KMA_CONFIG.System.RouterPrefix = "/api"
 	engine := gin.New()
 	Router(engine)
 

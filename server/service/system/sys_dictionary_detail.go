@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"strconv"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/model/request"
 	"github.com/kumo-group/kmadmin/model/system"
-	"github.com/kumo-group/kmadmin/model/system/request"
 )
 
 //@author: [piexlmax](https://github.com/piexlmax)
@@ -24,7 +24,7 @@ func (dictionaryDetailService *DictionaryDetailService) CreateSysDictionaryDetai
 	// 计算层级和路径
 	if sysDictionaryDetail.ParentID != nil {
 		var parent system.SysDictionaryDetail
-		err = global.GVA_DB.WithContext(ctx).First(&parent, *sysDictionaryDetail.ParentID).Error
+		err = global.KMA_DB.WithContext(ctx).First(&parent, *sysDictionaryDetail.ParentID).Error
 		if err != nil {
 			return err
 		}
@@ -39,7 +39,7 @@ func (dictionaryDetailService *DictionaryDetailService) CreateSysDictionaryDetai
 		sysDictionaryDetail.Path = ""
 	}
 
-	err = global.GVA_DB.WithContext(ctx).Create(&sysDictionaryDetail).Error
+	err = global.KMA_DB.WithContext(ctx).Create(&sysDictionaryDetail).Error
 	return err
 }
 
@@ -52,7 +52,7 @@ func (dictionaryDetailService *DictionaryDetailService) CreateSysDictionaryDetai
 func (dictionaryDetailService *DictionaryDetailService) DeleteSysDictionaryDetail(ctx context.Context, sysDictionaryDetail system.SysDictionaryDetail) (err error) {
 	// 检查是否有子项
 	var count int64
-	err = global.GVA_DB.WithContext(ctx).Model(&system.SysDictionaryDetail{}).Where("parent_id = ?", sysDictionaryDetail.ID).Count(&count).Error
+	err = global.KMA_DB.WithContext(ctx).Model(&system.SysDictionaryDetail{}).Where("parent_id = ?", sysDictionaryDetail.ID).Count(&count).Error
 	if err != nil {
 		return err
 	}
@@ -60,7 +60,7 @@ func (dictionaryDetailService *DictionaryDetailService) DeleteSysDictionaryDetai
 		return fmt.Errorf("该字典详情下还有子项，无法删除")
 	}
 
-	err = global.GVA_DB.WithContext(ctx).Delete(&sysDictionaryDetail).Error
+	err = global.KMA_DB.WithContext(ctx).Delete(&sysDictionaryDetail).Error
 	return err
 }
 
@@ -74,7 +74,7 @@ func (dictionaryDetailService *DictionaryDetailService) UpdateSysDictionaryDetai
 	// 如果更新了父级ID，需要重新计算层级和路径
 	if sysDictionaryDetail.ParentID != nil {
 		var parent system.SysDictionaryDetail
-		err = global.GVA_DB.WithContext(ctx).First(&parent, *sysDictionaryDetail.ParentID).Error
+		err = global.KMA_DB.WithContext(ctx).First(&parent, *sysDictionaryDetail.ParentID).Error
 		if err != nil {
 			return err
 		}
@@ -95,7 +95,7 @@ func (dictionaryDetailService *DictionaryDetailService) UpdateSysDictionaryDetai
 		sysDictionaryDetail.Path = ""
 	}
 
-	err = global.GVA_DB.WithContext(ctx).Save(sysDictionaryDetail).Error
+	err = global.KMA_DB.WithContext(ctx).Save(sysDictionaryDetail).Error
 	if err != nil {
 		return err
 	}
@@ -111,7 +111,7 @@ func (dictionaryDetailService *DictionaryDetailService) checkCircularReference(c
 	}
 
 	var parent system.SysDictionaryDetail
-	err := global.GVA_DB.WithContext(ctx).First(&parent, parentID).Error
+	err := global.KMA_DB.WithContext(ctx).First(&parent, parentID).Error
 	if err != nil {
 		return false
 	}
@@ -126,13 +126,13 @@ func (dictionaryDetailService *DictionaryDetailService) checkCircularReference(c
 // updateChildrenLevelAndPath 更新子项的层级和路径
 func (dictionaryDetailService *DictionaryDetailService) updateChildrenLevelAndPath(ctx context.Context, parentID uint) error {
 	var children []system.SysDictionaryDetail
-	err := global.GVA_DB.WithContext(ctx).Where("parent_id = ?", parentID).Find(&children).Error
+	err := global.KMA_DB.WithContext(ctx).Where("parent_id = ?", parentID).Find(&children).Error
 	if err != nil {
 		return err
 	}
 
 	var parent system.SysDictionaryDetail
-	err = global.GVA_DB.WithContext(ctx).First(&parent, parentID).Error
+	err = global.KMA_DB.WithContext(ctx).First(&parent, parentID).Error
 	if err != nil {
 		return err
 	}
@@ -145,7 +145,7 @@ func (dictionaryDetailService *DictionaryDetailService) updateChildrenLevelAndPa
 			child.Path = parent.Path + "," + strconv.Itoa(int(parent.ID))
 		}
 
-		err = global.GVA_DB.WithContext(ctx).Save(&child).Error
+		err = global.KMA_DB.WithContext(ctx).Save(&child).Error
 		if err != nil {
 			return err
 		}
@@ -167,7 +167,7 @@ func (dictionaryDetailService *DictionaryDetailService) updateChildrenLevelAndPa
 //@return: sysDictionaryDetail system.SysDictionaryDetail, err error
 
 func (dictionaryDetailService *DictionaryDetailService) GetSysDictionaryDetail(ctx context.Context, id uint) (sysDictionaryDetail system.SysDictionaryDetail, err error) {
-	err = global.GVA_DB.WithContext(ctx).Where("id = ?", id).First(&sysDictionaryDetail).Error
+	err = global.KMA_DB.WithContext(ctx).Where("id = ?", id).First(&sysDictionaryDetail).Error
 	return
 }
 
@@ -180,7 +180,7 @@ func (dictionaryDetailService *DictionaryDetailService) GetSysDictionaryDetail(c
 func (dictionaryDetailService *DictionaryDetailService) GetSysDictionaryDetailInfoList(ctx context.Context, info request.SysDictionaryDetailSearch) (list interface{}, total int64, err error) {
 	limit, offset := info.LimitOffset()
 	// 创建db
-	db := global.GVA_DB.WithContext(ctx).Model(&system.SysDictionaryDetail{})
+	db := global.KMA_DB.WithContext(ctx).Model(&system.SysDictionaryDetail{})
 	var sysDictionaryDetails []system.SysDictionaryDetail
 	// 如果有条件搜索 下方会自动创建搜索语句
 	if info.Label != "" {
@@ -212,7 +212,7 @@ func (dictionaryDetailService *DictionaryDetailService) GetSysDictionaryDetailIn
 // 按照字典id获取字典全部内容的方法
 func (dictionaryDetailService *DictionaryDetailService) GetDictionaryList(ctx context.Context, dictionaryID uint) (list []system.SysDictionaryDetail, err error) {
 	var sysDictionaryDetails []system.SysDictionaryDetail
-	err = global.GVA_DB.WithContext(ctx).Find(&sysDictionaryDetails, "sys_dictionary_id = ?", dictionaryID).Error
+	err = global.KMA_DB.WithContext(ctx).Find(&sysDictionaryDetails, "sys_dictionary_id = ?", dictionaryID).Error
 	return sysDictionaryDetails, err
 }
 
@@ -220,7 +220,7 @@ func (dictionaryDetailService *DictionaryDetailService) GetDictionaryList(ctx co
 func (dictionaryDetailService *DictionaryDetailService) GetDictionaryTreeList(ctx context.Context, dictionaryID uint) (list []system.SysDictionaryDetail, err error) {
 	var sysDictionaryDetails []system.SysDictionaryDetail
 	// 只获取顶级项目（parent_id为空）
-	err = global.GVA_DB.WithContext(ctx).Where("sys_dictionary_id = ? AND parent_id IS NULL", dictionaryID).Order("sort").Find(&sysDictionaryDetails).Error
+	err = global.KMA_DB.WithContext(ctx).Where("sys_dictionary_id = ? AND parent_id IS NULL", dictionaryID).Order("sort").Find(&sysDictionaryDetails).Error
 	if err != nil {
 		return nil, err
 	}
@@ -246,7 +246,7 @@ func (dictionaryDetailService *DictionaryDetailService) GetDictionaryTreeList(ct
 // loadChildren 递归加载子项
 func (dictionaryDetailService *DictionaryDetailService) loadChildren(ctx context.Context, detail *system.SysDictionaryDetail) error {
 	var children []system.SysDictionaryDetail
-	err := global.GVA_DB.WithContext(ctx).Where("parent_id = ?", detail.ID).Order("sort").Find(&children).Error
+	err := global.KMA_DB.WithContext(ctx).Where("parent_id = ?", detail.ID).Order("sort").Find(&children).Error
 	if err != nil {
 		return err
 	}
@@ -271,7 +271,7 @@ func (dictionaryDetailService *DictionaryDetailService) loadChildren(ctx context
 
 // GetDictionaryDetailsByParent 根据父级ID获取字典详情
 func (dictionaryDetailService *DictionaryDetailService) GetDictionaryDetailsByParent(ctx context.Context, req request.GetDictionaryDetailsByParentRequest) (list []system.SysDictionaryDetail, err error) {
-	db := global.GVA_DB.WithContext(ctx).Model(&system.SysDictionaryDetail{}).Where("sys_dictionary_id = ?", req.SysDictionaryID)
+	db := global.KMA_DB.WithContext(ctx).Model(&system.SysDictionaryDetail{}).Where("sys_dictionary_id = ?", req.SysDictionaryID)
 
 	if req.ParentID != nil {
 		db = db.Where("parent_id = ?", *req.ParentID)
@@ -309,7 +309,7 @@ func (dictionaryDetailService *DictionaryDetailService) GetDictionaryDetailsByPa
 // 按照字典type获取字典全部内容的方法
 func (dictionaryDetailService *DictionaryDetailService) GetDictionaryListByType(ctx context.Context, t string) (list []system.SysDictionaryDetail, err error) {
 	var sysDictionaryDetails []system.SysDictionaryDetail
-	db := global.GVA_DB.WithContext(ctx).Model(&system.SysDictionaryDetail{}).Joins("JOIN sys_dictionaries ON sys_dictionaries.id = sys_dictionary_details.sys_dictionary_id")
+	db := global.KMA_DB.WithContext(ctx).Model(&system.SysDictionaryDetail{}).Joins("JOIN sys_dictionaries ON sys_dictionaries.id = sys_dictionary_details.sys_dictionary_id")
 	err = db.Find(&sysDictionaryDetails, "type = ?", t).Error
 	return sysDictionaryDetails, err
 }
@@ -317,7 +317,7 @@ func (dictionaryDetailService *DictionaryDetailService) GetDictionaryListByType(
 // GetDictionaryTreeListByType 根据字典类型获取树形结构
 func (dictionaryDetailService *DictionaryDetailService) GetDictionaryTreeListByType(ctx context.Context, t string) (list []system.SysDictionaryDetail, err error) {
 	var sysDictionaryDetails []system.SysDictionaryDetail
-	db := global.GVA_DB.WithContext(ctx).Model(&system.SysDictionaryDetail{}).
+	db := global.KMA_DB.WithContext(ctx).Model(&system.SysDictionaryDetail{}).
 		Joins("JOIN sys_dictionaries ON sys_dictionaries.id = sys_dictionary_details.sys_dictionary_id").
 		Where("sys_dictionaries.type = ? AND sys_dictionary_details.parent_id IS NULL", t).
 		Order("sys_dictionary_details.sort")
@@ -348,14 +348,14 @@ func (dictionaryDetailService *DictionaryDetailService) GetDictionaryTreeListByT
 // 按照字典id+字典内容value获取单条字典内容
 func (dictionaryDetailService *DictionaryDetailService) GetDictionaryInfoByValue(ctx context.Context, dictionaryID uint, value string) (detail system.SysDictionaryDetail, err error) {
 	var sysDictionaryDetail system.SysDictionaryDetail
-	err = global.GVA_DB.WithContext(ctx).First(&sysDictionaryDetail, "sys_dictionary_id = ? and value = ?", dictionaryID, value).Error
+	err = global.KMA_DB.WithContext(ctx).First(&sysDictionaryDetail, "sys_dictionary_id = ? and value = ?", dictionaryID, value).Error
 	return sysDictionaryDetail, err
 }
 
 // 按照字典type+字典内容value获取单条字典内容
 func (dictionaryDetailService *DictionaryDetailService) GetDictionaryInfoByTypeValue(ctx context.Context, t string, value string) (detail system.SysDictionaryDetail, err error) {
 	var sysDictionaryDetails system.SysDictionaryDetail
-	db := global.GVA_DB.WithContext(ctx).Model(&system.SysDictionaryDetail{}).Joins("JOIN sys_dictionaries ON sys_dictionaries.id = sys_dictionary_details.sys_dictionary_id")
+	db := global.KMA_DB.WithContext(ctx).Model(&system.SysDictionaryDetail{}).Joins("JOIN sys_dictionaries ON sys_dictionaries.id = sys_dictionary_details.sys_dictionary_id")
 	err = db.First(&sysDictionaryDetails, "sys_dictionaries.type = ? and sys_dictionary_details.value = ?", t, value).Error
 	return sysDictionaryDetails, err
 }
@@ -363,7 +363,7 @@ func (dictionaryDetailService *DictionaryDetailService) GetDictionaryInfoByTypeV
 // GetDictionaryPath 获取字典详情的完整路径
 func (dictionaryDetailService *DictionaryDetailService) GetDictionaryPath(ctx context.Context, id uint) (path []system.SysDictionaryDetail, err error) {
 	var detail system.SysDictionaryDetail
-	err = global.GVA_DB.WithContext(ctx).First(&detail, id).Error
+	err = global.KMA_DB.WithContext(ctx).First(&detail, id).Error
 	if err != nil {
 		return nil, err
 	}

@@ -6,10 +6,9 @@ import (
 
 	gormadapter "github.com/casbin/gorm-adapter/v3"
 	_ "github.com/go-sql-driver/mysql"
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/model/request"
 	model "github.com/kumo-group/kmadmin/model/system"
-	"github.com/kumo-group/kmadmin/model/system/request"
-	"github.com/kumo-group/kmadmin/utils"
 	"gorm.io/gorm"
 )
 
@@ -35,7 +34,7 @@ func (casbinService *CasbinService) UpdateCasbin(ctx context.Context, adminAutho
 
 func (casbinService *CasbinService) UpdateCasbinApi(ctx context.Context, oldPath, newPath, oldMethod, newMethod string) error {
 	var api model.SysApi
-	if err := global.GVA_DB.WithContext(ctx).Where("path = ? AND method = ?", oldPath, oldMethod).First(&api).Error; err != nil {
+	if err := global.KMA_DB.WithContext(ctx).Where("path = ? AND method = ?", oldPath, oldMethod).First(&api).Error; err != nil {
 		return err
 	}
 	api.Path = newPath
@@ -51,7 +50,7 @@ func (casbinService *CasbinService) UpdateCasbinApi(ctx context.Context, oldPath
 
 func (casbinService *CasbinService) GetPolicyPathByAuthorityId(AuthorityID uint) (pathMaps []request.CasbinInfo) {
 	var rules []gormadapter.CasbinRule
-	if global.GVA_DB.Where("ptype = 'p' AND v0 = ?", strconv.FormatUint(uint64(AuthorityID), 10)).Find(&rules).Error != nil {
+	if global.KMA_DB.Where("ptype = 'p' AND v0 = ?", strconv.FormatUint(uint64(AuthorityID), 10)).Find(&rules).Error != nil {
 		return nil
 	}
 	for _, rule := range rules {
@@ -67,7 +66,7 @@ func (casbinService *CasbinService) GetPolicyPathByAuthorityId(AuthorityID uint)
 //@return: bool
 
 func (casbinService *CasbinService) ClearCasbin(v int, p ...string) bool {
-	e := utils.GetCasbin()
+	e := model.GetCasbin()
 	if e == nil {
 		return false
 	}
@@ -122,13 +121,13 @@ func (casbinService *CasbinService) AddPolicies(db *gorm.DB, rules [][]string) e
 }
 
 func (casbinService *CasbinService) FreshCasbin() error {
-	return utils.ReloadPermissionPolicy()
+	return model.ReloadPermissionPolicy()
 }
 
 // GetAuthoritiesByApi 获取拥有指定API权限的所有角色ID
 func (casbinService *CasbinService) GetAuthoritiesByApi(ctx context.Context, path, method string) (authorityIds []uint, err error) {
 	var rules []gormadapter.CasbinRule
-	err = global.GVA_DB.WithContext(ctx).Where("ptype = 'p' AND v1 = ? AND v2 = ?", path, method).Find(&rules).Error
+	err = global.KMA_DB.WithContext(ctx).Where("ptype = 'p' AND v1 = ? AND v2 = ?", path, method).Find(&rules).Error
 	if err != nil {
 		return nil, err
 	}

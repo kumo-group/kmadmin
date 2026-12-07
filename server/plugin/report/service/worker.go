@@ -9,11 +9,11 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/core/logger"
 	"github.com/kumo-group/kmadmin/plugin/report/model"
 	"github.com/kumo-group/kmadmin/plugin/report/plugin"
 	"github.com/kumo-group/kmadmin/utils/datascope"
-	"github.com/kumo-group/kmadmin/utils/logger"
 	"gorm.io/gorm"
 )
 
@@ -48,7 +48,7 @@ func startExportSweeper(ctx context.Context) {
 			case <-ctx.Done():
 				return
 			case <-ticker.C:
-				if global.GVA_DB == nil {
+				if global.KMA_DB == nil {
 					continue
 				}
 				sweepExpiredExportRuns(ctx)
@@ -59,11 +59,11 @@ func startExportSweeper(ctx context.Context) {
 }
 
 func sweepExpiredExportRuns(ctx context.Context) {
-	if global.GVA_DB == nil || !plugin.GetConfig().ExportWorkerEnabled {
+	if global.KMA_DB == nil || !plugin.GetConfig().ExportWorkerEnabled {
 		return
 	}
 	now := time.Now().UTC()
-	db := global.GVA_DB.WithContext(datascope.WithSystem(ctx))
+	db := global.KMA_DB.WithContext(datascope.WithSystem(ctx))
 	if err := db.Model(&model.Run{}).
 		Where("status = ? AND lease_until < ? AND attempt < ?", model.RunStatusRunning, now, maxExportAttempts).
 		Updates(map[string]any{"status": model.RunStatusQueued, "lease_owner": "", "lease_until": nil, "error_reason": "lease_expired"}).Error; err != nil {
@@ -95,7 +95,7 @@ func pollExportWorker(ctx context.Context, workerID string, workerIndex int) err
 
 func pollExportWorkerOnce(ctx context.Context, workerID string, workerIndex int) (bool, error) {
 	config := plugin.GetConfig()
-	if global.GVA_DB == nil || !config.ExportWorkerEnabled || workerIndex >= config.MaxConcurrentExports {
+	if global.KMA_DB == nil || !config.ExportWorkerEnabled || workerIndex >= config.MaxConcurrentExports {
 		return false, nil
 	}
 	run, claimed, err := claimExportRun(ctx, workerID)
@@ -133,7 +133,7 @@ func executeClaimedRun(parent context.Context, run model.Run) error {
 					continue
 				}
 				lease := time.Now().UTC().Add(exportLeaseDuration)
-				result := global.GVA_DB.WithContext(datascope.WithSystem(context.Background())).Model(&model.Run{}).
+				result := global.KMA_DB.WithContext(datascope.WithSystem(context.Background())).Model(&model.Run{}).
 					Where("id = ? AND status = ? AND lease_owner = ?", run.ID, model.RunStatusRunning, run.LeaseOwner).
 					Update("lease_until", lease)
 				if result.Error != nil || result.RowsAffected != 1 {
@@ -151,7 +151,7 @@ func executeClaimedRun(parent context.Context, run model.Run) error {
 
 func claimExportRun(ctx context.Context, workerID string) (model.Run, bool, error) {
 	now := time.Now().UTC()
-	db := global.GVA_DB.WithContext(datascope.WithSystem(ctx))
+	db := global.KMA_DB.WithContext(datascope.WithSystem(ctx))
 	candidateQuery := func() *gorm.DB {
 		return db.Model(new(model.Run)).Where("status = ? AND cancel_requested = ?", model.RunStatusQueued, false)
 	}
@@ -205,7 +205,7 @@ func finishExportRun(run model.Run, started time.Time, runErr error) {
 		updates["finished_at"] = now
 	}
 	ctx := datascope.WithSystem(context.Background())
-	if err := global.GVA_DB.WithContext(ctx).Model(&model.Run{}).Where("id = ? AND status = ? AND lease_owner = ?", run.ID, model.RunStatusRunning, run.LeaseOwner).Updates(updates).Error; err != nil {
+	if err := global.KMA_DB.WithContext(ctx).Model(&model.Run{}).Where("id = ? AND status = ? AND lease_owner = ?", run.ID, model.RunStatusRunning, run.LeaseOwner).Updates(updates).Error; err != nil {
 		logger.Bg().Mod("report").Err(err).Field("run_id", run.ID).Error("更新报表任务状态失败")
 	}
 	logger.Bg().Mod("report").Err(runErr).Field("run_id", run.ID).Field("status", status).Error("报表导出执行失败")

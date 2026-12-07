@@ -3,11 +3,11 @@ package initialize
 import (
 	"context"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/core/logger"
+	"github.com/kumo-group/kmadmin/model/system"
 	systemService "github.com/kumo-group/kmadmin/service/system"
-	"github.com/kumo-group/kmadmin/utils"
 	"github.com/kumo-group/kmadmin/utils/datascope"
-	"github.com/kumo-group/kmadmin/utils/logger"
 	"gorm.io/gorm"
 )
 
@@ -25,12 +25,12 @@ var removedFlowAPIs = []systemService.APIIdentity{
 // 并递增受影响角色的权限版本。该步骤必须在 initialize.Routers() 之后执行，
 // 此时插件接口才已登记进目录。
 func EnsurePermissionCatalog() error {
-	if global.GVA_DB == nil {
+	if global.KMA_DB == nil {
 		return nil
 	}
 	ctx := datascope.WithSystem(context.Background())
 	removed, deduped := 0, 0
-	err := global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	err := global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		if err := systemService.LockPermissionSourceMutation(ctx, tx); err != nil {
 			return err
 		}
@@ -50,7 +50,7 @@ func EnsurePermissionCatalog() error {
 			"removed": removed,
 			"deduped": deduped,
 		})
-		if err := utils.ReloadPermissionPolicy(); err != nil {
+		if err := system.ReloadPermissionPolicy(); err != nil {
 			return err
 		}
 	}

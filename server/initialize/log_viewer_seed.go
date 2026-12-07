@@ -4,10 +4,9 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/model/system"
 	systemService "github.com/kumo-group/kmadmin/service/system"
-	"github.com/kumo-group/kmadmin/utils"
 	"github.com/kumo-group/kmadmin/utils/datascope"
 	"gorm.io/gorm"
 )
@@ -20,10 +19,10 @@ var logViewerApis = []system.SysApi{
 
 // EnsureLogViewerData adds feature metadata to databases created before the log viewer existed.
 func EnsureLogViewerData() error {
-	if global.GVA_DB == nil {
+	if global.KMA_DB == nil {
 		return nil
 	}
-	return utils.WithPermissionPublication([]uint{888}, func() error { return ensureLogViewerData(global.GVA_DB) })
+	return system.WithPermissionPublication([]uint{888}, func() error { return ensureLogViewerData(global.KMA_DB) })
 }
 
 func ensureLogViewerData(db *gorm.DB) error {

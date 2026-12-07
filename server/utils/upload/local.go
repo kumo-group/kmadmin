@@ -12,9 +12,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/kumo-group/kmadmin/global"
-	"github.com/kumo-group/kmadmin/utils"
-	"github.com/kumo-group/kmadmin/utils/logger"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/core/logger"
+	"github.com/kumo-group/kmadmin/pkg/hashutil"
 )
 
 var mu sync.Mutex
@@ -35,18 +35,18 @@ func (*Local) UploadFile(ctx context.Context, file *multipart.FileHeader) (strin
 	ext := filepath.Ext(file.Filename)
 	// 读取文件名并加密
 	name := strings.TrimSuffix(file.Filename, ext)
-	name = utils.MD5V([]byte(name))
+	name = hashutil.MD5V([]byte(name))
 	// 拼接新文件名
 	filename := name + "_" + time.Now().Format("20060102150405") + ext
 	// 尝试创建此路径
-	mkdirErr := os.MkdirAll(global.GVA_CONFIG.Local.StorePath, os.ModePerm)
+	mkdirErr := os.MkdirAll(global.KMA_CONFIG.Local.StorePath, os.ModePerm)
 	if mkdirErr != nil {
 		logger.WithCtx(ctx).Mod("upload").Err(mkdirErr).Error("function os.MkdirAll() failed")
 		return "", "", errors.New("function os.MkdirAll() failed, err:" + mkdirErr.Error())
 	}
 	// 拼接路径和文件名
-	p := global.GVA_CONFIG.Local.StorePath + "/" + filename
-	filepath := global.GVA_CONFIG.Local.Path + "/" + filename
+	p := global.KMA_CONFIG.Local.StorePath + "/" + filename
+	filepath := global.KMA_CONFIG.Local.Path + "/" + filename
 
 	f, openError := file.Open() // 读取文件
 	if openError != nil {
@@ -115,7 +115,7 @@ func (*Local) localPath(ctx context.Context, key string) (string, error) {
 		return "", errors.New("非法的key")
 	}
 
-	return filepath.Join(global.GVA_CONFIG.Local.StorePath, key), nil
+	return filepath.Join(global.KMA_CONFIG.Local.StorePath, key), nil
 }
 
 // Exists 检查本地文件是否存在，"不存在"统一降级为 (false, nil)。
@@ -158,7 +158,7 @@ func (*Local) ListFiles(ctx context.Context, prefix, cursor string, limit int) (
 		limit = 100
 	}
 
-	entries, err := os.ReadDir(global.GVA_CONFIG.Local.StorePath)
+	entries, err := os.ReadDir(global.KMA_CONFIG.Local.StorePath)
 	if err != nil {
 		logger.WithCtx(ctx).Mod("upload").Err(err).Error("function os.ReadDir() failed")
 		return nil, "", false, errors.New("function os.ReadDir() failed, err:" + err.Error())

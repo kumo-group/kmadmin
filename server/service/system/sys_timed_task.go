@@ -9,16 +9,16 @@ import (
 	"net/url"
 	"time"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/core/logger"
+	systemReq "github.com/kumo-group/kmadmin/model/request"
+	systemRes "github.com/kumo-group/kmadmin/model/response"
 	"github.com/kumo-group/kmadmin/model/system"
-	systemReq "github.com/kumo-group/kmadmin/model/system/request"
-	systemRes "github.com/kumo-group/kmadmin/model/system/response"
 	"github.com/kumo-group/kmadmin/task"
-	"github.com/kumo-group/kmadmin/utils/logger"
 	"github.com/robfig/cron/v3"
 )
 
-// TimedTaskService 定时任务服务(全局单例 + global.GVA_DB, 遵项目既有约定)
+// TimedTaskService 定时任务服务(全局单例 + global.KMA_DB, 遵项目既有约定)
 type TimedTaskService struct{}
 
 var TimedTaskServiceApp = new(TimedTaskService)
@@ -77,7 +77,7 @@ func (s *TimedTaskService) validateTask(t *system.SysTimedTask) error {
 // checkNameUnique 软删除下不建 DB 唯一索引, 由服务层保证活跃行内唯一
 func (s *TimedTaskService) checkNameUnique(ctx context.Context, name string, excludeID uint) error {
 	var count int64
-	db := global.GVA_DB.WithContext(ctx).Model(&system.SysTimedTask{}).Where("name = ?", name)
+	db := global.KMA_DB.WithContext(ctx).Model(&system.SysTimedTask{}).Where("name = ?", name)
 	if excludeID > 0 {
 		db = db.Where("id <> ?", excludeID)
 	}
@@ -93,7 +93,7 @@ func (s *TimedTaskService) checkNameUnique(ctx context.Context, name string, exc
 // ScheduleTask 幂等调度: 先 Clear 再按 enabled 重新注册
 func (s *TimedTaskService) ScheduleTask(t system.SysTimedTask) error {
 	name := timedTaskCronName(t.ID)
-	global.GVA_Timer.Clear(name)
+	global.KMA_Timer.Clear(name)
 	if !t.Enabled {
 		return nil
 	}
@@ -101,9 +101,9 @@ func (s *TimedTaskService) ScheduleTask(t system.SysTimedTask) error {
 	fn := func() { s.RunTask(taskCopy, system.TimedTaskTriggerAuto) }
 	var err error
 	if t.WithSeconds {
-		_, err = global.GVA_Timer.AddTaskByFuncWithSecond(name, t.Spec, fn, t.Name)
+		_, err = global.KMA_Timer.AddTaskByFuncWithSecond(name, t.Spec, fn, t.Name)
 	} else {
-		_, err = global.GVA_Timer.AddTaskByFunc(name, t.Spec, fn, t.Name)
+		_, err = global.KMA_Timer.AddTaskByFunc(name, t.Spec, fn, t.Name)
 	}
 	return err
 }
@@ -111,7 +111,7 @@ func (s *TimedTaskService) ScheduleTask(t system.SysTimedTask) error {
 // LoadAll 启动/重载/initdb 后按 DB 恢复调度(仅 enabled 任务注册; 幂等)
 func (s *TimedTaskService) LoadAll(ctx context.Context) error {
 	var tasks []system.SysTimedTask
-	if err := global.GVA_DB.WithContext(ctx).Find(&tasks).Error; err != nil {
+	if err := global.KMA_DB.WithContext(ctx).Find(&tasks).Error; err != nil {
 		return err
 	}
 	for i := range tasks {
@@ -131,7 +131,7 @@ func (s *TimedTaskService) CreateTimedTask(ctx context.Context, t *system.SysTim
 	if err := s.checkNameUnique(ctx, t.Name, 0); err != nil {
 		return err
 	}
-	if err := global.GVA_DB.WithContext(ctx).Create(t).Error; err != nil {
+	if err := global.KMA_DB.WithContext(ctx).Create(t).Error; err != nil {
 		return err
 	}
 	return s.ScheduleTask(*t)
@@ -149,7 +149,7 @@ func (s *TimedTaskService) UpdateTimedTask(ctx context.Context, t *system.SysTim
 	if err := s.checkNameUnique(ctx, t.Name, t.ID); err != nil {
 		return err
 	}
-	err := global.GVA_DB.WithContext(ctx).Model(&system.SysTimedTask{}).Where("id = ?", t.ID).
+	err := global.KMA_DB.WithContext(ctx).Model(&system.SysTimedTask{}).Where("id = ?", t.ID).
 		Select("name", "description", "spec", "with_seconds", "executor_type", "method_name",
 			"params", "http_url", "http_method", "http_header", "http_body", "http_allow_private", "enabled").
 		Updates(t).Error
@@ -161,17 +161,17 @@ func (s *TimedTaskService) UpdateTimedTask(ctx context.Context, t *system.SysTim
 
 // DeleteTimedTask 先移出调度再软删
 func (s *TimedTaskService) DeleteTimedTask(ctx context.Context, id uint) error {
-	global.GVA_Timer.Clear(timedTaskCronName(id))
-	return global.GVA_DB.WithContext(ctx).Delete(&system.SysTimedTask{}, "id = ?", id).Error
+	global.KMA_Timer.Clear(timedTaskCronName(id))
+	return global.KMA_DB.WithContext(ctx).Delete(&system.SysTimedTask{}, "id = ?", id).Error
 }
 
 // ToggleTimedTask 启停(状态以 DB 为准, 调度随之增删)
 func (s *TimedTaskService) ToggleTimedTask(ctx context.Context, id uint, enabled bool) error {
 	var row system.SysTimedTask
-	if err := global.GVA_DB.WithContext(ctx).First(&row, id).Error; err != nil {
+	if err := global.KMA_DB.WithContext(ctx).First(&row, id).Error; err != nil {
 		return err
 	}
-	if err := global.GVA_DB.WithContext(ctx).Model(&system.SysTimedTask{}).
+	if err := global.KMA_DB.WithContext(ctx).Model(&system.SysTimedTask{}).
 		Where("id = ?", id).Update("enabled", enabled).Error; err != nil {
 		return err
 	}
@@ -182,7 +182,7 @@ func (s *TimedTaskService) ToggleTimedTask(ctx context.Context, id uint, enabled
 // TriggerTimedTask 手动触发: goroutine 内跑一次 Runner, 不进调度不影响计划
 func (s *TimedTaskService) TriggerTimedTask(ctx context.Context, id uint) error {
 	var row system.SysTimedTask
-	if err := global.GVA_DB.WithContext(ctx).First(&row, id).Error; err != nil {
+	if err := global.KMA_DB.WithContext(ctx).First(&row, id).Error; err != nil {
 		return err
 	}
 	go s.RunTask(row, system.TimedTaskTriggerManual)
@@ -192,7 +192,7 @@ func (s *TimedTaskService) TriggerTimedTask(ctx context.Context, id uint) error 
 // GetTimedTaskList 分页列表 + 从调度器快照实时补 nextRunAt
 func (s *TimedTaskService) GetTimedTaskList(ctx context.Context, info systemReq.SysTimedTaskSearch) (list []systemRes.SysTimedTaskRow, total int64, err error) {
 	limit, offset := info.LimitOffset()
-	db := global.GVA_DB.WithContext(ctx).Model(&system.SysTimedTask{})
+	db := global.KMA_DB.WithContext(ctx).Model(&system.SysTimedTask{})
 	if info.Name != "" {
 		db = db.Where("name LIKE ?", "%"+info.Name+"%")
 	}
@@ -214,7 +214,7 @@ func (s *TimedTaskService) GetTimedTaskList(ctx context.Context, info systemReq.
 	}
 
 	next := make(map[string]time.Time)
-	for _, d := range global.GVA_Timer.Snapshot() {
+	for _, d := range global.KMA_Timer.Snapshot() {
 		next[d.CronName] = d.NextRun
 	}
 	list = make([]systemRes.SysTimedTaskRow, 0, len(tasks))
@@ -232,7 +232,7 @@ func (s *TimedTaskService) GetTimedTaskList(ctx context.Context, info systemReq.
 // GetTimedTaskLogList 执行日志分页(按任务/状态过滤)
 func (s *TimedTaskService) GetTimedTaskLogList(ctx context.Context, info systemReq.SysTimedTaskLogSearch) (list []system.SysTimedTaskLog, total int64, err error) {
 	limit, offset := info.LimitOffset()
-	db := global.GVA_DB.WithContext(ctx).Model(&system.SysTimedTaskLog{})
+	db := global.KMA_DB.WithContext(ctx).Model(&system.SysTimedTaskLog{})
 	if info.TaskId > 0 {
 		db = db.Where("task_id = ?", info.TaskId)
 	}

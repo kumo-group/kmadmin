@@ -521,7 +521,7 @@ const refreshMcpOverview = async ({ silent = false, loadTools = true } = {}) => 
     } else if (!mcpServiceStatus.value.reachable) {
       mcpTools.value = []
     }
-    // 编排 prompt 来自 GVA DB（不依赖 MCP 进程），始终刷新
+    // 编排 prompt 来自 KMA DB（不依赖 MCP 进程），始终刷新
     await fetchMcpPrompts()
   } finally {
     statusLoading.value = false

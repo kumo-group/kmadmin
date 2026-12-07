@@ -1,8 +1,8 @@
 package initialize
 
 import (
-	"github.com/kumo-group/kmadmin/global"
-	"github.com/kumo-group/kmadmin/utils/logger"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/core/logger"
 )
 
 // Reload 优雅地重新加载系统配置
@@ -10,14 +10,14 @@ func Reload() error {
 	logger.Bg().Mod("system").Info("正在重新加载系统配置...")
 
 	// 重新加载配置文件
-	if err := global.GVA_VP.ReadInConfig(); err != nil {
+	if err := global.KMA_VP.ReadInConfig(); err != nil {
 		logger.Bg().Mod("system").Err(err).Error("重新读取配置文件失败!")
 		return err
 	}
 
 	// 重新初始化数据库连接
-	if global.GVA_DB != nil {
-		db, _ := global.GVA_DB.DB()
+	if global.KMA_DB != nil {
+		db, _ := global.KMA_DB.DB()
 		err := db.Close()
 		if err != nil {
 			logger.Bg().Mod("system").Err(err).Error("关闭原数据库连接失败!")
@@ -26,13 +26,13 @@ func Reload() error {
 	}
 
 	// 重新建立数据库连接
-	global.GVA_DB = Gorm()
+	global.KMA_DB = Gorm()
 
 	// 重新初始化其他配置
 	OtherInit()
 	DBList()
 
-	if global.GVA_DB != nil {
+	if global.KMA_DB != nil {
 		// 重新注册数据权限 GORM 回调
 		RegisterDataScopeCallbacks()
 		// 确保数据库表结构是最新的

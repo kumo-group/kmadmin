@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	sysModel "github.com/kumo-group/kmadmin/model/system"
 	autoModel "github.com/kumo-group/kmadmin/plugin/ai/model"
 )
@@ -33,14 +33,14 @@ func TestParseParamsOverride(t *testing.T) {
 }
 
 func TestBuildSysCliManifestCommandHonorsOverrides(t *testing.T) {
-	originalMCP := global.GVA_CONFIG.MCP
-	originalSystem := global.GVA_CONFIG.System
-	global.GVA_CONFIG.MCP.BaseURL = ""
-	global.GVA_CONFIG.MCP.UpstreamBaseURL = ""
-	global.GVA_CONFIG.System.RouterPrefix = ""
+	originalMCP := global.KMA_CONFIG.MCP
+	originalSystem := global.KMA_CONFIG.System
+	global.KMA_CONFIG.MCP.BaseURL = ""
+	global.KMA_CONFIG.MCP.UpstreamBaseURL = ""
+	global.KMA_CONFIG.System.RouterPrefix = ""
 	defer func() {
-		global.GVA_CONFIG.MCP = originalMCP
-		global.GVA_CONFIG.System = originalSystem
+		global.KMA_CONFIG.MCP = originalMCP
+		global.KMA_CONFIG.System = originalSystem
 	}()
 
 	cli := autoModel.SysCli{Name: "demo", Command: "demo"}
@@ -105,14 +105,14 @@ type sysCliResponseFieldJSON struct {
 }
 
 func TestBuildSysCliManifestCommandApiBriefOverridesSummary(t *testing.T) {
-	originalMCP := global.GVA_CONFIG.MCP
-	originalSystem := global.GVA_CONFIG.System
-	global.GVA_CONFIG.MCP.BaseURL = ""
-	global.GVA_CONFIG.MCP.UpstreamBaseURL = ""
-	global.GVA_CONFIG.System.RouterPrefix = ""
+	originalMCP := global.KMA_CONFIG.MCP
+	originalSystem := global.KMA_CONFIG.System
+	global.KMA_CONFIG.MCP.BaseURL = ""
+	global.KMA_CONFIG.MCP.UpstreamBaseURL = ""
+	global.KMA_CONFIG.System.RouterPrefix = ""
 	defer func() {
-		global.GVA_CONFIG.MCP = originalMCP
-		global.GVA_CONFIG.System = originalSystem
+		global.KMA_CONFIG.MCP = originalMCP
+		global.KMA_CONFIG.System = originalSystem
 	}()
 
 	cli := autoModel.SysCli{Name: "demo", Command: "demo"}

@@ -1,15 +1,12 @@
 package system
 
 import (
-	"github.com/kumo-group/kmadmin/model/common/request"
-	"github.com/kumo-group/kmadmin/model/common/response"
-	"github.com/kumo-group/kmadmin/model/system"
-	systemReq "github.com/kumo-group/kmadmin/model/system/request"
-	systemRes "github.com/kumo-group/kmadmin/model/system/response"
-	"github.com/kumo-group/kmadmin/utils"
-	"github.com/kumo-group/kmadmin/utils/logger"
-
 	"github.com/gin-gonic/gin"
+	"github.com/kumo-group/kmadmin/core/logger"
+	"github.com/kumo-group/kmadmin/model/common"
+	systemReq "github.com/kumo-group/kmadmin/model/request"
+	systemRes "github.com/kumo-group/kmadmin/model/response"
+	"github.com/kumo-group/kmadmin/model/system"
 )
 
 type SystemApiApi struct{}
@@ -21,27 +18,27 @@ type SystemApiApi struct{}
 // @accept    application/json
 // @Produce   application/json
 // @Param     data  body      system.SysApi                  true  "api路径, api中文描述, api组, 方法"
-// @Success   200   {object}  response.Response{msg=string}  "创建基础api"
+// @Success   200   {object}  common.Response{msg=string}  "创建基础api"
 // @Router    /api/createApi [post]
 func (s *SystemApiApi) CreateApi(c *gin.Context) {
 	var api system.SysApi
 	err := c.ShouldBindJSON(&api)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
-	err = utils.Verify(api, utils.ApiVerify)
+	err = common.Verify(api, common.ApiVerify)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	created, err := apiService.CreateApi(c.Request.Context(), api)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("创建失败!")
-		response.FailWithMessage("创建失败", c)
+		common.FailWithMessage("创建失败", c)
 		return
 	}
-	response.OkWithDetailed(created, "创建成功", c)
+	common.OkWithDetailed(created, "创建成功", c)
 }
 
 // SyncApi
@@ -50,16 +47,16 @@ func (s *SystemApiApi) CreateApi(c *gin.Context) {
 // @Security  ApiKeyAuth
 // @accept    application/json
 // @Produce   application/json
-// @Success   200   {object}  response.Response{msg=string}  "同步API"
+// @Success   200   {object}  common.Response{msg=string}  "同步API"
 // @Router    /api/syncApi [get]
 func (s *SystemApiApi) SyncApi(c *gin.Context) {
 	newApis, deleteApis, ignoreApis, err := apiService.SyncApi(c.Request.Context())
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("同步失败!")
-		response.FailWithMessage("同步失败", c)
+		common.FailWithMessage("同步失败", c)
 		return
 	}
-	response.OkWithData(gin.H{
+	common.OkWithData(gin.H{
 		"newApis":    newApis,
 		"deleteApis": deleteApis,
 		"ignoreApis": ignoreApis,
@@ -72,16 +69,16 @@ func (s *SystemApiApi) SyncApi(c *gin.Context) {
 // @Security  ApiKeyAuth
 // @accept    application/json
 // @Produce   application/json
-// @Success   200   {object}  response.Response{msg=string}  "获取API分组"
+// @Success   200   {object}  common.Response{msg=string}  "获取API分组"
 // @Router    /api/getApiGroups [get]
 func (s *SystemApiApi) GetApiGroups(c *gin.Context) {
 	groups, apiGroupMap, err := apiService.GetApiGroups(c.Request.Context())
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("获取失败!")
-		response.FailWithMessage("获取失败", c)
+		common.FailWithMessage("获取失败", c)
 		return
 	}
-	response.OkWithData(gin.H{
+	common.OkWithData(gin.H{
 		"groups":      groups,
 		"apiGroupMap": apiGroupMap,
 	}, c)
@@ -93,22 +90,22 @@ func (s *SystemApiApi) GetApiGroups(c *gin.Context) {
 // @Security  ApiKeyAuth
 // @accept    application/json
 // @Produce   application/json
-// @Success   200   {object}  response.Response{msg=string}  "同步API"
+// @Success   200   {object}  common.Response{msg=string}  "同步API"
 // @Router    /api/ignoreApi [post]
 func (s *SystemApiApi) IgnoreApi(c *gin.Context) {
 	var ignoreApi system.SysIgnoreApi
 	err := c.ShouldBindJSON(&ignoreApi)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	err = apiService.IgnoreApi(c.Request.Context(), ignoreApi)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("忽略失败!")
-		response.FailWithMessage("忽略失败", c)
+		common.FailWithMessage("忽略失败", c)
 		return
 	}
-	response.Ok(c)
+	common.Ok(c)
 }
 
 // EnterSyncApi
@@ -117,22 +114,22 @@ func (s *SystemApiApi) IgnoreApi(c *gin.Context) {
 // @Security  ApiKeyAuth
 // @accept    application/json
 // @Produce   application/json
-// @Success   200   {object}  response.Response{msg=string}  "确认同步API"
+// @Success   200   {object}  common.Response{msg=string}  "确认同步API"
 // @Router    /api/enterSyncApi [post]
 func (s *SystemApiApi) EnterSyncApi(c *gin.Context) {
 	var syncApi systemRes.SysSyncApis
 	err := c.ShouldBindJSON(&syncApi)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	err = apiService.EnterSyncApi(c.Request.Context(), syncApi)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("忽略失败!")
-		response.FailWithMessage("忽略失败", c)
+		common.FailWithMessage("忽略失败", c)
 		return
 	}
-	response.Ok(c)
+	common.Ok(c)
 }
 
 // DeleteApi
@@ -142,27 +139,27 @@ func (s *SystemApiApi) EnterSyncApi(c *gin.Context) {
 // @accept    application/json
 // @Produce   application/json
 // @Param     data  body      system.SysApi                  true  "ID"
-// @Success   200   {object}  response.Response{msg=string}  "删除api"
+// @Success   200   {object}  common.Response{msg=string}  "删除api"
 // @Router    /api/deleteApi [post]
 func (s *SystemApiApi) DeleteApi(c *gin.Context) {
 	var api system.SysApi
 	err := c.ShouldBindJSON(&api)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
-	err = utils.Verify(api.GVA_MODEL, utils.IdVerify)
+	err = common.Verify(api.KMA_MODEL, common.IdVerify)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	err = apiService.DeleteApi(c.Request.Context(), api)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("删除失败!")
-		response.FailWithMessage("删除失败", c)
+		common.FailWithMessage("删除失败", c)
 		return
 	}
-	response.OkWithMessage("删除成功", c)
+	common.OkWithMessage("删除成功", c)
 }
 
 // GetApiList
@@ -172,27 +169,27 @@ func (s *SystemApiApi) DeleteApi(c *gin.Context) {
 // @accept    application/json
 // @Produce   application/json
 // @Param     data  body      systemReq.SearchApiParams                               true  "分页获取API列表"
-// @Success   200   {object}  response.Response{data=response.PageResult,msg=string}  "分页获取API列表,返回包括列表,总数,页码,每页数量"
+// @Success   200   {object}  common.Response{data=common.PageResult,msg=string}  "分页获取API列表,返回包括列表,总数,页码,每页数量"
 // @Router    /api/getApiList [post]
 func (s *SystemApiApi) GetApiList(c *gin.Context) {
 	var pageInfo systemReq.SearchApiParams
 	err := c.ShouldBindJSON(&pageInfo)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
-	err = utils.Verify(pageInfo.PageInfo, utils.PageInfoVerify)
+	err = common.Verify(pageInfo.PageInfo, common.PageInfoVerify)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	list, total, err := apiService.GetAPIInfoList(c.Request.Context(), pageInfo.SysApi, pageInfo.PageInfo, pageInfo.OrderKey, pageInfo.Desc)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("获取失败!")
-		response.FailWithMessage("获取失败", c)
+		common.FailWithMessage("获取失败", c)
 		return
 	}
-	response.OkWithDetailed(response.PageResult{
+	common.OkWithDetailed(common.PageResult{
 		List:     list,
 		Total:    total,
 		Page:     pageInfo.Page,
@@ -206,28 +203,28 @@ func (s *SystemApiApi) GetApiList(c *gin.Context) {
 // @Security  ApiKeyAuth
 // @accept    application/json
 // @Produce   application/json
-// @Param     data  body      request.GetById                                   true  "根据id获取api"
-// @Success   200   {object}  response.Response{data=systemRes.SysAPIResponse}  "根据id获取api,返回包括api详情"
+// @Param     data  body      common.GetById                                   true  "根据id获取api"
+// @Success   200   {object}  common.Response{data=systemRes.SysAPIResponse}  "根据id获取api,返回包括api详情"
 // @Router    /api/getApiById [post]
 func (s *SystemApiApi) GetApiById(c *gin.Context) {
-	var idInfo request.GetById
+	var idInfo common.GetById
 	err := c.ShouldBindJSON(&idInfo)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
-	err = utils.Verify(idInfo, utils.IdVerify)
+	err = common.Verify(idInfo, common.IdVerify)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	api, err := apiService.GetApiById(c.Request.Context(), idInfo.ID)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("获取失败!")
-		response.FailWithMessage("获取失败", c)
+		common.FailWithMessage("获取失败", c)
 		return
 	}
-	response.OkWithDetailed(systemRes.SysAPIResponse{Api: api}, "获取成功", c)
+	common.OkWithDetailed(systemRes.SysAPIResponse{Api: api}, "获取成功", c)
 }
 
 // UpdateApi
@@ -237,27 +234,27 @@ func (s *SystemApiApi) GetApiById(c *gin.Context) {
 // @accept    application/json
 // @Produce   application/json
 // @Param     data  body      system.SysApi                  true  "api路径, api中文描述, api组, 方法"
-// @Success   200   {object}  response.Response{msg=string}  "修改基础api"
+// @Success   200   {object}  common.Response{msg=string}  "修改基础api"
 // @Router    /api/updateApi [post]
 func (s *SystemApiApi) UpdateApi(c *gin.Context) {
 	var api system.SysApi
 	err := c.ShouldBindJSON(&api)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
-	err = utils.Verify(api, utils.ApiVerify)
+	err = common.Verify(api, common.ApiVerify)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	err = apiService.UpdateApi(c.Request.Context(), api)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("修改失败!")
-		response.FailWithMessage("修改失败", c)
+		common.FailWithMessage("修改失败", c)
 		return
 	}
-	response.OkWithMessage("修改成功", c)
+	common.OkWithMessage("修改成功", c)
 }
 
 // GetAllApis
@@ -266,17 +263,17 @@ func (s *SystemApiApi) UpdateApi(c *gin.Context) {
 // @Security  ApiKeyAuth
 // @accept    application/json
 // @Produce   application/json
-// @Success   200  {object}  response.Response{data=systemRes.SysAPIListResponse,msg=string}  "获取所有的Api 不分页,返回包括api列表"
+// @Success   200  {object}  common.Response{data=systemRes.SysAPIListResponse,msg=string}  "获取所有的Api 不分页,返回包括api列表"
 // @Router    /api/getAllApis [post]
 func (s *SystemApiApi) GetAllApis(c *gin.Context) {
-	authorityID := utils.GetUserAuthorityId(c)
+	authorityID := systemReq.GetUserAuthorityId(c)
 	apis, err := apiService.GetAllApis(c.Request.Context(), authorityID)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("获取失败!")
-		response.FailWithMessage("获取失败", c)
+		common.FailWithMessage("获取失败", c)
 		return
 	}
-	response.OkWithDetailed(systemRes.SysAPIListResponse{Apis: apis}, "获取成功", c)
+	common.OkWithDetailed(systemRes.SysAPIListResponse{Apis: apis}, "获取成功", c)
 }
 
 // DeleteApisByIds
@@ -286,22 +283,22 @@ func (s *SystemApiApi) GetAllApis(c *gin.Context) {
 // @accept    application/json
 // @Produce   application/json
 // @Param     data  body      request.IdsReq                 true  "ID"
-// @Success   200   {object}  response.Response{msg=string}  "删除选中Api"
+// @Success   200   {object}  common.Response{msg=string}  "删除选中Api"
 // @Router    /api/deleteApisByIds [delete]
 func (s *SystemApiApi) DeleteApisByIds(c *gin.Context) {
-	var ids request.IdsReq
+	var ids common.IdsReq
 	err := c.ShouldBindJSON(&ids)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	err = apiService.DeleteApisByIds(c.Request.Context(), ids)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("删除失败!")
-		response.FailWithMessage("删除失败", c)
+		common.FailWithMessage("删除失败", c)
 		return
 	}
-	response.OkWithMessage("删除成功", c)
+	common.OkWithMessage("删除成功", c)
 }
 
 // FreshCasbin
@@ -309,16 +306,16 @@ func (s *SystemApiApi) DeleteApisByIds(c *gin.Context) {
 // @Summary   刷新casbin缓存
 // @accept    application/json
 // @Produce   application/json
-// @Success   200   {object}  response.Response{msg=string}  "刷新成功"
+// @Success   200   {object}  common.Response{msg=string}  "刷新成功"
 // @Router    /api/freshCasbin [get]
 func (s *SystemApiApi) FreshCasbin(c *gin.Context) {
 	err := casbinService.FreshCasbin()
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("刷新失败!")
-		response.FailWithMessage("刷新失败", c)
+		common.FailWithMessage("刷新失败", c)
 		return
 	}
-	response.OkWithMessage("刷新成功", c)
+	common.OkWithMessage("刷新成功", c)
 }
 
 // GetApiRoles
@@ -329,22 +326,22 @@ func (s *SystemApiApi) FreshCasbin(c *gin.Context) {
 // @Produce   application/json
 // @Param     path    query     string                                                    true  "API路径"
 // @Param     method  query     string                                                    true  "请求方法"
-// @Success   200     {object}  response.Response{data=systemRes.PermissionResourceRoles,msg=string}  "获取成功"
+// @Success   200     {object}  common.Response{data=systemRes.PermissionResourceRoles,msg=string}  "获取成功"
 // @Router    /api/getApiRoles [get]
 func (s *SystemApiApi) GetApiRoles(c *gin.Context) {
 	path := c.Query("path")
 	method := c.Query("method")
 	if path == "" || method == "" {
-		response.FailWithMessage("API路径和请求方法不能为空", c)
+		common.FailWithMessage("API路径和请求方法不能为空", c)
 		return
 	}
-	roles, err := authorityPermissionService.GetDirectApiRoles(c.Request.Context(), utils.GetUserAuthorityId(c), path, method)
+	roles, err := authorityPermissionService.GetDirectApiRoles(c.Request.Context(), systemReq.GetUserAuthorityId(c), path, method)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("获取失败!")
-		response.FailWithMessage("获取失败"+err.Error(), c)
+		common.FailWithMessage("获取失败"+err.Error(), c)
 		return
 	}
-	response.OkWithDetailed(roles, "获取成功", c)
+	common.OkWithDetailed(roles, "获取成功", c)
 }
 
 // SetApiRoles
@@ -354,25 +351,25 @@ func (s *SystemApiApi) GetApiRoles(c *gin.Context) {
 // @accept    application/json
 // @Produce   application/json
 // @Param     data  body      systemReq.SetApiAuthorities    true  "API路径、请求方法和角色ID列表"
-// @Success   200   {object}  response.Response{msg=string}  "设置成功"
+// @Success   200   {object}  common.Response{msg=string}  "设置成功"
 // @Router    /api/setApiRoles [post]
 func (s *SystemApiApi) SetApiRoles(c *gin.Context) {
 	var req systemReq.SetApiAuthorities
 	if err := c.ShouldBindJSON(&req); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	if req.Path == "" || req.Method == "" {
-		response.FailWithMessage("API路径和请求方法不能为空", c)
+		common.FailWithMessage("API路径和请求方法不能为空", c)
 		return
 	}
 	if req.ResourceRevision == "" {
-		response.FailWithMessage("资源目录版本不能为空，请重新读取后保存", c)
+		common.FailWithMessage("资源目录版本不能为空，请重新读取后保存", c)
 		return
 	}
-	if err := casbinService.SetApiAuthorities(c.Request.Context(), utils.GetUserAuthorityId(c), req.Path, req.Method, req.AuthorityIds, req.Revisions, req.ResourceRevision); err != nil {
+	if err := casbinService.SetApiAuthorities(c.Request.Context(), systemReq.GetUserAuthorityId(c), req.Path, req.Method, req.AuthorityIds, req.Revisions, req.ResourceRevision); err != nil {
 		permissionAPIError(c, err)
 		return
 	}
-	response.OkWithMessage("设置成功", c)
+	common.OkWithMessage("设置成功", c)
 }

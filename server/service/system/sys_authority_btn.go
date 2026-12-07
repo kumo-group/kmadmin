@@ -5,10 +5,10 @@ import (
 	"errors"
 	"strconv"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/model/request"
+	"github.com/kumo-group/kmadmin/model/response"
 	"github.com/kumo-group/kmadmin/model/system"
-	"github.com/kumo-group/kmadmin/model/system/request"
-	"github.com/kumo-group/kmadmin/model/system/response"
 	"gorm.io/gorm"
 )
 
@@ -18,7 +18,7 @@ var AuthorityBtnServiceApp = new(AuthorityBtnService)
 
 func (a *AuthorityBtnService) GetAuthorityBtn(ctx context.Context, req request.SysAuthorityBtnReq) (res response.SysAuthorityBtnRes, err error) {
 	var authorityBtn []system.SysAuthorityBtn
-	err = global.GVA_DB.WithContext(ctx).Find(&authorityBtn, "authority_id = ? and sys_menu_id = ?", req.AuthorityId, req.MenuID).Error
+	err = global.KMA_DB.WithContext(ctx).Find(&authorityBtn, "authority_id = ? and sys_menu_id = ?", req.AuthorityId, req.MenuID).Error
 	if err != nil {
 		return
 	}
@@ -39,10 +39,10 @@ func (a *AuthorityBtnService) CanRemoveAuthorityBtn(ctx context.Context, ID stri
 	if err != nil {
 		return err
 	}
-	if err = EnsurePermissionResourcesUnreferenced(ctx, global.GVA_DB, "button", []uint{uint(id)}); err != nil {
+	if err = EnsurePermissionResourcesUnreferenced(ctx, global.KMA_DB, "button", []uint{uint(id)}); err != nil {
 		return err
 	}
-	fErr := global.GVA_DB.WithContext(ctx).First(&system.SysAuthorityBtn{}, "sys_base_menu_btn_id = ?", ID).Error
+	fErr := global.KMA_DB.WithContext(ctx).First(&system.SysAuthorityBtn{}, "sys_base_menu_btn_id = ?", ID).Error
 	if errors.Is(fErr, gorm.ErrRecordNotFound) {
 		return nil
 	}

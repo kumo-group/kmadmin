@@ -6,12 +6,12 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/kumo-group/kmadmin/global"
-	common "github.com/kumo-group/kmadmin/model/common/request"
-	datasetRes "github.com/kumo-group/kmadmin/plugin/dataset/model/response"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/model/common"
+	"github.com/kumo-group/kmadmin/plugin/dataset/model"
 )
 
-func (s DatasetService) ListTables(ctx context.Context, alias, keyword string, page, pageSize int) ([]datasetRes.TableInfo, int64, error) {
+func (s DatasetService) ListTables(ctx context.Context, alias, keyword string, page, pageSize int) ([]model.TableInfo, int64, error) {
 	db, err := resolveDatasetDB(alias)
 	if err != nil {
 		return nil, 0, err
@@ -34,20 +34,20 @@ func (s DatasetService) ListTables(ctx context.Context, alias, keyword string, p
 	}
 	limit, offset := info.LimitOffset()
 	if offset >= len(filtered) {
-		return []datasetRes.TableInfo{}, int64(len(filtered)), nil
+		return []model.TableInfo{}, int64(len(filtered)), nil
 	}
 	end := offset + limit
 	if end > len(filtered) {
 		end = len(filtered)
 	}
-	result := make([]datasetRes.TableInfo, 0, end-offset)
+	result := make([]model.TableInfo, 0, end-offset)
 	for _, table := range filtered[offset:end] {
-		result = append(result, datasetRes.TableInfo{Name: table})
+		result = append(result, model.TableInfo{Name: table})
 	}
 	return result, int64(len(filtered)), nil
 }
 
-func (s DatasetService) ListColumns(ctx context.Context, alias, tableName string) ([]datasetRes.ColumnInfo, error) {
+func (s DatasetService) ListColumns(ctx context.Context, alias, tableName string) ([]model.ColumnInfo, error) {
 	if !isSafeQualifiedIdentifier(tableName) {
 		return nil, fmt.Errorf("数据表名称不合法")
 	}
@@ -62,11 +62,11 @@ func (s DatasetService) ListColumns(ctx context.Context, alias, tableName string
 	if err != nil {
 		return nil, err
 	}
-	result := make([]datasetRes.ColumnInfo, 0, len(columns))
+	result := make([]model.ColumnInfo, 0, len(columns))
 	for _, column := range columns {
 		nullable, _ := column.Nullable()
 		comment, _ := column.Comment()
-		result = append(result, datasetRes.ColumnInfo{
+		result = append(result, model.ColumnInfo{
 			Name: column.Name(), DatabaseType: column.DatabaseTypeName(), Comment: comment, Nullable: nullable,
 		})
 	}
@@ -74,10 +74,10 @@ func (s DatasetService) ListColumns(ctx context.Context, alias, tableName string
 }
 
 func (s DatasetService) ListConnections(context.Context) []string {
-	aliases := make([]string, 0, len(global.GVA_CONFIG.DBList)+1)
+	aliases := make([]string, 0, len(global.KMA_CONFIG.DBList)+1)
 	aliases = append(aliases, "system")
 	seen := map[string]struct{}{"system": {}}
-	for _, connection := range global.GVA_CONFIG.DBList {
+	for _, connection := range global.KMA_CONFIG.DBList {
 		if connection.Disable || connection.AliasName == "" {
 			continue
 		}

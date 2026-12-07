@@ -16,12 +16,12 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/jordan-wright/email"
-	systemConfig "github.com/kumo-group/kmadmin/config"
-	"github.com/kumo-group/kmadmin/global"
+	systemConfig "github.com/kumo-group/kmadmin/core/config"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/core/logger"
 	"github.com/kumo-group/kmadmin/plugin/report/model"
 	"github.com/kumo-group/kmadmin/plugin/report/plugin"
 	"github.com/kumo-group/kmadmin/utils/datascope"
-	"github.com/kumo-group/kmadmin/utils/logger"
 	"gorm.io/gorm"
 )
 
@@ -88,7 +88,7 @@ func pollDeliveryWorker(ctx context.Context, workerID string) error {
 }
 
 func pollDeliveryWorkerOnce(ctx context.Context, workerID string) (bool, error) {
-	if global.GVA_DB == nil || !plugin.GetConfig().DeliveryWorkerEnabled {
+	if global.KMA_DB == nil || !plugin.GetConfig().DeliveryWorkerEnabled {
 		return false, nil
 	}
 	entry, claimed, err := claimDelivery(ctx, workerID)
@@ -102,7 +102,7 @@ func pollDeliveryWorkerOnce(ctx context.Context, workerID string) (bool, error) 
 func claimDelivery(ctx context.Context, workerID string) (model.DeliveryLog, bool, error) {
 	systemCtx := datascope.WithSystem(ctx)
 	now := time.Now().UTC()
-	db := global.GVA_DB.WithContext(systemCtx)
+	db := global.KMA_DB.WithContext(systemCtx)
 	if err := db.Model(new(model.DeliveryLog)).
 		Where("status = ? AND lease_until < ? AND attempt < ?", deliveryStatusRunning, now, maxDeliveryAttempts).
 		Updates(map[string]any{"status": deliveryStatusQueued, "lease_owner": "", "lease_until": nil, "next_retry_at": now}).Error; err != nil {
@@ -149,12 +149,12 @@ func claimDelivery(ctx context.Context, workerID string) (model.DeliveryLog, boo
 func executeDelivery(ctx context.Context, entry model.DeliveryLog) {
 	systemCtx := datascope.WithSystem(ctx)
 	var run model.Run
-	if err := global.GVA_DB.WithContext(systemCtx).Preload("Artifact").First(&run, entry.RunID).Error; err != nil || run.Status != model.RunStatusSuccess || run.Artifact == nil {
+	if err := global.KMA_DB.WithContext(systemCtx).Preload("Artifact").First(&run, entry.RunID).Error; err != nil || run.Status != model.RunStatusSuccess || run.Artifact == nil {
 		finishDelivery(entry, errors.New("报表导出文件不可用"), false)
 		return
 	}
 	var report model.Report
-	if err := global.GVA_DB.WithContext(systemCtx).First(&report, run.ReportID).Error; err != nil {
+	if err := global.KMA_DB.WithContext(systemCtx).First(&report, run.ReportID).Error; err != nil {
 		finishDelivery(entry, errors.New("报表不存在"), false)
 		return
 	}
@@ -164,7 +164,7 @@ func executeDelivery(ctx context.Context, entry model.DeliveryLog) {
 	}
 	body := fmt.Sprintf("<p>报表 <strong>%s</strong> 已生成。</p><p>文件：%s</p><p>请登录系统，在自定义报表的任务中心下载。文件将在 %s 过期。</p>", html.EscapeString(report.Name), html.EscapeString(run.Artifact.FileName), html.EscapeString(expires))
 	subject := "报表已生成：" + strings.NewReplacer("\r", " ", "\n", " ").Replace(report.Name)
-	err := sendReportEmailWithTimeout(systemCtx, entry.Recipient, subject, body, deliveryTimeout, global.GVA_CONFIG.Email)
+	err := sendReportEmailWithTimeout(systemCtx, entry.Recipient, subject, body, deliveryTimeout, global.KMA_CONFIG.Email)
 	finishDelivery(entry, err, true)
 }
 
@@ -319,7 +319,7 @@ func finishDelivery(entry model.DeliveryLog, deliveryErr error, retryable bool) 
 	} else {
 		updates["status"], updates["next_retry_at"], updates["error"] = deliveryStatusFailed, nil, truncateString(deliveryErr.Error(), 1000)
 	}
-	result := global.GVA_DB.WithContext(datascope.WithSystem(context.Background())).Model(&model.DeliveryLog{}).
+	result := global.KMA_DB.WithContext(datascope.WithSystem(context.Background())).Model(&model.DeliveryLog{}).
 		Where("id = ? AND status = ? AND lease_owner = ?", entry.ID, deliveryStatusRunning, entry.LeaseOwner).Updates(updates)
 	if result.Error != nil {
 		logger.Bg().Mod("report").Err(result.Error).Field("delivery_id", entry.ID).Error("更新报表邮件投递状态失败")

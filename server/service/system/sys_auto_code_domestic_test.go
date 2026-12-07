@@ -3,13 +3,13 @@ package system
 import (
 	"testing"
 
-	"github.com/kumo-group/kmadmin/config"
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/config"
+	"github.com/kumo-group/kmadmin/core/global"
 )
 
 func TestAutoCodeDatabaseSupportsDomesticDatabases(t *testing.T) {
-	oldConfig := global.GVA_CONFIG
-	t.Cleanup(func() { global.GVA_CONFIG = oldConfig })
+	oldConfig := global.KMA_CONFIG
+	t.Cleanup(func() { global.KMA_CONFIG = oldConfig })
 
 	for _, tt := range []struct {
 		name     string
@@ -23,9 +23,9 @@ func TestAutoCodeDatabaseSupportsDomesticDatabases(t *testing.T) {
 		{name: "kingbase business", business: "kingbase-business", want: AutoCodePgsql},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
-			global.GVA_CONFIG = config.Server{System: config.System{DbType: tt.dbType}}
+			global.KMA_CONFIG = config.Server{System: config.System{DbType: tt.dbType}}
 			if tt.business != "" {
-				global.GVA_CONFIG.DBList = []config.SpecializedDB{{
+				global.KMA_CONFIG.DBList = []config.SpecializedDB{{
 					AliasName: tt.business,
 					Type:      map[string]string{"dm-business": "dm", "kingbase-business": "kingbase"}[tt.business],
 				}}

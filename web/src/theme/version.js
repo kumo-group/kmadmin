@@ -1,13 +1,13 @@
 import { version as pkgVersion } from '../../package.json'
 
 /**
- * 当前 GVA 主版本号，取自 package.json，作为「主题生态」唯一事实来源。
+ * 当前 KMA 主版本号，取自 package.json，作为「主题生态」唯一事实来源。
  *
  * 注意区分两类版本：
- * - 预设自身的 `version`：预设的发布迭代号，由预设作者维护，同一 GVA 版本下可反复
+ * - 预设自身的 `version`：预设的发布迭代号，由预设作者维护，同一 KMA 版本下可反复
  *   发布到几十、几百，与主题生态无关，仅用于展示 / 去重。
- * - 预设的 `minMainVersion`：该预设适配的最低 GVA 主版本，用来判断它能否被当前
- *   GVA 应用——这才是跨版本兼容的判据。
+ * - 预设的 `minMainVersion`：该预设适配的最低 KMA 主版本，用来判断它能否被当前
+ *   KMA 应用——这才是跨版本兼容的判据。
  */
 export const GVA_MAIN_VERSION = pkgVersion
 
@@ -33,7 +33,7 @@ export const compareMainVersion = (a, b) => {
   return 0
 }
 
-/** 预设是否适配当前 GVA：当前主版本 >= 预设要求的最低主版本。 */
+/** 预设是否适配当前 KMA：当前主版本 >= 预设要求的最低主版本。 */
 export const isPresetCompatible = (preset) => {
   const required = preset?.minMainVersion || PRESET_FALLBACK_MIN_VERSION
   return compareMainVersion(GVA_MAIN_VERSION, required) >= 0

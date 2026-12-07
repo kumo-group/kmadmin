@@ -14,7 +14,7 @@ import (
 	"reflect"
 	"strings"
 
-	"github.com/kumo-group/kmadmin/utils/logger"
+	"github.com/kumo-group/kmadmin/core/logger"
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 	"gorm.io/gorm/schema"
@@ -439,7 +439,7 @@ func stampDeletedBy(db *gorm.DB) {
 		stmt.AddClause(clause.Where{Exprs: pkExprs})
 	}
 	// 与原软删除流程一致: 追加 deleted_at IS NULL 条件并标记 soft_delete_enabled
-	// (GVA 不使用 ZEROVALUE 标签, ZeroValue 固定为无效值 → 渲染成 IS NULL)
+	// (KMA 不使用 ZEROVALUE 标签, ZeroValue 固定为无效值 → 渲染成 IS NULL)
 	gorm.SoftDeleteQueryClause{ZeroValue: sql.NullString{Valid: false}, Field: sdField}.ModifyStatement(stmt)
 	stmt.AddClauseIfNotExists(clause.Update{})
 	stmt.Build(stmt.DB.Callback().Update().Clauses...)

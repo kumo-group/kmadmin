@@ -1,10 +1,10 @@
 package system
 
-import "github.com/kumo-group/kmadmin/global"
+import "github.com/kumo-group/kmadmin/pkg/gorm"
 
 // SysPermissionGroup is a reusable, live-linked collection of permission resources.
 type SysPermissionGroup struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	Name            string `json:"name" gorm:"size:100;not null;comment:权限组名称"`
 	Code            string `json:"code" gorm:"size:100;not null;uniqueIndex;comment:权限组唯一编码"`
 	Description     string `json:"description" gorm:"size:1000;comment:说明"`

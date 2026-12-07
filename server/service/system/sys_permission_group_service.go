@@ -7,10 +7,10 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
+	req "github.com/kumo-group/kmadmin/model/request"
+	res "github.com/kumo-group/kmadmin/model/response"
 	model "github.com/kumo-group/kmadmin/model/system"
-	req "github.com/kumo-group/kmadmin/model/system/request"
-	res "github.com/kumo-group/kmadmin/model/system/response"
 	"gorm.io/gorm"
 )
 
@@ -65,7 +65,7 @@ func validatePermissionGroup(db *gorm.DB, actorID uint, draft req.PermissionGrou
 		if old.Revision != draft.Revision || old.BindingRevision != draft.BindingRevision {
 			return res.PermissionGroupDetail{}, ErrPermissionRevisionConflict
 		}
-		group.GVA_MODEL = old.GVA_MODEL
+		group.KMA_MODEL = old.KMA_MODEL
 		group.Revision = old.Revision + 1
 		group.BindingRevision = old.BindingRevision
 	}
@@ -226,7 +226,7 @@ func (s *PermissionGroupService) List(ctx context.Context, actor uint, search re
 			return nil, 0, err
 		}
 		if err = checkPermissionResources(db, actor, idx, detail.Resources); err != nil {
-			if global.GVA_CONFIG.System.UseStrictAuth {
+			if global.KMA_CONFIG.System.UseStrictAuth {
 				continue
 			}
 			return nil, 0, err

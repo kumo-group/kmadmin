@@ -2,11 +2,11 @@ package system
 
 import (
 	"github.com/gin-gonic/gin"
-	"github.com/kumo-group/kmadmin/model/common/response"
+	"github.com/kumo-group/kmadmin/core/logger"
+	"github.com/kumo-group/kmadmin/model/common"
+	systemRes "github.com/kumo-group/kmadmin/model/response"
 	"github.com/kumo-group/kmadmin/model/system"
-	systemRes "github.com/kumo-group/kmadmin/model/system/response"
-	"github.com/kumo-group/kmadmin/utils"
-	"github.com/kumo-group/kmadmin/utils/logger"
+	"github.com/kumo-group/kmadmin/pkg/eventutil"
 )
 
 type SystemApi struct{}
@@ -16,16 +16,16 @@ type SystemApi struct{}
 // @Summary   获取配置文件内容
 // @Security  ApiKeyAuth
 // @Produce   application/json
-// @Success   200  {object}  response.Response{data=systemRes.SysConfigResponse,msg=string}  "获取配置文件内容,返回包括系统配置"
+// @Success   200  {object}  common.Response{data=systemRes.SysConfigResponse,msg=string}  "获取配置文件内容,返回包括系统配置"
 // @Router    /system/getSystemConfig [post]
 func (s *SystemApi) GetSystemConfig(c *gin.Context) {
 	config, err := systemConfigService.GetSystemConfig(c.Request.Context())
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("获取失败!")
-		response.FailWithMessage("获取失败", c)
+		common.FailWithMessage("获取失败", c)
 		return
 	}
-	response.OkWithDetailed(systemRes.SysConfigResponse{Config: config}, "获取成功", c)
+	common.OkWithDetailed(systemRes.SysConfigResponse{Config: config}, "获取成功", c)
 }
 
 // SetSystemConfig
@@ -34,22 +34,22 @@ func (s *SystemApi) GetSystemConfig(c *gin.Context) {
 // @Security  ApiKeyAuth
 // @Produce   application/json
 // @Param     data  body      system.System                   true  "设置配置文件内容"
-// @Success   200   {object}  response.Response{data=string}  "设置配置文件内容"
+// @Success   200   {object}  common.Response{data=string}  "设置配置文件内容"
 // @Router    /system/setSystemConfig [post]
 func (s *SystemApi) SetSystemConfig(c *gin.Context) {
 	var sys system.System
 	err := c.ShouldBindJSON(&sys)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	err = systemConfigService.SetSystemConfig(c.Request.Context(), sys)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("设置失败!")
-		response.FailWithMessage("设置失败", c)
+		common.FailWithMessage("设置失败", c)
 		return
 	}
-	response.OkWithMessage("设置成功", c)
+	common.OkWithMessage("设置成功", c)
 }
 
 // ReloadSystem
@@ -57,17 +57,17 @@ func (s *SystemApi) SetSystemConfig(c *gin.Context) {
 // @Summary   重载系统
 // @Security  ApiKeyAuth
 // @Produce   application/json
-// @Success   200  {object}  response.Response{msg=string}  "重载系统"
+// @Success   200  {object}  common.Response{msg=string}  "重载系统"
 // @Router    /system/reloadSystem [post]
 func (s *SystemApi) ReloadSystem(c *gin.Context) {
 	// 触发系统重载事件
-	err := utils.GlobalSystemEvents.TriggerReload()
+	err := eventutil.GlobalSystemEvents.TriggerReload()
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("重载系统失败!")
-		response.FailWithMessage("重载系统失败:"+err.Error(), c)
+		common.FailWithMessage("重载系统失败:"+err.Error(), c)
 		return
 	}
-	response.OkWithMessage("重载系统成功", c)
+	common.OkWithMessage("重载系统成功", c)
 }
 
 // GetServerInfo
@@ -75,14 +75,14 @@ func (s *SystemApi) ReloadSystem(c *gin.Context) {
 // @Summary   获取服务器信息
 // @Security  ApiKeyAuth
 // @Produce   application/json
-// @Success   200  {object}  response.Response{data=map[string]interface{},msg=string}  "获取服务器信息"
+// @Success   200  {object}  common.Response{data=map[string]interface{},msg=string}  "获取服务器信息"
 // @Router    /system/getServerInfo [post]
 func (s *SystemApi) GetServerInfo(c *gin.Context) {
 	server, err := systemConfigService.GetServerInfo(c.Request.Context())
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("获取失败!")
-		response.FailWithMessage("获取失败", c)
+		common.FailWithMessage("获取失败", c)
 		return
 	}
-	response.OkWithDetailed(gin.H{"server": server}, "获取成功", c)
+	common.OkWithDetailed(gin.H{"server": server}, "获取成功", c)
 }

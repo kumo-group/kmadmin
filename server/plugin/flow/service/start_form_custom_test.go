@@ -8,7 +8,7 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/internal/testutil"
 	custommodel "github.com/kumo-group/kmadmin/plugin/customform/model"
 	"github.com/kumo-group/kmadmin/plugin/flow/model"
@@ -184,14 +184,14 @@ func TestStartFormResolvesFirstManualNodeForNonInitiatorMode(t *testing.T) {
 				FlowUUID: flowUUID, VersionNumber: 1, Status: model.VersionStatusPublished,
 				GraphSnapshot: snapshot, Checksum: checksum, PublishedAt: &now,
 			}
-			if err = global.GVA_DB.Create(&version).Error; err != nil {
+			if err = global.KMA_DB.Create(&version).Error; err != nil {
 				t.Fatalf("create published version: %v", err)
 			}
 			flow := model.Flow{
 				Name: "非发起人办理首节点流程", Code: "flow.first.node." + mode, UUID: flowUUID,
 				Enabled: true, CurrentVersionID: version.ID, DraftVersionID: version.ID,
 			}
-			if err = global.GVA_DB.Create(&flow).Error; err != nil {
+			if err = global.KMA_DB.Create(&flow).Error; err != nil {
 				t.Fatalf("create flow: %v", err)
 			}
 
@@ -289,7 +289,7 @@ func createPublishedCustomForm(t *testing.T) (uint, uint) {
 		DraftSchema: datatypes.JSON(`[]`), DraftOptions: datatypes.JSON(`{}`),
 		Revision: 1,
 	}
-	if err := global.GVA_DB.Create(&definition).Error; err != nil {
+	if err := global.KMA_DB.Create(&definition).Error; err != nil {
 		t.Fatalf("create custom form definition: %v", err)
 	}
 	version := custommodel.Version{
@@ -299,10 +299,10 @@ func createPublishedCustomForm(t *testing.T) (uint, uint) {
 		Checksum:    "test-checksum",
 		PublishedAt: now,
 	}
-	if err := global.GVA_DB.Create(&version).Error; err != nil {
+	if err := global.KMA_DB.Create(&version).Error; err != nil {
 		t.Fatalf("create custom form version: %v", err)
 	}
-	if err := global.GVA_DB.Model(&custommodel.Definition{}).Where("id = ?", definition.ID).
+	if err := global.KMA_DB.Model(&custommodel.Definition{}).Where("id = ?", definition.ID).
 		Updates(map[string]any{"current_version_id": version.ID, "current_version_number": 1}).Error; err != nil {
 		t.Fatalf("publish custom form definition: %v", err)
 	}

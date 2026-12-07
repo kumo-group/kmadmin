@@ -7,12 +7,12 @@ import (
 	"sync"
 	"time"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/core/logger"
+	pgorm "github.com/kumo-group/kmadmin/pkg/gorm"
 	dashboardConfig "github.com/kumo-group/kmadmin/plugin/dashboard/config"
 	"github.com/kumo-group/kmadmin/plugin/dashboard/model"
-	dashboardReq "github.com/kumo-group/kmadmin/plugin/dashboard/model/request"
 	"github.com/kumo-group/kmadmin/plugin/dashboard/plugin"
-	"github.com/kumo-group/kmadmin/utils/logger"
 	"gorm.io/gorm"
 )
 
@@ -25,7 +25,7 @@ type ConfigService struct{}
 func defaultDashboardConfig() model.DashboardConfig {
 	value := dashboardConfig.Config{}.WithDefaults()
 	return model.DashboardConfig{
-		GVA_MODEL:            global.GVA_MODEL{ID: dashboardConfigID},
+		KMA_MODEL:            pgorm.KMA_MODEL{ID: dashboardConfigID},
 		Version:              1,
 		MaxPanels:            value.MaxPanels,
 		MaxVariables:         value.MaxVariables,
@@ -53,8 +53,8 @@ func dashboardRuntimeConfig(value model.DashboardConfig) dashboardConfig.Config 
 	}.WithDefaults()
 }
 
-func dashboardConfigInput(value model.DashboardConfig) dashboardReq.UpdateDashboardConfig {
-	return dashboardReq.UpdateDashboardConfig{
+func dashboardConfigInput(value model.DashboardConfig) model.UpdateDashboardConfig {
+	return model.UpdateDashboardConfig{
 		Version:                  value.Version,
 		MaxPanels:                value.MaxPanels,
 		MaxVariables:             value.MaxVariables,
@@ -69,11 +69,11 @@ func dashboardConfigInput(value model.DashboardConfig) dashboardReq.UpdateDashbo
 }
 
 func (s ConfigService) Get(ctx context.Context) (model.DashboardConfig, error) {
-	if global.GVA_DB == nil {
+	if global.KMA_DB == nil {
 		return model.DashboardConfig{}, errors.New("数据库尚未初始化")
 	}
 	value := defaultDashboardConfig()
-	if err := global.GVA_DB.WithContext(ctx).Where("id = ?", dashboardConfigID).FirstOrCreate(&value).Error; err != nil {
+	if err := global.KMA_DB.WithContext(ctx).Where("id = ?", dashboardConfigID).FirstOrCreate(&value).Error; err != nil {
 		return model.DashboardConfig{}, err
 	}
 	if err := validateDashboardConfig(dashboardConfigInput(value)); err != nil {
@@ -83,8 +83,8 @@ func (s ConfigService) Get(ctx context.Context) (model.DashboardConfig, error) {
 	return value, nil
 }
 
-func (s ConfigService) Update(ctx context.Context, input dashboardReq.UpdateDashboardConfig) (model.DashboardConfig, error) {
-	if global.GVA_DB == nil {
+func (s ConfigService) Update(ctx context.Context, input model.UpdateDashboardConfig) (model.DashboardConfig, error) {
+	if global.KMA_DB == nil {
 		return model.DashboardConfig{}, errors.New("数据库尚未初始化")
 	}
 	if err := validateDashboardConfig(input); err != nil {
@@ -102,7 +102,7 @@ func (s ConfigService) Update(ctx context.Context, input dashboardReq.UpdateDash
 		"max_panel_result_rows":        input.MaxPanelResultRows,
 		"version":                      gorm.Expr("version + 1"),
 	}
-	result := global.GVA_DB.WithContext(ctx).Model(&model.DashboardConfig{}).
+	result := global.KMA_DB.WithContext(ctx).Model(&model.DashboardConfig{}).
 		Where("id = ? AND version = ?", dashboardConfigID, input.Version).
 		Updates(updates)
 	if result.Error != nil {
@@ -138,7 +138,7 @@ func (s ConfigService) StartReloader(ctx context.Context) {
 	})
 }
 
-func validateDashboardConfig(input dashboardReq.UpdateDashboardConfig) error {
+func validateDashboardConfig(input model.UpdateDashboardConfig) error {
 	checks := []struct {
 		value int
 		min   int

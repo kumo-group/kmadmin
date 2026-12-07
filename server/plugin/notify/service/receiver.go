@@ -6,7 +6,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	system "github.com/kumo-group/kmadmin/model/system"
 	"github.com/kumo-group/kmadmin/plugin/notify/model"
 )
@@ -142,7 +142,7 @@ func usersByRole(ctx context.Context, roleIDs []uint) ([]uint, error) {
 	if len(roleIDs) == 0 {
 		return nil, nil
 	}
-	db := global.GVA_DB.WithContext(ctx)
+	db := global.KMA_DB.WithContext(ctx)
 	var viaAuthority []uint
 	if err := db.Model(new(system.SysUserAuthority)).
 		Where("sys_authority_authority_id IN ?", roleIDs).
@@ -164,7 +164,7 @@ func usersByRelation(ctx context.Context, table any, column string, ids []uint, 
 		return nil, nil
 	}
 	var userIDs []uint
-	if err := global.GVA_DB.WithContext(ctx).Model(table).
+	if err := global.KMA_DB.WithContext(ctx).Model(table).
 		Where(column+" IN ?", ids).
 		Distinct("sys_user_id").
 		Pluck("sys_user_id", &userIDs).Error; err != nil {
@@ -186,7 +186,7 @@ func userContacts(ctx context.Context, userIDs []uint) (map[uint]userContact, er
 		return contacts, nil
 	}
 	var rows []userContact
-	if err := global.GVA_DB.WithContext(ctx).Model(new(system.SysUser)).
+	if err := global.KMA_DB.WithContext(ctx).Model(new(system.SysUser)).
 		Select("id", "email", "phone").
 		Where("id IN ?", userIDs).
 		Find(&rows).Error; err != nil {

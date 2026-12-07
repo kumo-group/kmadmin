@@ -6,7 +6,7 @@ import (
 	"strings"
 	"text/template"
 
-	systemReq "github.com/kumo-group/kmadmin/model/system/request"
+	systemReq "github.com/kumo-group/kmadmin/model/request"
 )
 
 // GetTemplateFuncMap 返回模板函数映射，用于在模板中使用

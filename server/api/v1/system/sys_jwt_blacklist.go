@@ -2,10 +2,10 @@ package system
 
 import (
 	"github.com/gin-gonic/gin"
-	"github.com/kumo-group/kmadmin/model/common/response"
+	"github.com/kumo-group/kmadmin/core/logger"
+	"github.com/kumo-group/kmadmin/model/common"
+	systemReq "github.com/kumo-group/kmadmin/model/request"
 	"github.com/kumo-group/kmadmin/model/system"
-	"github.com/kumo-group/kmadmin/utils"
-	"github.com/kumo-group/kmadmin/utils/logger"
 )
 
 type JwtApi struct{}
@@ -16,17 +16,17 @@ type JwtApi struct{}
 // @Security  ApiKeyAuth
 // @accept    application/json
 // @Produce   application/json
-// @Success   200  {object}  response.Response{msg=string}  "jwt加入黑名单"
+// @Success   200  {object}  common.Response{msg=string}  "jwt加入黑名单"
 // @Router    /jwt/jsonInBlacklist [post]
 func (j *JwtApi) JsonInBlacklist(c *gin.Context) {
-	token := utils.GetToken(c)
+	token := systemReq.GetToken(c)
 	jwt := system.JwtBlacklist{Jwt: token}
 	err := jwtService.JsonInBlacklist(c.Request.Context(), jwt)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("jwt作废失败!")
-		response.FailWithMessage("jwt作废失败", c)
+		common.FailWithMessage("jwt作废失败", c)
 		return
 	}
-	utils.ClearToken(c)
-	response.OkWithMessage("jwt作废成功", c)
+	systemReq.ClearToken(c)
+	common.OkWithMessage("jwt作废成功", c)
 }

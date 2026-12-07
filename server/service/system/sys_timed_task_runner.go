@@ -12,12 +12,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/core/logger"
 	"github.com/kumo-group/kmadmin/model/system"
+	"github.com/kumo-group/kmadmin/pkg/sse"
 	"github.com/kumo-group/kmadmin/task"
 	"github.com/kumo-group/kmadmin/utils/datascope"
-	"github.com/kumo-group/kmadmin/utils/logger"
-	"github.com/kumo-group/kmadmin/utils/sse"
 )
 
 // 超时用 var 而非 const: 单测需收窄
@@ -83,7 +83,7 @@ func (s *TimedTaskService) RunTask(t system.SysTimedTask, trigger string) {
 		Output:      truncateText(output, maxLogTextLen),
 	}
 	ctx := datascope.WithSystem(context.Background())
-	if err := global.GVA_DB.WithContext(ctx).Create(&logRow).Error; err != nil {
+	if err := global.KMA_DB.WithContext(ctx).Create(&logRow).Error; err != nil {
 		logger.Bg().Mod("timedTask").Err(err).Error("定时任务执行日志落库失败: " + t.Name)
 	}
 	if runErr != nil {
@@ -175,7 +175,7 @@ func (s *TimedTaskService) runHTTP(t system.SysTimedTask) (string, error) {
 // alertFailure 失败告警: 查 888 角色用户, 经本体 SSE Hub 定向推送(离线静默丢弃, 不阻塞)
 func (s *TimedTaskService) alertFailure(t system.SysTimedTask, errMsg string) {
 	var ids []uint
-	if err := global.GVA_DB.Model(&system.SysUserAuthority{}).
+	if err := global.KMA_DB.Model(&system.SysUserAuthority{}).
 		Where("sys_authority_authority_id = ?", alertAuthorityID).
 		Pluck("sys_user_id", &ids).Error; err != nil {
 		logger.Bg().Mod("timedTask").Err(err).Error("查询告警接收人失败")

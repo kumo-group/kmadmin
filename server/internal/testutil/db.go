@@ -5,20 +5,20 @@ import (
 	"testing"
 
 	"github.com/glebarez/sqlite"
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/utils/datascope"
 	"gorm.io/driver/mysql"
 	"gorm.io/gorm"
 	"gorm.io/gorm/logger"
 )
 
-// memoryDBOpen 打开一个 sqlite :memory: 库，并兜底 GVA_LOG（datascope 等路径在
-// 无身份告警时会经 GVA_LOG 输出，nil 会 panic）。失败时 t.Fatalf。
+// memoryDBOpen 打开一个 sqlite :memory: 库，并兜底 KMA_LOG（datascope 等路径在
+// 无身份告警时会经 KMA_LOG 输出，nil 会 panic）。失败时 t.Fatalf。
 //
 // 仅返回实例，不赋值任何全局变量、不注册任何 callback，由上层 helper 组合使用。
 func memoryDBOpen(t testing.TB) *gorm.DB {
 	t.Helper()
-	InitNopLogger() // 幂等兜底 GVA_LOG
+	InitNopLogger() // 幂等兜底 KMA_LOG
 
 	db, err := gorm.Open(sqlite.Open(":memory:"), &gorm.Config{})
 	if err != nil {
@@ -75,12 +75,12 @@ func applyDBOptions(models []any, opts []DBOption) dbConfig {
 }
 
 // NewMemoryDB 打开一个 sqlite :memory: 库，对传入的 models 执行 AutoMigrate，
-// 赋值给 global.GVA_DB，并在 t.Cleanup 中还原旧值。
+// 赋值给 global.KMA_DB，并在 t.Cleanup 中还原旧值。
 //
-// 同时幂等地兜底 global.GVA_LOG = zap.NewNop()（仅当为 nil 时）。
+// 同时幂等地兜底 global.KMA_LOG = zap.NewNop()（仅当为 nil 时）。
 // 返回新建的 *gorm.DB 供调用方直接使用。
 //
-// 注意：本函数会修改全局 GVA_DB，因此不应用于 t.Parallel() 的并行测试；
+// 注意：本函数会修改全局 KMA_DB，因此不应用于 t.Parallel() 的并行测试；
 // 并行场景请使用 NewMemoryDBWithoutGlobal 持有独立实例。
 //
 // 用法：
@@ -101,13 +101,13 @@ func NewMemoryDB(t testing.TB, modelsAndOpts ...any) *gorm.DB {
 		datascope.RegisterCallbacks(db)
 	}
 
-	old := global.GVA_DB
-	global.GVA_DB = db
-	t.Cleanup(func() { global.GVA_DB = old })
+	old := global.KMA_DB
+	global.KMA_DB = db
+	t.Cleanup(func() { global.KMA_DB = old })
 	return db
 }
 
-// NewMemoryDBWithoutGlobal 与 NewMemoryDB 行为一致，但不赋值 global.GVA_DB，
+// NewMemoryDBWithoutGlobal 与 NewMemoryDB 行为一致，但不赋值 global.KMA_DB，
 // 仅返回独立实例。适用于 t.Parallel() 并行测试，避免全局变量数据竞争。
 //
 // 用法：
@@ -115,7 +115,7 @@ func NewMemoryDB(t testing.TB, modelsAndOpts ...any) *gorm.DB {
 //	func TestX(t *testing.T) {
 //	    t.Parallel()
 //	    db := testutil.NewMemoryDBWithoutGlobal(t, &SysUser{})
-//	    _ = db // 直接使用返回值，不依赖 global.GVA_DB
+//	    _ = db // 直接使用返回值，不依赖 global.KMA_DB
 //	}
 func NewMemoryDBWithoutGlobal(t testing.TB, modelsAndOpts ...any) *gorm.DB {
 	t.Helper()
@@ -133,7 +133,7 @@ func NewMemoryDBWithoutGlobal(t testing.TB, modelsAndOpts ...any) *gorm.DB {
 }
 
 // NewMySQLDryRunDB creates a MySQL-dialect GORM session without connecting to
-// a database, assigns it to global.GVA_DB, and restores the previous value.
+// a database, assigns it to global.KMA_DB, and restores the previous value.
 // It is intended for tests that need to inspect dialect-specific generated SQL.
 func NewMySQLDryRunDB(t testing.TB, gormLogger logger.Interface) *gorm.DB {
 	t.Helper()
@@ -156,9 +156,9 @@ func NewMySQLDryRunDB(t testing.TB, gormLogger logger.Interface) *gorm.DB {
 		t.Fatalf("testutil: 打开 MySQL dry-run GORM 失败: %v", err)
 	}
 
-	old := global.GVA_DB
-	global.GVA_DB = db
-	t.Cleanup(func() { global.GVA_DB = old })
+	old := global.KMA_DB
+	global.KMA_DB = db
+	t.Cleanup(func() { global.KMA_DB = old })
 	return db
 }
 

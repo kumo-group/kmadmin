@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/redis/go-redis/v9"
 )
 
@@ -24,7 +24,7 @@ type redisConfig struct {
 	password     string
 	db           int
 	pingTimeout  time.Duration
-	assignGlobal bool // 连上后赋值到 global.GVA_REDIS（并在 cleanup 还原）
+	assignGlobal bool // 连上后赋值到 global.KMA_REDIS（并在 cleanup 还原）
 }
 
 // WithRedisAddr 自定义 Redis 地址（默认 127.0.0.1:6379）。
@@ -55,7 +55,7 @@ func WithRedisPingTimeout(d time.Duration) RedisOption {
 	}
 }
 
-// WithAssignGlobal 让 NewRedisOrSkip 在连接成功后把 client 赋值到 global.GVA_REDIS，
+// WithAssignGlobal 让 NewRedisOrSkip 在连接成功后把 client 赋值到 global.KMA_REDIS，
 // 并在 t.Cleanup 中还原旧值。默认不赋值，仅返回 client，避免污染其它测试。
 func WithAssignGlobal() RedisOption {
 	return func(c *redisConfig) { c.assignGlobal = true }
@@ -64,7 +64,7 @@ func WithAssignGlobal() RedisOption {
 // NewRedisOrSkip 尝试连接 Redis；连不上则 t.Skipf（不阻塞 CI / 本地无 Redis 环境）。
 // 返回新建的 redis.UniversalClient 供调用方直接使用。
 //
-// 复用 utils/gva_cache/redis_cache_test.go 中的 ping-or-skip 模式并泛化为通用 helper。
+// 复用 pkg/kma_cache/redis_cache_test.go 中的 ping-or-skip 模式并泛化为通用 helper。
 //
 // 用法：
 //
@@ -103,10 +103,10 @@ func NewRedisOrSkip(t testing.TB, opts ...RedisOption) redis.UniversalClient {
 	}
 
 	if cfg.assignGlobal {
-		old := global.GVA_REDIS
-		global.GVA_REDIS = client
+		old := global.KMA_REDIS
+		global.KMA_REDIS = client
 		t.Cleanup(func() {
-			global.GVA_REDIS = old
+			global.KMA_REDIS = old
 			_ = client.Close()
 		})
 	} else {

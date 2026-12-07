@@ -5,11 +5,9 @@ import (
 	"net/http"
 
 	"github.com/gin-gonic/gin"
-	"github.com/kumo-group/kmadmin/model/common/response"
+	"github.com/kumo-group/kmadmin/core/logger"
+	"github.com/kumo-group/kmadmin/model/common"
 	"github.com/kumo-group/kmadmin/plugin/customform/model"
-	customRequest "github.com/kumo-group/kmadmin/plugin/customform/model/request"
-	customResponse "github.com/kumo-group/kmadmin/plugin/customform/model/response"
-	"github.com/kumo-group/kmadmin/utils/logger"
 )
 
 type formAPI struct{}
@@ -20,13 +18,13 @@ type formAPI struct{}
 // @Security ApiKeyAuth
 // @Accept application/json
 // @Produce application/json
-// @Param data body customRequest.DefinitionInput true "表单草稿"
-// @Success 200 {object} response.Response{data=model.Definition,msg=string} "创建成功"
+// @Param data body model.DefinitionInput true "表单草稿"
+// @Success 200 {object} common.Response{data=model.Definition,msg=string} "创建成功"
 // @Router /customForm/definition [post]
 func (a *formAPI) CreateDefinition(c *gin.Context) {
-	var input customRequest.DefinitionInput
+	var input model.DefinitionInput
 	if err := c.ShouldBindJSON(&input); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	definition, err := serviceForm.CreateDefinition(c.Request.Context(), input)
@@ -39,13 +37,13 @@ func (a *formAPI) CreateDefinition(c *gin.Context) {
 // @Security ApiKeyAuth
 // @Accept application/json
 // @Produce application/json
-// @Param data body customRequest.DefinitionInput true "表单草稿"
-// @Success 200 {object} response.Response{data=model.Definition,msg=string} "保存成功"
+// @Param data body model.DefinitionInput true "表单草稿"
+// @Success 200 {object} common.Response{data=model.Definition,msg=string} "保存成功"
 // @Router /customForm/definition [put]
 func (a *formAPI) UpdateDefinition(c *gin.Context) {
-	var input customRequest.DefinitionInput
+	var input model.DefinitionInput
 	if err := c.ShouldBindJSON(&input); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	definition, err := serviceForm.UpdateDefinition(c.Request.Context(), input)
@@ -58,12 +56,12 @@ func (a *formAPI) UpdateDefinition(c *gin.Context) {
 // @Security ApiKeyAuth
 // @Produce application/json
 // @Param ID query integer true "表单ID"
-// @Success 200 {object} response.Response{data=model.Definition,msg=string} "获取成功"
+// @Success 200 {object} common.Response{data=model.Definition,msg=string} "获取成功"
 // @Router /customForm/definition [get]
 func (a *formAPI) GetDefinition(c *gin.Context) {
-	var input customRequest.IDRequest
+	var input model.IDRequest
 	if err := c.ShouldBindQuery(&input); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	definition, err := serviceForm.GetDefinition(c.Request.Context(), input.ID)
@@ -75,13 +73,13 @@ func (a *formAPI) GetDefinition(c *gin.Context) {
 // @Summary 分页获取自定义表单
 // @Security ApiKeyAuth
 // @Produce application/json
-// @Param data query customRequest.DefinitionSearch true "查询条件"
-// @Success 200 {object} response.Response{data=response.PageResult{list=[]customResponse.DefinitionSummary},msg=string} "获取成功"
+// @Param data query model.DefinitionSearch true "查询条件"
+// @Success 200 {object} common.Response{data=common.PageResult{list=[]model.DefinitionSummary},msg=string} "获取成功"
 // @Router /customForm/definitions [get]
 func (a *formAPI) ListDefinitions(c *gin.Context) {
-	var input customRequest.DefinitionSearch
+	var input model.DefinitionSearch
 	if err := c.ShouldBindQuery(&input); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	list, total, err := serviceForm.ListDefinitions(c.Request.Context(), input)
@@ -89,7 +87,7 @@ func (a *formAPI) ListDefinitions(c *gin.Context) {
 		fail(c, err)
 		return
 	}
-	response.OkWithDetailed(response.PageResult{List: list, Total: total, Page: input.Page, PageSize: input.PageSize}, "获取成功", c)
+	common.OkWithDetailed(common.PageResult{List: list, Total: total, Page: input.Page, PageSize: input.PageSize}, "获取成功", c)
 }
 
 // Publish 发布一个不可变表单版本
@@ -98,13 +96,13 @@ func (a *formAPI) ListDefinitions(c *gin.Context) {
 // @Security ApiKeyAuth
 // @Accept application/json
 // @Produce application/json
-// @Param data body customRequest.RevisionRequest true "发布请求"
-// @Success 200 {object} response.Response{data=model.Version,msg=string} "发布成功"
+// @Param data body model.RevisionRequest true "发布请求"
+// @Success 200 {object} common.Response{data=model.Version,msg=string} "发布成功"
 // @Router /customForm/publish [post]
 func (a *formAPI) Publish(c *gin.Context) {
-	var input customRequest.RevisionRequest
+	var input model.RevisionRequest
 	if err := c.ShouldBindJSON(&input); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	version, err := serviceForm.Publish(c.Request.Context(), input)
@@ -117,12 +115,12 @@ func (a *formAPI) Publish(c *gin.Context) {
 // @Security ApiKeyAuth
 // @Produce application/json
 // @Param ID query integer true "表单ID"
-// @Success 200 {object} response.Response{data=[]model.Version,msg=string} "获取成功"
+// @Success 200 {object} common.Response{data=[]model.Version,msg=string} "获取成功"
 // @Router /customForm/versions [get]
 func (a *formAPI) ListVersions(c *gin.Context) {
-	var input customRequest.IDRequest
+	var input model.IDRequest
 	if err := c.ShouldBindQuery(&input); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	versions, err := serviceForm.ListVersions(c.Request.Context(), input.ID)
@@ -135,13 +133,13 @@ func (a *formAPI) ListVersions(c *gin.Context) {
 // @Security ApiKeyAuth
 // @Accept application/json
 // @Produce application/json
-// @Param data body customRequest.ActivateVersionRequest true "版本请求"
-// @Success 200 {object} response.Response{data=model.Definition,msg=string} "切换成功"
+// @Param data body model.ActivateVersionRequest true "版本请求"
+// @Success 200 {object} common.Response{data=model.Definition,msg=string} "切换成功"
 // @Router /customForm/activateVersion [post]
 func (a *formAPI) ActivateVersion(c *gin.Context) {
-	var input customRequest.ActivateVersionRequest
+	var input model.ActivateVersionRequest
 	if err := c.ShouldBindJSON(&input); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	definition, err := serviceForm.ActivateVersion(c.Request.Context(), input)
@@ -154,20 +152,20 @@ func (a *formAPI) ActivateVersion(c *gin.Context) {
 // @Security ApiKeyAuth
 // @Accept application/json
 // @Produce application/json
-// @Param data body customRequest.RevisionRequest true "归档请求"
-// @Success 200 {object} response.Response{msg=string} "归档成功"
+// @Param data body model.RevisionRequest true "归档请求"
+// @Success 200 {object} common.Response{msg=string} "归档成功"
 // @Router /customForm/archive [put]
 func (a *formAPI) ArchiveDefinition(c *gin.Context) {
-	var input customRequest.RevisionRequest
+	var input model.RevisionRequest
 	if err := c.ShouldBindJSON(&input); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	if err := serviceForm.Archive(c.Request.Context(), input); err != nil {
 		fail(c, err)
 		return
 	}
-	response.OkWithMessage("归档成功", c)
+	common.OkWithMessage("归档成功", c)
 }
 
 // GetRuntimeForm 获取当前或指定发布版本表单
@@ -177,12 +175,12 @@ func (a *formAPI) ArchiveDefinition(c *gin.Context) {
 // @Produce application/json
 // @Param ID query integer true "表单ID"
 // @Param versionID query integer false "指定发布版本ID"
-// @Success 200 {object} response.Response{data=customResponse.RuntimeForm,msg=string} "获取成功"
+// @Success 200 {object} common.Response{data=model.RuntimeForm,msg=string} "获取成功"
 // @Router /customForm/runtime [get]
 func (a *formAPI) GetRuntimeForm(c *gin.Context) {
-	var input customRequest.RuntimeRequest
+	var input model.RuntimeRequest
 	if err := c.ShouldBindQuery(&input); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	runtime, err := serviceForm.GetRuntimeForm(c.Request.Context(), input.ID, input.VersionID)
@@ -195,13 +193,13 @@ func (a *formAPI) GetRuntimeForm(c *gin.Context) {
 // @Security ApiKeyAuth
 // @Accept application/json
 // @Produce application/json
-// @Param data body customRequest.SubmissionInput true "提交内容"
-// @Success 200 {object} response.Response{data=model.Submission,msg=string} "提交成功"
+// @Param data body model.SubmissionInput true "提交内容"
+// @Success 200 {object} common.Response{data=model.Submission,msg=string} "提交成功"
 // @Router /customForm/submissions [post]
 func (a *formAPI) CreateSubmission(c *gin.Context) {
-	var input customRequest.SubmissionInput
+	var input model.SubmissionInput
 	if err := c.ShouldBindJSON(&input); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	submission, err := serviceForm.CreateSubmission(c.Request.Context(), input)
@@ -213,13 +211,13 @@ func (a *formAPI) CreateSubmission(c *gin.Context) {
 // @Summary 分页获取表单提交记录
 // @Security ApiKeyAuth
 // @Produce application/json
-// @Param data query customRequest.SubmissionSearch true "查询条件"
-// @Success 200 {object} response.Response{data=response.PageResult{list=[]model.Submission},msg=string} "获取成功"
+// @Param data query model.SubmissionSearch true "查询条件"
+// @Success 200 {object} common.Response{data=common.PageResult{list=[]model.Submission},msg=string} "获取成功"
 // @Router /customForm/submissions [get]
 func (a *formAPI) ListSubmissions(c *gin.Context) {
-	var input customRequest.SubmissionSearch
+	var input model.SubmissionSearch
 	if err := c.ShouldBindQuery(&input); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	list, total, err := serviceForm.ListSubmissions(c.Request.Context(), input)
@@ -227,7 +225,7 @@ func (a *formAPI) ListSubmissions(c *gin.Context) {
 		fail(c, err)
 		return
 	}
-	response.OkWithDetailed(response.PageResult{List: list, Total: total, Page: input.Page, PageSize: input.PageSize}, "获取成功", c)
+	common.OkWithDetailed(common.PageResult{List: list, Total: total, Page: input.Page, PageSize: input.PageSize}, "获取成功", c)
 }
 
 // GetSubmission 获取提交详情
@@ -237,12 +235,12 @@ func (a *formAPI) ListSubmissions(c *gin.Context) {
 // @Produce application/json
 // @Param ID query integer true "提交ID"
 // @Param formID query integer true "表单ID"
-// @Success 200 {object} response.Response{data=model.Submission,msg=string} "获取成功"
+// @Success 200 {object} common.Response{data=model.Submission,msg=string} "获取成功"
 // @Router /customForm/submission [get]
 func (a *formAPI) GetSubmission(c *gin.Context) {
-	var input customRequest.SubmissionIDRequest
+	var input model.SubmissionIDRequest
 	if err := c.ShouldBindQuery(&input); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	submission, err := serviceForm.GetSubmission(c.Request.Context(), input.FormID, input.ID)
@@ -258,9 +256,9 @@ func (a *formAPI) GetSubmission(c *gin.Context) {
 // @Success 200 {file} binary "CSV文件"
 // @Router /customForm/submissions/export [get]
 func (a *formAPI) ExportSubmissions(c *gin.Context) {
-	var input customRequest.IDRequest
+	var input model.IDRequest
 	if err := c.ShouldBindQuery(&input); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	filename, content, err := serviceForm.ExportSubmissions(c.Request.Context(), input.ID)
@@ -277,15 +275,15 @@ func respond(c *gin.Context, data any, message string, err error) {
 		fail(c, err)
 		return
 	}
-	response.OkWithDetailed(data, message, c)
+	common.OkWithDetailed(data, message, c)
 }
 
 func fail(c *gin.Context, err error) {
 	logger.WithCtx(c.Request.Context()).Mod("custom-form").Err(err).Error("自定义表单请求失败")
-	response.FailWithMessage(err.Error(), c)
+	common.FailWithMessage(err.Error(), c)
 }
 
 var (
 	_ model.Definition
-	_ customResponse.RuntimeForm
+	_ model.RuntimeForm
 )

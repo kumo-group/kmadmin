@@ -296,7 +296,7 @@
             <el-form-item label="业务库" prop="businessDB" class="w-full">
               <template #label>
                 <el-tooltip
-                  content="注：需要提前到db-list自行配置多数据库，此项为空则会使用gva本库创建自动化代码(global.GVA_DB),填写后则会创建指定库的代码(global.MustGetGlobalDBByDBName(dbname))"
+                  content="注：需要提前到db-list自行配置多数据库，此项为空则会使用gva本库创建自动化代码(global.KMA_DB),填写后则会创建指定库的代码(global.MustGetGlobalDBByDBName(dbname))"
                   placement="bottom"
                   effect="light"
                 >

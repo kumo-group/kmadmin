@@ -4,30 +4,30 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/core/logger"
 	"github.com/kumo-group/kmadmin/plugin/report/model"
-	"github.com/kumo-group/kmadmin/utils/logger"
 	"gorm.io/gorm"
 )
 
 func Gorm(ctx context.Context) {
-	if global.GVA_DB == nil {
+	if global.KMA_DB == nil {
 		panic("Report 初始化失败: 数据库尚未初始化")
 	}
-	if global.GVA_CONFIG.System.DisableAutoMigrate {
-		if err := verifySchema(global.GVA_DB); err != nil {
+	if global.KMA_CONFIG.System.DisableAutoMigrate {
+		if err := verifySchema(global.KMA_DB); err != nil {
 			logger.WithCtx(ctx).Mod("report").Err(err).Error("Report Schema 校验失败")
 			panic(err)
 		}
 		return
 	}
-	if err := global.GVA_DB.WithContext(ctx).AutoMigrate(model.AllModels()...); err != nil {
+	if err := global.KMA_DB.WithContext(ctx).AutoMigrate(model.AllModels()...); err != nil {
 		panic(err)
 	}
-	if err := migrateLegacySchema(global.GVA_DB); err != nil {
+	if err := migrateLegacySchema(global.KMA_DB); err != nil {
 		panic(err)
 	}
-	if err := verifySchema(global.GVA_DB); err != nil {
+	if err := verifySchema(global.KMA_DB); err != nil {
 		panic(err)
 	}
 }

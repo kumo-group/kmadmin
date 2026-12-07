@@ -8,7 +8,7 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/plugin/flow/model"
 	notifyService "github.com/kumo-group/kmadmin/plugin/notify/service"
 	"gorm.io/gorm"
@@ -173,7 +173,7 @@ func buildWorkOutcomeNotification(ctx context.Context, work model.TransitionExam
 	default:
 		return notifyService.Message{}, errors.New("流程结果通知状态无效")
 	}
-	flow, exists, err := findFlowByUUID(global.GVA_DB.WithContext(ctx), work.FlowUUID)
+	flow, exists, err := findFlowByUUID(global.KMA_DB.WithContext(ctx), work.FlowUUID)
 	if err != nil {
 		return notifyService.Message{}, err
 	}
@@ -222,7 +222,7 @@ func (s *NotificationService) finishOutcomeNotification(
 			updates["outcome_notify_next_retry_at"] = now.Add(flowNotifyRetryDelay(work.OutcomeNotifyAttempt))
 		}
 	}
-	global.GVA_DB.WithContext(ctx).Model(new(model.TransitionExample)).
+	global.KMA_DB.WithContext(ctx).Model(new(model.TransitionExample)).
 		Where(
 			"id = ? AND outcome_notify_state = ? AND outcome_notify_lease_owner = ?",
 			work.ID, model.NotifyStateSending, strings.TrimSpace(work.OutcomeNotifyLeaseOwner),

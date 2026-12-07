@@ -8,17 +8,17 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/core/logger"
 	reportConfig "github.com/kumo-group/kmadmin/plugin/report/config"
 	"github.com/kumo-group/kmadmin/plugin/report/model"
 	"github.com/kumo-group/kmadmin/plugin/report/plugin"
 	"github.com/kumo-group/kmadmin/utils/datascope"
-	"github.com/kumo-group/kmadmin/utils/logger"
 	"github.com/kumo-group/kmadmin/utils/upload"
 )
 
 func isLocalArtifactStorage() bool {
-	storageType := strings.ToLower(strings.TrimSpace(global.GVA_CONFIG.System.OssType))
+	storageType := strings.ToLower(strings.TrimSpace(global.KMA_CONFIG.System.OssType))
 	return storageType == "" || storageType == "local"
 }
 
@@ -46,7 +46,7 @@ func checkArtifactStorageConfig(ctx context.Context, value reportConfig.Config, 
 	if err != nil {
 		return fmt.Errorf("resolve private report artifact directory links: %w", err)
 	}
-	publicRoot, err := filepath.Abs(filepath.Clean(global.GVA_CONFIG.Local.StorePath))
+	publicRoot, err := filepath.Abs(filepath.Clean(global.KMA_CONFIG.Local.StorePath))
 	if err != nil {
 		return fmt.Errorf("resolve public upload directory: %w", err)
 	}
@@ -132,10 +132,10 @@ func deleteArtifactObjects(ctx context.Context, artifacts []model.Artifact) {
 		}
 		ids = append(ids, artifact.ID)
 	}
-	if len(ids) == 0 || global.GVA_DB == nil {
+	if len(ids) == 0 || global.KMA_DB == nil {
 		return
 	}
-	if err := global.GVA_DB.WithContext(datascope.WithSystem(ctx)).Unscoped().Where("id IN ?", ids).Delete(&model.Artifact{}).Error; err != nil {
+	if err := global.KMA_DB.WithContext(datascope.WithSystem(ctx)).Unscoped().Where("id IN ?", ids).Delete(&model.Artifact{}).Error; err != nil {
 		logger.WithCtx(ctx).Mod("report").Err(err).Error("清理报表产物记录失败")
 	}
 }

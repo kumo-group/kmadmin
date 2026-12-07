@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/kumo-group/kmadmin/config"
-	applog "github.com/kumo-group/kmadmin/utils/logger"
+	"github.com/kumo-group/kmadmin/core/config"
+	applog "github.com/kumo-group/kmadmin/core/logger"
 	"gorm.io/gorm/logger"
 )
 

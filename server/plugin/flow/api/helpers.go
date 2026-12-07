@@ -6,12 +6,12 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/google/uuid"
-	"github.com/kumo-group/kmadmin/model/common/response"
+	"github.com/kumo-group/kmadmin/model/common"
 )
 
 func bindJSON(c *gin.Context, value any) bool {
 	if err := c.ShouldBindJSON(value); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return false
 	}
 	return true
@@ -20,12 +20,12 @@ func bindJSON(c *gin.Context, value any) bool {
 func bindRequiredQueryUUID(c *gin.Context, key string) (uuid.UUID, bool) {
 	raw := strings.TrimSpace(c.Query(key))
 	if raw == "" {
-		response.FailWithMessage(fmt.Sprintf("%s不能为空", key), c)
+		common.FailWithMessage(fmt.Sprintf("%s不能为空", key), c)
 		return uuid.Nil, false
 	}
 	value, err := uuid.Parse(raw)
 	if err != nil {
-		response.FailWithMessage(fmt.Sprintf("%s格式无效", key), c)
+		common.FailWithMessage(fmt.Sprintf("%s格式无效", key), c)
 		return uuid.Nil, false
 	}
 	return value, true
@@ -38,7 +38,7 @@ func bindOptionalQueryUUID(c *gin.Context, key string) (uuid.UUID, bool) {
 	}
 	value, err := uuid.Parse(raw)
 	if err != nil {
-		response.FailWithMessage(fmt.Sprintf("%s格式无效", key), c)
+		common.FailWithMessage(fmt.Sprintf("%s格式无效", key), c)
 		return uuid.Nil, false
 	}
 	return value, true
@@ -46,8 +46,8 @@ func bindOptionalQueryUUID(c *gin.Context, key string) (uuid.UUID, bool) {
 
 func respondResult(c *gin.Context, data any, err error, successMessage string) {
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
-	response.OkWithDetailed(data, successMessage, c)
+	common.OkWithDetailed(data, successMessage, c)
 }

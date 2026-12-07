@@ -5,27 +5,25 @@ import (
 	"errors"
 	"strings"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	sysModel "github.com/kumo-group/kmadmin/model/system"
-	autoModel "github.com/kumo-group/kmadmin/plugin/ai/model"
-	autoReq "github.com/kumo-group/kmadmin/plugin/ai/model/request"
-	autoRes "github.com/kumo-group/kmadmin/plugin/ai/model/response"
+	"github.com/kumo-group/kmadmin/plugin/ai/model"
 	"gorm.io/gorm"
 )
 
 type mcService struct{}
 
-func (s *mcService) CreateMcp(ctx context.Context, req autoReq.CreateSysMcpRequest) (autoModel.SysMcp, error) {
+func (s *mcService) CreateMcp(ctx context.Context, req model.CreateSysMcpRequest) (model.SysMcp, error) {
 	name := strings.TrimSpace(req.Name)
 	if name == "" {
-		return autoModel.SysMcp{}, errors.New("mcp名称不能为空")
+		return model.SysMcp{}, errors.New("mcp名称不能为空")
 	}
 	if exists, err := s.sysMcpNameExists(ctx, name, 0); err != nil {
-		return autoModel.SysMcp{}, err
+		return model.SysMcp{}, err
 	} else if exists {
-		return autoModel.SysMcp{}, errors.New("存在同名MCP")
+		return model.SysMcp{}, errors.New("存在同名MCP")
 	}
-	entity := autoModel.SysMcp{
+	entity := model.SysMcp{
 		Name:          name,
 		DisplayName:   strings.TrimSpace(req.DisplayName),
 		Description:   strings.TrimSpace(req.Description),
@@ -34,25 +32,25 @@ func (s *mcService) CreateMcp(ctx context.Context, req autoReq.CreateSysMcpReque
 		ScenariosJSON: req.ScenariosJSON,
 	}
 	applySysMcpDefaults(&entity)
-	if err := global.GVA_DB.WithContext(ctx).Create(&entity).Error; err != nil {
-		return autoModel.SysMcp{}, err
+	if err := global.KMA_DB.WithContext(ctx).Create(&entity).Error; err != nil {
+		return model.SysMcp{}, err
 	}
 	return entity, nil
 }
 
-func (s *mcService) UpdateMcp(ctx context.Context, req autoReq.UpdateSysMcpRequest) (autoModel.SysMcp, error) {
+func (s *mcService) UpdateMcp(ctx context.Context, req model.UpdateSysMcpRequest) (model.SysMcp, error) {
 	entity, err := s.getSysMcpByID(ctx, req.ID)
 	if err != nil {
-		return autoModel.SysMcp{}, err
+		return model.SysMcp{}, err
 	}
 	name := strings.TrimSpace(req.Name)
 	if name == "" {
-		return autoModel.SysMcp{}, errors.New("mcp名称不能为空")
+		return model.SysMcp{}, errors.New("mcp名称不能为空")
 	}
 	if exists, err := s.sysMcpNameExists(ctx, name, req.ID); err != nil {
-		return autoModel.SysMcp{}, err
+		return model.SysMcp{}, err
 	} else if exists {
-		return autoModel.SysMcp{}, errors.New("存在同名MCP")
+		return model.SysMcp{}, errors.New("存在同名MCP")
 	}
 	entity.Name = name
 	entity.DisplayName = strings.TrimSpace(req.DisplayName)
@@ -61,27 +59,27 @@ func (s *mcService) UpdateMcp(ctx context.Context, req autoReq.UpdateSysMcpReque
 	entity.Version = strings.TrimSpace(req.Version)
 	entity.ScenariosJSON = req.ScenariosJSON
 	applySysMcpDefaults(&entity)
-	if err := global.GVA_DB.WithContext(ctx).Save(&entity).Error; err != nil {
-		return autoModel.SysMcp{}, err
+	if err := global.KMA_DB.WithContext(ctx).Save(&entity).Error; err != nil {
+		return model.SysMcp{}, err
 	}
 	return entity, nil
 }
 
-func (s *mcService) DeleteMcp(ctx context.Context, req autoReq.DeleteSysMcpRequest) error {
+func (s *mcService) DeleteMcp(ctx context.Context, req model.DeleteSysMcpRequest) error {
 	if _, err := s.getSysMcpByID(ctx, req.ID); err != nil {
 		return err
 	}
-	return global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
-		if err := tx.Delete(&autoModel.SysMcpApi{}, "mcp_id = ?", req.ID).Error; err != nil {
+	return global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		if err := tx.Delete(&model.SysMcpApi{}, "mcp_id = ?", req.ID).Error; err != nil {
 			return err
 		}
-		return tx.Delete(&autoModel.SysMcp{}, "id = ?", req.ID).Error
+		return tx.Delete(&model.SysMcp{}, "id = ?", req.ID).Error
 	})
 }
 
-func (s *mcService) GetMcpList(ctx context.Context, req autoReq.SysMcpSearch) (autoRes.SysMcpListResponse, error) {
-	res := autoRes.SysMcpListResponse{List: []autoRes.SysMcpListItem{}, Page: req.Page, PageSize: req.PageSize}
-	base := global.GVA_DB.WithContext(ctx).Model(&autoModel.SysMcp{})
+func (s *mcService) GetMcpList(ctx context.Context, req model.SysMcpSearch) (model.SysMcpListResponse, error) {
+	res := model.SysMcpListResponse{List: []model.SysMcpListItem{}, Page: req.Page, PageSize: req.PageSize}
+	base := global.KMA_DB.WithContext(ctx).Model(&model.SysMcp{})
 	if name := strings.TrimSpace(req.Name); name != "" {
 		base = base.Where("name LIKE ? OR display_name LIKE ?", "%"+name+"%", "%"+name+"%")
 	}
@@ -92,7 +90,7 @@ func (s *mcService) GetMcpList(ctx context.Context, req autoReq.SysMcpSearch) (a
 		return res, err
 	}
 	type mcpListRow struct {
-		autoModel.SysMcp
+		model.SysMcp
 		ApiCount int64 `gorm:"column:api_count"`
 	}
 	query := base.Select("sys_mcps.*, COUNT(sys_mcp_apis.id) AS api_count").
@@ -108,18 +106,18 @@ func (s *mcService) GetMcpList(ctx context.Context, req autoReq.SysMcpSearch) (a
 		return res, err
 	}
 	for _, row := range rows {
-		res.List = append(res.List, autoRes.SysMcpListItem{SysMcp: row.SysMcp, ApiCount: row.ApiCount})
+		res.List = append(res.List, model.SysMcpListItem{SysMcp: row.SysMcp, ApiCount: row.ApiCount})
 	}
 	return res, nil
 }
 
-func (s *mcService) GetMcpDetail(ctx context.Context, req autoReq.FindSysMcpRequest) (autoRes.SysMcpDetailResponse, error) {
+func (s *mcService) GetMcpDetail(ctx context.Context, req model.FindSysMcpRequest) (model.SysMcpDetailResponse, error) {
 	return s.getMcpDetailByID(ctx, req.ID)
 }
 
-func (s *mcService) AddMcpApis(ctx context.Context, req autoReq.AddSysMcpApisRequest) (autoRes.SysMcpDetailResponse, error) {
+func (s *mcService) AddMcpApis(ctx context.Context, req model.AddSysMcpApisRequest) (model.SysMcpDetailResponse, error) {
 	if _, err := s.getSysMcpByID(ctx, req.McpID); err != nil {
-		return autoRes.SysMcpDetailResponse{}, err
+		return model.SysMcpDetailResponse{}, err
 	}
 	if len(req.Bindings) == 0 {
 		return s.getMcpDetailByID(ctx, req.McpID)
@@ -128,7 +126,7 @@ func (s *mcService) AddMcpApis(ctx context.Context, req autoReq.AddSysMcpApisReq
 	seen := make(map[uint]struct{}, len(req.Bindings))
 	for _, binding := range req.Bindings {
 		if binding.ApiID == 0 {
-			return autoRes.SysMcpDetailResponse{}, errors.New("apiId不能为空")
+			return model.SysMcpDetailResponse{}, errors.New("apiId不能为空")
 		}
 		if _, ok := seen[binding.ApiID]; ok {
 			continue
@@ -137,14 +135,14 @@ func (s *mcService) AddMcpApis(ctx context.Context, req autoReq.AddSysMcpApisReq
 		apiIDs = append(apiIDs, binding.ApiID)
 	}
 	if err := s.ensureApisExist(ctx, apiIDs); err != nil {
-		return autoRes.SysMcpDetailResponse{}, err
+		return model.SysMcpDetailResponse{}, err
 	}
-	if err := global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	if err := global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		for _, item := range req.Bindings {
-			var existing autoModel.SysMcpApi
+			var existing model.SysMcpApi
 			err := tx.Unscoped().Where("mcp_id = ? AND api_id = ?", req.McpID, item.ApiID).First(&existing).Error
 			if errors.Is(err, gorm.ErrRecordNotFound) {
-				entity := autoModel.SysMcpApi{McpID: req.McpID, ApiID: item.ApiID, CommandName: strings.TrimSpace(item.CommandName), CommandDesc: strings.TrimSpace(item.CommandDesc), ParamsOverride: strings.TrimSpace(item.ParamsOverride), ApiBrief: strings.TrimSpace(item.ApiBrief), ResponseOverride: strings.TrimSpace(item.ResponseOverride), Enabled: item.Enabled, Sort: item.Sort}
+				entity := model.SysMcpApi{McpID: req.McpID, ApiID: item.ApiID, CommandName: strings.TrimSpace(item.CommandName), CommandDesc: strings.TrimSpace(item.CommandDesc), ParamsOverride: strings.TrimSpace(item.ParamsOverride), ApiBrief: strings.TrimSpace(item.ApiBrief), ResponseOverride: strings.TrimSpace(item.ResponseOverride), Enabled: item.Enabled, Sort: item.Sort}
 				if err := tx.Create(&entity).Error; err != nil {
 					return err
 				}
@@ -159,42 +157,42 @@ func (s *mcService) AddMcpApis(ctx context.Context, req autoReq.AddSysMcpApisReq
 		}
 		return nil
 	}); err != nil {
-		return autoRes.SysMcpDetailResponse{}, err
+		return model.SysMcpDetailResponse{}, err
 	}
 	return s.getMcpDetailByID(ctx, req.McpID)
 }
 
-func (s *mcService) RemoveMcpApis(ctx context.Context, req autoReq.RemoveSysMcpApisRequest) (autoRes.SysMcpDetailResponse, error) {
+func (s *mcService) RemoveMcpApis(ctx context.Context, req model.RemoveSysMcpApisRequest) (model.SysMcpDetailResponse, error) {
 	if _, err := s.getSysMcpByID(ctx, req.McpID); err != nil {
-		return autoRes.SysMcpDetailResponse{}, err
+		return model.SysMcpDetailResponse{}, err
 	}
 	if len(req.ApiIDs) == 0 {
 		return s.getMcpDetailByID(ctx, req.McpID)
 	}
-	if err := global.GVA_DB.WithContext(ctx).Unscoped().Delete(&autoModel.SysMcpApi{}, "mcp_id = ? AND api_id IN ?", req.McpID, req.ApiIDs).Error; err != nil {
-		return autoRes.SysMcpDetailResponse{}, err
+	if err := global.KMA_DB.WithContext(ctx).Unscoped().Delete(&model.SysMcpApi{}, "mcp_id = ? AND api_id IN ?", req.McpID, req.ApiIDs).Error; err != nil {
+		return model.SysMcpDetailResponse{}, err
 	}
 	return s.getMcpDetailByID(ctx, req.McpID)
 }
 
 // BuildCommandsFromBindings 把启用的 MCP 绑定转成能力定义（command 列表），复用 CLI 的 manifest 管线。
 // 供 MCP 动态注册：每个 command 对应一个 MCP tool。
-func (s *mcService) BuildCommandsFromBindings(ctx context.Context) ([]autoRes.SysCliManifestCommand, error) {
+func (s *mcService) BuildCommandsFromBindings(ctx context.Context) ([]model.SysCliManifestCommand, error) {
 	bindings, err := s.ListEnabledBindings(ctx)
 	if err != nil {
 		return nil, err
 	}
 	if len(bindings) == 0 {
-		return []autoRes.SysCliManifestCommand{}, nil
+		return []model.SysCliManifestCommand{}, nil
 	}
 	spec, err := loadSysCliSwaggerSpec()
 	if err != nil {
 		return nil, err
 	}
-	commands := make([]autoRes.SysCliManifestCommand, 0, len(bindings))
+	commands := make([]model.SysCliManifestCommand, 0, len(bindings))
 	usedNames := make(map[string]int)
 	// 复用 CLI 管线：传零值 SysCli（管线只用 binding.Api + 覆盖项，SysCli 仅影响示例前缀）
-	zeroCli := autoModel.SysCli{}
+	zeroCli := model.SysCli{}
 	for _, b := range bindings {
 		cliBinding := sysCliManifestBinding{Binding: b.Cli, Api: b.Api}
 		command, err := buildSysCliManifestCommand(zeroCli, spec, cliBinding, usedNames)
@@ -216,8 +214,8 @@ type McpPromptDef struct {
 // BuildMcpPrompts 遍历所有 MCP，把有 scenariosJson 的渲染成 prompt 定义列表。
 // 供 MCP 进程启动时注册成 MCP prompt（AI 客户端调 prompts/list 可见）。
 func (s *mcService) BuildMcpPrompts(ctx context.Context) ([]McpPromptDef, error) {
-	var mcps []autoModel.SysMcp
-	if err := global.GVA_DB.WithContext(ctx).Where("status = ?", "enabled").Order("id ASC").Find(&mcps).Error; err != nil {
+	var mcps []model.SysMcp
+	if err := global.KMA_DB.WithContext(ctx).Where("status = ?", "enabled").Order("id ASC").Find(&mcps).Error; err != nil {
 		return nil, err
 	}
 	prompts := make([]McpPromptDef, 0, len(mcps))
@@ -267,22 +265,22 @@ func (s *mcService) PreviewMcpPrompt(ctx context.Context, mcpID uint) (McpPrompt
 	}
 	return McpPromptDef{Name: name, Description: desc, Markdown: md}, nil
 }
-func (s *mcService) PreviewMcpManifest(ctx context.Context, mcpID uint) ([]autoRes.SysCliManifestCommand, error) {
+func (s *mcService) PreviewMcpManifest(ctx context.Context, mcpID uint) ([]model.SysCliManifestCommand, error) {
 	mcp, bindings, err := s.getMcpAndBindings(ctx, mcpID)
 	if err != nil {
 		return nil, err
 	}
 	_ = mcp // mcp 本身不影响 command 生成（管线只用 binding.Api + 覆盖项）
 	if len(bindings) == 0 {
-		return []autoRes.SysCliManifestCommand{}, nil
+		return []model.SysCliManifestCommand{}, nil
 	}
 	spec, err := loadSysCliSwaggerSpec()
 	if err != nil {
 		return nil, err
 	}
-	commands := make([]autoRes.SysCliManifestCommand, 0, len(bindings))
+	commands := make([]model.SysCliManifestCommand, 0, len(bindings))
 	usedNames := make(map[string]int)
-	zeroCli := autoModel.SysCli{}
+	zeroCli := model.SysCli{}
 	for _, b := range bindings {
 		if !b.Cli.Enabled {
 			continue
@@ -299,26 +297,26 @@ func (s *mcService) PreviewMcpManifest(ctx context.Context, mcpID uint) ([]autoR
 
 // PreviewApiCommand 按单个 apiId 实时生成能力定义（command），供"自动生成"按钮调用。
 // 仿 CLI 的 PreviewApiCommand，但不需要 mcpId——只按 apiId 查 SysApi + 管线派生。
-func (s *mcService) PreviewApiCommand(ctx context.Context, apiID uint) (autoRes.SysCliManifestCommand, error) {
+func (s *mcService) PreviewApiCommand(ctx context.Context, apiID uint) (model.SysCliManifestCommand, error) {
 	api, err := s.getSysApiByID(ctx, apiID)
 	if err != nil {
-		return autoRes.SysCliManifestCommand{}, err
+		return model.SysCliManifestCommand{}, err
 	}
 	spec, err := loadSysCliSwaggerSpec()
 	if err != nil {
-		return autoRes.SysCliManifestCommand{}, err
+		return model.SysCliManifestCommand{}, err
 	}
 	binding := sysCliManifestBinding{
-		Binding: autoModel.SysCliApi{ApiID: apiID, Enabled: true},
+		Binding: model.SysCliApi{ApiID: apiID, Enabled: true},
 		Api:     api,
 	}
-	zeroCli := autoModel.SysCli{}
+	zeroCli := model.SysCli{}
 	return buildSysCliManifestCommand(zeroCli, spec, binding, map[string]int{})
 }
 
 func (s *mcService) ListEnabledBindings(ctx context.Context) ([]mcpBinding, error) {
-	var bindings []autoModel.SysMcpApi
-	if err := global.GVA_DB.WithContext(ctx).Where("enabled = ?", true).Order("mcp_id ASC, sort ASC, id ASC").Find(&bindings).Error; err != nil {
+	var bindings []model.SysMcpApi
+	if err := global.KMA_DB.WithContext(ctx).Where("enabled = ?", true).Order("mcp_id ASC, sort ASC, id ASC").Find(&bindings).Error; err != nil {
 		return nil, err
 	}
 	if len(bindings) == 0 {
@@ -329,7 +327,7 @@ func (s *mcService) ListEnabledBindings(ctx context.Context) ([]mcpBinding, erro
 		apiIDs = append(apiIDs, b.ApiID)
 	}
 	var apis []sysModel.SysApi
-	if err := global.GVA_DB.WithContext(ctx).Where("id IN ?", apiIDs).Find(&apis).Error; err != nil {
+	if err := global.KMA_DB.WithContext(ctx).Where("id IN ?", apiIDs).Find(&apis).Error; err != nil {
 		return nil, err
 	}
 	apiMap := make(map[uint]sysModel.SysApi, len(apis))
@@ -347,55 +345,55 @@ func (s *mcService) ListEnabledBindings(ctx context.Context) ([]mcpBinding, erro
 	return result, nil
 }
 
-func (s *mcService) getMcpDetailByID(ctx context.Context, id uint) (autoRes.SysMcpDetailResponse, error) {
+func (s *mcService) getMcpDetailByID(ctx context.Context, id uint) (model.SysMcpDetailResponse, error) {
 	mcp, err := s.getSysMcpByID(ctx, id)
 	if err != nil {
-		return autoRes.SysMcpDetailResponse{}, err
+		return model.SysMcpDetailResponse{}, err
 	}
 	bindings, err := s.listMcpBindings(ctx, id)
 	if err != nil {
-		return autoRes.SysMcpDetailResponse{}, err
+		return model.SysMcpDetailResponse{}, err
 	}
-	res := autoRes.SysMcpDetailResponse{Mcp: mcp, Bindings: make([]autoRes.SysMcpBoundApi, 0, len(bindings))}
+	res := model.SysMcpDetailResponse{Mcp: mcp, Bindings: make([]model.SysMcpBoundApi, 0, len(bindings))}
 	for _, b := range bindings {
-		res.Bindings = append(res.Bindings, autoRes.SysMcpBoundApi{SysMcpApi: b.Raw, Api: b.Api})
+		res.Bindings = append(res.Bindings, model.SysMcpBoundApi{SysMcpApi: b.Raw, Api: b.Api})
 	}
 	return res, nil
 }
 
 // mcpBinding 同时持有原始 SysMcpApi（供详情返回）和转成 CLI 格式的 manifest binding（供管线复用）
 type mcpBinding struct {
-	Raw autoModel.SysMcpApi
-	Cli autoModel.SysCliApi
+	Raw model.SysMcpApi
+	Cli model.SysCliApi
 	Api sysModel.SysApi
 }
 
-func (s *mcService) getMcpAndBindings(ctx context.Context, id uint) (autoModel.SysMcp, []mcpBinding, error) {
+func (s *mcService) getMcpAndBindings(ctx context.Context, id uint) (model.SysMcp, []mcpBinding, error) {
 	mcp, err := s.getSysMcpByID(ctx, id)
 	if err != nil {
-		return autoModel.SysMcp{}, nil, err
+		return model.SysMcp{}, nil, err
 	}
 	bindings, err := s.listMcpBindings(ctx, id)
 	if err != nil {
-		return autoModel.SysMcp{}, nil, err
+		return model.SysMcp{}, nil, err
 	}
 	return mcp, bindings, nil
 }
 
-func (s *mcService) getSysMcpByID(ctx context.Context, id uint) (autoModel.SysMcp, error) {
-	var mcp autoModel.SysMcp
+func (s *mcService) getSysMcpByID(ctx context.Context, id uint) (model.SysMcp, error) {
+	var mcp model.SysMcp
 	if id == 0 {
 		return mcp, errors.New("mcpId不能为空")
 	}
-	if err := global.GVA_DB.WithContext(ctx).First(&mcp, "id = ?", id).Error; err != nil {
+	if err := global.KMA_DB.WithContext(ctx).First(&mcp, "id = ?", id).Error; err != nil {
 		return mcp, err
 	}
 	return mcp, nil
 }
 
 func (s *mcService) sysMcpNameExists(ctx context.Context, name string, excludeID uint) (bool, error) {
-	var existing autoModel.SysMcp
-	query := global.GVA_DB.WithContext(ctx).Where("name = ?", name)
+	var existing model.SysMcp
+	query := global.KMA_DB.WithContext(ctx).Where("name = ?", name)
 	if excludeID > 0 {
 		query = query.Where("id <> ?", excludeID)
 	}
@@ -410,7 +408,7 @@ func (s *mcService) sysMcpNameExists(ctx context.Context, name string, excludeID
 
 func (s *mcService) ensureApisExist(ctx context.Context, apiIDs []uint) error {
 	var count int64
-	if err := global.GVA_DB.WithContext(ctx).Model(&sysModel.SysApi{}).Where("id IN ?", apiIDs).Count(&count).Error; err != nil {
+	if err := global.KMA_DB.WithContext(ctx).Model(&sysModel.SysApi{}).Where("id IN ?", apiIDs).Count(&count).Error; err != nil {
 		return err
 	}
 	if count != int64(len(apiIDs)) {
@@ -424,15 +422,15 @@ func (s *mcService) getSysApiByID(ctx context.Context, id uint) (sysModel.SysApi
 	if id == 0 {
 		return api, errors.New("apiId不能为空")
 	}
-	if err := global.GVA_DB.WithContext(ctx).First(&api, "id = ?", id).Error; err != nil {
+	if err := global.KMA_DB.WithContext(ctx).First(&api, "id = ?", id).Error; err != nil {
 		return api, err
 	}
 	return api, nil
 }
 
 func (s *mcService) listMcpBindings(ctx context.Context, mcpID uint) ([]mcpBinding, error) {
-	var bindings []autoModel.SysMcpApi
-	if err := global.GVA_DB.WithContext(ctx).Where("mcp_id = ?", mcpID).Order("sort ASC, id ASC, api_id ASC").Find(&bindings).Error; err != nil {
+	var bindings []model.SysMcpApi
+	if err := global.KMA_DB.WithContext(ctx).Where("mcp_id = ?", mcpID).Order("sort ASC, id ASC, api_id ASC").Find(&bindings).Error; err != nil {
 		return nil, err
 	}
 	if len(bindings) == 0 {
@@ -443,7 +441,7 @@ func (s *mcService) listMcpBindings(ctx context.Context, mcpID uint) ([]mcpBindi
 		apiIDs = append(apiIDs, b.ApiID)
 	}
 	var apis []sysModel.SysApi
-	if err := global.GVA_DB.WithContext(ctx).Where("id IN ?", apiIDs).Find(&apis).Error; err != nil {
+	if err := global.KMA_DB.WithContext(ctx).Where("id IN ?", apiIDs).Find(&apis).Error; err != nil {
 		return nil, err
 	}
 	apiMap := make(map[uint]sysModel.SysApi, len(apis))
@@ -461,7 +459,7 @@ func (s *mcService) listMcpBindings(ctx context.Context, mcpID uint) ([]mcpBindi
 	return result, nil
 }
 
-func applySysMcpDefaults(mcp *autoModel.SysMcp) {
+func applySysMcpDefaults(mcp *model.SysMcp) {
 	if mcp == nil {
 		return
 	}

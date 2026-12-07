@@ -10,10 +10,8 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/plugin/flow/model"
-	flowReq "github.com/kumo-group/kmadmin/plugin/flow/model/request"
-	flowResp "github.com/kumo-group/kmadmin/plugin/flow/model/response"
 	"github.com/kumo-group/kmadmin/utils/datascope"
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
@@ -28,15 +26,15 @@ var (
 
 type WorkService struct{}
 
-type UrgeResult = flowResp.UrgeResult
+type UrgeResult = model.UrgeResult
 
-func (s *WorkService) Withdraw(ctx context.Context, req flowReq.WorkAction) (model.TransitionExample, error) {
+func (s *WorkService) Withdraw(ctx context.Context, req model.WorkAction) (model.TransitionExample, error) {
 	identity, ok := datascope.FromContext(ctx)
 	if !ok || identity.IsSystem || identity.UserID == 0 {
 		return model.TransitionExample{}, errors.New("撤回流程需要登录用户身份")
 	}
 	var work model.TransitionExample
-	err := global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	err := global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		var exists bool
 		var err error
 		work, exists, err = findWorkForParticipant(tx, req.WorkUUID)
@@ -75,12 +73,12 @@ func (s *WorkService) Withdraw(ctx context.Context, req flowReq.WorkAction) (mod
 	return work, err
 }
 
-func (s *WorkService) Cancel(ctx context.Context, req flowReq.WorkAction) (model.TransitionExample, error) {
+func (s *WorkService) Cancel(ctx context.Context, req model.WorkAction) (model.TransitionExample, error) {
 	identity, ok := datascope.FromContext(ctx)
 	if !ok || identity.IsSystem || identity.UserID == 0 {
 		return model.TransitionExample{}, errors.New("终止流程需要登录用户身份")
 	}
-	visible, exists, err := findWorkForManagement(global.GVA_DB.WithContext(ctx), req.WorkUUID)
+	visible, exists, err := findWorkForManagement(global.KMA_DB.WithContext(ctx), req.WorkUUID)
 	if err != nil {
 		return model.TransitionExample{}, err
 	}
@@ -91,7 +89,7 @@ func (s *WorkService) Cancel(ctx context.Context, req flowReq.WorkAction) (model
 		return model.TransitionExample{}, err
 	}
 	var work model.TransitionExample
-	err = global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	err = global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		var found bool
 		work, found, err = findWorkForParticipant(tx, req.WorkUUID)
 		if err != nil {
@@ -114,12 +112,12 @@ func (s *WorkService) Cancel(ctx context.Context, req flowReq.WorkAction) (model
 	return work, err
 }
 
-func (s *WorkService) Urge(ctx context.Context, req flowReq.WorkAction) (UrgeResult, error) {
+func (s *WorkService) Urge(ctx context.Context, req model.WorkAction) (UrgeResult, error) {
 	identity, ok := datascope.FromContext(ctx)
 	if !ok || identity.IsSystem || identity.UserID == 0 {
 		return UrgeResult{}, errors.New("催办需要登录用户身份")
 	}
-	work, exists, err := findWorkForParticipant(global.GVA_DB.WithContext(ctx), req.WorkUUID)
+	work, exists, err := findWorkForParticipant(global.KMA_DB.WithContext(ctx), req.WorkUUID)
 	if err != nil {
 		return UrgeResult{}, err
 	}
@@ -127,7 +125,7 @@ func (s *WorkService) Urge(ctx context.Context, req flowReq.WorkAction) (UrgeRes
 		return UrgeResult{}, errors.New("流程实例不存在")
 	}
 	if work.Starter != identity.UserID {
-		if _, visible, visibleErr := findWorkForManagement(global.GVA_DB.WithContext(ctx), req.WorkUUID); visibleErr != nil {
+		if _, visible, visibleErr := findWorkForManagement(global.KMA_DB.WithContext(ctx), req.WorkUUID); visibleErr != nil {
 			return UrgeResult{}, visibleErr
 		} else if !visible {
 			return UrgeResult{}, ErrFlowPermissionDenied
@@ -137,7 +135,7 @@ func (s *WorkService) Urge(ctx context.Context, req flowReq.WorkAction) (UrgeRes
 		}
 	}
 	result := UrgeResult{}
-	err = global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	err = global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		work, exists, err = findWorkForParticipant(tx, req.WorkUUID)
 		if err != nil {
 			return err
@@ -208,7 +206,7 @@ func (s *WorkService) Urge(ctx context.Context, req flowReq.WorkAction) (UrgeRes
 	return result, err
 }
 
-func (s *WorkService) Start(ctx context.Context, req flowReq.StartWork) (model.TransitionExample, error) {
+func (s *WorkService) Start(ctx context.Context, req model.StartWork) (model.TransitionExample, error) {
 	identity, ok := datascope.FromContext(ctx)
 	if !ok || identity.IsSystem || identity.UserID == 0 {
 		return model.TransitionExample{}, errors.New("发起流程需要登录用户身份")
@@ -226,7 +224,7 @@ func (s *WorkService) Start(ctx context.Context, req flowReq.StartWork) (model.T
 	if err != nil {
 		return model.TransitionExample{}, err
 	}
-	if existing, exists, err := findWorkByStartOperation(global.GVA_DB.WithContext(ctx), identity.UserID, req.OperationKey); err != nil {
+	if existing, exists, err := findWorkByStartOperation(global.KMA_DB.WithContext(ctx), identity.UserID, req.OperationKey); err != nil {
 		return model.TransitionExample{}, err
 	} else if exists {
 		return existing, nil
@@ -243,14 +241,14 @@ func (s *WorkService) Start(ctx context.Context, req flowReq.StartWork) (model.T
 	activeBizKey := buildActiveBusinessKey(req.FlowUUID, req.BizType, req.BizID, config.PreventDuplicateBiz)
 	if activeBizKey != nil {
 		if _, exists, lookupErr := findRunningWorkByBusiness(
-			global.GVA_DB.WithContext(ctx), req.FlowUUID, req.BizType, req.BizID,
+			global.KMA_DB.WithContext(ctx), req.FlowUUID, req.BizType, req.BizID,
 		); lookupErr != nil {
 			return model.TransitionExample{}, lookupErr
 		} else if exists {
 			return model.TransitionExample{}, ErrFlowDuplicateBiz
 		}
 	}
-	flow, exists, err := findFlowByUUID(global.GVA_DB.WithContext(ctx), req.FlowUUID)
+	flow, exists, err := findFlowByUUID(global.KMA_DB.WithContext(ctx), req.FlowUUID)
 	if err != nil {
 		return model.TransitionExample{}, err
 	}
@@ -260,7 +258,7 @@ func (s *WorkService) Start(ctx context.Context, req flowReq.StartWork) (model.T
 	if req.VersionID > 0 && req.VersionID != flow.CurrentVersionID {
 		return model.TransitionExample{}, errors.New("流程发布版本已变更，请刷新后重试")
 	}
-	version, exists, err := findFlowVersionByID(global.GVA_DB.WithContext(ctx), flow.CurrentVersionID)
+	version, exists, err := findFlowVersionByID(global.KMA_DB.WithContext(ctx), flow.CurrentVersionID)
 	if err != nil {
 		return model.TransitionExample{}, err
 	}
@@ -276,7 +274,7 @@ func (s *WorkService) Start(ctx context.Context, req flowReq.StartWork) (model.T
 		return model.TransitionExample{}, err
 	}
 	if operatorIDs := startNodeOperatorUserIDs(nodeOperators); len(operatorIDs) > 0 {
-		if err = validateEnabledTaskUsers(global.GVA_DB.WithContext(datascope.WithSystem(ctx)), operatorIDs); err != nil {
+		if err = validateEnabledTaskUsers(global.KMA_DB.WithContext(datascope.WithSystem(ctx)), operatorIDs); err != nil {
 			return model.TransitionExample{}, err
 		}
 	}
@@ -298,7 +296,7 @@ func (s *WorkService) Start(ctx context.Context, req flowReq.StartWork) (model.T
 	pinnedVersionID := version.ID
 
 	var work model.TransitionExample
-	err = global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	err = global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		if existing, exists, lookupErr := findWorkByStartOperation(tx, identity.UserID, req.OperationKey); lookupErr != nil {
 			return lookupErr
 		} else if exists {
@@ -418,7 +416,7 @@ func (s *WorkService) Start(ctx context.Context, req flowReq.StartWork) (model.T
 	})
 	if err != nil && activeBizKey != nil {
 		if _, exists, lookupErr := findRunningWorkByBusiness(
-			global.GVA_DB.WithContext(ctx), req.FlowUUID, req.BizType, req.BizID,
+			global.KMA_DB.WithContext(ctx), req.FlowUUID, req.BizType, req.BizID,
 		); lookupErr == nil && exists {
 			return model.TransitionExample{}, ErrFlowDuplicateBiz
 		}

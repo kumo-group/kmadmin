@@ -7,7 +7,7 @@ import (
 	"testing"
 
 	"github.com/gin-gonic/gin"
-	systemReq "github.com/kumo-group/kmadmin/model/system/request"
+	systemReq "github.com/kumo-group/kmadmin/model/request"
 )
 
 func setupRouterWithClaims(mustChange bool, path string) *httptest.ResponseRecorder {

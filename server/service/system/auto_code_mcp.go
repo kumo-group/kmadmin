@@ -6,15 +6,15 @@ import (
 	"path/filepath"
 	"text/template"
 
-	"github.com/kumo-group/kmadmin/global"
-	"github.com/kumo-group/kmadmin/model/system/request"
-	"github.com/kumo-group/kmadmin/utils"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/model/common"
+	"github.com/kumo-group/kmadmin/model/request"
 	"github.com/kumo-group/kmadmin/utils/autocode"
 )
 
 func (s *autoCodeTemplate) CreateMcp(ctx context.Context, info request.AutoMcpTool) (toolFilePath string, err error) {
-	mcpTemplatePath := filepath.Join(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Server, "resource", "mcp", "tools.tpl")
-	mcpToolPath := filepath.Join(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Server, "mcp")
+	mcpTemplatePath := filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "resource", "mcp", "tools.tpl")
+	mcpToolPath := filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "mcp")
 
 	var files *template.Template
 
@@ -25,7 +25,7 @@ func (s *autoCodeTemplate) CreateMcp(ctx context.Context, info request.AutoMcpTo
 		return
 	}
 
-	fileName := utils.HumpToUnderscore(info.Name)
+	fileName := common.HumpToUnderscore(info.Name)
 
 	toolFilePath = filepath.Join(mcpToolPath, fileName+".go")
 

@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"strings"
 
-	systemReq "github.com/kumo-group/kmadmin/model/system/request"
+	systemReq "github.com/kumo-group/kmadmin/model/request"
 	"github.com/mark3labs/mcp-go/mcp"
 )
 

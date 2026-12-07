@@ -4,31 +4,31 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/core/logger"
 	"github.com/kumo-group/kmadmin/plugin/dashboard/model"
-	"github.com/kumo-group/kmadmin/utils/logger"
 	"gorm.io/gorm"
 )
 
 func Gorm(ctx context.Context) {
-	if global.GVA_DB == nil {
+	if global.KMA_DB == nil {
 		err := fmt.Errorf("Dashboard 初始化失败: 数据库尚未初始化")
 		logger.WithCtx(ctx).Mod("dashboard").Err(err).Error("Dashboard Schema 校验失败")
 		panic(err)
 	}
-	if global.GVA_CONFIG.System.DisableAutoMigrate {
-		if err := verifyDashboardSchema(global.GVA_DB); err != nil {
+	if global.KMA_CONFIG.System.DisableAutoMigrate {
+		if err := verifyDashboardSchema(global.KMA_DB); err != nil {
 			logger.WithCtx(ctx).Mod("dashboard").Err(err).Error("Dashboard Schema 校验失败")
 			panic(err)
 		}
 		logger.WithCtx(ctx).Mod("dashboard").Info("Dashboard 自动迁移已关闭，Schema 校验通过")
 		return
 	}
-	if err := global.GVA_DB.WithContext(ctx).AutoMigrate(model.AllModels()...); err != nil {
+	if err := global.KMA_DB.WithContext(ctx).AutoMigrate(model.AllModels()...); err != nil {
 		logger.WithCtx(ctx).Mod("dashboard").Err(err).Error("Dashboard 表迁移失败")
 		panic(err)
 	}
-	if err := verifyDashboardSchema(global.GVA_DB); err != nil {
+	if err := verifyDashboardSchema(global.KMA_DB); err != nil {
 		logger.WithCtx(ctx).Mod("dashboard").Err(err).Error("Dashboard Schema 校验失败")
 		panic(err)
 	}

@@ -12,7 +12,7 @@ import (
 	"go.uber.org/zap"
 	"gorm.io/gorm"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/model/system"
 )
 
@@ -48,7 +48,7 @@ func RegisterApis(apis ...system.SysApi) {
 		rw.Unlock()
 	}
 
-	err := global.GVA_DB.Transaction(func(tx *gorm.DB) error {
+	err := global.KMA_DB.Transaction(func(tx *gorm.DB) error {
 		for _, api := range apis {
 			err := tx.Model(system.SysApi{}).Where("path = ? AND method = ? AND api_group = ? ", api.Path, api.Method, api.ApiGroup).FirstOrCreate(&api).Error
 			if err != nil {
@@ -71,7 +71,7 @@ func RegisterMenus(menus ...system.SysBaseMenu) {
 		rw.Unlock()
 	}
 
-	if err := registerMenus(global.GVA_DB, menus...); err != nil {
+	if err := registerMenus(global.KMA_DB, menus...); err != nil {
 		zap.L().Error("注册菜单失败", zap.Error(err))
 	}
 }
@@ -128,7 +128,7 @@ func RegisterDictionaries(dictionaries ...system.SysDictionary) {
 		rw.Unlock()
 	}
 
-	err := global.GVA_DB.Transaction(func(tx *gorm.DB) error {
+	err := global.KMA_DB.Transaction(func(tx *gorm.DB) error {
 		for _, dict := range dictionaries {
 			details := dict.SysDictionaryDetails
 			dict.SysDictionaryDetails = nil

@@ -11,15 +11,13 @@ import (
 	"strings"
 	"time"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/plugin/dataset/model"
-	datasetReq "github.com/kumo-group/kmadmin/plugin/dataset/model/request"
-	datasetRes "github.com/kumo-group/kmadmin/plugin/dataset/model/response"
 	"github.com/kumo-group/kmadmin/utils/datascope"
 	"gorm.io/gorm"
 )
 
-func (s DatasetService) Execute(ctx context.Context, request datasetReq.ExecuteDataset) (result datasetRes.DatasetResult, err error) {
+func (s DatasetService) Execute(ctx context.Context, request model.ExecuteDataset) (result model.DatasetResult, err error) {
 	started := time.Now()
 	var dataset model.Dataset
 	var revision model.DatasetRevision
@@ -32,10 +30,10 @@ func (s DatasetService) Execute(ctx context.Context, request datasetReq.ExecuteD
 		}
 	}()
 
-	if global.GVA_DB == nil {
+	if global.KMA_DB == nil {
 		return result, fmt.Errorf("数据库尚未初始化")
 	}
-	if err = global.GVA_DB.WithContext(ctx).Where("code = ?", request.DatasetCode).First(&dataset).Error; err != nil {
+	if err = global.KMA_DB.WithContext(ctx).Where("code = ?", request.DatasetCode).First(&dataset).Error; err != nil {
 		if errors.Is(err, gorm.ErrRecordNotFound) {
 			return result, ErrDatasetNotFound
 		}
@@ -52,7 +50,7 @@ func (s DatasetService) Execute(ctx context.Context, request datasetReq.ExecuteD
 	}
 	if !identity.IsSystem {
 		var count int64
-		err = global.GVA_DB.WithContext(ctx).Model(&model.DatasetGrant{}).
+		err = global.KMA_DB.WithContext(ctx).Model(&model.DatasetGrant{}).
 			Where("dataset_id = ? AND authority_id = ? AND can_execute = ?", dataset.ID, identity.AuthorityID, true).
 			Count(&count).Error
 		if err != nil {
@@ -63,7 +61,7 @@ func (s DatasetService) Execute(ctx context.Context, request datasetReq.ExecuteD
 		}
 	}
 
-	revisionQuery := global.GVA_DB.WithContext(ctx).Preload("Fields").Preload("Parameters").Preload("Joins", func(db *gorm.DB) *gorm.DB {
+	revisionQuery := global.KMA_DB.WithContext(ctx).Preload("Fields").Preload("Parameters").Preload("Joins", func(db *gorm.DB) *gorm.DB {
 		return db.Order("sort ASC, id ASC")
 	}).Where("dataset_id = ? AND published_at IS NOT NULL", dataset.ID)
 	if request.Revision > 0 {
@@ -96,9 +94,9 @@ func (s DatasetService) Execute(ctx context.Context, request datasetReq.ExecuteD
 	queryCtx, cancel := context.WithTimeout(ctx, timeout)
 	defer cancel()
 	cacheKey := ""
-	if revision.CacheEnabled && global.GVA_CACHE != nil {
+	if revision.CacheEnabled && global.KMA_CACHE != nil {
 		cacheKey = datasetCacheKey(dataset, revision, identity, request)
-		if cached, hit := global.GVA_CACHE.Get(cacheKey); hit {
+		if cached, hit := global.KMA_CACHE.Get(cacheKey); hit {
 			var payload []byte
 			switch value := cached.(type) {
 			case string:
@@ -140,7 +138,7 @@ func (s DatasetService) Execute(ctx context.Context, request datasetReq.ExecuteD
 			if ttl <= 0 {
 				ttl = 5 * time.Minute
 			}
-			global.GVA_CACHE.Set(cacheKey, string(payload), ttl)
+			global.KMA_CACHE.Set(cacheKey, string(payload), ttl)
 		}
 	}
 	return result, nil
@@ -148,10 +146,10 @@ func (s DatasetService) Execute(ctx context.Context, request datasetReq.ExecuteD
 
 func resolveDatasetDB(alias string) (*gorm.DB, error) {
 	if alias == "" || alias == "system" {
-		if global.GVA_DB == nil {
+		if global.KMA_DB == nil {
 			return nil, fmt.Errorf("主数据库尚未初始化")
 		}
-		return global.GVA_DB, nil
+		return global.KMA_DB, nil
 	}
 	db := global.GetGlobalDBByDBName(alias)
 	if db == nil {
@@ -160,7 +158,7 @@ func resolveDatasetDB(alias string) (*gorm.DB, error) {
 	return db, nil
 }
 
-func datasetCacheKey(dataset model.Dataset, revision model.DatasetRevision, identity *datascope.Identity, request datasetReq.ExecuteDataset) string {
+func datasetCacheKey(dataset model.Dataset, revision model.DatasetRevision, identity *datascope.Identity, request model.ExecuteDataset) string {
 	type scopeSignature struct {
 		UserID         uint
 		AuthorityID    uint
@@ -175,7 +173,7 @@ func datasetCacheKey(dataset model.Dataset, revision model.DatasetRevision, iden
 		DatasetID  uint
 		RevisionID uint
 		Scope      scopeSignature
-		Request    datasetReq.ExecuteDataset
+		Request    model.ExecuteDataset
 	}{
 		DatasetID: dataset.ID, RevisionID: revision.ID, Request: request,
 	}
@@ -196,11 +194,11 @@ func (s DatasetService) writeQueryLog(
 	dataset model.Dataset,
 	revision model.DatasetRevision,
 	identity *datascope.Identity,
-	request datasetReq.ExecuteDataset,
-	result datasetRes.DatasetResult,
+	request model.ExecuteDataset,
+	result model.DatasetResult,
 	executeErr error,
 ) {
-	if global.GVA_DB == nil {
+	if global.KMA_DB == nil {
 		return
 	}
 	safeRequest := request
@@ -232,14 +230,14 @@ func (s DatasetService) writeQueryLog(
 			entry.ErrorSummary = entry.ErrorSummary[:512]
 		}
 	}
-	_ = global.GVA_DB.WithContext(datascope.WithSystem(context.WithoutCancel(ctx))).Create(&entry).Error
+	_ = global.KMA_DB.WithContext(datascope.WithSystem(context.WithoutCancel(ctx))).Create(&entry).Error
 }
 
-func resultColumns(fields []model.DatasetField, selected []string) []datasetRes.Column {
+func resultColumns(fields []model.DatasetField, selected []string) []model.Column {
 	if len(fields) == 0 {
-		columns := make([]datasetRes.Column, 0, len(selected))
+		columns := make([]model.Column, 0, len(selected))
 		for _, name := range selected {
-			columns = append(columns, datasetRes.Column{
+			columns = append(columns, model.Column{
 				Name: name, Label: name, Type: "string", Role: "dimension",
 			})
 		}
@@ -249,7 +247,7 @@ func resultColumns(fields []model.DatasetField, selected []string) []datasetRes.
 	for _, name := range selected {
 		allowed[name] = struct{}{}
 	}
-	columns := make([]datasetRes.Column, 0, len(fields))
+	columns := make([]model.Column, 0, len(fields))
 	for _, field := range fields {
 		if len(allowed) > 0 {
 			if _, exists := allowed[field.Name]; !exists {
@@ -258,7 +256,7 @@ func resultColumns(fields []model.DatasetField, selected []string) []datasetRes.
 		} else if !field.Visible {
 			continue
 		}
-		columns = append(columns, datasetRes.Column{
+		columns = append(columns, model.Column{
 			Name: field.Name, Label: field.Label, Type: field.Type, Role: field.Role,
 			OriginalType: field.OriginalType, DefaultAggregation: field.DefaultAggregation,
 			Unit: field.Unit, TimeGrain: field.TimeGrain, Precision: field.Precision,

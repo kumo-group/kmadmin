@@ -9,11 +9,9 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	system "github.com/kumo-group/kmadmin/model/system"
 	"github.com/kumo-group/kmadmin/plugin/notify/model"
-	notifyReq "github.com/kumo-group/kmadmin/plugin/notify/model/request"
-	notifyRes "github.com/kumo-group/kmadmin/plugin/notify/model/response"
 	"github.com/kumo-group/kmadmin/plugin/notify/service/channel"
 	"gorm.io/gorm"
 )
@@ -52,7 +50,7 @@ func resolveChannelSettings(ctx context.Context, entry model.Delivery) (channel.
 
 func pickChannelConfig(ctx context.Context, channelType, code string) (model.ChannelConfig, error) {
 	var record model.ChannelConfig
-	query := global.GVA_DB.WithContext(ctx).Model(new(model.ChannelConfig))
+	query := global.KMA_DB.WithContext(ctx).Model(new(model.ChannelConfig))
 	if strings.TrimSpace(code) != "" {
 		query = query.Where("code = ?", code)
 	} else {
@@ -106,12 +104,12 @@ func channelSettingsFrom(record model.ChannelConfig, policy channel.Policy) (cha
 }
 
 // Create 新建通道配置
-func (s *channelService) Create(ctx context.Context, input notifyReq.ChannelInput) (model.ChannelConfig, error) {
+func (s *channelService) Create(ctx context.Context, input model.ChannelInput) (model.ChannelConfig, error) {
 	record := model.ChannelConfig{}
 	if err := validateChannelInput(input); err != nil {
 		return record, err
 	}
-	db := global.GVA_DB.WithContext(ctx)
+	db := global.KMA_DB.WithContext(ctx)
 	var count int64
 	if err := db.Model(new(model.ChannelConfig)).Where("code = ?", input.Code).Count(&count).Error; err != nil {
 		return record, err
@@ -141,7 +139,7 @@ func (s *channelService) Create(ctx context.Context, input notifyReq.ChannelInpu
 }
 
 // Update 更新通道配置。密钥字段留空表示保持原值，避免脱敏回显覆盖真实密钥。
-func (s *channelService) Update(ctx context.Context, input notifyReq.ChannelInput) (model.ChannelConfig, error) {
+func (s *channelService) Update(ctx context.Context, input model.ChannelInput) (model.ChannelConfig, error) {
 	var record model.ChannelConfig
 	if input.ID == 0 {
 		return record, errors.New("缺少通道ID")
@@ -149,7 +147,7 @@ func (s *channelService) Update(ctx context.Context, input notifyReq.ChannelInpu
 	if err := validateChannelInput(input); err != nil {
 		return record, err
 	}
-	db := global.GVA_DB.WithContext(ctx)
+	db := global.KMA_DB.WithContext(ctx)
 	if err := db.First(&record, input.ID).Error; err != nil {
 		if errors.Is(err, gorm.ErrRecordNotFound) {
 			return record, ErrChannelNotFound
@@ -198,13 +196,13 @@ func (s *channelService) Delete(ctx context.Context, id uint) error {
 	if id == 0 {
 		return errors.New("缺少通道ID")
 	}
-	return global.GVA_DB.WithContext(ctx).Where("id = ?", id).Delete(new(model.ChannelConfig)).Error
+	return global.KMA_DB.WithContext(ctx).Where("id = ?", id).Delete(new(model.ChannelConfig)).Error
 }
 
 // List 分页查询通道配置，密钥一律脱敏
-func (s *channelService) List(ctx context.Context, search notifyReq.ChannelSearch) ([]notifyRes.ChannelView, int64, error) {
+func (s *channelService) List(ctx context.Context, search model.ChannelSearch) ([]model.ChannelView, int64, error) {
 	limit, offset := search.LimitOffset()
-	db := global.GVA_DB.WithContext(ctx).Model(new(model.ChannelConfig))
+	db := global.KMA_DB.WithContext(ctx).Model(new(model.ChannelConfig))
 	if search.Type != "" {
 		db = db.Where("type = ?", search.Type)
 	}
@@ -226,7 +224,7 @@ func (s *channelService) List(ctx context.Context, search notifyReq.ChannelSearc
 	if err := db.Order("id DESC").Find(&records).Error; err != nil {
 		return nil, 0, err
 	}
-	views := make([]notifyRes.ChannelView, 0, len(records))
+	views := make([]model.ChannelView, 0, len(records))
 	for _, record := range records {
 		views = append(views, maskChannel(record))
 	}
@@ -234,9 +232,9 @@ func (s *channelService) List(ctx context.Context, search notifyReq.ChannelSearc
 }
 
 // Test 通道连通性测试，直接走真实通道实现发一条测试内容
-func (s *channelService) Test(ctx context.Context, input notifyReq.ChannelTest) error {
+func (s *channelService) Test(ctx context.Context, input model.ChannelTest) error {
 	var record model.ChannelConfig
-	err := global.GVA_DB.WithContext(ctx).Where("code = ?", input.Code).First(&record).Error
+	err := global.KMA_DB.WithContext(ctx).Where("code = ?", input.Code).First(&record).Error
 	if errors.Is(err, gorm.ErrRecordNotFound) {
 		return ErrChannelNotFound
 	}
@@ -321,7 +319,7 @@ func sendInAppConnectivityTest(
 		ChannelCode:  config.Code,
 		Status:       model.DeliveryQueued,
 	}
-	if err = global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	if err = global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		if createErr := tx.Create(&message).Error; createErr != nil {
 			return createErr
 		}
@@ -348,7 +346,7 @@ func sendInAppConnectivityTest(
 		updates["status"] = model.DeliveryFailed
 		updates["error"] = truncateError(err.Error())
 	}
-	if updateErr := global.GVA_DB.WithContext(ctx).Model(new(model.Delivery)).
+	if updateErr := global.KMA_DB.WithContext(ctx).Model(new(model.Delivery)).
 		Where("id = ?", delivery.ID).
 		Updates(updates).Error; updateErr != nil {
 		return updateErr
@@ -371,7 +369,7 @@ func channelTestTarget(ctx context.Context, record model.ChannelConfig, receiver
 	}
 	userID := uint(parsed)
 	var count int64
-	if err = global.GVA_DB.WithContext(ctx).Model(new(system.SysUser)).Where("id = ?", userID).Count(&count).Error; err != nil {
+	if err = global.KMA_DB.WithContext(ctx).Model(new(system.SysUser)).Where("id = ?", userID).Count(&count).Error; err != nil {
 		return channel.Target{}, err
 	}
 	if count == 0 {
@@ -382,7 +380,7 @@ func channelTestTarget(ctx context.Context, record model.ChannelConfig, receiver
 
 func recordChannelTest(ctx context.Context, record model.ChannelConfig, testErr error) error {
 	now := time.Now().UTC()
-	_ = global.GVA_DB.WithContext(ctx).Model(new(model.ChannelConfig)).
+	_ = global.KMA_DB.WithContext(ctx).Model(new(model.ChannelConfig)).
 		Where("id = ?", record.ID).
 		Updates(map[string]any{"last_tested_at": now, "last_test_succeeded": testErr == nil}).Error
 	return testErr
@@ -401,7 +399,7 @@ func receiverTypeOf(channelType string) string {
 	}
 }
 
-func validateChannelInput(input notifyReq.ChannelInput) error {
+func validateChannelInput(input model.ChannelInput) error {
 	if !model.IsValidChannel(input.Type) {
 		return fmt.Errorf("%w: %s", ErrInvalidChannel, input.Type)
 	}
@@ -424,7 +422,7 @@ func validateChannelInput(input notifyReq.ChannelInput) error {
 	return nil
 }
 
-func applyChannelSecrets(record *model.ChannelConfig, input notifyReq.ChannelInput) error {
+func applyChannelSecrets(record *model.ChannelConfig, input model.ChannelInput) error {
 	if value := strings.TrimSpace(input.Secret); value != "" {
 		encrypted, err := encryptSecret(value)
 		if err != nil {
@@ -458,8 +456,8 @@ func clearOtherDefaults(tx *gorm.DB, record model.ChannelConfig) error {
 		Update("is_default", false).Error
 }
 
-func maskChannel(record model.ChannelConfig) notifyRes.ChannelView {
-	return notifyRes.ChannelView{
+func maskChannel(record model.ChannelConfig) model.ChannelView {
+	return model.ChannelView{
 		ChannelConfig:         record,
 		SecretMasked:          maskSecret(record.Secret),
 		AccessKeyIDMasked:     maskSecret(record.AccessKeyID),

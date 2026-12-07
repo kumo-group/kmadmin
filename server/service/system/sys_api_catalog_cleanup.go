@@ -7,8 +7,8 @@ import (
 	"strings"
 
 	adapter "github.com/casbin/gorm-adapter/v3"
+	req "github.com/kumo-group/kmadmin/model/request"
 	model "github.com/kumo-group/kmadmin/model/system"
-	req "github.com/kumo-group/kmadmin/model/system/request"
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 )

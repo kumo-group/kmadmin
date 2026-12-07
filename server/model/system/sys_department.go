@@ -1,11 +1,11 @@
 package system
 
-import "github.com/kumo-group/kmadmin/global"
+import "github.com/kumo-group/kmadmin/pkg/gorm"
 
 // SysDepartment 部门(组织架构树)
 // 照 SysAuthority 的自关联树范式实现,额外维护 Ancestors 祖级链,便于后续数据权限"本部门及子级"快速取子树
 type SysDepartment struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	Name      string          `json:"name" gorm:"index;comment:部门名称"`                           // 部门名称
 	ParentId  uint            `json:"parentId" gorm:"default:0;comment:父部门ID"`                  // 父部门ID(0为顶级)
 	Ancestors string          `json:"ancestors" gorm:"comment:祖级链,逗号分隔如 0,1,5"`                 // 祖级链

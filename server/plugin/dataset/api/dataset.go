@@ -4,12 +4,9 @@ import (
 	"strconv"
 
 	"github.com/gin-gonic/gin"
-	commonReq "github.com/kumo-group/kmadmin/model/common/request"
-	commonRes "github.com/kumo-group/kmadmin/model/common/response"
+	"github.com/kumo-group/kmadmin/core/logger"
+	"github.com/kumo-group/kmadmin/model/common"
 	"github.com/kumo-group/kmadmin/plugin/dataset/model"
-	datasetReq "github.com/kumo-group/kmadmin/plugin/dataset/model/request"
-	datasetRes "github.com/kumo-group/kmadmin/plugin/dataset/model/response"
-	"github.com/kumo-group/kmadmin/utils/logger"
 )
 
 type datasetAPI struct{}
@@ -20,13 +17,13 @@ type datasetAPI struct{}
 // @Security ApiKeyAuth
 // @Accept application/json
 // @Produce application/json
-// @Param data body datasetReq.SaveDataset true "数据集配置"
-// @Success 200 {object} commonRes.Response{data=model.Dataset,msg=string}
+// @Param data body model.SaveDataset true "数据集配置"
+// @Success 200 {object} common.Response{data=model.Dataset,msg=string}
 // @Router /dataset/createDataset [post]
 func (a *datasetAPI) CreateDataset(c *gin.Context) {
-	var input datasetReq.SaveDataset
+	var input model.SaveDataset
 	if err := c.ShouldBindJSON(&input); err != nil {
-		commonRes.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	dataset, err := datasetService.Create(c.Request.Context(), input)
@@ -34,7 +31,7 @@ func (a *datasetAPI) CreateDataset(c *gin.Context) {
 		fail(c, "创建数据集失败", err)
 		return
 	}
-	commonRes.OkWithData(dataset, c)
+	common.OkWithData(dataset, c)
 }
 
 // UpdateDataset
@@ -43,13 +40,13 @@ func (a *datasetAPI) CreateDataset(c *gin.Context) {
 // @Security ApiKeyAuth
 // @Accept application/json
 // @Produce application/json
-// @Param data body datasetReq.SaveDataset true "数据集配置"
-// @Success 200 {object} commonRes.Response{data=model.Dataset,msg=string}
+// @Param data body model.SaveDataset true "数据集配置"
+// @Success 200 {object} common.Response{data=model.Dataset,msg=string}
 // @Router /dataset/updateDataset [put]
 func (a *datasetAPI) UpdateDataset(c *gin.Context) {
-	var input datasetReq.SaveDataset
+	var input model.SaveDataset
 	if err := c.ShouldBindJSON(&input); err != nil {
-		commonRes.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	dataset, err := datasetService.Update(c.Request.Context(), input)
@@ -57,7 +54,7 @@ func (a *datasetAPI) UpdateDataset(c *gin.Context) {
 		fail(c, "更新数据集失败", err)
 		return
 	}
-	commonRes.OkWithData(dataset, c)
+	common.OkWithData(dataset, c)
 }
 
 // DeleteDataset
@@ -66,19 +63,19 @@ func (a *datasetAPI) UpdateDataset(c *gin.Context) {
 // @Security ApiKeyAuth
 // @Produce application/json
 // @Param id query int true "数据集ID"
-// @Success 200 {object} commonRes.Response{msg=string}
+// @Success 200 {object} common.Response{msg=string}
 // @Router /dataset/deleteDataset [delete]
 func (a *datasetAPI) DeleteDataset(c *gin.Context) {
 	id, err := strconv.ParseUint(c.Query("id"), 10, 64)
 	if err != nil || id == 0 {
-		commonRes.FailWithMessage("数据集 ID 不合法", c)
+		common.FailWithMessage("数据集 ID 不合法", c)
 		return
 	}
 	if err = datasetService.Delete(c.Request.Context(), uint(id)); err != nil {
 		fail(c, "删除数据集失败", err)
 		return
 	}
-	commonRes.OkWithMessage("删除成功", c)
+	common.OkWithMessage("删除成功", c)
 }
 
 // GetDatasetList
@@ -86,13 +83,13 @@ func (a *datasetAPI) DeleteDataset(c *gin.Context) {
 // @Summary 分页获取数据集列表
 // @Security ApiKeyAuth
 // @Produce application/json
-// @Param data query datasetReq.DatasetSearch true "筛选和分页"
-// @Success 200 {object} commonRes.Response{data=commonRes.PageResult{list=[]model.Dataset},msg=string}
+// @Param data query model.DatasetSearch true "筛选和分页"
+// @Success 200 {object} common.Response{data=common.PageResult{list=[]model.Dataset},msg=string}
 // @Router /dataset/getDatasetList [get]
 func (a *datasetAPI) GetDatasetList(c *gin.Context) {
-	var input datasetReq.DatasetSearch
+	var input model.DatasetSearch
 	if err := c.ShouldBindQuery(&input); err != nil {
-		commonRes.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	list, total, err := datasetService.List(c.Request.Context(), input)
@@ -100,7 +97,7 @@ func (a *datasetAPI) GetDatasetList(c *gin.Context) {
 		fail(c, "获取数据集列表失败", err)
 		return
 	}
-	commonRes.OkWithDetailed(commonRes.PageResult{
+	common.OkWithDetailed(common.PageResult{
 		List: list, Total: total, Page: input.Page, PageSize: input.PageSize,
 	}, "获取成功", c)
 }
@@ -111,12 +108,12 @@ func (a *datasetAPI) GetDatasetList(c *gin.Context) {
 // @Security ApiKeyAuth
 // @Produce application/json
 // @Param id query int true "数据集ID"
-// @Success 200 {object} commonRes.Response{data=datasetRes.DatasetDetail,msg=string}
+// @Success 200 {object} common.Response{data=model.DatasetDetail,msg=string}
 // @Router /dataset/findDataset [get]
 func (a *datasetAPI) FindDataset(c *gin.Context) {
 	id, err := strconv.ParseUint(c.Query("id"), 10, 64)
 	if err != nil || id == 0 {
-		commonRes.FailWithMessage("数据集 ID 不合法", c)
+		common.FailWithMessage("数据集 ID 不合法", c)
 		return
 	}
 	detail, err := datasetService.Get(c.Request.Context(), uint(id))
@@ -124,7 +121,7 @@ func (a *datasetAPI) FindDataset(c *gin.Context) {
 		fail(c, "获取数据集失败", err)
 		return
 	}
-	commonRes.OkWithData(detail, c)
+	common.OkWithData(detail, c)
 }
 
 // PublishDataset
@@ -133,13 +130,13 @@ func (a *datasetAPI) FindDataset(c *gin.Context) {
 // @Security ApiKeyAuth
 // @Accept application/json
 // @Produce application/json
-// @Param data body commonReq.GetById true "数据集ID"
-// @Success 200 {object} commonRes.Response{data=model.Dataset,msg=string}
+// @Param data body common.GetById true "数据集ID"
+// @Success 200 {object} common.Response{data=model.Dataset,msg=string}
 // @Router /dataset/publishDataset [post]
 func (a *datasetAPI) PublishDataset(c *gin.Context) {
-	var input commonReq.GetById
+	var input common.GetById
 	if err := c.ShouldBindJSON(&input); err != nil || input.ID <= 0 {
-		commonRes.FailWithMessage("数据集 ID 不合法", c)
+		common.FailWithMessage("数据集 ID 不合法", c)
 		return
 	}
 	dataset, err := datasetService.Publish(c.Request.Context(), uint(input.ID))
@@ -147,7 +144,7 @@ func (a *datasetAPI) PublishDataset(c *gin.Context) {
 		fail(c, "发布数据集失败", err)
 		return
 	}
-	commonRes.OkWithData(dataset, c)
+	common.OkWithData(dataset, c)
 }
 
 // TestDataset
@@ -156,13 +153,13 @@ func (a *datasetAPI) PublishDataset(c *gin.Context) {
 // @Security ApiKeyAuth
 // @Accept application/json
 // @Produce application/json
-// @Param data body datasetReq.TestDataset true "草稿测试请求"
-// @Success 200 {object} commonRes.Response{data=datasetRes.DatasetResult,msg=string}
+// @Param data body model.TestDataset true "草稿测试请求"
+// @Success 200 {object} common.Response{data=model.DatasetResult,msg=string}
 // @Router /dataset/testDataset [post]
 func (a *datasetAPI) TestDataset(c *gin.Context) {
-	var input datasetReq.TestDataset
+	var input model.TestDataset
 	if err := c.ShouldBindJSON(&input); err != nil {
-		commonRes.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	result, err := datasetService.TestDraft(c.Request.Context(), input)
@@ -170,7 +167,7 @@ func (a *datasetAPI) TestDataset(c *gin.Context) {
 		fail(c, "测试数据集失败", err)
 		return
 	}
-	commonRes.OkWithData(result, c)
+	common.OkWithData(result, c)
 }
 
 // DescribeDataset
@@ -180,7 +177,7 @@ func (a *datasetAPI) TestDataset(c *gin.Context) {
 // @Produce application/json
 // @Param code query string true "Dataset Code"
 // @Param revision query int false "发布版本，0为当前版本"
-// @Success 200 {object} commonRes.Response{data=datasetRes.DatasetDescription,msg=string}
+// @Success 200 {object} common.Response{data=model.DatasetDescription,msg=string}
 // @Router /dataset/describeDataset [get]
 func (a *datasetAPI) DescribeDataset(c *gin.Context) {
 	revision, _ := strconv.Atoi(c.DefaultQuery("revision", "0"))
@@ -189,7 +186,7 @@ func (a *datasetAPI) DescribeDataset(c *gin.Context) {
 		fail(c, "获取数据集契约失败", err)
 		return
 	}
-	commonRes.OkWithData(description, c)
+	common.OkWithData(description, c)
 }
 
 // ExecuteDataset
@@ -198,13 +195,13 @@ func (a *datasetAPI) DescribeDataset(c *gin.Context) {
 // @Security ApiKeyAuth
 // @Accept application/json
 // @Produce application/json
-// @Param data body datasetReq.ExecuteDataset true "统一查询请求"
-// @Success 200 {object} commonRes.Response{data=datasetRes.DatasetResult,msg=string}
+// @Param data body model.ExecuteDataset true "统一查询请求"
+// @Success 200 {object} common.Response{data=model.DatasetResult,msg=string}
 // @Router /dataset/executeDataset [post]
 func (a *datasetAPI) ExecuteDataset(c *gin.Context) {
-	var input datasetReq.ExecuteDataset
+	var input model.ExecuteDataset
 	if err := c.ShouldBindJSON(&input); err != nil {
-		commonRes.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	result, err := datasetService.Execute(c.Request.Context(), input)
@@ -212,7 +209,7 @@ func (a *datasetAPI) ExecuteDataset(c *gin.Context) {
 		fail(c, "执行数据集失败", err)
 		return
 	}
-	commonRes.OkWithData(result, c)
+	common.OkWithData(result, c)
 }
 
 // GetTables
@@ -220,13 +217,13 @@ func (a *datasetAPI) ExecuteDataset(c *gin.Context) {
 // @Summary 获取当前 GORM 连接的数据表
 // @Security ApiKeyAuth
 // @Produce application/json
-// @Param data query datasetReq.MetadataSearch true "连接、搜索和分页"
-// @Success 200 {object} commonRes.Response{data=commonRes.PageResult{list=[]datasetRes.TableInfo},msg=string}
+// @Param data query model.MetadataSearch true "连接、搜索和分页"
+// @Success 200 {object} common.Response{data=common.PageResult{list=[]model.TableInfo},msg=string}
 // @Router /dataset/getTables [get]
 func (a *datasetAPI) GetTables(c *gin.Context) {
-	var input datasetReq.MetadataSearch
+	var input model.MetadataSearch
 	if err := c.ShouldBindQuery(&input); err != nil {
-		commonRes.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	list, total, err := datasetService.ListTables(c.Request.Context(), input.ConnectionAlias, input.Keyword, input.Page, input.PageSize)
@@ -234,7 +231,7 @@ func (a *datasetAPI) GetTables(c *gin.Context) {
 		fail(c, "获取数据表失败", err)
 		return
 	}
-	commonRes.OkWithDetailed(commonRes.PageResult{List: list, Total: total, Page: input.Page, PageSize: input.PageSize}, "获取成功", c)
+	common.OkWithDetailed(common.PageResult{List: list, Total: total, Page: input.Page, PageSize: input.PageSize}, "获取成功", c)
 }
 
 // GetColumns
@@ -242,13 +239,13 @@ func (a *datasetAPI) GetTables(c *gin.Context) {
 // @Summary 获取数据表字段
 // @Security ApiKeyAuth
 // @Produce application/json
-// @Param data query datasetReq.ColumnSearch true "连接和数据表"
-// @Success 200 {object} commonRes.Response{data=[]datasetRes.ColumnInfo,msg=string}
+// @Param data query model.ColumnSearch true "连接和数据表"
+// @Success 200 {object} common.Response{data=[]model.ColumnInfo,msg=string}
 // @Router /dataset/getColumns [get]
 func (a *datasetAPI) GetColumns(c *gin.Context) {
-	var input datasetReq.ColumnSearch
+	var input model.ColumnSearch
 	if err := c.ShouldBindQuery(&input); err != nil {
-		commonRes.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	columns, err := datasetService.ListColumns(c.Request.Context(), input.ConnectionAlias, input.TableName)
@@ -256,7 +253,7 @@ func (a *datasetAPI) GetColumns(c *gin.Context) {
 		fail(c, "获取字段失败", err)
 		return
 	}
-	commonRes.OkWithData(columns, c)
+	common.OkWithData(columns, c)
 }
 
 // GetConnections
@@ -264,10 +261,10 @@ func (a *datasetAPI) GetColumns(c *gin.Context) {
 // @Summary 获取已初始化的 GORM 连接别名
 // @Security ApiKeyAuth
 // @Produce application/json
-// @Success 200 {object} commonRes.Response{data=[]string,msg=string}
+// @Success 200 {object} common.Response{data=[]string,msg=string}
 // @Router /dataset/getConnections [get]
 func (a *datasetAPI) GetConnections(c *gin.Context) {
-	commonRes.OkWithData(datasetService.ListConnections(c.Request.Context()), c)
+	common.OkWithData(datasetService.ListConnections(c.Request.Context()), c)
 }
 
 // ParseSQL
@@ -276,13 +273,13 @@ func (a *datasetAPI) GetConnections(c *gin.Context) {
 // @Security ApiKeyAuth
 // @Accept application/json
 // @Produce application/json
-// @Param data body datasetReq.ParseSQL true "SQL"
-// @Success 200 {object} commonRes.Response{data=datasetRes.SQLParameters,msg=string}
+// @Param data body model.ParseSQL true "SQL"
+// @Success 200 {object} common.Response{data=model.SQLParameters,msg=string}
 // @Router /dataset/parseSQL [post]
 func (a *datasetAPI) ParseSQL(c *gin.Context) {
-	var input datasetReq.ParseSQL
+	var input model.ParseSQL
 	if err := c.ShouldBindJSON(&input); err != nil {
-		commonRes.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	parameters, optionalParameters, err := datasetService.ParseSQL(input.SQL)
@@ -290,7 +287,7 @@ func (a *datasetAPI) ParseSQL(c *gin.Context) {
 		fail(c, "SQL 校验失败", err)
 		return
 	}
-	var columns []datasetRes.ColumnInfo
+	var columns []model.ColumnInfo
 	if input.Inspect {
 		columns, err = datasetService.InspectSQL(c.Request.Context(), input.ConnectionAlias, input.SQL)
 		if err != nil {
@@ -298,7 +295,7 @@ func (a *datasetAPI) ParseSQL(c *gin.Context) {
 			return
 		}
 	}
-	commonRes.OkWithData(datasetRes.SQLParameters{
+	common.OkWithData(model.SQLParameters{
 		Parameters:         parameters,
 		OptionalParameters: optionalParameters,
 		Columns:            columns,
@@ -310,13 +307,13 @@ func (a *datasetAPI) ParseSQL(c *gin.Context) {
 // @Summary 分页获取数据集查询审计日志
 // @Security ApiKeyAuth
 // @Produce application/json
-// @Param data query datasetReq.QueryLogSearch true "筛选和分页"
-// @Success 200 {object} commonRes.Response{data=commonRes.PageResult{list=[]model.DatasetQueryLog},msg=string}
+// @Param data query model.QueryLogSearch true "筛选和分页"
+// @Success 200 {object} common.Response{data=common.PageResult{list=[]model.DatasetQueryLog},msg=string}
 // @Router /dataset/getQueryLogs [get]
 func (a *datasetAPI) GetQueryLogs(c *gin.Context) {
-	var input datasetReq.QueryLogSearch
+	var input model.QueryLogSearch
 	if err := c.ShouldBindQuery(&input); err != nil {
-		commonRes.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	list, total, err := datasetService.ListQueryLogs(c.Request.Context(), input)
@@ -324,7 +321,7 @@ func (a *datasetAPI) GetQueryLogs(c *gin.Context) {
 		fail(c, "获取查询日志失败", err)
 		return
 	}
-	commonRes.OkWithDetailed(commonRes.PageResult{
+	common.OkWithDetailed(common.PageResult{
 		List: list, Total: total, Page: input.Page, PageSize: input.PageSize,
 	}, "获取成功", c)
 }
@@ -335,20 +332,20 @@ func (a *datasetAPI) GetQueryLogs(c *gin.Context) {
 // @Security ApiKeyAuth
 // @Accept application/json
 // @Produce application/json
-// @Param data body datasetReq.UpdateFields true "字段配置"
-// @Success 200 {object} commonRes.Response{msg=string}
+// @Param data body model.UpdateFields true "字段配置"
+// @Success 200 {object} common.Response{msg=string}
 // @Router /dataset/updateDatasetFields [put]
 func (a *datasetAPI) UpdateFields(c *gin.Context) {
-	var input datasetReq.UpdateFields
+	var input model.UpdateFields
 	if err := c.ShouldBindJSON(&input); err != nil {
-		commonRes.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	if err := datasetService.UpdateFields(c.Request.Context(), input); err != nil {
 		fail(c, "更新字段失败", err)
 		return
 	}
-	commonRes.OkWithMessage("更新成功", c)
+	common.OkWithMessage("更新成功", c)
 }
 
 // UpdateParameters
@@ -357,20 +354,20 @@ func (a *datasetAPI) UpdateFields(c *gin.Context) {
 // @Security ApiKeyAuth
 // @Accept application/json
 // @Produce application/json
-// @Param data body datasetReq.UpdateParameters true "参数配置"
-// @Success 200 {object} commonRes.Response{msg=string}
+// @Param data body model.UpdateParameters true "参数配置"
+// @Success 200 {object} common.Response{msg=string}
 // @Router /dataset/updateDatasetParameters [put]
 func (a *datasetAPI) UpdateParameters(c *gin.Context) {
-	var input datasetReq.UpdateParameters
+	var input model.UpdateParameters
 	if err := c.ShouldBindJSON(&input); err != nil {
-		commonRes.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	if err := datasetService.UpdateParameters(c.Request.Context(), input); err != nil {
 		fail(c, "更新参数失败", err)
 		return
 	}
-	commonRes.OkWithMessage("更新成功", c)
+	common.OkWithMessage("更新成功", c)
 }
 
 // UpdateGrants
@@ -379,28 +376,28 @@ func (a *datasetAPI) UpdateParameters(c *gin.Context) {
 // @Security ApiKeyAuth
 // @Accept application/json
 // @Produce application/json
-// @Param data body datasetReq.UpdateGrants true "授权配置"
-// @Success 200 {object} commonRes.Response{msg=string}
+// @Param data body model.UpdateGrants true "授权配置"
+// @Success 200 {object} common.Response{msg=string}
 // @Router /dataset/updateDatasetGrants [put]
 func (a *datasetAPI) UpdateGrants(c *gin.Context) {
-	var input datasetReq.UpdateGrants
+	var input model.UpdateGrants
 	if err := c.ShouldBindJSON(&input); err != nil {
-		commonRes.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	if err := datasetService.UpdateGrants(c.Request.Context(), input); err != nil {
 		fail(c, "更新授权失败", err)
 		return
 	}
-	commonRes.OkWithMessage("更新成功", c)
+	common.OkWithMessage("更新成功", c)
 }
 
 func fail(c *gin.Context, message string, err error) {
 	logger.WithCtx(c.Request.Context()).Mod("dataset").Err(err).Error(message)
-	commonRes.FailWithMessage(message+": "+err.Error(), c)
+	common.FailWithMessage(message+": "+err.Error(), c)
 }
 
 var (
 	_ = model.Dataset{}
-	_ = datasetRes.DatasetResult{}
+	_ = model.DatasetResult{}
 )

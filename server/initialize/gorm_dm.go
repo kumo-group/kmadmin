@@ -5,14 +5,14 @@ import (
 
 	dm "github.com/nfjBill/gorm-driver-dm"
 
-	"github.com/kumo-group/kmadmin/config"
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/config"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/initialize/internal"
 	"gorm.io/gorm"
 )
 
 func GormDm() *gorm.DB {
-	return initDmDatabase(global.GVA_CONFIG.Dm)
+	return initDmDatabase(global.KMA_CONFIG.Dm)
 }
 
 func GormDmByConfig(d config.Dm) *gorm.DB {

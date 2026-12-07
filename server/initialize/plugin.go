@@ -2,8 +2,8 @@ package initialize
 
 import (
 	"github.com/gin-gonic/gin"
-	"github.com/kumo-group/kmadmin/global"
-	"github.com/kumo-group/kmadmin/utils/logger"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/core/logger"
 )
 
 func InstallPlugin(PrivateGroup *gin.RouterGroup, PublicRouter *gin.RouterGroup, engine *gin.Engine) {
@@ -16,7 +16,7 @@ func InstallPlugin(PrivateGroup *gin.RouterGroup, PublicRouter *gin.RouterGroup,
 		Engine:       engine,
 	})
 
-	if global.GVA_DB == nil {
+	if global.KMA_DB == nil {
 		logger.Bg().Mod("system").Info("项目暂未初始化，插件将在数据库初始化完成后自动注册")
 		// 订阅数据库就绪事件
 		notifier.Subscribe(func() {
@@ -26,7 +26,7 @@ func InstallPlugin(PrivateGroup *gin.RouterGroup, PublicRouter *gin.RouterGroup,
 				bizPluginV1(params.PrivateGroup, params.PublicRouter)
 				bizPluginV2(params.Engine)
 				// 重新同步全局路由表，包含插件注册的路由
-				global.GVA_ROUTERS = params.Engine.Routes()
+				global.KMA_ROUTERS = params.Engine.Routes()
 				if err := EnsurePermissionCatalog(); err != nil {
 					logger.Bg().Mod("permission").Err(err).Error("清理权限目录失败")
 				}

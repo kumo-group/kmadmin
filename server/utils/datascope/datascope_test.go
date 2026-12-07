@@ -6,7 +6,8 @@ import (
 	"testing"
 
 	"github.com/glebarez/sqlite"
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
+	pgorm "github.com/kumo-group/kmadmin/pkg/gorm"
 	"go.uber.org/zap"
 	"gorm.io/gorm"
 )
@@ -44,9 +45,9 @@ type sysFake struct {
 
 func (sysFake) TableName() string { return "sys_fakes" }
 
-// embDoc 生产真实形态: 嵌入 global.GVA_MODEL + 生成器四列
+// embDoc 生产真实形态: 嵌入 gorm.KMA_MODEL + 生成器四列
 type embDoc struct {
-	global.GVA_MODEL
+	pgorm.KMA_MODEL
 	Title     string
 	CreatedBy uint `gorm:"column:created_by"`
 	UpdatedBy uint `gorm:"column:updated_by"`
@@ -72,8 +73,8 @@ type zvDoc struct {
 
 func newTestDB(t *testing.T) *gorm.DB {
 	t.Helper()
-	if global.GVA_LOG == nil {
-		global.GVA_LOG = zap.NewNop() // 无身份告警路径经 logger 走 GVA_LOG, 测试环境兜底
+	if global.KMA_LOG == nil {
+		global.KMA_LOG = zap.NewNop() // 无身份告警路径经 logger 走 KMA_LOG, 测试环境兜底
 	}
 	db, err := gorm.Open(sqlite.Open(":memory:"), &gorm.Config{})
 	if err != nil {
@@ -439,7 +440,7 @@ func TestSelectRestrictedUpdateStillStamps(t *testing.T) {
 	}
 }
 
-// TestEmbeddedGVAModelStamps 生产真实形态(嵌入 global.GVA_MODEL)全链路盖章
+// TestEmbeddedGVAModelStamps 生产真实形态(嵌入 gorm.KMA_MODEL)全链路盖章
 func TestEmbeddedGVAModelStamps(t *testing.T) {
 	db := newTestDB(t)
 	ctx := ctxAs(5, 3, ScopeAll)

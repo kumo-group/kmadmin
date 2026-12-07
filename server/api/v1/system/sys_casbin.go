@@ -2,10 +2,9 @@ package system
 
 import (
 	"github.com/gin-gonic/gin"
-	"github.com/kumo-group/kmadmin/model/common/response"
-	"github.com/kumo-group/kmadmin/model/system/request"
-	systemRes "github.com/kumo-group/kmadmin/model/system/response"
-	"github.com/kumo-group/kmadmin/utils"
+	"github.com/kumo-group/kmadmin/model/common"
+	"github.com/kumo-group/kmadmin/model/request"
+	systemRes "github.com/kumo-group/kmadmin/model/response"
 )
 
 type CasbinApi struct{}
@@ -23,21 +22,21 @@ func (cas *CasbinApi) UpdateCasbin(c *gin.Context) {
 	var cmr request.CasbinInReceive
 	err := c.ShouldBindJSON(&cmr)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
-	err = utils.Verify(cmr, utils.AuthorityIdVerify)
+	err = common.Verify(cmr, common.AuthorityIdVerify)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
-	adminAuthorityID := utils.GetUserAuthorityId(c)
+	adminAuthorityID := request.GetUserAuthorityId(c)
 	err = casbinService.UpdateCasbin(c.Request.Context(), adminAuthorityID, cmr.AuthorityId, cmr.CasbinInfos)
 	if err != nil {
 		permissionAPIError(c, err)
 		return
 	}
-	response.OkWithMessage("更新成功", c)
+	common.OkWithMessage("更新成功", c)
 }
 
 // GetPolicyPathByAuthorityId
@@ -53,18 +52,18 @@ func (cas *CasbinApi) GetPolicyPathByAuthorityId(c *gin.Context) {
 	var casbin request.CasbinInReceive
 	err := c.ShouldBindJSON(&casbin)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
-	err = utils.Verify(casbin, utils.AuthorityIdVerify)
+	err = common.Verify(casbin, common.AuthorityIdVerify)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
-	if err := authorityService.CheckAuthorityIDAuth(c.Request.Context(), utils.GetUserAuthorityId(c), casbin.AuthorityId); err != nil {
+	if err := authorityService.CheckAuthorityIDAuth(c.Request.Context(), request.GetUserAuthorityId(c), casbin.AuthorityId); err != nil {
 		permissionAPIError(c, err)
 		return
 	}
 	paths := casbinService.GetPolicyPathByAuthorityId(casbin.AuthorityId)
-	response.OkWithDetailed(systemRes.PolicyPathResponse{Paths: paths}, "获取成功", c)
+	common.OkWithDetailed(systemRes.PolicyPathResponse{Paths: paths}, "获取成功", c)
 }

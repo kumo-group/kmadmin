@@ -3,13 +3,13 @@ package initialize
 import (
 	"context"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/core/logger"
 	"github.com/kumo-group/kmadmin/plugin/customform/model"
-	"github.com/kumo-group/kmadmin/utils/logger"
 )
 
 func Gorm(ctx context.Context) {
-	if err := global.GVA_DB.WithContext(ctx).AutoMigrate(
+	if err := global.KMA_DB.WithContext(ctx).AutoMigrate(
 		new(model.Definition),
 		new(model.Version),
 		new(model.Submission),

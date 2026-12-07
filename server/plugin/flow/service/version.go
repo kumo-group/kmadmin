@@ -10,20 +10,20 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
+	pgorm "github.com/kumo-group/kmadmin/pkg/gorm"
 	"github.com/kumo-group/kmadmin/plugin/flow/model"
-	flowResp "github.com/kumo-group/kmadmin/plugin/flow/model/response"
 	"gorm.io/datatypes"
 	"gorm.io/gorm"
 )
 
 type VersionService struct{}
 
-func (s *VersionService) GetList(ctx context.Context, flowUUID uuid.UUID) ([]flowResp.VersionListItem, error) {
+func (s *VersionService) GetList(ctx context.Context, flowUUID uuid.UUID) ([]model.VersionListItem, error) {
 	if err := requireFlowPermission(ctx, flowUUID, PermissionView); err != nil {
 		return nil, err
 	}
-	db := global.GVA_DB.WithContext(ctx)
+	db := global.KMA_DB.WithContext(ctx)
 	var versions []model.FlowVersion
 	if err := db.Where("flow_uuid = ?", flowUUID).Order("version_number asc, id asc").Find(&versions).Error; err != nil {
 		return nil, err
@@ -43,9 +43,9 @@ func (s *VersionService) GetList(ctx context.Context, flowUUID uuid.UUID) ([]flo
 	for _, count := range counts {
 		countByVersion[count.FlowVersionID] = count.WorkCount
 	}
-	result := make([]flowResp.VersionListItem, 0, len(versions))
+	result := make([]model.VersionListItem, 0, len(versions))
 	for _, version := range versions {
-		result = append(result, flowResp.VersionListItem{Version: version, WorkCount: countByVersion[version.ID]})
+		result = append(result, model.VersionListItem{Version: version, WorkCount: countByVersion[version.ID]})
 	}
 	return result, nil
 }
@@ -55,7 +55,7 @@ func (s *VersionService) Rollback(ctx context.Context, flowUUID uuid.UUID, versi
 		return model.FlowVersion{}, err
 	}
 	var draft model.FlowVersion
-	err := global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	err := global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		flow, exists, err := findFlowByUUID(tx, flowUUID)
 		if err != nil {
 			return err
@@ -109,7 +109,7 @@ func (s *VersionService) SetStatus(ctx context.Context, flowUUID uuid.UUID, vers
 		return model.FlowVersion{}, err
 	}
 	var version model.FlowVersion
-	err := global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	err := global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		flow, exists, err := findFlowByUUID(tx, flowUUID)
 		if err != nil {
 			return err
@@ -151,7 +151,7 @@ func (s *VersionService) Publish(ctx context.Context, flowUUID uuid.UUID, publis
 	if err := requireFlowPermission(ctx, flowUUID, PermissionManage); err != nil {
 		return published, err
 	}
-	err := global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	err := global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		flow, exists, err := findFlowByUUID(tx, flowUUID)
 		if err != nil {
 			return err
@@ -262,7 +262,7 @@ func (s *VersionService) saveDraftSnapshotTx(tx *gorm.DB, flowUUID uuid.UUID, gr
 
 func snapshotGraph(graph model.Graph) (datatypes.JSON, string, error) {
 	clone := graph
-	clone.GVA_MODEL = global.GVA_MODEL{}
+	clone.KMA_MODEL = pgorm.KMA_MODEL{}
 	for index := range clone.Nodes {
 		clone.Nodes[index].PID = 0
 		clone.Nodes[index].GraphID = 0

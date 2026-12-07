@@ -9,10 +9,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/plugin/customform/model"
-	customRequest "github.com/kumo-group/kmadmin/plugin/customform/model/request"
-	customResponse "github.com/kumo-group/kmadmin/plugin/customform/model/response"
 	"gorm.io/datatypes"
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
@@ -20,7 +18,7 @@ import (
 
 type formService struct{}
 
-func (s *formService) CreateDefinition(ctx context.Context, input customRequest.DefinitionInput) (definition model.Definition, err error) {
+func (s *formService) CreateDefinition(ctx context.Context, input model.DefinitionInput) (definition model.Definition, err error) {
 	schema, options, err := normalizeDefinition(input.Name, input.Code, input.Schema, input.Options)
 	if err != nil {
 		return definition, err
@@ -34,11 +32,11 @@ func (s *formService) CreateDefinition(ctx context.Context, input customRequest.
 		DraftOptions: datatypes.JSON(options),
 		Revision:     1,
 	}
-	err = global.GVA_DB.WithContext(ctx).Create(&definition).Error
+	err = global.KMA_DB.WithContext(ctx).Create(&definition).Error
 	return definition, err
 }
 
-func (s *formService) UpdateDefinition(ctx context.Context, input customRequest.DefinitionInput) (definition model.Definition, err error) {
+func (s *formService) UpdateDefinition(ctx context.Context, input model.DefinitionInput) (definition model.Definition, err error) {
 	if input.ID == 0 || input.Revision == 0 {
 		return definition, fmt.Errorf("缺少表单ID或修订号")
 	}
@@ -46,7 +44,7 @@ func (s *formService) UpdateDefinition(ctx context.Context, input customRequest.
 	if err != nil {
 		return definition, err
 	}
-	db := global.GVA_DB.WithContext(ctx)
+	db := global.KMA_DB.WithContext(ctx)
 	if err = db.Where("id = ?", input.ID).First(&definition).Error; err != nil {
 		return definition, mapDefinitionError(err)
 	}
@@ -77,13 +75,13 @@ func (s *formService) UpdateDefinition(ctx context.Context, input customRequest.
 }
 
 func (s *formService) GetDefinition(ctx context.Context, id uint) (definition model.Definition, err error) {
-	err = global.GVA_DB.WithContext(ctx).Where("id = ?", id).First(&definition).Error
+	err = global.KMA_DB.WithContext(ctx).Where("id = ?", id).First(&definition).Error
 	return definition, mapDefinitionError(err)
 }
 
-func (s *formService) ListDefinitions(ctx context.Context, info customRequest.DefinitionSearch) (list []customResponse.DefinitionSummary, total int64, err error) {
+func (s *formService) ListDefinitions(ctx context.Context, info model.DefinitionSearch) (list []model.DefinitionSummary, total int64, err error) {
 	limit, offset := info.LimitOffset()
-	db := global.GVA_DB.WithContext(ctx).Model(&model.Definition{})
+	db := global.KMA_DB.WithContext(ctx).Model(&model.Definition{})
 	if keyword := strings.TrimSpace(info.Keyword); keyword != "" {
 		like := "%" + keyword + "%"
 		db = db.Where("name LIKE ? OR code LIKE ?", like, like)
@@ -104,11 +102,11 @@ func (s *formService) ListDefinitions(ctx context.Context, info customRequest.De
 	return list, total, err
 }
 
-func (s *formService) Publish(ctx context.Context, input customRequest.RevisionRequest) (version model.Version, err error) {
+func (s *formService) Publish(ctx context.Context, input model.RevisionRequest) (version model.Version, err error) {
 	if input.ID == 0 || input.Revision == 0 {
 		return version, fmt.Errorf("缺少表单ID或修订号")
 	}
-	err = global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	err = global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		var definition model.Definition
 		if findErr := tx.Clauses(clause.Locking{Strength: "UPDATE"}).Where("id = ?", input.ID).First(&definition).Error; findErr != nil {
 			return mapDefinitionError(findErr)
@@ -168,12 +166,12 @@ func (s *formService) ListVersions(ctx context.Context, formID uint) (versions [
 	if _, err = s.GetDefinition(ctx, formID); err != nil {
 		return nil, err
 	}
-	err = global.GVA_DB.WithContext(ctx).Where("form_id = ?", formID).Order("version DESC").Find(&versions).Error
+	err = global.KMA_DB.WithContext(ctx).Where("form_id = ?", formID).Order("version DESC").Find(&versions).Error
 	return versions, err
 }
 
-func (s *formService) ActivateVersion(ctx context.Context, input customRequest.ActivateVersionRequest) (definition model.Definition, err error) {
-	err = global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+func (s *formService) ActivateVersion(ctx context.Context, input model.ActivateVersionRequest) (definition model.Definition, err error) {
+	err = global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		if findErr := tx.Where("id = ?", input.ID).First(&definition).Error; findErr != nil {
 			return mapDefinitionError(findErr)
 		}
@@ -203,8 +201,8 @@ func (s *formService) ActivateVersion(ctx context.Context, input customRequest.A
 	return definition, err
 }
 
-func (s *formService) Archive(ctx context.Context, input customRequest.RevisionRequest) error {
-	result := global.GVA_DB.WithContext(ctx).Model(&model.Definition{}).
+func (s *formService) Archive(ctx context.Context, input model.RevisionRequest) error {
+	result := global.KMA_DB.WithContext(ctx).Model(&model.Definition{}).
 		Where("id = ? AND revision = ? AND status <> ?", input.ID, input.Revision, model.StatusArchived).
 		Updates(map[string]any{"status": model.StatusArchived, "revision": gorm.Expr("revision + 1")})
 	if result.Error != nil {
@@ -216,7 +214,7 @@ func (s *formService) Archive(ctx context.Context, input customRequest.RevisionR
 	return nil
 }
 
-func (s *formService) GetRuntimeForm(ctx context.Context, id, versionID uint) (runtime customResponse.RuntimeForm, err error) {
+func (s *formService) GetRuntimeForm(ctx context.Context, id, versionID uint) (runtime model.RuntimeForm, err error) {
 	definition, err := s.GetDefinition(ctx, id)
 	if err != nil {
 		return runtime, err
@@ -231,14 +229,14 @@ func (s *formService) GetRuntimeForm(ctx context.Context, id, versionID uint) (r
 		versionID = definition.CurrentVersionID
 	}
 	var version model.Version
-	err = global.GVA_DB.WithContext(ctx).Where("id = ? AND form_id = ?", versionID, definition.ID).First(&version).Error
+	err = global.KMA_DB.WithContext(ctx).Where("id = ? AND form_id = ?", versionID, definition.ID).First(&version).Error
 	if err != nil {
 		if errors.Is(err, gorm.ErrRecordNotFound) {
 			return runtime, ErrVersionNotFound
 		}
 		return runtime, err
 	}
-	return customResponse.RuntimeForm{
+	return model.RuntimeForm{
 		ID:          definition.ID,
 		Name:        definition.Name,
 		Code:        definition.Code,
@@ -260,7 +258,7 @@ func (s *formService) ValidateFlowVersion(ctx context.Context, formID, versionID
 		return model.Version{}, ErrArchived
 	}
 	var version model.Version
-	err = global.GVA_DB.WithContext(ctx).Where("id = ? AND form_id = ?", versionID, formID).First(&version).Error
+	err = global.KMA_DB.WithContext(ctx).Where("id = ? AND form_id = ?", versionID, formID).First(&version).Error
 	if errors.Is(err, gorm.ErrRecordNotFound) {
 		return model.Version{}, ErrVersionNotFound
 	}
@@ -273,7 +271,7 @@ func (s *formService) ValidateFlowSubmission(ctx context.Context, formID, versio
 		return fmt.Errorf("表单引用缺少formID或versionID")
 	}
 	var version model.Version
-	if err := global.GVA_DB.WithContext(ctx).Where("id = ? AND form_id = ?", versionID, formID).First(&version).Error; err != nil {
+	if err := global.KMA_DB.WithContext(ctx).Where("id = ? AND form_id = ?", versionID, formID).First(&version).Error; err != nil {
 		if errors.Is(err, gorm.ErrRecordNotFound) {
 			return ErrVersionNotFound
 		}

@@ -9,8 +9,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/kumo-group/kmadmin/global"
-	"github.com/kumo-group/kmadmin/utils/logger"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/core/logger"
 	"github.com/mark3labs/mcp-go/mcp"
 )
 
@@ -232,7 +232,7 @@ func (g *GVAAnalyzer) performAnalysis(ctx context.Context, req AnalyzeRequest) (
 
 // isPackageFolderEmpty 检查包文件夹是否为空
 func (g *GVAAnalyzer) isPackageFolderEmpty(packageName, template string) (bool, error) {
-	root := filepath.Join(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Server)
+	root := filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server)
 
 	// package 模板的代码散落在 api/v1、model、router、service 四处(与 removeEmptyPackageFolder 删除的目录一致);
 	// 必须四处全无 .go 才算空,否则仅凭 api/v1 空就删掉 DB 包记录会遗留 service/model 下的孤儿代码
@@ -300,14 +300,14 @@ func (g *GVAAnalyzer) dirHasNoGoFiles(dirPath string) (bool, error) {
 func (g *GVAAnalyzer) removeEmptyPackageFolder(packageName, template string) error {
 	var basePath string
 	if template == "plugin" {
-		basePath = filepath.Join(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Server, "plugin", packageName)
+		basePath = filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "plugin", packageName)
 	} else {
 		// 对于package类型，需要删除多个目录
 		paths := []string{
-			filepath.Join(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Server, "api", "v1", packageName),
-			filepath.Join(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Server, "model", packageName),
-			filepath.Join(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Server, "router", packageName),
-			filepath.Join(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Server, "service", packageName),
+			filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "api", "v1", packageName),
+			filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "model", packageName),
+			filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "router", packageName),
+			filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "service", packageName),
 		}
 		for _, path := range paths {
 			if err := g.removeDirectoryIfExists(path); err != nil {
@@ -359,7 +359,7 @@ func (g *GVAAnalyzer) cleanupRelatedApiAndMenus(ctx context.Context, historyIDs 
 // scanPredesignedModules 扫描预设计模块
 func (g *GVAAnalyzer) scanPredesignedModules(ctx context.Context) ([]PredesignedModuleInfo, error) {
 	// 获取autocode配置路径
-	autocodeRoot := global.GVA_CONFIG.AutoCode.Root
+	autocodeRoot := global.KMA_CONFIG.AutoCode.Root
 	if autocodeRoot == "" {
 		return nil, errors.New("autocode根路径未配置")
 	}
@@ -367,7 +367,7 @@ func (g *GVAAnalyzer) scanPredesignedModules(ctx context.Context) ([]Predesigned
 	var modules []PredesignedModuleInfo
 
 	// 扫描plugin目录
-	pluginModules, err := g.scanPluginModules(ctx, filepath.Join(autocodeRoot, global.GVA_CONFIG.AutoCode.Server, "plugin"))
+	pluginModules, err := g.scanPluginModules(ctx, filepath.Join(autocodeRoot, global.KMA_CONFIG.AutoCode.Server, "plugin"))
 	if err != nil {
 		logger.WithCtx(ctx).Mod("mcp").Err(err).Warn("扫描plugin模块失败")
 	} else {
@@ -375,7 +375,7 @@ func (g *GVAAnalyzer) scanPredesignedModules(ctx context.Context) ([]Predesigned
 	}
 
 	// 扫描model目录
-	modelModules, err := g.scanModelModules(ctx, filepath.Join(autocodeRoot, global.GVA_CONFIG.AutoCode.Server, "model"))
+	modelModules, err := g.scanModelModules(ctx, filepath.Join(autocodeRoot, global.KMA_CONFIG.AutoCode.Server, "model"))
 	if err != nil {
 		logger.WithCtx(ctx).Mod("mcp").Err(err).Warn("扫描model模块失败")
 	} else {

@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/internal/testutil"
 	system "github.com/kumo-group/kmadmin/model/system"
 	"github.com/kumo-group/kmadmin/plugin/flow/model"
@@ -23,7 +23,7 @@ func TestSeedDefaultFlowsCreatesFivePublishedAuthorizedDefinitions(t *testing.T)
 	}
 
 	var flows []model.Flow
-	if err := global.GVA_DB.Order("code ASC").Find(&flows).Error; err != nil {
+	if err := global.KMA_DB.Order("code ASC").Find(&flows).Error; err != nil {
 		t.Fatal(err)
 	}
 	if len(flows) != 5 {
@@ -34,7 +34,7 @@ func TestSeedDefaultFlowsCreatesFivePublishedAuthorizedDefinitions(t *testing.T)
 			t.Errorf("默认流程未发布启用或缺少草稿: %+v", flow)
 		}
 		var published model.FlowVersion
-		if err := global.GVA_DB.Where("id = ? AND flow_uuid = ?", flow.CurrentVersionID, flow.UUID).Find(&published).Error; err != nil {
+		if err := global.KMA_DB.Where("id = ? AND flow_uuid = ?", flow.CurrentVersionID, flow.UUID).Find(&published).Error; err != nil {
 			t.Fatal(err)
 		}
 		if published.ID == 0 || published.Status != model.VersionStatusPublished || len(published.GraphSnapshot) == 0 {
@@ -52,7 +52,7 @@ func TestSeedDefaultFlowsCreatesFivePublishedAuthorizedDefinitions(t *testing.T)
 		assertPremiumDefaultGraph(t, flow.Code, publishedGraph)
 		assertDefaultGraphParallelSigning(t, flow.Code, publishedGraph)
 		var grant model.FlowGrant
-		if err := global.GVA_DB.Where("flow_uuid = ? AND authority_id = ?", flow.UUID, 888).Find(&grant).Error; err != nil {
+		if err := global.KMA_DB.Where("flow_uuid = ? AND authority_id = ?", flow.UUID, 888).Find(&grant).Error; err != nil {
 			t.Fatal(err)
 		}
 		if grant.ID == 0 || !grant.CanStart || !grant.CanView || !grant.CanEdit || !grant.CanManage {
@@ -69,7 +69,7 @@ func TestSeedDefaultFlowsMigratesLegacyDefaultAssigneesAndPublishesOnce(t *testi
 	}
 
 	var flow model.Flow
-	if err := global.GVA_DB.Where("code = ?", "builtin.leave").Find(&flow).Error; err != nil {
+	if err := global.KMA_DB.Where("code = ?", "builtin.leave").Find(&flow).Error; err != nil {
 		t.Fatal(err)
 	}
 	graph, err := (&service.FlowService{}).FindGraph(ctx, flow.UUID.String())
@@ -91,7 +91,7 @@ func TestSeedDefaultFlowsMigratesLegacyDefaultAssigneesAndPublishesOnce(t *testi
 	if _, err = (&service.VersionService{}).Publish(ctx, flow.UUID, 0); err != nil {
 		t.Fatal(err)
 	}
-	if err = global.GVA_DB.Where("id = ?", flow.ID).Find(&flow).Error; err != nil {
+	if err = global.KMA_DB.Where("id = ?", flow.ID).Find(&flow).Error; err != nil {
 		t.Fatal(err)
 	}
 	legacyVersionID := flow.CurrentVersionID
@@ -99,7 +99,7 @@ func TestSeedDefaultFlowsMigratesLegacyDefaultAssigneesAndPublishesOnce(t *testi
 	if err = SeedDefaultFlows(ctx); err != nil {
 		t.Fatal(err)
 	}
-	if err = global.GVA_DB.Where("id = ?", flow.ID).Find(&flow).Error; err != nil {
+	if err = global.KMA_DB.Where("id = ?", flow.ID).Find(&flow).Error; err != nil {
 		t.Fatal(err)
 	}
 	if flow.CurrentVersionID == legacyVersionID {
@@ -121,7 +121,7 @@ func TestSeedDefaultFlowsMigratesLegacyDefaultAssigneesAndPublishesOnce(t *testi
 	}
 
 	var versionCount int64
-	if err = global.GVA_DB.Model(new(model.FlowVersion)).Where("flow_uuid = ?", flow.UUID).Count(&versionCount).Error; err != nil {
+	if err = global.KMA_DB.Model(new(model.FlowVersion)).Where("flow_uuid = ?", flow.UUID).Count(&versionCount).Error; err != nil {
 		t.Fatal(err)
 	}
 	if versionCount != 4 {
@@ -131,7 +131,7 @@ func TestSeedDefaultFlowsMigratesLegacyDefaultAssigneesAndPublishesOnce(t *testi
 		t.Fatal(err)
 	}
 	var repeatedCount int64
-	if err = global.GVA_DB.Model(new(model.FlowVersion)).Where("flow_uuid = ?", flow.UUID).Count(&repeatedCount).Error; err != nil {
+	if err = global.KMA_DB.Model(new(model.FlowVersion)).Where("flow_uuid = ?", flow.UUID).Count(&repeatedCount).Error; err != nil {
 		t.Fatal(err)
 	}
 	if repeatedCount != versionCount {
@@ -182,7 +182,7 @@ func TestSeedDefaultFlowsUpgradesParallelSigningOnUntouchedStages(t *testing.T) 
 	flows := make(map[string]model.Flow, 2)
 	for _, code := range []string{"builtin.expense", "builtin.purchase"} {
 		var flow model.Flow
-		if err := global.GVA_DB.Where("code = ?", code).Find(&flow).Error; err != nil {
+		if err := global.KMA_DB.Where("code = ?", code).Find(&flow).Error; err != nil {
 			t.Fatal(err)
 		}
 		flows[code] = flow
@@ -207,7 +207,7 @@ func TestSeedDefaultFlowsUpgradesParallelSigningOnUntouchedStages(t *testing.T) 
 			t.Fatal(err)
 		}
 		assertDefaultGraphParallelSigning(t, code, graph)
-		if err = global.GVA_DB.Where("id = ?", flow.ID).Find(&flow).Error; err != nil {
+		if err = global.KMA_DB.Where("id = ?", flow.ID).Find(&flow).Error; err != nil {
 			t.Fatal(err)
 		}
 		if flow.CurrentVersionID == flows[code].CurrentVersionID {
@@ -220,7 +220,7 @@ func TestSeedDefaultFlowsUpgradesParallelSigningOnUntouchedStages(t *testing.T) 
 		t.Fatal(err)
 	}
 	for code, flow := range flows {
-		if err := global.GVA_DB.Where("id = ?", flow.ID).Find(&flow).Error; err != nil {
+		if err := global.KMA_DB.Where("id = ?", flow.ID).Find(&flow).Error; err != nil {
 			t.Fatal(err)
 		}
 		if flow.CurrentVersionID != upgradedVersions[code] {
@@ -247,7 +247,7 @@ func TestSeedDefaultFlowsKeepsCustomizedParallelSigningStage(t *testing.T) {
 		},
 	} {
 		var flow model.Flow
-		if err := global.GVA_DB.Where("code = ?", code).Find(&flow).Error; err != nil {
+		if err := global.KMA_DB.Where("code = ?", code).Find(&flow).Error; err != nil {
 			t.Fatal(err)
 		}
 		flows[code] = flow
@@ -289,7 +289,7 @@ func TestSeedDefaultFlowsKeepsCustomizedParallelSigningStage(t *testing.T) {
 				}
 			}
 		}
-		if err = global.GVA_DB.Where("id = ?", flow.ID).Find(&flow).Error; err != nil {
+		if err = global.KMA_DB.Where("id = ?", flow.ID).Find(&flow).Error; err != nil {
 			t.Fatal(err)
 		}
 		if flow.CurrentVersionID != flows[code].CurrentVersionID {
@@ -308,7 +308,7 @@ func TestSeedDefaultFlowsKeepsLegacyStageWithCustomApprovalPolicy(t *testing.T) 
 	flows := make(map[string]model.Flow, 2)
 	for _, code := range []string{"builtin.expense", "builtin.purchase"} {
 		var flow model.Flow
-		if err := global.GVA_DB.Where("code = ?", code).Find(&flow).Error; err != nil {
+		if err := global.KMA_DB.Where("code = ?", code).Find(&flow).Error; err != nil {
 			t.Fatal(err)
 		}
 		flows[code] = flow
@@ -355,7 +355,7 @@ func TestSeedDefaultFlowsKeepsLegacyStageWithCustomApprovalPolicy(t *testing.T) 
 				}
 			}
 		}
-		if err = global.GVA_DB.Where("id = ?", flow.ID).Find(&flow).Error; err != nil {
+		if err = global.KMA_DB.Where("id = ?", flow.ID).Find(&flow).Error; err != nil {
 			t.Fatal(err)
 		}
 		if flow.CurrentVersionID != flows[code].CurrentVersionID {
@@ -370,7 +370,7 @@ func TestSeedDefaultFlowsUpgradesUntouchedLegacyGraphOnce(t *testing.T) {
 	flow := createLegacyLeaveDefinition(t, ctx, false)
 
 	var before int64
-	if err := global.GVA_DB.Model(new(model.FlowVersion)).Where("flow_uuid = ?", flow.UUID).Count(&before).Error; err != nil {
+	if err := global.KMA_DB.Model(new(model.FlowVersion)).Where("flow_uuid = ?", flow.UUID).Count(&before).Error; err != nil {
 		t.Fatal(err)
 	}
 	if err := SeedDefaultFlows(ctx); err != nil {
@@ -387,7 +387,7 @@ func TestSeedDefaultFlowsUpgradesUntouchedLegacyGraphOnce(t *testing.T) {
 	assertDefaultGraphSingleRow(t, graph)
 
 	var upgraded int64
-	if err = global.GVA_DB.Model(new(model.FlowVersion)).Where("flow_uuid = ?", flow.UUID).Count(&upgraded).Error; err != nil {
+	if err = global.KMA_DB.Model(new(model.FlowVersion)).Where("flow_uuid = ?", flow.UUID).Count(&upgraded).Error; err != nil {
 		t.Fatal(err)
 	}
 	if upgraded != before+1 {
@@ -397,7 +397,7 @@ func TestSeedDefaultFlowsUpgradesUntouchedLegacyGraphOnce(t *testing.T) {
 		t.Fatal(err)
 	}
 	var repeated int64
-	if err = global.GVA_DB.Model(new(model.FlowVersion)).Where("flow_uuid = ?", flow.UUID).Count(&repeated).Error; err != nil {
+	if err = global.KMA_DB.Model(new(model.FlowVersion)).Where("flow_uuid = ?", flow.UUID).Count(&repeated).Error; err != nil {
 		t.Fatal(err)
 	}
 	if repeated != upgraded {
@@ -413,7 +413,7 @@ func TestSeedDefaultFlowsAddsRejectDecisionsToExistingDefaultGraphs(t *testing.T
 	}
 
 	var flow model.Flow
-	if err := global.GVA_DB.Where("code = ?", "builtin.leave").Find(&flow).Error; err != nil {
+	if err := global.KMA_DB.Where("code = ?", "builtin.leave").Find(&flow).Error; err != nil {
 		t.Fatal(err)
 	}
 	graph, err := (&service.FlowService{}).FindGraph(ctx, flow.UUID.String())
@@ -437,7 +437,7 @@ func TestSeedDefaultFlowsAddsRejectDecisionsToExistingDefaultGraphs(t *testing.T
 	assertDefaultGraphRejectDecisions(t, upgraded)
 	assertDefaultGraphDecisionSpacing(t, upgraded)
 	assertDefaultGraphSingleRow(t, upgraded)
-	if err = global.GVA_DB.Where("id = ?", flow.ID).Find(&flow).Error; err != nil {
+	if err = global.KMA_DB.Where("id = ?", flow.ID).Find(&flow).Error; err != nil {
 		t.Fatal(err)
 	}
 	if flow.CurrentVersionID == beforeVersion {
@@ -445,14 +445,14 @@ func TestSeedDefaultFlowsAddsRejectDecisionsToExistingDefaultGraphs(t *testing.T
 	}
 
 	var versionCount int64
-	if err = global.GVA_DB.Model(new(model.FlowVersion)).Where("flow_uuid = ?", flow.UUID).Count(&versionCount).Error; err != nil {
+	if err = global.KMA_DB.Model(new(model.FlowVersion)).Where("flow_uuid = ?", flow.UUID).Count(&versionCount).Error; err != nil {
 		t.Fatal(err)
 	}
 	if err = SeedDefaultFlows(ctx); err != nil {
 		t.Fatal(err)
 	}
 	var repeated int64
-	if err = global.GVA_DB.Model(new(model.FlowVersion)).Where("flow_uuid = ?", flow.UUID).Count(&repeated).Error; err != nil {
+	if err = global.KMA_DB.Model(new(model.FlowVersion)).Where("flow_uuid = ?", flow.UUID).Count(&repeated).Error; err != nil {
 		t.Fatal(err)
 	}
 	if repeated != versionCount {
@@ -468,7 +468,7 @@ func TestSeedDefaultFlowsNormalizesDecisionLayout(t *testing.T) {
 	}
 
 	var flow model.Flow
-	if err := global.GVA_DB.Where("code = ?", "builtin.leave").Find(&flow).Error; err != nil {
+	if err := global.KMA_DB.Where("code = ?", "builtin.leave").Find(&flow).Error; err != nil {
 		t.Fatal(err)
 	}
 	graph, err := (&service.FlowService{}).FindGraph(ctx, flow.UUID.String())
@@ -491,7 +491,7 @@ func TestSeedDefaultFlowsNormalizesDecisionLayout(t *testing.T) {
 	}
 	assertDefaultGraphDecisionSpacing(t, upgraded)
 	assertDefaultGraphSingleRow(t, upgraded)
-	if err = global.GVA_DB.Where("id = ?", flow.ID).Find(&flow).Error; err != nil {
+	if err = global.KMA_DB.Where("id = ?", flow.ID).Find(&flow).Error; err != nil {
 		t.Fatal(err)
 	}
 	if flow.CurrentVersionID == beforeVersion {
@@ -499,14 +499,14 @@ func TestSeedDefaultFlowsNormalizesDecisionLayout(t *testing.T) {
 	}
 
 	var versionCount int64
-	if err = global.GVA_DB.Model(new(model.FlowVersion)).Where("flow_uuid = ?", flow.UUID).Count(&versionCount).Error; err != nil {
+	if err = global.KMA_DB.Model(new(model.FlowVersion)).Where("flow_uuid = ?", flow.UUID).Count(&versionCount).Error; err != nil {
 		t.Fatal(err)
 	}
 	if err = SeedDefaultFlows(ctx); err != nil {
 		t.Fatal(err)
 	}
 	var repeated int64
-	if err = global.GVA_DB.Model(new(model.FlowVersion)).Where("flow_uuid = ?", flow.UUID).Count(&repeated).Error; err != nil {
+	if err = global.KMA_DB.Model(new(model.FlowVersion)).Where("flow_uuid = ?", flow.UUID).Count(&repeated).Error; err != nil {
 		t.Fatal(err)
 	}
 	if repeated != versionCount {
@@ -547,13 +547,13 @@ func TestSeedDefaultFlowsIsIdempotentAndDoesNotOverwriteOperations(t *testing.T)
 		t.Fatal(err)
 	}
 	var flow model.Flow
-	if err := global.GVA_DB.Where("code = ?", "builtin.leave").Find(&flow).Error; err != nil {
+	if err := global.KMA_DB.Where("code = ?", "builtin.leave").Find(&flow).Error; err != nil {
 		t.Fatal(err)
 	}
-	if err := global.GVA_DB.Model(&flow).Update("name", "自定义请假流程").Error; err != nil {
+	if err := global.KMA_DB.Model(&flow).Update("name", "自定义请假流程").Error; err != nil {
 		t.Fatal(err)
 	}
-	if err := global.GVA_DB.Model(new(model.FlowGrant)).
+	if err := global.KMA_DB.Model(new(model.FlowGrant)).
 		Where("flow_uuid = ? AND authority_id = ?", flow.UUID, 888).
 		Update("can_start", false).Error; err != nil {
 		t.Fatal(err)
@@ -563,20 +563,20 @@ func TestSeedDefaultFlowsIsIdempotentAndDoesNotOverwriteOperations(t *testing.T)
 		t.Fatal(err)
 	}
 	var flowCount, versionCount, grantCount int64
-	global.GVA_DB.Model(new(model.Flow)).Count(&flowCount)
-	global.GVA_DB.Model(new(model.FlowVersion)).Count(&versionCount)
-	global.GVA_DB.Model(new(model.FlowGrant)).Count(&grantCount)
+	global.KMA_DB.Model(new(model.Flow)).Count(&flowCount)
+	global.KMA_DB.Model(new(model.FlowVersion)).Count(&versionCount)
+	global.KMA_DB.Model(new(model.FlowGrant)).Count(&grantCount)
 	if flowCount != 5 || versionCount != 10 || grantCount != 5 {
 		t.Fatalf("重复播种产生重复数据: flow=%d version=%d grant=%d", flowCount, versionCount, grantCount)
 	}
-	if err := global.GVA_DB.Where("code = ?", "builtin.leave").Find(&flow).Error; err != nil {
+	if err := global.KMA_DB.Where("code = ?", "builtin.leave").Find(&flow).Error; err != nil {
 		t.Fatal(err)
 	}
 	if flow.Name != "自定义请假流程" {
 		t.Fatalf("重复播种覆盖了流程名称: %s", flow.Name)
 	}
 	var grant model.FlowGrant
-	if err := global.GVA_DB.Where("flow_uuid = ? AND authority_id = ?", flow.UUID, 888).Find(&grant).Error; err != nil {
+	if err := global.KMA_DB.Where("flow_uuid = ? AND authority_id = ?", flow.UUID, 888).Find(&grant).Error; err != nil {
 		t.Fatal(err)
 	}
 	if grant.CanStart {
@@ -602,10 +602,10 @@ func newFlowSeedDB(t *testing.T) {
 		new(system.SysUser),
 		new(system.SysUserAuthority),
 	)
-	if err := global.GVA_DB.Create(&system.SysAuthority{AuthorityId: 888, AuthorityName: "管理员"}).Error; err != nil {
+	if err := global.KMA_DB.Create(&system.SysAuthority{AuthorityId: 888, AuthorityName: "管理员"}).Error; err != nil {
 		t.Fatal(err)
 	}
-	if err := global.GVA_DB.Create(&system.SysUser{Username: "admin", AuthorityId: 888, Enable: 1}).Error; err != nil {
+	if err := global.KMA_DB.Create(&system.SysUser{Username: "admin", AuthorityId: 888, Enable: 1}).Error; err != nil {
 		t.Fatal(err)
 	}
 }

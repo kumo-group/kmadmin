@@ -24,7 +24,7 @@
         size="small"
         type="warning"
         effect="plain"
-        :title="`需要 GVA ≥ ${preset.minMainVersion}`"
+        :title="`需要 KMA ≥ ${preset.minMainVersion}`"
       >
         需 v{{ preset.minMainVersion }}+
       </el-tag>

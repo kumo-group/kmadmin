@@ -1,7 +1,7 @@
 package system
 
 import (
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/pkg/gorm"
 	"gorm.io/datatypes"
 )
 
@@ -13,7 +13,7 @@ const (
 // SysTimedTask 定时任务定义(任务唯一事实源, 调度状态以 enabled 为准)
 // 唯一性: name 由 service 层校验(软删除下 DB 唯一索引会挡住同名重建, 故不建唯一索引)
 type SysTimedTask struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	Name             string         `json:"name" form:"name" gorm:"index;column:name;comment:任务名"`
 	Description      string         `json:"description" form:"description" gorm:"column:description;comment:任务说明(面板展示的提示)"`
 	Spec             string         `json:"spec" form:"spec" gorm:"column:spec;comment:cron表达式(支持@daily等描述符)"`

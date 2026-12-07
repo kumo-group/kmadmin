@@ -90,6 +90,6 @@ function getSize() {
     :style="{
       ...getSize()
     }">
-    GVA
+    KMA
   </div>
 </template>

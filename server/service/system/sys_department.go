@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/model/system"
 	"gorm.io/gorm"
 )
@@ -21,7 +21,7 @@ func (s *SysDepartmentService) buildAncestors(ctx context.Context, parentId uint
 		return "0", nil
 	}
 	var parent system.SysDepartment
-	if err := global.GVA_DB.WithContext(ctx).First(&parent, parentId).Error; err != nil {
+	if err := global.KMA_DB.WithContext(ctx).First(&parent, parentId).Error; err != nil {
 		return "", errors.New("父部门不存在")
 	}
 	return parent.Ancestors + "," + strconv.Itoa(int(parent.ID)), nil
@@ -76,7 +76,7 @@ func (s *SysDepartmentService) FillNamePaths(ctx context.Context, depts []system
 			ids = append(ids, id)
 		}
 		var rows []system.SysDepartment
-		if err := global.GVA_DB.WithContext(ctx).Model(&system.SysDepartment{}).
+		if err := global.KMA_DB.WithContext(ctx).Model(&system.SysDepartment{}).
 			Select("id", "name").Where("id IN ?", ids).Find(&rows).Error; err != nil {
 			return err
 		}
@@ -99,7 +99,7 @@ func (s *SysDepartmentService) CreateSysDepartment(ctx context.Context, dept *sy
 	}
 	dept.Ancestors = ancestors
 	dept.Children = nil
-	return global.GVA_DB.WithContext(ctx).Create(dept).Error
+	return global.KMA_DB.WithContext(ctx).Create(dept).Error
 }
 
 // UpdateSysDepartment 更新部门, 若父部门变更则重算本节点祖级链
@@ -112,7 +112,7 @@ func (s *SysDepartmentService) UpdateSysDepartment(ctx context.Context, dept *sy
 	if err != nil {
 		return err
 	}
-	return global.GVA_DB.WithContext(ctx).Model(&system.SysDepartment{}).Where("id = ?", dept.ID).Updates(map[string]interface{}{
+	return global.KMA_DB.WithContext(ctx).Model(&system.SysDepartment{}).Where("id = ?", dept.ID).Updates(map[string]interface{}{
 		"name":      dept.Name,
 		"parent_id": dept.ParentId,
 		"ancestors": ancestors,
@@ -127,35 +127,35 @@ func (s *SysDepartmentService) DeleteSysDepartment(ctx context.Context, id uint)
 	if id == 0 {
 		return errors.New("部门ID不能为空")
 	}
-	if !errors.Is(global.GVA_DB.WithContext(ctx).Where("parent_id = ?", id).First(&system.SysDepartment{}).Error, gorm.ErrRecordNotFound) {
+	if !errors.Is(global.KMA_DB.WithContext(ctx).Where("parent_id = ?", id).First(&system.SysDepartment{}).Error, gorm.ErrRecordNotFound) {
 		return errors.New("存在子部门,不允许删除")
 	}
 	var userCount int64
-	if err = global.GVA_DB.WithContext(ctx).Model(&system.SysUser{}).Where("dept_id = ?", id).Count(&userCount).Error; err != nil {
+	if err = global.KMA_DB.WithContext(ctx).Model(&system.SysUser{}).Where("dept_id = ?", id).Count(&userCount).Error; err != nil {
 		return err
 	}
 	if userCount > 0 {
 		return errors.New("该部门下存在用户,不允许删除")
 	}
 	var joinCount int64
-	if err = global.GVA_DB.WithContext(ctx).Model(&system.SysUserDepartment{}).Where("sys_department_id = ?", id).Count(&joinCount).Error; err != nil {
+	if err = global.KMA_DB.WithContext(ctx).Model(&system.SysUserDepartment{}).Where("sys_department_id = ?", id).Count(&joinCount).Error; err != nil {
 		return err
 	}
 	if joinCount > 0 {
 		return errors.New("该部门下存在用户,不允许删除")
 	}
-	return global.GVA_DB.WithContext(ctx).Delete(&system.SysDepartment{}, id).Error
+	return global.KMA_DB.WithContext(ctx).Delete(&system.SysDepartment{}, id).Error
 }
 
 // GetSysDepartment 获取单个部门
 func (s *SysDepartmentService) GetSysDepartment(ctx context.Context, id uint) (dept system.SysDepartment, err error) {
-	err = global.GVA_DB.WithContext(ctx).Preload("Leader").First(&dept, id).Error
+	err = global.KMA_DB.WithContext(ctx).Preload("Leader").First(&dept, id).Error
 	return
 }
 
 // GetSysDepartmentTree 获取部门树; 带名称搜索时平铺返回匹配项, 否则返回整棵树
 func (s *SysDepartmentService) GetSysDepartmentTree(ctx context.Context, name string) (list []system.SysDepartment, err error) {
-	db := global.GVA_DB.WithContext(ctx).Model(&system.SysDepartment{}).Preload("Leader").Order("sort")
+	db := global.KMA_DB.WithContext(ctx).Model(&system.SysDepartment{}).Preload("Leader").Order("sort")
 	if name != "" {
 		err = db.Where("name LIKE ?", "%"+name+"%").Find(&list).Error
 		return list, err
@@ -174,7 +174,7 @@ func (s *SysDepartmentService) GetSysDepartmentTree(ctx context.Context, name st
 
 // findChildren 递归组装子部门(照 AuthorityService.findChildrenAuthority)
 func (s *SysDepartmentService) findChildren(ctx context.Context, dept *system.SysDepartment) (err error) {
-	err = global.GVA_DB.WithContext(ctx).Preload("Leader").Where("parent_id = ?", dept.ID).Order("sort").Find(&dept.Children).Error
+	err = global.KMA_DB.WithContext(ctx).Preload("Leader").Where("parent_id = ?", dept.ID).Order("sort").Find(&dept.Children).Error
 	if len(dept.Children) > 0 {
 		for i := range dept.Children {
 			if err = s.findChildren(ctx, &dept.Children[i]); err != nil {
@@ -187,7 +187,7 @@ func (s *SysDepartmentService) findChildren(ctx context.Context, dept *system.Sy
 
 // GetDepartmentUserIds 获取部门下的用户ID(多部门归属, 反向查询)
 func (s *SysDepartmentService) GetDepartmentUserIds(ctx context.Context, deptId uint) (ids []uint, err error) {
-	err = global.GVA_DB.WithContext(ctx).Model(&system.SysUserDepartment{}).
+	err = global.KMA_DB.WithContext(ctx).Model(&system.SysUserDepartment{}).
 		Where("sys_department_id = ?", deptId).Pluck("sys_user_id", &ids).Error
 	return
 }
@@ -197,7 +197,7 @@ func (s *SysDepartmentService) SetDepartmentUsers(ctx context.Context, deptId ui
 	if deptId == 0 {
 		return errors.New("部门ID不能为空")
 	}
-	return global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	return global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		var current []uint
 		if err := tx.Model(&system.SysUserDepartment{}).Where("sys_department_id = ?", deptId).
 			Pluck("sys_user_id", &current).Error; err != nil {

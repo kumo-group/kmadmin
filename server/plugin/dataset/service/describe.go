@@ -4,16 +4,15 @@ import (
 	"context"
 	"errors"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/plugin/dataset/model"
-	datasetRes "github.com/kumo-group/kmadmin/plugin/dataset/model/response"
 	"github.com/kumo-group/kmadmin/utils/datascope"
 	"gorm.io/gorm"
 )
 
-func (s DatasetService) Describe(ctx context.Context, code string, revisionNumber int) (description datasetRes.DatasetDescription, err error) {
+func (s DatasetService) Describe(ctx context.Context, code string, revisionNumber int) (description model.DatasetDescription, err error) {
 	var dataset model.Dataset
-	if err = global.GVA_DB.WithContext(ctx).Where("code = ?", code).First(&dataset).Error; err != nil {
+	if err = global.KMA_DB.WithContext(ctx).Where("code = ?", code).First(&dataset).Error; err != nil {
 		if errors.Is(err, gorm.ErrRecordNotFound) {
 			return description, ErrDatasetNotFound
 		}
@@ -28,7 +27,7 @@ func (s DatasetService) Describe(ctx context.Context, code string, revisionNumbe
 	}
 	if !identity.IsSystem {
 		var count int64
-		if err = global.GVA_DB.WithContext(ctx).Model(&model.DatasetGrant{}).
+		if err = global.KMA_DB.WithContext(ctx).Model(&model.DatasetGrant{}).
 			Where("dataset_id = ? AND authority_id = ? AND can_describe = ?", dataset.ID, identity.AuthorityID, true).
 			Count(&count).Error; err != nil {
 			return description, err
@@ -41,7 +40,7 @@ func (s DatasetService) Describe(ctx context.Context, code string, revisionNumbe
 		return description, ErrDatasetNotPublished
 	}
 	var revision model.DatasetRevision
-	query := global.GVA_DB.WithContext(ctx).
+	query := global.KMA_DB.WithContext(ctx).
 		Preload("Fields", func(db *gorm.DB) *gorm.DB { return db.Order("sort ASC, id ASC") }).
 		Preload("Parameters", func(db *gorm.DB) *gorm.DB { return db.Order("sort ASC, id ASC") }).
 		Where("dataset_id = ? AND published_at IS NOT NULL", dataset.ID)
@@ -56,10 +55,10 @@ func (s DatasetService) Describe(ctx context.Context, code string, revisionNumbe
 		}
 		return description, err
 	}
-	description = datasetRes.DatasetDescription{
+	description = model.DatasetDescription{
 		Code: dataset.Code, Name: dataset.Name, Revision: revision.Revision, Type: revision.Type,
 		Columns: resultColumns(revision.Fields, nil), Parameters: descriptionParameters(revision.Parameters),
-		Capabilities: datasetRes.Capabilities{
+		Capabilities: model.Capabilities{
 			Pagination:   revision.Type == model.DatasetTypeTable,
 			Filter:       revision.Type == model.DatasetTypeTable,
 			Sort:         revision.Type == model.DatasetTypeTable,
@@ -71,10 +70,10 @@ func (s DatasetService) Describe(ctx context.Context, code string, revisionNumbe
 	return description, nil
 }
 
-func descriptionParameters(parameters []model.DatasetParameter) []datasetRes.Parameter {
-	result := make([]datasetRes.Parameter, 0, len(parameters))
+func descriptionParameters(parameters []model.DatasetParameter) []model.Parameter {
+	result := make([]model.Parameter, 0, len(parameters))
 	for _, parameter := range parameters {
-		result = append(result, datasetRes.Parameter{
+		result = append(result, model.Parameter{
 			Name: parameter.Name, Label: parameter.Label, Type: parameter.Type,
 			Field: parameter.Field, Operator: parameter.Operator,
 			Required: parameter.Required, DefaultValue: parameter.DefaultValue,

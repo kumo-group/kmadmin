@@ -1,9 +1,9 @@
 package model
 
-import "github.com/kumo-group/kmadmin/global"
+import "github.com/kumo-group/kmadmin/pkg/gorm"
 
 type SysCli struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	Name             string `json:"name" gorm:"column:name;size:128;not null;uniqueIndex;comment:CLI唯一标识"`
 	Command          string `json:"command" gorm:"column:command;size:128;not null;default:'';comment:CLI主命令"`
 	DisplayName      string `json:"displayName" gorm:"column:display_name;size:128;not null;comment:CLI展示名称"`
@@ -21,7 +21,7 @@ func (SysCli) TableName() string {
 }
 
 type SysCliApi struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	CliID            uint   `json:"cliId" gorm:"column:cli_id;not null;uniqueIndex:idx_cli_api;comment:CLI ID"`
 	ApiID            uint   `json:"apiId" gorm:"column:api_id;not null;uniqueIndex:idx_cli_api;comment:API ID"`
 	CommandName      string `json:"commandName" gorm:"column:command_name;size:128;comment:命令名覆盖"`

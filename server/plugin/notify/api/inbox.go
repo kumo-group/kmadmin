@@ -2,12 +2,11 @@ package api
 
 import (
 	"github.com/gin-gonic/gin"
-	"github.com/kumo-group/kmadmin/model/common/response"
-	notifyReq "github.com/kumo-group/kmadmin/plugin/notify/model/request"
-	notifyRes "github.com/kumo-group/kmadmin/plugin/notify/model/response"
+	"github.com/kumo-group/kmadmin/model/common"
+	"github.com/kumo-group/kmadmin/model/request"
+	"github.com/kumo-group/kmadmin/pkg/sse"
+	"github.com/kumo-group/kmadmin/plugin/notify/model"
 	"github.com/kumo-group/kmadmin/plugin/notify/service"
-	"github.com/kumo-group/kmadmin/utils"
-	"github.com/kumo-group/kmadmin/utils/sse"
 )
 
 type inboxAPI struct{}
@@ -17,21 +16,21 @@ type inboxAPI struct{}
 // @Summary 分页获取我的站内信
 // @Security ApiKeyAuth
 // @Produce application/json
-// @Param data query notifyReq.InboxSearch true "站内信查询条件"
-// @Success 200 {object} response.Response{data=response.PageResult{list=[]notifyRes.InboxItem},msg=string} "获取成功"
+// @Param data query model.InboxSearch true "站内信查询条件"
+// @Success 200 {object} common.Response{data=common.PageResult{list=[]model.InboxItem},msg=string} "获取成功"
 // @Router /notify/inbox/getMyList [get]
 func (a *inboxAPI) GetMyList(c *gin.Context) {
-	var search notifyReq.InboxSearch
+	var search model.InboxSearch
 	if err := c.ShouldBindQuery(&search); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
-	list, total, err := serviceInbox.List(c.Request.Context(), utils.GetUserID(c), search)
+	list, total, err := serviceInbox.List(c.Request.Context(), request.GetUserID(c), search)
 	if err != nil {
 		fail(c, err)
 		return
 	}
-	response.OkWithDetailed(response.PageResult{
+	common.OkWithDetailed(common.PageResult{
 		List: list, Total: total, Page: search.Page, PageSize: search.PageSize,
 	}, "获取成功", c)
 }
@@ -41,10 +40,10 @@ func (a *inboxAPI) GetMyList(c *gin.Context) {
 // @Summary 获取我的未读消息数量
 // @Security ApiKeyAuth
 // @Produce application/json
-// @Success 200 {object} response.Response{data=notifyRes.UnreadCount,msg=string} "获取成功"
+// @Success 200 {object} common.Response{data=model.UnreadCount,msg=string} "获取成功"
 // @Router /notify/inbox/getMyUnreadCount [get]
 func (a *inboxAPI) GetMyUnreadCount(c *gin.Context) {
-	count, err := serviceInbox.UnreadCount(c.Request.Context(), utils.GetUserID(c))
+	count, err := serviceInbox.UnreadCount(c.Request.Context(), request.GetUserID(c))
 	respond(c, count, "获取成功", err)
 }
 
@@ -54,16 +53,16 @@ func (a *inboxAPI) GetMyUnreadCount(c *gin.Context) {
 // @Security ApiKeyAuth
 // @Accept application/json
 // @Produce application/json
-// @Param data body notifyReq.InboxIDs true "站内信ID列表"
-// @Success 200 {object} response.Response{data=object{affected=integer},msg=string} "标记成功"
+// @Param data body model.InboxIDs true "站内信ID列表"
+// @Success 200 {object} common.Response{data=object{affected=integer},msg=string} "标记成功"
 // @Router /notify/inbox/markRead [post]
 func (a *inboxAPI) MarkRead(c *gin.Context) {
-	var input notifyReq.InboxIDs
+	var input model.InboxIDs
 	if err := c.ShouldBindJSON(&input); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
-	affected, err := serviceInbox.MarkRead(c.Request.Context(), utils.GetUserID(c), input.IDs)
+	affected, err := serviceInbox.MarkRead(c.Request.Context(), request.GetUserID(c), input.IDs)
 	respond(c, gin.H{"affected": affected}, "标记成功", err)
 }
 
@@ -73,16 +72,16 @@ func (a *inboxAPI) MarkRead(c *gin.Context) {
 // @Security ApiKeyAuth
 // @Accept application/json
 // @Produce application/json
-// @Param data body notifyReq.InboxMarkAll true "分类,留空表示全部"
-// @Success 200 {object} response.Response{data=object{affected=integer},msg=string} "标记成功"
+// @Param data body model.InboxMarkAll true "分类,留空表示全部"
+// @Success 200 {object} common.Response{data=object{affected=integer},msg=string} "标记成功"
 // @Router /notify/inbox/markAllRead [post]
 func (a *inboxAPI) MarkAllRead(c *gin.Context) {
-	var input notifyReq.InboxMarkAll
+	var input model.InboxMarkAll
 	if err := c.ShouldBindJSON(&input); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
-	affected, err := serviceInbox.MarkAllRead(c.Request.Context(), utils.GetUserID(c), input.Category)
+	affected, err := serviceInbox.MarkAllRead(c.Request.Context(), request.GetUserID(c), input.Category)
 	respond(c, gin.H{"affected": affected}, "标记成功", err)
 }
 
@@ -92,16 +91,16 @@ func (a *inboxAPI) MarkAllRead(c *gin.Context) {
 // @Security ApiKeyAuth
 // @Accept application/json
 // @Produce application/json
-// @Param data body notifyReq.InboxIDs true "站内信ID列表"
-// @Success 200 {object} response.Response{data=object{affected=integer},msg=string} "移除成功"
+// @Param data body model.InboxIDs true "站内信ID列表"
+// @Success 200 {object} common.Response{data=object{affected=integer},msg=string} "移除成功"
 // @Router /notify/inbox/remove [delete]
 func (a *inboxAPI) Remove(c *gin.Context) {
-	var input notifyReq.InboxIDs
+	var input model.InboxIDs
 	if err := c.ShouldBindJSON(&input); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
-	affected, err := serviceInbox.Remove(c.Request.Context(), utils.GetUserID(c), input.IDs)
+	affected, err := serviceInbox.Remove(c.Request.Context(), request.GetUserID(c), input.IDs)
 	respond(c, gin.H{"affected": affected}, "移除成功", err)
 }
 
@@ -111,16 +110,16 @@ func (a *inboxAPI) Remove(c *gin.Context) {
 // @Security ApiKeyAuth
 // @Accept application/json
 // @Produce application/json
-// @Param data body notifyReq.MessageRecall true "撤回请求"
-// @Success 200 {object} response.Response{data=notifyRes.RecallResult,msg=string} "撤回完成"
+// @Param data body model.MessageRecall true "撤回请求"
+// @Success 200 {object} common.Response{data=model.RecallResult,msg=string} "撤回完成"
 // @Router /notify/message/recall [post]
 func (a *inboxAPI) Recall(c *gin.Context) {
-	var input notifyReq.MessageRecall
+	var input model.MessageRecall
 	if err := c.ShouldBindJSON(&input); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
-	result, err := service.Recall(c.Request.Context(), input.MessageID, utils.GetUserID(c), isAdmin(c), input.Reason)
+	result, err := service.Recall(c.Request.Context(), input.MessageID, request.GetUserID(c), isAdmin(c), input.Reason)
 	respond(c, result, "撤回完成", err)
 }
 
@@ -135,16 +134,16 @@ func (a *inboxAPI) Recall(c *gin.Context) {
 // @Success 200 {string} string "SSE 流"
 // @Router /notify/stream [get]
 func (a *inboxAPI) Stream(c *gin.Context) {
-	userID := utils.GetUserID(c)
+	userID := request.GetUserID(c)
 	if userID == 0 {
-		response.FailWithMessage("未获取到用户身份", c)
+		common.FailWithMessage("未获取到用户身份", c)
 		return
 	}
 	sse.Default().Stream(c, userID, 0)
 }
 
 var (
-	_ notifyRes.InboxItem
-	_ notifyRes.UnreadCount
-	_ notifyRes.RecallResult
+	_ model.InboxItem
+	_ model.UnreadCount
+	_ model.RecallResult
 )

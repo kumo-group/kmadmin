@@ -1,11 +1,11 @@
 package system
 
 import (
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/pkg/gorm"
 )
 
 type SysAutoCodePackage struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	Desc        string `json:"desc" gorm:"comment:描述"`
 	Label       string `json:"label" gorm:"comment:展示名"`
 	Template    string `json:"template"  gorm:"comment:模版"`

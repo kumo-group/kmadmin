@@ -3,8 +3,8 @@ package initialize
 import (
 	"time"
 
-	"github.com/kumo-group/kmadmin/config"
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/config"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/initialize/internal"
 
 	"gorm.io/driver/postgres"
@@ -15,7 +15,7 @@ import (
 // Author [piexlmax](https://github.com/piexlmax)
 // Author [SliverHorn](https://github.com/SliverHorn)
 func GormPgSql() *gorm.DB {
-	p := global.GVA_CONFIG.Pgsql
+	p := global.KMA_CONFIG.Pgsql
 	return initPgSqlDatabase(p)
 }
 

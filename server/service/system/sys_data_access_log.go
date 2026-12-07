@@ -5,11 +5,11 @@ import (
 	"sync"
 	"time"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/core/logger"
+	systemReq "github.com/kumo-group/kmadmin/model/request"
 	"github.com/kumo-group/kmadmin/model/system"
-	systemReq "github.com/kumo-group/kmadmin/model/system/request"
 	"github.com/kumo-group/kmadmin/utils/datascope"
-	"github.com/kumo-group/kmadmin/utils/logger"
 )
 
 type DataAccessLogService struct{}
@@ -58,7 +58,7 @@ func (s *DataAccessLogService) startWriter() {
 				return
 			}
 			ctx := datascope.WithSystem(context.Background())
-			if err := global.GVA_DB.WithContext(ctx).Create(&batch).Error; err != nil {
+			if err := global.KMA_DB.WithContext(ctx).Create(&batch).Error; err != nil {
 				logger.Bg().Mod("datascope").Err(err).Warn("数据权限审计批量写入失败")
 			}
 			batch = batch[:0]
@@ -80,7 +80,7 @@ func (s *DataAccessLogService) startWriter() {
 // GetDataAccessLogList 分页查询审计日志
 func (s *DataAccessLogService) GetDataAccessLogList(ctx context.Context, info systemReq.SysDataAccessLogSearch) (list []system.SysDataAccessLog, total int64, err error) {
 	limit, offset := info.LimitOffset()
-	db := global.GVA_DB.WithContext(ctx).Model(&system.SysDataAccessLog{})
+	db := global.KMA_DB.WithContext(ctx).Model(&system.SysDataAccessLog{})
 	if info.EventType != "" {
 		db = db.Where("event_type = ?", info.EventType)
 	}
@@ -96,5 +96,5 @@ func (s *DataAccessLogService) GetDataAccessLogList(ctx context.Context, info sy
 
 // DeleteDataAccessLogByIds 批量删除审计日志
 func (s *DataAccessLogService) DeleteDataAccessLogByIds(ctx context.Context, ids []int) error {
-	return global.GVA_DB.WithContext(ctx).Delete(&[]system.SysDataAccessLog{}, "id in ?", ids).Error
+	return global.KMA_DB.WithContext(ctx).Delete(&[]system.SysDataAccessLog{}, "id in ?", ids).Error
 }

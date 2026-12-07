@@ -9,9 +9,9 @@ import (
 	"time"
 
 	"github.com/gin-gonic/gin"
-	"github.com/kumo-group/kmadmin/global"
-	systemReq "github.com/kumo-group/kmadmin/model/system/request"
-	"github.com/kumo-group/kmadmin/utils/logger"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/core/logger"
+	systemReq "github.com/kumo-group/kmadmin/model/request"
 )
 
 // gin context 缓存键（供 operation.go 复用，避免重复读 body / 包装 writer）
@@ -117,7 +117,7 @@ func AccessLog() gin.HandlerFunc {
 			Field("ua", c.Request.UserAgent()).
 			Field("req_query", c.Request.URL.RawQuery)
 
-		zc := global.GVA_CONFIG.Zap
+		zc := global.KMA_CONFIG.Zap
 		if zc.AccessReqHeaders {
 			b = b.Field("req_headers", logger.SanitizeHeaders(c.Request.Header))
 		}

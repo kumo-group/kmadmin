@@ -2,10 +2,10 @@ package api
 
 import (
 	"github.com/gin-gonic/gin"
-	"github.com/kumo-group/kmadmin/model/common/response"
+	"github.com/kumo-group/kmadmin/core/logger"
+	"github.com/kumo-group/kmadmin/model/common"
+	"github.com/kumo-group/kmadmin/model/request"
 	"github.com/kumo-group/kmadmin/plugin/notify/service"
-	"github.com/kumo-group/kmadmin/utils"
-	"github.com/kumo-group/kmadmin/utils/logger"
 )
 
 var (
@@ -32,7 +32,7 @@ type apiGroup struct {
 const superAdminAuthorityID uint = 888
 
 func isAdmin(c *gin.Context) bool {
-	return utils.GetUserAuthorityId(c) == superAdminAuthorityID
+	return request.GetUserAuthorityId(c) == superAdminAuthorityID
 }
 
 func respond(c *gin.Context, data any, message string, err error) {
@@ -40,10 +40,10 @@ func respond(c *gin.Context, data any, message string, err error) {
 		fail(c, err)
 		return
 	}
-	response.OkWithDetailed(data, message, c)
+	common.OkWithDetailed(data, message, c)
 }
 
 func fail(c *gin.Context, err error) {
 	logger.WithCtx(c.Request.Context()).Mod("notify").Err(err).Error("通知中心请求失败")
-	response.FailWithMessage(err.Error(), c)
+	common.FailWithMessage(err.Error(), c)
 }

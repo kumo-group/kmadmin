@@ -3,7 +3,7 @@ package system
 import (
 	"context"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/model/system"
 	"github.com/kumo-group/kmadmin/utils/datascope"
 )
@@ -19,7 +19,7 @@ func (s *DataScopeService) BuildIdentity(ctx context.Context, userID, authorityI
 
 	// 1) 角色数据范围
 	var auth system.SysAuthority
-	err := global.GVA_DB.WithContext(ctx).Set("data_scope:skip", true).
+	err := global.KMA_DB.WithContext(ctx).Set("data_scope:skip", true).
 		Select("authority_id", "data_scope").
 		Where("authority_id = ?", authorityID).First(&auth).Error
 	if err == nil && auth.DataScope != 0 {
@@ -30,14 +30,14 @@ func (s *DataScopeService) BuildIdentity(ctx context.Context, userID, authorityI
 
 	// 2) 用户主部门
 	var user system.SysUser
-	if e := global.GVA_DB.WithContext(ctx).Set("data_scope:skip", true).
+	if e := global.KMA_DB.WithContext(ctx).Set("data_scope:skip", true).
 		Select("id", "dept_id").Where("id = ?", userID).First(&user).Error; e == nil {
 		id.DeptID = user.DeptId
 	}
 
 	// 3) 用户全部归属部门(多部门)
 	var deptIDs []uint
-	global.GVA_DB.WithContext(ctx).Set("data_scope:skip", true).
+	global.KMA_DB.WithContext(ctx).Set("data_scope:skip", true).
 		Model(&system.SysUserDepartment{}).
 		Where("sys_user_id = ?", userID).
 		Pluck("sys_department_id", &deptIDs)
@@ -58,7 +58,7 @@ func (s *DataScopeService) BuildIdentity(ctx context.Context, userID, authorityI
 
 	// 5) 自定义部门集(角色配置, 直接集合不展开子树)
 	if id.Scope == datascope.ScopeCustom {
-		global.GVA_DB.WithContext(ctx).Set("data_scope:skip", true).
+		global.KMA_DB.WithContext(ctx).Set("data_scope:skip", true).
 			Model(&system.SysAuthorityDepartment{}).
 			Where("sys_authority_authority_id = ?", authorityID).
 			Pluck("sys_department_id", &id.CustomDeptIDs)
@@ -72,7 +72,7 @@ func (s *DataScopeService) subtreeUnion(ctx context.Context, roots map[uint]stru
 		return nil
 	}
 	var all []system.SysDepartment
-	global.GVA_DB.WithContext(ctx).Set("data_scope:skip", true).
+	global.KMA_DB.WithContext(ctx).Set("data_scope:skip", true).
 		Select("id", "parent_id").Find(&all)
 
 	children := make(map[uint][]uint, len(all))

@@ -1,7 +1,7 @@
 package main
 
 import (
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"go.uber.org/zap"
 )
 
@@ -11,7 +11,7 @@ func initializeStandaloneLogger() error {
 		return err
 	}
 
-	global.GVA_LOG = logger
+	global.KMA_LOG = logger
 	zap.ReplaceGlobals(logger)
 	return nil
 }

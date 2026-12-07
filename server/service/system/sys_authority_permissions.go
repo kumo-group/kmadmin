@@ -5,10 +5,10 @@ import (
 	"errors"
 	"sort"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
+	req "github.com/kumo-group/kmadmin/model/request"
+	res "github.com/kumo-group/kmadmin/model/response"
 	model "github.com/kumo-group/kmadmin/model/system"
-	req "github.com/kumo-group/kmadmin/model/system/request"
-	res "github.com/kumo-group/kmadmin/model/system/response"
 	"gorm.io/gorm"
 )
 
@@ -121,7 +121,7 @@ func (s *AuthorityPermissionService) Catalog(ctx context.Context, actor uint) (r
 		}
 		return menus[i].Sort < menus[j].Sort
 	})
-	strict := global.GVA_CONFIG.System.UseStrictAuth && (role.ParentId == nil || *role.ParentId != 0)
+	strict := global.KMA_CONFIG.System.UseStrictAuth && (role.ParentId == nil || *role.ParentId != 0)
 	apiAllowed, menuAllowed, buttonAllowed := map[string]bool{}, map[uint]bool{}, map[uint]bool{}
 	if strict {
 		actorEffective, err := loadRoleEffective(db, actor)

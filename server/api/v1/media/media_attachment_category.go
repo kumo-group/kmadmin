@@ -2,10 +2,9 @@ package media
 
 import (
 	"github.com/gin-gonic/gin"
-	common "github.com/kumo-group/kmadmin/model/common/request"
-	"github.com/kumo-group/kmadmin/model/common/response"
+	"github.com/kumo-group/kmadmin/core/logger"
+	"github.com/kumo-group/kmadmin/model/common"
 	"github.com/kumo-group/kmadmin/model/media"
-	"github.com/kumo-group/kmadmin/utils/logger"
 )
 
 type AttachmentCategoryApi struct{}
@@ -21,10 +20,10 @@ func (a *AttachmentCategoryApi) GetCategoryList(c *gin.Context) {
 	res, err := attachmentCategoryService.GetCategoryList(c.Request.Context())
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("获取分类列表失败!")
-		response.FailWithMessage("获取分类列表失败", c)
+		common.FailWithMessage("获取分类列表失败", c)
 		return
 	}
-	response.OkWithData(res, c)
+	common.OkWithData(res, c)
 }
 
 // AddCategory
@@ -39,16 +38,16 @@ func (a *AttachmentCategoryApi) AddCategory(c *gin.Context) {
 	var req media.AttachmentCategory
 	if err := c.ShouldBindJSON(&req); err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("参数错误!")
-		response.FailWithMessage("参数错误", c)
+		common.FailWithMessage("参数错误", c)
 		return
 	}
 
 	if err := attachmentCategoryService.AddCategory(c.Request.Context(), &req); err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("创建/更新失败!")
-		response.FailWithMessage("创建/更新失败："+err.Error(), c)
+		common.FailWithMessage("创建/更新失败："+err.Error(), c)
 		return
 	}
-	response.OkWithMessage("创建/更新成功", c)
+	common.OkWithMessage("创建/更新成功", c)
 }
 
 // DeleteCategory
@@ -63,19 +62,19 @@ func (a *AttachmentCategoryApi) AddCategory(c *gin.Context) {
 func (a *AttachmentCategoryApi) DeleteCategory(c *gin.Context) {
 	var req common.GetById
 	if err := c.ShouldBindJSON(&req); err != nil {
-		response.FailWithMessage("参数错误", c)
+		common.FailWithMessage("参数错误", c)
 		return
 	}
 
 	if req.ID == 0 {
-		response.FailWithMessage("参数错误", c)
+		common.FailWithMessage("参数错误", c)
 		return
 	}
 
 	if err := attachmentCategoryService.DeleteCategory(c.Request.Context(), &req.ID); err != nil {
-		response.FailWithMessage("删除失败", c)
+		common.FailWithMessage("删除失败", c)
 		return
 	}
 
-	response.OkWithMessage("删除成功", c)
+	common.OkWithMessage("删除成功", c)
 }

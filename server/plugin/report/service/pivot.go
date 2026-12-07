@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"sort"
 
-	datasetRes "github.com/kumo-group/kmadmin/plugin/dataset/model/response"
-	reportReq "github.com/kumo-group/kmadmin/plugin/report/model/request"
+	datasetRes "github.com/kumo-group/kmadmin/plugin/dataset/model"
+	reportReq "github.com/kumo-group/kmadmin/plugin/report/model"
 )
 
 const maxPivotColumns = 100

@@ -4,7 +4,7 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/pkg/gorm"
 	"gorm.io/datatypes"
 )
 
@@ -36,7 +36,7 @@ const (
 )
 
 type TransitionExample struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	Version                  uint           `json:"version" form:"version" gorm:"column:version;not null"`
 	CreatedBy                uint           `json:"-" gorm:"column:created_by;comment:创建者"`
 	UpdatedBy                uint           `json:"-" gorm:"column:updated_by;comment:更新者"`
@@ -73,7 +73,7 @@ type TransitionExample struct {
 
 // 流转示例 结构体  TransitionExample
 type TransitionExampleStep struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	FlowUUID           uuid.UUID      `json:"flowUUID" form:"flowUUID" gorm:"column:flow_uuid;comment:流程uuid;"`        //流程uuid
 	WorkUUID           uuid.UUID      `json:"workUUID" form:"workUUID" gorm:"column:work_uuid;comment:工作uuid;"`        //工作uuid
 	WorkType           string         `json:"workType" form:"workType" gorm:"column:work_type;comment:工作类型;"`          //工作类型

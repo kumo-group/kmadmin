@@ -2,8 +2,8 @@ package middleware
 
 import (
 	"github.com/gin-gonic/gin"
+	"github.com/kumo-group/kmadmin/model/request"
 	"github.com/kumo-group/kmadmin/service"
-	"github.com/kumo-group/kmadmin/utils"
 	"github.com/kumo-group/kmadmin/utils/datascope"
 )
 
@@ -12,12 +12,12 @@ import (
 // 这补上了历史缺口: 此前 jwt.go 只 c.Set("claims"), 身份没进 request.Context()。
 func DataScope() gin.HandlerFunc {
 	return func(c *gin.Context) {
-		userID := utils.GetUserID(c)
+		userID := request.GetUserID(c)
 		if userID == 0 {
 			c.Next()
 			return
 		}
-		authorityID := utils.GetUserAuthorityId(c)
+		authorityID := request.GetUserAuthorityId(c)
 		id, err := service.ServiceGroupApp.SystemServiceGroup.DataScopeService.
 			BuildIdentity(c.Request.Context(), userID, authorityID)
 		if err == nil && id != nil {

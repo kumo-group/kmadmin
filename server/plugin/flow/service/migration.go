@@ -5,7 +5,7 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	system "github.com/kumo-group/kmadmin/model/system"
 	"github.com/kumo-group/kmadmin/plugin/flow/model"
 	"github.com/kumo-group/kmadmin/utils/datascope"
@@ -33,7 +33,7 @@ func (s *MigrationService) BackfillLegacyTasks(ctx context.Context, batchSize in
 	if batchSize <= 0 || batchSize > 1000 {
 		batchSize = 100
 	}
-	db := global.GVA_DB.WithContext(ctx)
+	db := global.KMA_DB.WithContext(ctx)
 	var total int64
 	if err := db.Model(new(model.TransitionExampleStep)).Count(&total).Error; err != nil {
 		return result, err
@@ -112,7 +112,7 @@ func (s *MigrationService) BackfillWorkOwnership(ctx context.Context, batchSize 
 	if batchSize <= 0 || batchSize > 1000 {
 		batchSize = 100
 	}
-	db := global.GVA_DB.WithContext(ctx)
+	db := global.KMA_DB.WithContext(ctx)
 	var total int64
 	if err := db.Model(new(model.TransitionExample)).Where("created_by = 0").Count(&total).Error; err != nil {
 		return result, err

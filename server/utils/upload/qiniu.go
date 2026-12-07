@@ -9,8 +9,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/kumo-group/kmadmin/global"
-	"github.com/kumo-group/kmadmin/utils/logger"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/core/logger"
 	"github.com/qiniu/go-sdk/v7/auth/qbox"
 	"github.com/qiniu/go-sdk/v7/storage"
 )
@@ -27,8 +27,8 @@ type Qiniu struct{}
 //@return: string, string, error
 
 func (*Qiniu) UploadFile(ctx context.Context, file *multipart.FileHeader) (string, string, error) {
-	putPolicy := storage.PutPolicy{Scope: global.GVA_CONFIG.Qiniu.Bucket}
-	mac := qbox.NewMac(global.GVA_CONFIG.Qiniu.AccessKey, global.GVA_CONFIG.Qiniu.SecretKey)
+	putPolicy := storage.PutPolicy{Scope: global.KMA_CONFIG.Qiniu.Bucket}
+	mac := qbox.NewMac(global.KMA_CONFIG.Qiniu.AccessKey, global.KMA_CONFIG.Qiniu.SecretKey)
 	upToken := putPolicy.UploadToken(mac)
 	cfg := qiniuConfig()
 	formUploader := storage.NewFormUploader(cfg)
@@ -48,7 +48,7 @@ func (*Qiniu) UploadFile(ctx context.Context, file *multipart.FileHeader) (strin
 		logger.WithCtx(ctx).Mod("upload").Err(putErr).Error("function formUploader.Put() failed")
 		return "", "", errors.New("function formUploader.Put() failed, err:" + putErr.Error())
 	}
-	return global.GVA_CONFIG.Qiniu.ImgPath + "/" + ret.Key, ret.Key, nil
+	return global.KMA_CONFIG.Qiniu.ImgPath + "/" + ret.Key, ret.Key, nil
 }
 
 //@author: [piexlmax](https://github.com/piexlmax)
@@ -62,7 +62,7 @@ func (*Qiniu) UploadFile(ctx context.Context, file *multipart.FileHeader) (strin
 
 func (*Qiniu) DeleteFile(ctx context.Context, key string) error {
 	bucketManager := newBucketManager()
-	if err := bucketManager.Delete(global.GVA_CONFIG.Qiniu.Bucket, key); err != nil {
+	if err := bucketManager.Delete(global.KMA_CONFIG.Qiniu.Bucket, key); err != nil {
 		logger.WithCtx(ctx).Mod("upload").Err(err).Error("function bucketManager.Delete() failed")
 		return errors.New("function bucketManager.Delete() failed, err:" + err.Error())
 	}
@@ -71,7 +71,7 @@ func (*Qiniu) DeleteFile(ctx context.Context, key string) error {
 
 // newBucketManager 创建七牛 BucketManager 实例。
 func newBucketManager() *storage.BucketManager {
-	mac := qbox.NewMac(global.GVA_CONFIG.Qiniu.AccessKey, global.GVA_CONFIG.Qiniu.SecretKey)
+	mac := qbox.NewMac(global.KMA_CONFIG.Qiniu.AccessKey, global.KMA_CONFIG.Qiniu.SecretKey)
 	cfg := qiniuConfig()
 	return storage.NewBucketManager(mac, cfg)
 }
@@ -79,7 +79,7 @@ func newBucketManager() *storage.BucketManager {
 // Exists 检查对象是否存在，七牛 code 612（或 "no such file"）视为不存在。
 func (*Qiniu) Exists(ctx context.Context, key string) (bool, error) {
 	bucketManager := newBucketManager()
-	if _, err := bucketManager.Stat(global.GVA_CONFIG.Qiniu.Bucket, key); err != nil {
+	if _, err := bucketManager.Stat(global.KMA_CONFIG.Qiniu.Bucket, key); err != nil {
 		msg := err.Error()
 		// 七牛 612 表示资源不存在
 		if strings.Contains(msg, "612") || strings.Contains(msg, "no such file") || strings.Contains(msg, "no such file or directory") {
@@ -97,7 +97,7 @@ func (*Qiniu) DeleteFiles(ctx context.Context, keys []string) ([]DeleteFailure, 
 		return nil, nil
 	}
 
-	bucket := global.GVA_CONFIG.Qiniu.Bucket
+	bucket := global.KMA_CONFIG.Qiniu.Bucket
 	operations := make([]string, 0, len(keys))
 	for _, key := range keys {
 		operations = append(operations, storage.URIDelete(bucket, key))
@@ -135,7 +135,7 @@ func (*Qiniu) ListFiles(ctx context.Context, prefix, cursor string, limit int) (
 	}
 
 	bucketManager := newBucketManager()
-	entries, _, nextMarker, hasNext, err := bucketManager.ListFiles(global.GVA_CONFIG.Qiniu.Bucket, prefix, "", cursor, limit)
+	entries, _, nextMarker, hasNext, err := bucketManager.ListFiles(global.KMA_CONFIG.Qiniu.Bucket, prefix, "", cursor, limit)
 	if err != nil {
 		logger.WithCtx(ctx).Mod("upload").Err(err).Error("function bucketManager.ListFiles() failed")
 		return nil, "", false, errors.New("function bucketManager.ListFiles() failed, err:" + err.Error())
@@ -167,10 +167,10 @@ func (*Qiniu) ListFiles(ctx context.Context, prefix, cursor string, limit int) (
 
 func qiniuConfig() *storage.Config {
 	cfg := storage.Config{
-		UseHTTPS:      global.GVA_CONFIG.Qiniu.UseHTTPS,
-		UseCdnDomains: global.GVA_CONFIG.Qiniu.UseCdnDomains,
+		UseHTTPS:      global.KMA_CONFIG.Qiniu.UseHTTPS,
+		UseCdnDomains: global.KMA_CONFIG.Qiniu.UseCdnDomains,
 	}
-	switch global.GVA_CONFIG.Qiniu.Zone { // 根据配置文件进行初始化空间对应的机房
+	switch global.KMA_CONFIG.Qiniu.Zone { // 根据配置文件进行初始化空间对应的机房
 	case "ZoneHuadong":
 		cfg.Zone = &storage.ZoneHuadong
 	case "ZoneHuabei":

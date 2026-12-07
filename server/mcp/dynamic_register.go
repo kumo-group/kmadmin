@@ -6,15 +6,15 @@ import (
 	"github.com/mark3labs/mcp-go/mcp"
 	mcpServer "github.com/mark3labs/mcp-go/server"
 
-	autoRes "github.com/kumo-group/kmadmin/plugin/ai/model/response"
+	"github.com/kumo-group/kmadmin/plugin/ai/model"
 )
 
-// dynamicBindingsData 是 GVA ListMcpBindingsPublic 接口 data 字段的负载（信封由 upstreamEnvelope 提供）。
+// dynamicBindingsData 是 KMA ListMcpBindingsPublic 接口 data 字段的负载（信封由 upstreamEnvelope 提供）。
 type dynamicBindingsData struct {
-	Commands []autoRes.SysCliManifestCommand `json:"commands"`
+	Commands []model.SysCliManifestCommand `json:"commands"`
 }
 
-// registerDynamicTools 从 GVA 主服务读取动态 tool 绑定，注册成 MCP tool。
+// registerDynamicTools 从 KMA 主服务读取动态 tool 绑定，注册成 MCP tool。
 // 在 NewMCPServer 里 RegisterAllTools 之后调用。
 func registerDynamicTools(s *mcpServer.MCPServer) {
 	commands, err := fetchDynamicCommands()
@@ -39,8 +39,8 @@ func registerDynamicTools(s *mcpServer.MCPServer) {
 	fmt.Printf("[mcp] 动态注册了 %d 个 tool\n", count)
 }
 
-// fetchDynamicCommands 通过 HTTP 回打 GVA 的 ListMcpBindingsPublic 接口读取能力定义。
-func fetchDynamicCommands() ([]autoRes.SysCliManifestCommand, error) {
+// fetchDynamicCommands 通过 HTTP 回打 KMA 的 ListMcpBindingsPublic 接口读取能力定义。
+func fetchDynamicCommands() ([]model.SysCliManifestCommand, error) {
 	result, err := fetchPublicUpstream[dynamicBindingsData]("/mcpApi/listBindingsPublic")
 	if err != nil {
 		return nil, err

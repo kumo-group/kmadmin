@@ -16,11 +16,12 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/model/request"
 	"github.com/kumo-group/kmadmin/model/system"
-	"github.com/kumo-group/kmadmin/model/system/request"
+	"github.com/kumo-group/kmadmin/pkg/compress"
+	"github.com/kumo-group/kmadmin/pkg/plugin"
 	pluginUtils "github.com/kumo-group/kmadmin/plugin/plugin-tool/utils"
-	"github.com/kumo-group/kmadmin/utils"
 	ast "github.com/kumo-group/kmadmin/utils/ast"
 	"github.com/mholt/archives"
 	cp "github.com/otiai10/copy"
@@ -36,7 +37,7 @@ func (s *autoCodePlugin) Install(file *multipart.FileHeader, parentPlugin string
 	if parentPlugin == "" {
 		return s.installTopLevel(file)
 	}
-	if err = utils.ValidatePluginName(parentPlugin); err != nil {
+	if err = plugin.ValidatePluginName(parentPlugin); err != nil {
 		return -1, -1, err
 	}
 	return s.installSubPlugin(file, parentPlugin)
@@ -79,7 +80,7 @@ func (s *autoCodePlugin) installTopLevel(file *multipart.FileHeader) (web, serve
 		return -1, -1, err
 	}
 
-	paths, err := utils.Unzip(GVAPLUGPINATH+file.Filename, GVAPLUGPINATH)
+	paths, err := compress.Unzip(GVAPLUGPINATH+file.Filename, GVAPLUGPINATH)
 	paths = filterFile(paths)
 	var webIndex = -1
 	var serverIndex = -1
@@ -120,7 +121,7 @@ func (s *autoCodePlugin) installTopLevel(file *multipart.FileHeader) (web, serve
 		if serverPackage == "" {
 			serverPackage = serverRootName
 		}
-		err = installation(serverPlugin, global.GVA_CONFIG.AutoCode.Server, global.GVA_CONFIG.AutoCode.Server)
+		err = installation(serverPlugin, global.KMA_CONFIG.AutoCode.Server, global.KMA_CONFIG.AutoCode.Server)
 		if err != nil {
 			return webIndex, serverIndex, err
 		}
@@ -131,7 +132,7 @@ func (s *autoCodePlugin) installTopLevel(file *multipart.FileHeader) (web, serve
 	}
 
 	if len(webPlugin) != 0 {
-		err = installation(webPlugin, global.GVA_CONFIG.AutoCode.Server, global.GVA_CONFIG.AutoCode.Web)
+		err = installation(webPlugin, global.KMA_CONFIG.AutoCode.Server, global.KMA_CONFIG.AutoCode.Web)
 		if err != nil {
 			return webIndex, serverIndex, err
 		}
@@ -148,8 +149,8 @@ func installation(path string, formPath string, toPath string) error {
 	}
 	name := arr[ln-3]
 
-	var form = filepath.Join(global.GVA_CONFIG.AutoCode.Root, formPath, path)
-	var to = filepath.Join(global.GVA_CONFIG.AutoCode.Root, toPath, "plugin")
+	var form = filepath.Join(global.KMA_CONFIG.AutoCode.Root, formPath, path)
+	var to = filepath.Join(global.KMA_CONFIG.AutoCode.Root, toPath, "plugin")
 	_, err := os.Stat(to + name)
 	if err == nil {
 		zap.L().Error("autoPath 已存在同名插件，请自行手动安装", zap.String("to", to))
@@ -159,7 +160,7 @@ func installation(path string, formPath string, toPath string) error {
 }
 
 func (s *autoCodePlugin) installSubPlugin(file *multipart.FileHeader, parentPlugin string) (web, server int, err error) {
-	serverRoot, err := utils.JoinWithinRoot(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Server)
+	serverRoot, err := plugin.JoinWithinRoot(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server)
 	if err != nil {
 		return -1, -1, err
 	}
@@ -182,7 +183,7 @@ func (s *autoCodePlugin) installSubPlugin(file *multipart.FileHeader, parentPlug
 	if archiveName == "." || archiveName == string(filepath.Separator) {
 		return -1, -1, errors.New("invalid plugin archive name")
 	}
-	archivePath, err := utils.JoinWithinRoot(tempDir, archiveName)
+	archivePath, err := plugin.JoinWithinRoot(tempDir, archiveName)
 	if err != nil {
 		return -1, -1, err
 	}
@@ -198,7 +199,7 @@ func (s *autoCodePlugin) installSubPlugin(file *multipart.FileHeader, parentPlug
 		return -1, -1, err
 	}
 
-	paths, err := utils.Unzip(archivePath, tempDir)
+	paths, err := compress.Unzip(archivePath, tempDir)
 	if err != nil {
 		return -1, -1, err
 	}
@@ -212,7 +213,7 @@ func (s *autoCodePlugin) installSubPlugin(file *multipart.FileHeader, parentPlug
 
 	var serverTarget, webTarget string
 	if archive.server != nil {
-		serverTarget, err = pluginInstallRoot(global.GVA_CONFIG.AutoCode.Server, parentPlugin)
+		serverTarget, err = pluginInstallRoot(global.KMA_CONFIG.AutoCode.Server, parentPlugin)
 		if err != nil {
 			return -1, -1, err
 		}
@@ -221,7 +222,7 @@ func (s *autoCodePlugin) installSubPlugin(file *multipart.FileHeader, parentPlug
 		}
 	}
 	if archive.web != nil {
-		webTarget, err = pluginInstallRoot(global.GVA_CONFIG.AutoCode.Web, parentPlugin)
+		webTarget, err = pluginInstallRoot(global.KMA_CONFIG.AutoCode.Web, parentPlugin)
 		if err != nil {
 			return -1, -1, err
 		}
@@ -281,7 +282,7 @@ func findPluginArchive(tempDir string, paths []string) (pluginArchive, error) {
 				continue
 			}
 			name := parts[index+2]
-			if err := utils.ValidatePluginName(name); err != nil {
+			if err := plugin.ValidatePluginName(name); err != nil {
 				return pluginArchive{}, err
 			}
 			part := &pluginArchivePart{
@@ -309,11 +310,11 @@ func findPluginArchive(tempDir string, paths []string) (pluginArchive, error) {
 }
 
 func pluginInstallRoot(component, parentPlugin string) (string, error) {
-	root, err := utils.JoinWithinRoot(global.GVA_CONFIG.AutoCode.Root, component, "plugin")
+	root, err := plugin.JoinWithinRoot(global.KMA_CONFIG.AutoCode.Root, component, "plugin")
 	if err != nil || parentPlugin == "" {
 		return root, err
 	}
-	parentPath, err := utils.JoinWithinRoot(root, parentPlugin)
+	parentPath, err := plugin.JoinWithinRoot(root, parentPlugin)
 	if err != nil {
 		return "", err
 	}
@@ -324,11 +325,11 @@ func pluginInstallRoot(component, parentPlugin string) (string, error) {
 	if !info.IsDir() {
 		return "", errors.New("parent plugin is not a directory")
 	}
-	return utils.JoinWithinRoot(parentPath, "subPlugin")
+	return plugin.JoinWithinRoot(parentPath, "subPlugin")
 }
 
 func ensurePluginTargetAvailable(root, pluginName string) error {
-	target, err := utils.JoinWithinRoot(root, pluginName)
+	target, err := plugin.JoinWithinRoot(root, pluginName)
 	if err != nil {
 		return err
 	}
@@ -348,7 +349,7 @@ func copyPluginArchive(sourceRoot, destinationRoot string) error {
 }
 
 func prepareSubPluginSource(childPath, parentPlugin, childPlugin string) error {
-	module := strings.TrimSpace(global.GVA_CONFIG.AutoCode.Module)
+	module := strings.TrimSpace(global.KMA_CONFIG.AutoCode.Module)
 	if module == "" {
 		return errors.New("autocode module is empty")
 	}
@@ -473,7 +474,7 @@ func suppressSubPluginSelfRegistration(path string) error {
 		return err
 	}
 	registryAliases := map[string]bool{}
-	registryPath := fmt.Sprintf("%s/utils/plugin/v2", strings.TrimSpace(global.GVA_CONFIG.AutoCode.Module))
+	registryPath := fmt.Sprintf("%s/utils/plugin/v2", strings.TrimSpace(global.KMA_CONFIG.AutoCode.Module))
 	for _, spec := range astFile.Imports {
 		importPath, err := strconv.Unquote(spec.Path.Value)
 		if err != nil {
@@ -565,11 +566,11 @@ func rewriteSubPluginMenuComponentPaths(path, parentPlugin, childPlugin string) 
 }
 
 func ensureParentSubPluginRegistration(parentPlugin, childPlugin string) error {
-	module := strings.TrimSpace(global.GVA_CONFIG.AutoCode.Module)
+	module := strings.TrimSpace(global.KMA_CONFIG.AutoCode.Module)
 	if module == "" {
 		return errors.New("autocode module is empty")
 	}
-	parentPath, err := pluginPath(global.GVA_CONFIG.AutoCode.Server, parentPlugin, "plugin.go")
+	parentPath, err := pluginPath(global.KMA_CONFIG.AutoCode.Server, parentPlugin, "plugin.go")
 	if err != nil {
 		return err
 	}
@@ -691,18 +692,18 @@ func writeGoFile(path string, fileSet *token.FileSet, astFile *goast.File) error
 }
 
 func ensurePluginRegisterImport(packageName string) error {
-	if err := utils.ValidatePluginName(packageName); err != nil {
+	if err := plugin.ValidatePluginName(packageName); err != nil {
 		return err
 	}
-	module := strings.TrimSpace(global.GVA_CONFIG.AutoCode.Module)
+	module := strings.TrimSpace(global.KMA_CONFIG.AutoCode.Module)
 	if module == "" {
 		return errors.New("autocode module is empty")
 	}
-	serverPluginRoot, err := utils.JoinWithinRoot(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Server, "plugin")
+	serverPluginRoot, err := plugin.JoinWithinRoot(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "plugin")
 	if err != nil {
 		return err
 	}
-	registerPath, err := utils.JoinWithinRoot(serverPluginRoot, "register.go")
+	registerPath, err := plugin.JoinWithinRoot(serverPluginRoot, "register.go")
 	if err != nil {
 		return err
 	}
@@ -775,14 +776,14 @@ func skipMacSpecialDocument(_ os.FileInfo, src, _ string) (bool, error) {
 }
 
 func (s *autoCodePlugin) PubPlug(plugName string) (zipPath string, err error) {
-	if err = utils.ValidatePluginName(plugName); err != nil {
+	if err = plugin.ValidatePluginName(plugName); err != nil {
 		return "", err
 	}
-	webPath, err := pluginPath(global.GVA_CONFIG.AutoCode.Web, plugName)
+	webPath, err := pluginPath(global.KMA_CONFIG.AutoCode.Web, plugName)
 	if err != nil {
 		return "", err
 	}
-	serverPath, err := pluginPath(global.GVA_CONFIG.AutoCode.Server, plugName)
+	serverPath, err := pluginPath(global.KMA_CONFIG.AutoCode.Server, plugName)
 	if err != nil {
 		return "", err
 	}
@@ -825,7 +826,7 @@ func (s *autoCodePlugin) PubPlug(plugName string) (zipPath string, err error) {
 		return
 	}
 
-	return filepath.Join(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Server, fileName), nil
+	return filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, fileName), nil
 }
 
 func (s *autoCodePlugin) InitMenu(ctx context.Context, menuInfo request.InitMenu) (err error) {
@@ -851,7 +852,7 @@ func (s *autoCodePlugin) InitMenu(ctx context.Context, menuInfo request.InitMenu
 	}
 
 	// 查询菜单及其关联的参数和按钮
-	err = global.GVA_DB.WithContext(ctx).Preload("Parameters").Preload("MenuBtn").Find(&menus, "id in (?)", menuInfo.Menus).Error
+	err = global.KMA_DB.WithContext(ctx).Preload("Parameters").Preload("MenuBtn").Find(&menus, "id in (?)", menuInfo.Menus).Error
 	if err != nil {
 		return err
 	}
@@ -868,7 +869,7 @@ func (s *autoCodePlugin) InitAPI(ctx context.Context, apiInfo request.InitApi) (
 		return err
 	}
 	var apis []system.SysApi
-	err = global.GVA_DB.WithContext(ctx).Find(&apis, "id in (?)", apiInfo.APIs).Error
+	err = global.KMA_DB.WithContext(ctx).Find(&apis, "id in (?)", apiInfo.APIs).Error
 	if err != nil {
 		return err
 	}
@@ -884,7 +885,7 @@ func (s *autoCodePlugin) InitDictionary(ctx context.Context, dictInfo request.In
 		return err
 	}
 	var dictionaries []system.SysDictionary
-	err = global.GVA_DB.WithContext(ctx).Preload("SysDictionaryDetails").Find(&dictionaries, "id in (?)", dictInfo.Dictionaries).Error
+	err = global.KMA_DB.WithContext(ctx).Preload("SysDictionaryDetails").Find(&dictionaries, "id in (?)", dictInfo.Dictionaries).Error
 	if err != nil {
 		return err
 	}
@@ -895,7 +896,7 @@ func (s *autoCodePlugin) InitDictionary(ctx context.Context, dictInfo request.In
 }
 
 func (s *autoCodePlugin) Remove(ctx context.Context, pluginName string, pluginType string) (err error) {
-	if err = utils.ValidatePluginName(pluginName); err != nil {
+	if err = plugin.ValidatePluginName(pluginName); err != nil {
 		return err
 	}
 	if pluginType != "web" && pluginType != "server" && pluginType != "full" {
@@ -904,13 +905,13 @@ func (s *autoCodePlugin) Remove(ctx context.Context, pluginName string, pluginTy
 
 	var webDir, serverDir string
 	if pluginType == "web" || pluginType == "full" {
-		webDir, err = pluginPath(global.GVA_CONFIG.AutoCode.Web, pluginName)
+		webDir, err = pluginPath(global.KMA_CONFIG.AutoCode.Web, pluginName)
 		if err != nil {
 			return err
 		}
 	}
 	if pluginType == "server" || pluginType == "full" {
-		serverDir, err = pluginPath(global.GVA_CONFIG.AutoCode.Server, pluginName)
+		serverDir, err = pluginPath(global.KMA_CONFIG.AutoCode.Server, pluginName)
 		if err != nil {
 			return err
 		}
@@ -950,7 +951,7 @@ func (s *autoCodePlugin) Remove(ctx context.Context, pluginName string, pluginTy
 	if len(menus) > 0 {
 		for _, menu := range menus {
 			var dbMenu system.SysBaseMenu
-			if err := global.GVA_DB.WithContext(cleanupCtx).Where("name = ?", menu.Name).First(&dbMenu).Error; err == nil {
+			if err := global.KMA_DB.WithContext(cleanupCtx).Where("name = ?", menu.Name).First(&dbMenu).Error; err == nil {
 				// 获取该菜单及其所有子菜单的ID
 				var menuIds []int
 				GetMenuIds(cleanupCtx, dbMenu, &menuIds)
@@ -969,7 +970,7 @@ func (s *autoCodePlugin) Remove(ctx context.Context, pluginName string, pluginTy
 	if len(apis) > 0 {
 		for _, api := range apis {
 			var dbApi system.SysApi
-			if err := global.GVA_DB.WithContext(cleanupCtx).Where("path = ? AND method = ?", api.Path, api.Method).First(&dbApi).Error; err == nil {
+			if err := global.KMA_DB.WithContext(cleanupCtx).Where("path = ? AND method = ?", api.Path, api.Method).First(&dbApi).Error; err == nil {
 				err := ApiServiceApp.DeleteApi(cleanupCtx, dbApi)
 				if err != nil {
 					zap.L().Error("删除API失败", zap.String("path", api.Path), zap.Error(err))
@@ -982,7 +983,7 @@ func (s *autoCodePlugin) Remove(ctx context.Context, pluginName string, pluginTy
 	if len(dicts) > 0 {
 		for _, dict := range dicts {
 			var dbDict system.SysDictionary
-			if err := global.GVA_DB.WithContext(cleanupCtx).Where("type = ?", dict.Type).First(&dbDict).Error; err == nil {
+			if err := global.KMA_DB.WithContext(cleanupCtx).Where("type = ?", dict.Type).First(&dbDict).Error; err == nil {
 				err := DictionaryServiceApp.DeleteSysDictionary(cleanupCtx, dbDict)
 				if err != nil {
 					zap.L().Error("删除字典失败", zap.String("type", dict.Type), zap.Error(err))
@@ -997,7 +998,7 @@ func (s *autoCodePlugin) Remove(ctx context.Context, pluginName string, pluginTy
 func GetMenuIds(ctx context.Context, menu system.SysBaseMenu, ids *[]int) {
 	*ids = append(*ids, int(menu.ID))
 	var children []system.SysBaseMenu
-	global.GVA_DB.WithContext(ctx).Where("parent_id = ?", menu.ID).Find(&children)
+	global.KMA_DB.WithContext(ctx).Where("parent_id = ?", menu.ID).Find(&children)
 	for _, child := range children {
 		// 先递归收集子菜单
 		GetMenuIds(ctx, child, ids)
@@ -1005,18 +1006,18 @@ func GetMenuIds(ctx context.Context, menu system.SysBaseMenu, ids *[]int) {
 }
 
 func removePluginRegisterImport(packageName string) error {
-	if err := utils.ValidatePluginName(packageName); err != nil {
+	if err := plugin.ValidatePluginName(packageName); err != nil {
 		return err
 	}
-	module := strings.TrimSpace(global.GVA_CONFIG.AutoCode.Module)
+	module := strings.TrimSpace(global.KMA_CONFIG.AutoCode.Module)
 	if module == "" {
 		return errors.New("autocode module is empty")
 	}
-	serverPluginRoot, err := utils.JoinWithinRoot(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Server, "plugin")
+	serverPluginRoot, err := plugin.JoinWithinRoot(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "plugin")
 	if err != nil {
 		return err
 	}
-	registerPath, err := utils.JoinWithinRoot(serverPluginRoot, "register.go")
+	registerPath, err := plugin.JoinWithinRoot(serverPluginRoot, "register.go")
 	if err != nil {
 		return err
 	}
@@ -1074,19 +1075,19 @@ func removePluginRegisterImport(packageName string) error {
 }
 
 func pluginPath(component, pluginName string, elems ...string) (string, error) {
-	if err := utils.ValidatePluginName(pluginName); err != nil {
+	if err := plugin.ValidatePluginName(pluginName); err != nil {
 		return "", err
 	}
-	root, err := utils.JoinWithinRoot(global.GVA_CONFIG.AutoCode.Root, component, "plugin")
+	root, err := plugin.JoinWithinRoot(global.KMA_CONFIG.AutoCode.Root, component, "plugin")
 	if err != nil {
 		return "", err
 	}
 	parts := append([]string{pluginName}, elems...)
-	return utils.JoinWithinRoot(root, parts...)
+	return plugin.JoinWithinRoot(root, parts...)
 }
 
 func loadPluginInitializeArray(pluginName, fileName, selectorName string) (string, *token.FileSet, *goast.File, *goast.CompositeLit, error) {
-	path, err := pluginPath(global.GVA_CONFIG.AutoCode.Server, pluginName, "initialize", fileName)
+	path, err := pluginPath(global.KMA_CONFIG.AutoCode.Server, pluginName, "initialize", fileName)
 	if err != nil {
 		return "", nil, nil, nil, err
 	}

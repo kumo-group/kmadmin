@@ -4,7 +4,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 )
 
 func TestPackageInitializeRouter_Injection(t *testing.T) {
@@ -28,7 +28,7 @@ func TestPackageInitializeRouter_Injection(t *testing.T) {
 			name: "测试 InitCustomerRouter 注入",
 			fields: fields{
 				Type:            TypePackageInitializeRouter,
-				Path:            filepath.Join(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Server, "initialize", "router_biz.go"),
+				Path:            filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "initialize", "router_biz.go"),
 				ImportPath:      `"github.com/kumo-group/kmadmin/router"`,
 				AppName:         "RouterGroupApp",
 				GroupName:       "Example",
@@ -43,7 +43,7 @@ func TestPackageInitializeRouter_Injection(t *testing.T) {
 			name: "测试 InitFileUploadAndDownloadRouter 注入",
 			fields: fields{
 				Type:            TypePackageInitializeRouter,
-				Path:            filepath.Join(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Server, "initialize", "router_biz.go"),
+				Path:            filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "initialize", "router_biz.go"),
 				ImportPath:      `"github.com/kumo-group/kmadmin/router"`,
 				AppName:         "RouterGroupApp",
 				GroupName:       "Example",
@@ -105,7 +105,7 @@ func TestPackageInitializeRouter_Rollback(t *testing.T) {
 			name: "测试 InitCustomerRouter 回滚",
 			fields: fields{
 				Type:            TypePackageInitializeRouter,
-				Path:            filepath.Join(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Server, "initialize", "router_biz.go"),
+				Path:            filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "initialize", "router_biz.go"),
 				ImportPath:      `"github.com/kumo-group/kmadmin/router"`,
 				AppName:         "RouterGroupApp",
 				GroupName:       "Example",
@@ -120,7 +120,7 @@ func TestPackageInitializeRouter_Rollback(t *testing.T) {
 			name: "测试 InitFileUploadAndDownloadRouter 回滚",
 			fields: fields{
 				Type:            TypePackageInitializeRouter,
-				Path:            filepath.Join(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Server, "initialize", "router_biz.go"),
+				Path:            filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "initialize", "router_biz.go"),
 				ImportPath:      `"github.com/kumo-group/kmadmin/router"`,
 				AppName:         "RouterGroupApp",
 				GroupName:       "Example",

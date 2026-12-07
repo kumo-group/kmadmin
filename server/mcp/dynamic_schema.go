@@ -11,7 +11,7 @@ import (
 	"github.com/mark3labs/mcp-go/mcp"
 	mcpServer "github.com/mark3labs/mcp-go/server"
 
-	autoRes "github.com/kumo-group/kmadmin/plugin/ai/model/response"
+	"github.com/kumo-group/kmadmin/plugin/ai/model"
 )
 
 // scalarToString 把 MCP 入参(JSON 解码后数字均为 float64)转成用于 path/query 的字符串。
@@ -32,7 +32,7 @@ func scalarToString(v any) string {
 
 // manifestCommandToTool 把 CLI 管线产出的 command 定义转成 MCP Tool（用 raw JSON schema）。
 // 参数定义（SysCliManifestParameter）→ JSON Schema properties，几乎一一对应。
-func manifestCommandToTool(cmd autoRes.SysCliManifestCommand) (mcp.Tool, error) {
+func manifestCommandToTool(cmd model.SysCliManifestCommand) (mcp.Tool, error) {
 	properties := make(map[string]any, len(cmd.Parameters))
 	required := make([]string, 0, len(cmd.Parameters))
 	for _, p := range cmd.Parameters {
@@ -106,8 +106,8 @@ func arrayItemJSONType(t string) string {
 }
 
 // makeDynamicHandler 为一个 command 定义创建 MCP tool handler。
-// 执行时：从 MCP 调用参数取值 → 按 parameter.Location 组 path/query/body → 调 GVA。
-func makeDynamicHandler(cmd autoRes.SysCliManifestCommand) mcpServer.ToolHandlerFunc {
+// 执行时：从 MCP 调用参数取值 → 按 parameter.Location 组 path/query/body → 调 KMA。
+func makeDynamicHandler(cmd model.SysCliManifestCommand) mcpServer.ToolHandlerFunc {
 	return func(ctx context.Context, request mcp.CallToolRequest) (*mcp.CallToolResult, error) {
 		args, _ := request.Params.Arguments.(map[string]any)
 		if args == nil {
@@ -146,7 +146,7 @@ func makeDynamicHandler(cmd autoRes.SysCliManifestCommand) mcpServer.ToolHandler
 
 		method := strings.ToUpper(cmd.Method)
 		var bodyArg any
-		// DELETE 也纳入可带 body 的方法:GVA 大量删除接口(deleteApisByIds 等)从 JSON body 读参数,
+		// DELETE 也纳入可带 body 的方法:KMA 大量删除接口(deleteApisByIds 等)从 JSON body 读参数,
 		// 与项目 deleteUpstream(DELETE+body)语义一致;排除它会让绑到删除接口的动态工具发空体
 		if len(body) > 0 && (method == "POST" || method == "PUT" || method == "PATCH" || method == "DELETE") {
 			bodyArg = body

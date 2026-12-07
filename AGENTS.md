@@ -80,8 +80,8 @@
 
 ### 后端测试
 
-- 后端单元测试需要 gva 全局单例(`global.GVA_DB`/`GVA_LOG`/`GVA_CACHE`/`GVA_REDIS`/`GVA_CONFIG`)时，统一复用 `server/internal/testutil`，不要在各 `_test.go` 里重复手写 sqlite `:memory:`、`AutoMigrate`、nop logger、存旧值/赋值/`t.Cleanup` 还原这套样板
-- 常用入口：`testutil.NewMemoryDB(t, models...)`(内存库 + AutoMigrate + 赋值 `GVA_DB` + cleanup 还原，可选 `WithDataScopeCallbacks()`/`WithoutAutoMigrate()`)、`InitMemoryCache(t, 0)`、`InitNopLogger()`、`NewRedisOrSkip(t)`(无 Redis 自动 skip)、`LoadConfig(t, path)` / `LoadDefaultTestConfig(t)`；每个 helper 的语义与选项以包内 godoc 为准
+- 后端单元测试需要 gva 全局单例(`global.KMA_DB`/`KMA_LOG`/`KMA_CACHE`/`KMA_REDIS`/`KMA_CONFIG`)时，统一复用 `server/internal/testutil`，不要在各 `_test.go` 里重复手写 sqlite `:memory:`、`AutoMigrate`、nop logger、存旧值/赋值/`t.Cleanup` 还原这套样板
+- 常用入口：`testutil.NewMemoryDB(t, models...)`(内存库 + AutoMigrate + 赋值 `KMA_DB` + cleanup 还原，可选 `WithDataScopeCallbacks()`/`WithoutAutoMigrate()`)、`InitMemoryCache(t, 0)`、`InitNopLogger()`、`NewRedisOrSkip(t)`(无 Redis 自动 skip)、`LoadConfig(t, path)` / `LoadDefaultTestConfig(t)`；每个 helper 的语义与选项以包内 godoc 为准
 - 约定：helper 默认把新建实例赋值到对应全局单例并在 `t.Cleanup` 还原(个别如 Redis 需显式开启)；`t.Parallel()` 并行测试改用 `*WithoutGlobal` 变体或直接持有局部实例，避免全局单例数据竞争
 - `testutil` 仅供测试使用，置于 `server/internal/` 下，只有 server 模块内可 import；新增测试优先向 `testutil` 补 helper，不要另起一套内联样板
 - 参考用法：`server/service/system/sys_timed_task_runner_test.go`

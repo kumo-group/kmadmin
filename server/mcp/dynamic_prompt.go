@@ -8,19 +8,19 @@ import (
 	mcpServer "github.com/mark3labs/mcp-go/server"
 )
 
-// promptDef 对应 GVA ListMcpPromptsPublic 接口返回的单条 prompt 定义。
+// promptDef 对应 KMA ListMcpPromptsPublic 接口返回的单条 prompt 定义。
 type promptDef struct {
 	Name        string `json:"name"`
 	Description string `json:"description"`
 	Markdown    string `json:"markdown"`
 }
 
-// promptsData 是 GVA ListMcpPromptsPublic 接口 data 字段的负载（信封由 upstreamEnvelope 提供）。
+// promptsData 是 KMA ListMcpPromptsPublic 接口 data 字段的负载（信封由 upstreamEnvelope 提供）。
 type promptsData struct {
 	Prompts []promptDef `json:"prompts"`
 }
 
-// registerDynamicPrompts 从 GVA 主服务读取编排 prompt 定义，注册成 MCP prompt。
+// registerDynamicPrompts 从 KMA 主服务读取编排 prompt 定义，注册成 MCP prompt。
 // 在 NewMCPServer 里 registerDynamicTools 之后调用。
 func registerDynamicPrompts(s *mcpServer.MCPServer) {
 	defs, err := fetchDynamicPrompts()
@@ -54,7 +54,7 @@ func registerDynamicPrompts(s *mcpServer.MCPServer) {
 	fmt.Printf("[mcp] 动态注册了 %d 个编排 prompt\n", count)
 }
 
-// fetchDynamicPrompts 通过 HTTP 回打 GVA 的 ListMcpPromptsPublic 接口读取编排定义。
+// fetchDynamicPrompts 通过 HTTP 回打 KMA 的 ListMcpPromptsPublic 接口读取编排定义。
 func fetchDynamicPrompts() ([]promptDef, error) {
 	result, err := fetchPublicUpstream[promptsData]("/mcpApi/listPromptsPublic")
 	if err != nil {

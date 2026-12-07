@@ -6,13 +6,13 @@ import (
 	"path/filepath"
 
 	kingbase "github.com/heqiang6/gorm-kingbase-driver"
+	"github.com/kumo-group/kmadmin/model/common"
 
 	"github.com/google/uuid"
 	"github.com/gookit/color"
-	"github.com/kumo-group/kmadmin/config"
-	"github.com/kumo-group/kmadmin/global"
-	"github.com/kumo-group/kmadmin/model/system/request"
-	"github.com/kumo-group/kmadmin/utils"
+	"github.com/kumo-group/kmadmin/core/config"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/model/request"
 	"gorm.io/gorm"
 )
 
@@ -27,14 +27,14 @@ func (h KingbaseInitHandler) WriteConfig(ctx context.Context) error {
 	if !ok {
 		return errors.New("kingbase config invalid")
 	}
-	global.GVA_CONFIG.System.DbType = Kingbase
-	global.GVA_CONFIG.Kingbase = c
-	global.GVA_CONFIG.JWT.SigningKey = uuid.New().String()
-	for key, value := range utils.StructToMap(global.GVA_CONFIG) {
-		global.GVA_VP.Set(key, value)
+	global.KMA_CONFIG.System.DbType = Kingbase
+	global.KMA_CONFIG.Kingbase = c
+	global.KMA_CONFIG.JWT.SigningKey = uuid.New().String()
+	for key, value := range common.StructToMap(global.KMA_CONFIG) {
+		global.KMA_VP.Set(key, value)
 	}
-	global.GVA_ACTIVE_DBNAME = &c.Dbname
-	return global.GVA_VP.WriteConfig()
+	global.KMA_ACTIVE_DBNAME = &c.Dbname
+	return global.KMA_VP.WriteConfig()
 }
 
 func (h KingbaseInitHandler) EnsureDB(ctx context.Context, conf *request.InitDB) (context.Context, error) {
@@ -52,7 +52,7 @@ func (h KingbaseInitHandler) EnsureDB(ctx context.Context, conf *request.InitDB)
 	if err != nil {
 		return ctx, err
 	}
-	global.GVA_CONFIG.AutoCode.Root, _ = filepath.Abs("..")
+	global.KMA_CONFIG.AutoCode.Root, _ = filepath.Abs("..")
 	return context.WithValue(next, "db", db), nil
 }
 

@@ -7,9 +7,8 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/plugin/flow/model"
-	flowResp "github.com/kumo-group/kmadmin/plugin/flow/model/response"
 	"github.com/kumo-group/kmadmin/utils/datascope"
 	"gorm.io/gorm"
 )
@@ -25,10 +24,10 @@ func (s *DelegationService) Create(ctx context.Context, input model.FlowDelegati
 	input.OwnerUserID = identity.UserID
 	input.StartAt = input.StartAt.UTC()
 	input.EndAt = input.EndAt.UTC()
-	if err := validateDelegationRule(ctx, global.GVA_DB.WithContext(ctx), input, 0); err != nil {
+	if err := validateDelegationRule(ctx, global.KMA_DB.WithContext(ctx), input, 0); err != nil {
 		return model.FlowDelegation{}, err
 	}
-	if err := global.GVA_DB.WithContext(ctx).Create(&input).Error; err != nil {
+	if err := global.KMA_DB.WithContext(ctx).Create(&input).Error; err != nil {
 		return model.FlowDelegation{}, err
 	}
 	return input, nil
@@ -39,7 +38,7 @@ func (s *DelegationService) Update(ctx context.Context, input model.FlowDelegati
 	if !ok || identity.IsSystem || identity.UserID == 0 {
 		return model.FlowDelegation{}, errors.New("更新委托规则需要登录用户身份")
 	}
-	existing, found, err := findOwnedDelegation(global.GVA_DB.WithContext(ctx), input.ID, identity.UserID)
+	existing, found, err := findOwnedDelegation(global.KMA_DB.WithContext(ctx), input.ID, identity.UserID)
 	if err != nil {
 		return model.FlowDelegation{}, err
 	}
@@ -49,7 +48,7 @@ func (s *DelegationService) Update(ctx context.Context, input model.FlowDelegati
 	input.OwnerUserID = identity.UserID
 	input.StartAt = input.StartAt.UTC()
 	input.EndAt = input.EndAt.UTC()
-	if err = validateDelegationRule(ctx, global.GVA_DB.WithContext(ctx), input, input.ID); err != nil {
+	if err = validateDelegationRule(ctx, global.KMA_DB.WithContext(ctx), input, input.ID); err != nil {
 		return model.FlowDelegation{}, err
 	}
 	updates := map[string]any{
@@ -59,7 +58,7 @@ func (s *DelegationService) Update(ctx context.Context, input model.FlowDelegati
 		"end_at":           input.EndAt,
 		"enabled":          input.Enabled,
 	}
-	result := global.GVA_DB.WithContext(ctx).Model(new(model.FlowDelegation)).
+	result := global.KMA_DB.WithContext(ctx).Model(new(model.FlowDelegation)).
 		Where("id = ? AND owner_user_id = ?", input.ID, identity.UserID).
 		Updates(updates)
 	if result.Error != nil {
@@ -81,7 +80,7 @@ func (s *DelegationService) Delete(ctx context.Context, id uint) error {
 	if !ok || identity.IsSystem || identity.UserID == 0 {
 		return errors.New("删除委托规则需要登录用户身份")
 	}
-	result := global.GVA_DB.WithContext(ctx).
+	result := global.KMA_DB.WithContext(ctx).
 		Where("id = ? AND owner_user_id = ?", id, identity.UserID).
 		Delete(new(model.FlowDelegation))
 	if result.Error != nil {
@@ -99,18 +98,18 @@ func (s *DelegationService) ListMine(ctx context.Context) ([]model.FlowDelegatio
 		return nil, errors.New("查询委托规则需要登录用户身份")
 	}
 	var rules []model.FlowDelegation
-	err := global.GVA_DB.WithContext(ctx).Where("owner_user_id = ?", identity.UserID).
+	err := global.KMA_DB.WithContext(ctx).Where("owner_user_id = ?", identity.UserID).
 		Order("start_at desc, id desc").Find(&rules).Error
 	return rules, err
 }
 
-func (s *DelegationService) ListFlowOptions(ctx context.Context) ([]flowResp.FlowOption, error) {
+func (s *DelegationService) ListFlowOptions(ctx context.Context) ([]model.FlowOption, error) {
 	identity, ok := datascope.FromContext(ctx)
 	if !ok || identity.IsSystem || identity.UserID == 0 {
 		return nil, errors.New("查询委托流程选项需要登录用户身份")
 	}
-	var options []flowResp.FlowOption
-	err := global.GVA_DB.WithContext(datascope.WithSystem(ctx)).
+	var options []model.FlowOption
+	err := global.KMA_DB.WithContext(datascope.WithSystem(ctx)).
 		Table("gva_flow AS flow").
 		Joins("JOIN gva_flow_version AS version ON version.id = flow.current_version_id AND version.deleted_at IS NULL").
 		Where("flow.deleted_at IS NULL AND flow.enabled = ? AND version.status = ?", true, model.VersionStatusPublished).

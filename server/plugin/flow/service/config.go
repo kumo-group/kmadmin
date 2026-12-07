@@ -13,10 +13,11 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/core/logger"
+	pgorm "github.com/kumo-group/kmadmin/pkg/gorm"
 	"github.com/kumo-group/kmadmin/plugin/flow/model"
 	"github.com/kumo-group/kmadmin/utils/datascope"
-	"github.com/kumo-group/kmadmin/utils/logger"
 	"gorm.io/datatypes"
 	"gorm.io/gorm"
 )
@@ -36,7 +37,7 @@ type ConfigService struct{}
 
 func DefaultFlowConfig() model.FlowConfig {
 	return model.FlowConfig{
-		GVA_MODEL:                 global.GVA_MODEL{ID: flowConfigID},
+		KMA_MODEL:                 pgorm.KMA_MODEL{ID: flowConfigID},
 		Version:                   1,
 		MaxNodesPerGraph:          200,
 		MaxParallelBranches:       20,
@@ -71,7 +72,7 @@ func RuntimeFlowConfig() model.FlowConfig {
 }
 
 func EnsureFlowConfig(ctx context.Context) error {
-	db := global.GVA_DB.WithContext(datascope.WithSystem(ctx))
+	db := global.KMA_DB.WithContext(datascope.WithSystem(ctx))
 	record, exists, err := findFlowConfig(db)
 	if err != nil {
 		return err
@@ -92,7 +93,7 @@ func EnsureFlowConfig(ctx context.Context) error {
 
 // RefreshRuntimeFlowConfig loads a newer config version written by another instance.
 func RefreshRuntimeFlowConfig(ctx context.Context) (bool, error) {
-	record, exists, err := findFlowConfig(global.GVA_DB.WithContext(datascope.WithSystem(ctx)))
+	record, exists, err := findFlowConfig(global.KMA_DB.WithContext(datascope.WithSystem(ctx)))
 	if err != nil || !exists {
 		return false, err
 	}
@@ -115,7 +116,7 @@ func StartFlowConfigPolling(ctx context.Context) {
 				case <-ctx.Done():
 					return
 				case <-ticker.C:
-					if global.GVA_DB == nil {
+					if global.KMA_DB == nil {
 						continue
 					}
 					if _, err := RefreshRuntimeFlowConfig(ctx); err != nil {
@@ -128,7 +129,7 @@ func StartFlowConfigPolling(ctx context.Context) {
 }
 
 func (s *ConfigService) Get(ctx context.Context) (model.FlowConfig, error) {
-	record, exists, err := findFlowConfig(global.GVA_DB.WithContext(ctx))
+	record, exists, err := findFlowConfig(global.KMA_DB.WithContext(ctx))
 	if err != nil {
 		return record, err
 	}
@@ -167,7 +168,7 @@ func (s *ConfigService) Update(ctx context.Context, input model.FlowConfig) (mod
 		"prevent_duplicate_biz":        input.PreventDuplicateBiz,
 		"max_grants_per_flow":          input.MaxGrantsPerFlow,
 	}
-	db := global.GVA_DB.WithContext(ctx)
+	db := global.KMA_DB.WithContext(ctx)
 	result := db.Model(new(model.FlowConfig)).
 		Where("id = ? AND version = ?", flowConfigID, input.Version).
 		Updates(updates)

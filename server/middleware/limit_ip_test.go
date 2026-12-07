@@ -6,20 +6,20 @@ import (
 
 	"go.uber.org/zap"
 
-	"github.com/kumo-group/kmadmin/global"
-	"github.com/kumo-group/kmadmin/utils/gva_cache"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/pkg/kma_cache"
 )
 
 func init() {
-	// 测试环境注入 no-op 日志，避免 GVA_LOG nil panic
-	global.GVA_LOG = zap.NewNop()
+	// 测试环境注入 no-op 日志，避免 KMA_LOG nil panic
+	global.KMA_LOG = zap.NewNop()
 }
 
 func TestDefaultCheckOrMark_LimitWithMemoryCache(t *testing.T) {
 	// 注入内存后端，模拟无 Redis 也能限流
-	global.GVA_CACHE = gva_cache.NewMemoryCache(time.Minute)
+	global.KMA_CACHE = kma_cache.NewMemoryCache(time.Minute)
 	key := "GVA_Limit_test_ip"
-	global.GVA_CACHE.Delete(key)
+	global.KMA_CACHE.Delete(key)
 
 	limit := 3
 	// 前 3 次应放行
@@ -32,18 +32,18 @@ func TestDefaultCheckOrMark_LimitWithMemoryCache(t *testing.T) {
 	if err := DefaultCheckOrMark(key, 60, limit); err == nil {
 		t.Fatalf("第 4 次应被限流")
 	}
-	global.GVA_CACHE.Delete(key)
+	global.KMA_CACHE.Delete(key)
 }
 
 func TestDefaultCheckOrMark_FailOpenWhenCacheNil(t *testing.T) {
-	global.GVA_CACHE = nil
+	global.KMA_CACHE = nil
 	if err := DefaultCheckOrMark("any", 60, 1); err != nil {
-		t.Fatalf("GVA_CACHE 为 nil 时应 fail-open 放行: %v", err)
+		t.Fatalf("KMA_CACHE 为 nil 时应 fail-open 放行: %v", err)
 	}
 }
 
 func TestCacheCheckOrMark(t *testing.T) {
-	global.GVA_CACHE = gva_cache.NewMemoryCache(time.Hour)
+	global.KMA_CACHE = kma_cache.NewMemoryCache(time.Hour)
 	key := "GVA_Limit_test_1.2.3.4"
 	// limit=2 前两次放行 第三次拒绝
 	if err := CacheCheckOrMark(key, 60, 2); err != nil {

@@ -10,13 +10,13 @@ import (
 	"sync"
 	"time"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/core/logger"
+	pgorm "github.com/kumo-group/kmadmin/pkg/gorm"
 	reportConfig "github.com/kumo-group/kmadmin/plugin/report/config"
 	"github.com/kumo-group/kmadmin/plugin/report/model"
-	reportReq "github.com/kumo-group/kmadmin/plugin/report/model/request"
 	"github.com/kumo-group/kmadmin/plugin/report/plugin"
 	"github.com/kumo-group/kmadmin/utils/datascope"
-	"github.com/kumo-group/kmadmin/utils/logger"
 	"gorm.io/gorm"
 )
 
@@ -29,7 +29,7 @@ type ConfigService struct{}
 func defaultReportConfig() model.ReportConfig {
 	value := reportConfig.Default()
 	return model.ReportConfig{
-		GVA_MODEL:             global.GVA_MODEL{ID: reportConfigID},
+		KMA_MODEL:             pgorm.KMA_MODEL{ID: reportConfigID},
 		Version:               1,
 		ArtifactLocalPath:     value.ArtifactLocalPath,
 		MaxBlocks:             value.MaxBlocks,
@@ -71,8 +71,8 @@ func reportRuntimeConfig(value model.ReportConfig) reportConfig.Config {
 	}.WithDefaults()
 }
 
-func reportConfigInput(value model.ReportConfig) reportReq.UpdateReportConfig {
-	return reportReq.UpdateReportConfig{
+func reportConfigInput(value model.ReportConfig) model.UpdateReportConfig {
+	return model.UpdateReportConfig{
 		Version:               value.Version,
 		ArtifactLocalPath:     value.ArtifactLocalPath,
 		MaxBlocks:             value.MaxBlocks,
@@ -94,11 +94,11 @@ func reportConfigInput(value model.ReportConfig) reportReq.UpdateReportConfig {
 }
 
 func (s ConfigService) Get(ctx context.Context) (model.ReportConfig, error) {
-	if global.GVA_DB == nil {
+	if global.KMA_DB == nil {
 		return model.ReportConfig{}, errors.New("数据库尚未初始化")
 	}
 	value := defaultReportConfig()
-	if err := global.GVA_DB.WithContext(ctx).Where("id = ?", reportConfigID).FirstOrCreate(&value).Error; err != nil {
+	if err := global.KMA_DB.WithContext(ctx).Where("id = ?", reportConfigID).FirstOrCreate(&value).Error; err != nil {
 		return model.ReportConfig{}, err
 	}
 	if err := validateReportConfig(reportConfigInput(value)); err != nil {
@@ -112,8 +112,8 @@ func (s ConfigService) Get(ctx context.Context) (model.ReportConfig, error) {
 	return value, nil
 }
 
-func (s ConfigService) Update(ctx context.Context, input reportReq.UpdateReportConfig) (model.ReportConfig, error) {
-	if global.GVA_DB == nil {
+func (s ConfigService) Update(ctx context.Context, input model.UpdateReportConfig) (model.ReportConfig, error) {
+	if global.KMA_DB == nil {
 		return model.ReportConfig{}, errors.New("数据库尚未初始化")
 	}
 	if err := validateReportConfig(input); err != nil {
@@ -141,7 +141,7 @@ func (s ConfigService) Update(ctx context.Context, input reportReq.UpdateReportC
 		return model.ReportConfig{}, validationError(err.Error())
 	}
 	var updated model.ReportConfig
-	err := global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	err := global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		var current model.ReportConfig
 		if err := tx.Where("id = ?", reportConfigID).First(&current).Error; err != nil {
 			return err
@@ -209,7 +209,7 @@ func (s ConfigService) Load(ctx context.Context) error {
 	if err != nil || !isLocalArtifactStorage() {
 		return err
 	}
-	return global.GVA_DB.WithContext(datascope.WithSystem(ctx)).Model(&model.Artifact{}).
+	return global.KMA_DB.WithContext(datascope.WithSystem(ctx)).Model(&model.Artifact{}).
 		Where("storage_root = '' OR storage_root IS NULL").
 		Update("storage_root", filepath.Clean(value.ArtifactLocalPath)).Error
 }
@@ -233,7 +233,7 @@ func (s ConfigService) StartReloader(ctx context.Context) {
 	})
 }
 
-func validateReportConfig(input reportReq.UpdateReportConfig) error {
+func validateReportConfig(input model.UpdateReportConfig) error {
 	path := strings.TrimSpace(input.ArtifactLocalPath)
 	if path == "" || len(path) > 512 {
 		return validationError("本地产物目录不能为空且不能超过 512 个字符")

@@ -9,10 +9,10 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/core/logger"
+	"github.com/kumo-group/kmadmin/model/request"
 	"github.com/kumo-group/kmadmin/model/system"
-	"github.com/kumo-group/kmadmin/model/system/request"
-	"github.com/kumo-group/kmadmin/utils/logger"
 	"github.com/mark3labs/mcp-go/mcp"
 )
 
@@ -500,7 +500,7 @@ func (g *GVAExecutor) buildDirectoryStructure(plan *ExecutionPlan) map[string]st
 	paths := make(map[string]string)
 
 	// 获取配置信息
-	autoCodeConfig := global.GVA_CONFIG.AutoCode
+	autoCodeConfig := global.KMA_CONFIG.AutoCode
 
 	// 构建基础路径
 	rootPath := autoCodeConfig.Root

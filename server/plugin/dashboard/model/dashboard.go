@@ -1,7 +1,7 @@
 package model
 
 import (
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/pkg/gorm"
 	"gorm.io/datatypes"
 )
 
@@ -14,7 +14,7 @@ const (
 )
 
 type Dashboard struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	Name            string              `json:"name" gorm:"size:128;not null;comment:看板名称"`
 	Code            string              `json:"code" gorm:"size:64;not null;uniqueIndex;comment:稳定标识"`
 	Description     string              `json:"description" gorm:"size:1024;comment:看板描述"`
@@ -33,7 +33,7 @@ type Dashboard struct {
 func (Dashboard) TableName() string { return "gva_dashboards" }
 
 type DashboardPanel struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	DashboardID uint           `json:"dashboardID" gorm:"not null;index"`
 	Title       string         `json:"title" gorm:"size:128;not null"`
 	Description string         `json:"description" gorm:"size:512"`
@@ -50,7 +50,7 @@ type DashboardPanel struct {
 func (DashboardPanel) TableName() string { return "gva_dashboard_panels" }
 
 type DashboardVariable struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	DashboardID      uint           `json:"dashboardID" gorm:"not null;index"`
 	Name             string         `json:"name" gorm:"size:64;not null;index"`
 	Label            string         `json:"label" gorm:"size:128;not null"`
@@ -66,7 +66,7 @@ type DashboardVariable struct {
 func (DashboardVariable) TableName() string { return "gva_dashboard_variables" }
 
 type DashboardGrant struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	DashboardID uint `json:"dashboardID" gorm:"not null;uniqueIndex:idx_dashboard_authority;index"`
 	AuthorityID uint `json:"authorityID" gorm:"not null;uniqueIndex:idx_dashboard_authority;index"`
 	CanView     bool `json:"canView"`

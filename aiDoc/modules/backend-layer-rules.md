@@ -8,7 +8,7 @@
 
 ## Model 层
 
-- 数据模型优先继承 `global.GVA_MODEL`
+- 数据模型优先继承 `gorm.KMA_MODEL`
 - 字段应补全清晰的 `json` 与 `gorm` 标签
 - `ID`、`CreatedAt`、`UpdatedAt` 这些基础字段沿用项目现有约定
 - 请求模型放在 `model/request/`
@@ -28,7 +28,7 @@
 - 只承载业务逻辑，不处理 HTTP 语义
 - 不要依赖 `gin.Context`
 - 函数应返回业务结果和 `error`
-- 查询方法以 `ctx context.Context` 为首参，数据库调用用 `global.GVA_DB.WithContext(ctx)` 串联请求链路（API 层传 `c.Request.Context()`）
+- 查询方法以 `ctx context.Context` 为首参，数据库调用用 `global.KMA_DB.WithContext(ctx)` 串联请求链路（API 层传 `c.Request.Context()`）
 - 分页统一 `limit, offset := info.LimitOffset()`（`request.PageInfo` 提供，pageSize 超过 `MaxPageSize=100` 自动截断），不要手写 `PageSize*(Page-1)` 换算
 - 数据权限（行级过滤）由统一引擎的 GORM 全局回调实现（`server/utils/datascope/`）：受控表（带 `dept_id`/`created_by` 列）的范围过滤与创建盖章由引擎自动完成，Service 不手写 `dept_id`/`created_by` 过滤条件、不手动赋值 `CreatedBy`/`DeptId`；更新走 `Save` 等全量写时用 `Omit("dept_id", "created_by")` 保护归属列不被表单零值覆盖
 - 操作人盖章按列存在自动参与，均不手动赋值：更新盖 `updated_by`（不要放进 `Omit`）；表同时有 `deleted_by` 列与 `gorm.DeletedAt` 时，软删除的那条 UPDATE 自动并入 `deleted_by`（硬删除 / `Unscoped` 不盖）；无身份 / `WithSystem` / `UpdateColumn`(SkipHooks) 不盖

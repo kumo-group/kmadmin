@@ -6,20 +6,20 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/kumo-group/kmadmin/config"
-	"github.com/kumo-group/kmadmin/global"
-	"github.com/kumo-group/kmadmin/model/system/request"
+	"github.com/kumo-group/kmadmin/core/config"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/model/request"
 	"github.com/stretchr/testify/require"
 )
 
 func TestBuildDirectoryStructureReturnsRootRelativePaths(t *testing.T) {
-	original := global.GVA_CONFIG.AutoCode
+	original := global.KMA_CONFIG.AutoCode
 	t.Cleanup(func() {
-		global.GVA_CONFIG.AutoCode = original
+		global.KMA_CONFIG.AutoCode = original
 	})
 
 	root := filepath.Join(t.TempDir(), "repo")
-	global.GVA_CONFIG.AutoCode = config.Autocode{
+	global.KMA_CONFIG.AutoCode = config.Autocode{
 		Root:   root,
 		Server: "server",
 		Web:    "web",
@@ -40,13 +40,13 @@ func TestBuildDirectoryStructureReturnsRootRelativePaths(t *testing.T) {
 }
 
 func TestCollectExpectedFilePathsReturnsRootRelativePaths(t *testing.T) {
-	original := global.GVA_CONFIG.AutoCode
+	original := global.KMA_CONFIG.AutoCode
 	t.Cleanup(func() {
-		global.GVA_CONFIG.AutoCode = original
+		global.KMA_CONFIG.AutoCode = original
 	})
 
 	root := filepath.Join(t.TempDir(), "repo")
-	global.GVA_CONFIG.AutoCode = config.Autocode{
+	global.KMA_CONFIG.AutoCode = config.Autocode{
 		Root:   root,
 		Server: "server",
 		Web:    "web",
@@ -69,13 +69,13 @@ func TestCollectExpectedFilePathsReturnsRootRelativePaths(t *testing.T) {
 }
 
 func TestScanModulesInDirectoryReturnsRootRelativeFilePaths(t *testing.T) {
-	original := global.GVA_CONFIG.AutoCode
+	original := global.KMA_CONFIG.AutoCode
 	t.Cleanup(func() {
-		global.GVA_CONFIG.AutoCode = original
+		global.KMA_CONFIG.AutoCode = original
 	})
 
 	root := t.TempDir()
-	global.GVA_CONFIG.AutoCode = config.Autocode{
+	global.KMA_CONFIG.AutoCode = config.Autocode{
 		Root:   root,
 		Server: "server",
 	}

@@ -3,12 +3,12 @@ package model
 
 import (
 	"github.com/google/uuid"
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/pkg/gorm"
 )
 
 // 流程管理 结构体  Flow
 type Flow struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	Name             string    `json:"name" form:"name" gorm:"column:name;comment:name;" binding:"required"` //流程名称
 	Code             string    `json:"code" form:"code" gorm:"column:code;size:100;uniqueIndex"`
 	Category         string    `json:"category" form:"category" gorm:"column:category;size:100;index"`

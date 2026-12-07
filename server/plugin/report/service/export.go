@@ -18,15 +18,14 @@ import (
 	"strings"
 	"time"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/core/logger"
 	"github.com/kumo-group/kmadmin/model/system"
 	reportConfig "github.com/kumo-group/kmadmin/plugin/report/config"
 	"github.com/kumo-group/kmadmin/plugin/report/model"
-	reportReq "github.com/kumo-group/kmadmin/plugin/report/model/request"
 	"github.com/kumo-group/kmadmin/plugin/report/plugin"
 	systemService "github.com/kumo-group/kmadmin/service/system"
 	"github.com/kumo-group/kmadmin/utils/datascope"
-	"github.com/kumo-group/kmadmin/utils/logger"
 	"github.com/kumo-group/kmadmin/utils/upload"
 	"github.com/xuri/excelize/v2"
 	"gorm.io/gorm"
@@ -42,22 +41,22 @@ func processExportRun(parent context.Context, run model.Run) error {
 		return validationError("导出执行身份已失效")
 	}
 	ctx = datascope.WithIdentity(ctx, identity)
-	permission, err := reportPermissionFor(ctx, global.GVA_DB, run.ReportID)
+	permission, err := reportPermissionFor(ctx, global.KMA_DB, run.ReportID)
 	if err != nil || !permission.CanExport {
 		return ErrReportForbidden
 	}
 	var report model.Report
-	if err = global.GVA_DB.WithContext(ctx).First(&report, run.ReportID).Error; err != nil {
+	if err = global.KMA_DB.WithContext(ctx).First(&report, run.ReportID).Error; err != nil {
 		return normalizeNotFound(err)
 	}
 	if report.Status != model.ReportStatusEnabled {
 		return validationError("报表已停用")
 	}
 	var revision model.Revision
-	if err = global.GVA_DB.WithContext(ctx).Where("id = ? AND report_id = ?", run.RevisionID, run.ReportID).First(&revision).Error; err != nil {
+	if err = global.KMA_DB.WithContext(ctx).Where("id = ? AND report_id = ?", run.RevisionID, run.ReportID).First(&revision).Error; err != nil {
 		return normalizeNotFound(err)
 	}
-	var definition reportReq.Definition
+	var definition model.Definition
 	if err = json.Unmarshal(revision.DefinitionJSON, &definition); err != nil {
 		return fmt.Errorf("报表定义损坏: %w", err)
 	}
@@ -77,7 +76,7 @@ func processExportRun(parent context.Context, run model.Run) error {
 		return err
 	}
 	artifact.RunID = run.ID
-	err = global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	err = global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		if err := tx.Create(&artifact).Error; err != nil {
 			return err
 		}
@@ -108,13 +107,13 @@ func processExportRun(parent context.Context, run model.Run) error {
 
 func buildRunIdentity(ctx context.Context, userID, authorityID uint) (*datascope.Identity, error) {
 	var user system.SysUser
-	if err := global.GVA_DB.WithContext(ctx).Select("id", "authority_id", "enable").First(&user, userID).Error; err != nil || user.Enable != 1 {
+	if err := global.KMA_DB.WithContext(ctx).Select("id", "authority_id", "enable").First(&user, userID).Error; err != nil || user.Enable != 1 {
 		return nil, ErrReportForbidden
 	}
 	valid := user.AuthorityId == authorityID
 	if !valid {
 		var count int64
-		if err := global.GVA_DB.WithContext(ctx).Model(&system.SysUserAuthority{}).
+		if err := global.KMA_DB.WithContext(ctx).Model(&system.SysUserAuthority{}).
 			Where("sys_user_id = ? AND sys_authority_authority_id = ?", userID, authorityID).Count(&count).Error; err != nil {
 			return nil, err
 		}
@@ -128,7 +127,7 @@ func buildRunIdentity(ctx context.Context, userID, authorityID uint) (*datascope
 
 func runCanceled(ctx context.Context, runID uint) (bool, error) {
 	var canceled bool
-	err := global.GVA_DB.WithContext(ctx).Model(&model.Run{}).Where("id = ?", runID).Select("cancel_requested").Scan(&canceled).Error
+	err := global.KMA_DB.WithContext(ctx).Model(&model.Run{}).Where("id = ?", runID).Select("cancel_requested").Scan(&canceled).Error
 	return canceled, err
 }
 

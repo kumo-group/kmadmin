@@ -5,18 +5,18 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/initialize"
 	mcpTool "github.com/kumo-group/kmadmin/mcp"
+	model "github.com/kumo-group/kmadmin/model/system"
 	"github.com/kumo-group/kmadmin/service/system"
-	"github.com/kumo-group/kmadmin/utils"
 	"go.uber.org/zap"
 )
 
 func RunServer() {
-	if global.GVA_CONFIG.System.UseRedis {
+	if global.KMA_CONFIG.System.UseRedis {
 		initialize.Redis()
-		if global.GVA_CONFIG.System.UseMultipoint {
+		if global.KMA_CONFIG.System.UseMultipoint {
 			initialize.RedisList()
 		}
 	}
@@ -24,13 +24,13 @@ func RunServer() {
 	// 初始化通用缓存（必须在 Redis 之后：有 Redis 用 Redis，否则用内存）
 	initialize.InitGvaCache()
 
-	if global.GVA_CONFIG.System.UseMongo {
+	if global.KMA_CONFIG.System.UseMongo {
 		if err := initialize.Mongo.Initialization(); err != nil {
 			zap.L().Error(fmt.Sprintf("%+v", err))
 		}
 	}
 
-	if global.GVA_DB != nil {
+	if global.KMA_DB != nil {
 		system.LoadAll(context.Background())
 		(&system.SecurityConfigService{}).LoadAll(context.Background())
 	}
@@ -48,11 +48,11 @@ func RunServer() {
 	}
 
 	// 插件注册直接写入权限目录，注册完成后重建一次策略，避免进程内策略过期。
-	if err := utils.ReloadPermissionPolicy(); err != nil {
+	if err := model.ReloadPermissionPolicy(); err != nil {
 		zap.L().Error("重载权限策略失败", zap.Error(err))
 	}
 
-	address := fmt.Sprintf(":%d", global.GVA_CONFIG.System.Addr)
+	address := fmt.Sprintf(":%d", global.KMA_CONFIG.System.Addr)
 	mcpBaseURL := mcpTool.ResolveMCPServiceURL()
 
 	fmt.Printf(`

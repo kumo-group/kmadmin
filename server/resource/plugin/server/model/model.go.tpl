@@ -25,7 +25,7 @@ import (
 type {{.StructName}} struct {
 {{- if not .OnlyTemplate}}
 {{- if .GvaModel }}
-    global.GVA_MODEL
+    gorm.KMA_MODEL
 {{- end }}
 {{- range .Fields}}
   {{ GenerateField . }}

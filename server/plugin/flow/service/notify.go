@@ -10,11 +10,11 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/core/logger"
 	"github.com/kumo-group/kmadmin/plugin/flow/model"
 	notifyService "github.com/kumo-group/kmadmin/plugin/notify/service"
 	"github.com/kumo-group/kmadmin/utils/datascope"
-	"github.com/kumo-group/kmadmin/utils/logger"
 	"gorm.io/gorm"
 )
 
@@ -48,7 +48,7 @@ func (s *NotificationService) ProcessBatch(
 	now time.Time,
 	workUUID *uuid.UUID,
 ) (int, error) {
-	if global.GVA_DB == nil {
+	if global.KMA_DB == nil {
 		return 0, nil
 	}
 	config := RuntimeFlowConfig()
@@ -56,7 +56,7 @@ func (s *NotificationService) ProcessBatch(
 		return 0, nil
 	}
 	systemCtx := datascope.WithSystem(ctx)
-	db := global.GVA_DB.WithContext(systemCtx)
+	db := global.KMA_DB.WithContext(systemCtx)
 	if err := failExhaustedNotificationTasks(db, now, config.NotifyMaxAttempts, workUUID); err != nil {
 		return 0, err
 	}
@@ -146,7 +146,7 @@ func (s *NotificationService) ProcessWork(ctx context.Context, workUUID uuid.UUI
 
 // SendUrges emits a separate idempotent event for each pending reminded task.
 func (s *NotificationService) SendUrges(ctx context.Context, workUUID uuid.UUID) error {
-	db := global.GVA_DB.WithContext(datascope.WithSystem(ctx))
+	db := global.KMA_DB.WithContext(datascope.WithSystem(ctx))
 	query := db.Model(new(model.FlowTask)).
 		Where("work_uuid = ? AND task_type = ? AND status = ? AND remind_count > 0", workUUID, model.TaskTypeApprove, model.TaskStatusPending)
 	var count int64
@@ -215,7 +215,7 @@ func StartNotificationWorker(ctx context.Context) {
 				case <-timer.C:
 				}
 				config = RuntimeFlowConfig()
-				if !config.NotifyCompensationEnabled || global.GVA_DB == nil {
+				if !config.NotifyCompensationEnabled || global.KMA_DB == nil {
 					continue
 				}
 				if _, err := (&NotificationService{}).ProcessBatch(ctx, workerID, time.Now().UTC(), nil); err != nil {
@@ -346,7 +346,7 @@ func (s *NotificationService) processClaimedTask(ctx context.Context, task model
 }
 
 func buildTaskNotification(ctx context.Context, task model.FlowTask) (notifyService.Message, error) {
-	db := global.GVA_DB.WithContext(ctx)
+	db := global.KMA_DB.WithContext(ctx)
 	work, exists, err := findWorkForParticipant(db, task.WorkUUID)
 	if err != nil {
 		return notifyService.Message{}, err
@@ -418,7 +418,7 @@ func (s *NotificationService) finishNotification(
 			updates["notify_next_retry_at"] = now.Add(flowNotifyRetryDelay(task.NotifyAttempt))
 		}
 	}
-	global.GVA_DB.WithContext(ctx).Model(new(model.FlowTask)).
+	global.KMA_DB.WithContext(ctx).Model(new(model.FlowTask)).
 		Where("id = ? AND notify_state = ? AND notify_lease_owner = ?", task.ID, task.NotifyState, task.NotifyLeaseOwner).
 		Updates(updates)
 }

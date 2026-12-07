@@ -5,9 +5,8 @@ import (
 	"errors"
 	"strconv"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/model/system"
-	"github.com/kumo-group/kmadmin/utils"
 	"gorm.io/gorm"
 )
 
@@ -29,8 +28,8 @@ func (baseMenuService *BaseMenuService) DeleteBaseMenu(ctx context.Context, id i
 	if err != nil {
 		return err
 	}
-	return utils.WithPermissionPublication(roles, func() error {
-		return global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	return system.WithPermissionPublication(roles, func() error {
+		return global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 			if err := LockPermissionSourceMutation(ctx, tx); err != nil {
 				return err
 			}
@@ -107,8 +106,8 @@ func (baseMenuService *BaseMenuService) UpdateBaseMenu(ctx context.Context, menu
 		}
 		roles = uniquePermissionIDs(append(roles, parentRoles...))
 	}
-	return utils.WithPermissionPublication(roles, func() error {
-		return global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	return system.WithPermissionPublication(roles, func() error {
+		return global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 			if err := LockPermissionSourceMutation(ctx, tx); err != nil {
 				return err
 			}
@@ -212,7 +211,7 @@ func (baseMenuService *BaseMenuService) UpdateBaseMenu(ctx context.Context, menu
 //@return: menu system.SysBaseMenu, err error
 
 func (baseMenuService *BaseMenuService) GetBaseMenuById(ctx context.Context, id int) (menu system.SysBaseMenu, err error) {
-	err = global.GVA_DB.WithContext(ctx).Preload("MenuBtn").Preload("Parameters").Where("id = ?", id).First(&menu).Error
+	err = global.KMA_DB.WithContext(ctx).Preload("MenuBtn").Preload("Parameters").Where("id = ?", id).First(&menu).Error
 	return
 }
 

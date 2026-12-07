@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/plugin/flow/model"
 	"github.com/kumo-group/kmadmin/plugin/flow/service"
 	"github.com/kumo-group/kmadmin/utils/datascope"
@@ -13,7 +13,7 @@ import (
 )
 
 func Gorm(ctx context.Context) {
-	err := global.GVA_DB.WithContext(datascope.WithSystem(ctx)).AutoMigrate(
+	err := global.KMA_DB.WithContext(datascope.WithSystem(ctx)).AutoMigrate(
 		new(model.Flow),
 		new(model.Graph),
 		new(model.Edge),

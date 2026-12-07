@@ -1,10 +1,10 @@
 package model
 
-import "github.com/kumo-group/kmadmin/global"
+import "github.com/kumo-group/kmadmin/pkg/gorm"
 
 // ReportConfig stores the singleton runtime limits for the Report plugin.
 type ReportConfig struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	Version               uint64 `json:"version" gorm:"not null;default:1"`
 	ArtifactLocalPath     string `json:"artifactLocalPath" gorm:"size:512;not null"`
 	MaxBlocks             int    `json:"maxBlocks" gorm:"not null"`

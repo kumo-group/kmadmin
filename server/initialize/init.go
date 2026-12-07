@@ -3,13 +3,13 @@
 package initialize
 
 import (
-	"github.com/kumo-group/kmadmin/utils"
+	"github.com/kumo-group/kmadmin/pkg/eventutil"
 )
 
 // 初始化全局函数
 func SetupHandlers() {
 	// 注册系统重载处理函数
-	utils.GlobalSystemEvents.RegisterReloadHandler(func() error {
+	eventutil.GlobalSystemEvents.RegisterReloadHandler(func() error {
 		return Reload()
 	})
 }

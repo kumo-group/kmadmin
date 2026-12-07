@@ -7,8 +7,8 @@ import (
 
 	adapter "github.com/casbin/gorm-adapter/v3"
 	"github.com/kumo-group/kmadmin/internal/testutil"
+	req "github.com/kumo-group/kmadmin/model/request"
 	"github.com/kumo-group/kmadmin/model/system"
-	req "github.com/kumo-group/kmadmin/model/system/request"
 	"github.com/stretchr/testify/require"
 	"gorm.io/gorm"
 )

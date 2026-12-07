@@ -16,9 +16,9 @@ import (
 
 	"github.com/kumo-group/kmadmin/utils/autocode"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/model/request"
 	model "github.com/kumo-group/kmadmin/model/system"
-	"github.com/kumo-group/kmadmin/model/system/request"
 	utilsAst "github.com/kumo-group/kmadmin/utils/ast"
 	"github.com/pkg/errors"
 )
@@ -35,23 +35,23 @@ func autoCodeCreateContext(ctx context.Context) context.Context {
 func (s *autoCodeTemplate) checkPackage(Pkg string, template string) (err error) {
 	switch template {
 	case "package":
-		apiEnter := filepath.Join(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Server, "api", "v1", Pkg, "enter.go")
+		apiEnter := filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "api", "v1", Pkg, "enter.go")
 		_, err = os.Stat(apiEnter)
 		if err != nil {
 			return fmt.Errorf("package结构异常,缺少api/v1/%s/enter.go", Pkg)
 		}
-		serviceEnter := filepath.Join(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Server, "service", Pkg, "enter.go")
+		serviceEnter := filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "service", Pkg, "enter.go")
 		_, err = os.Stat(serviceEnter)
 		if err != nil {
 			return fmt.Errorf("package结构异常,缺少service/%s/enter.go", Pkg)
 		}
-		routerEnter := filepath.Join(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Server, "router", Pkg, "enter.go")
+		routerEnter := filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "router", Pkg, "enter.go")
 		_, err = os.Stat(routerEnter)
 		if err != nil {
 			return fmt.Errorf("package结构异常,缺少router/%s/enter.go", Pkg)
 		}
 	case "plugin":
-		pluginEnter := filepath.Join(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Server, "plugin", Pkg, "plugin.go")
+		pluginEnter := filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "plugin", Pkg, "plugin.go")
 		_, err = os.Stat(pluginEnter)
 		if err != nil {
 			return fmt.Errorf("plugin结构异常,缺少plugin/%s/plugin.go", Pkg)
@@ -69,7 +69,7 @@ func (s *autoCodeTemplate) Create(ctx context.Context, info request.AutoCode) er
 	// the HTTP request before the handler returns. The accepted create task must finish.
 	createCtx := autoCodeCreateContext(ctx)
 	var autoPkg model.SysAutoCodePackage
-	err := global.GVA_DB.WithContext(createCtx).Where("package_name = ?", info.Package).First(&autoPkg).Error
+	err := global.KMA_DB.WithContext(createCtx).Where("package_name = ?", info.Package).First(&autoPkg).Error
 	if err != nil {
 		return errors.Wrap(err, "查询包失败!")
 	}
@@ -77,7 +77,7 @@ func (s *autoCodeTemplate) Create(ctx context.Context, info request.AutoCode) er
 	if err != nil {
 		return err
 	}
-	exists, err := autoCodeIdentityExists(createCtx, global.GVA_DB, info)
+	exists, err := autoCodeIdentityExists(createCtx, global.KMA_DB, info)
 	if err != nil {
 		return err
 	}
@@ -86,9 +86,9 @@ func (s *autoCodeTemplate) Create(ctx context.Context, info request.AutoCode) er
 	}
 
 	layout, err := newAutoCodeTaskLayout(
-		global.GVA_CONFIG.AutoCode.Root,
-		global.GVA_CONFIG.AutoCode.Server,
-		global.GVA_CONFIG.AutoCode.WebRoot(),
+		global.KMA_CONFIG.AutoCode.Root,
+		global.KMA_CONFIG.AutoCode.Server,
+		global.KMA_CONFIG.AutoCode.WebRoot(),
 	)
 	if err != nil {
 		return err
@@ -116,14 +116,14 @@ func (s *autoCodeTemplate) Create(ctx context.Context, info request.AutoCode) er
 		return err
 	}
 	return commitAutoCodeFileTask(fileTask, publishPreparedAutoCodeFile, func() error {
-		return persistAutoCodeMetadata(createCtx, global.GVA_DB, info, autoPkg.Template, history)
+		return persistAutoCodeMetadata(createCtx, global.KMA_DB, info, autoPkg.Template, history)
 	})
 }
 
 // Preview 预览自动化代码
 func (s *autoCodeTemplate) Preview(ctx context.Context, info request.AutoCode) (map[string]string, error) {
 	var entity model.SysAutoCodePackage
-	err := global.GVA_DB.WithContext(ctx).Where("package_name = ?", info.Package).First(&entity).Error
+	err := global.KMA_DB.WithContext(ctx).Where("package_name = ?", info.Package).First(&entity).Error
 	if err != nil {
 		return nil, errors.Wrap(err, "查询包失败!")
 	}
@@ -138,8 +138,8 @@ func (s *autoCodeTemplate) Preview(ctx context.Context, info request.AutoCode) (
 		return nil, err
 	}
 	for key, writer := range codes {
-		if len(key) > len(global.GVA_CONFIG.AutoCode.Root) {
-			key, _ = filepath.Rel(global.GVA_CONFIG.AutoCode.Root, key)
+		if len(key) > len(global.KMA_CONFIG.AutoCode.Root) {
+			key, _ = filepath.Rel(global.KMA_CONFIG.AutoCode.Root, key)
 		}
 		// 获取key的后缀 取消.
 		suffix := filepath.Ext(key)[1:]
@@ -225,7 +225,7 @@ func renderAutoCodeInjections(info request.AutoCode, asts map[string]utilsAst.As
 
 func (s *autoCodeTemplate) AddFunc(ctx context.Context, info request.AutoFunc) error {
 	autoPkg := model.SysAutoCodePackage{}
-	err := global.GVA_DB.WithContext(ctx).First(&autoPkg, "package_name = ?", info.Package).Error
+	err := global.KMA_DB.WithContext(ctx).First(&autoPkg, "package_name = ?", info.Package).Error
 	if err != nil {
 		return err
 	}
@@ -249,7 +249,7 @@ func (s *autoCodeTemplate) AddFunc(ctx context.Context, info request.AutoFunc) e
 
 func (s *autoCodeTemplate) GetApiAndServer(ctx context.Context, info request.AutoFunc) (map[string]string, error) {
 	autoPkg := model.SysAutoCodePackage{}
-	err := global.GVA_DB.WithContext(ctx).First(&autoPkg, "package_name = ?", info.Package).Error
+	err := global.KMA_DB.WithContext(ctx).First(&autoPkg, "package_name = ?", info.Package).Error
 	if err != nil {
 		return nil, err
 	}
@@ -274,7 +274,7 @@ func (s *autoCodeTemplate) GetApiAndServer(ctx context.Context, info request.Aut
 }
 
 func (s *autoCodeTemplate) getTemplateStr(t string, info request.AutoFunc) (string, error) {
-	tempPath := filepath.Join(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Server, "resource", "function", t+".tpl")
+	tempPath := filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "resource", "function", t+".tpl")
 	files, err := template.New(filepath.Base(tempPath)).Funcs(autocode.GetTemplateFuncMap()).ParseFiles(tempPath)
 	if err != nil {
 		return "", errors.Wrapf(err, "[filepath:%s]读取模版文件失败!", tempPath)
@@ -292,7 +292,7 @@ func (s *autoCodeTemplate) addTemplateToAst(t string, info request.AutoFunc) err
 	if !isSafeFileName(info.HumpPackageName) {
 		return fmt.Errorf("文件名包含非法字符，拒绝写入")
 	}
-	tPath := filepath.Join(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Server, "router", info.Package, info.HumpPackageName+".go")
+	tPath := filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "router", info.Package, info.HumpPackageName+".go")
 	funcName := fmt.Sprintf("Init%sRouter", info.StructName)
 
 	routerStr := "RouterWithoutAuth"
@@ -302,7 +302,7 @@ func (s *autoCodeTemplate) addTemplateToAst(t string, info request.AutoFunc) err
 
 	stmtStr := fmt.Sprintf("%s%s.%s(\"%s\", %sApi.%s)", info.Abbreviation, routerStr, info.Method, info.Router, info.Abbreviation, info.FuncName)
 	if info.IsPlugin {
-		tPath = filepath.Join(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Server, "plugin", info.Package, "router", info.HumpPackageName+".go")
+		tPath = filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "plugin", info.Package, "router", info.HumpPackageName+".go")
 		stmtStr = fmt.Sprintf("group.%s(\"%s\", api%s.%s)", info.Method, info.Router, info.StructName, info.FuncName)
 		funcName = "Init"
 	}
@@ -370,26 +370,26 @@ func (s *autoCodeTemplate) addTemplateToFile(t string, info request.AutoFunc) er
 		if info.IsAi && info.ApiFunc != "" {
 			getTemplateStr = info.ApiFunc
 		}
-		target = filepath.Join(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Server, "api", "v1", info.Package, info.HumpPackageName+".go")
+		target = filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "api", "v1", info.Package, info.HumpPackageName+".go")
 	case "server.go":
 		if info.IsAi && info.ServerFunc != "" {
 			getTemplateStr = info.ServerFunc
 		}
-		target = filepath.Join(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Server, "service", info.Package, info.HumpPackageName+".go")
+		target = filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "service", info.Package, info.HumpPackageName+".go")
 	case "api.js":
 		if info.IsAi && info.JsFunc != "" {
 			getTemplateStr = info.JsFunc
 		}
-		target = filepath.Join(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Web, "api", info.Package, info.PackageName+".js")
+		target = filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Web, "api", info.Package, info.PackageName+".js")
 	}
 	if info.IsPlugin {
 		switch t {
 		case "api.go":
-			target = filepath.Join(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Server, "plugin", info.Package, "api", info.HumpPackageName+".go")
+			target = filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "plugin", info.Package, "api", info.HumpPackageName+".go")
 		case "server.go":
-			target = filepath.Join(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Server, "plugin", info.Package, "service", info.HumpPackageName+".go")
+			target = filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "plugin", info.Package, "service", info.HumpPackageName+".go")
 		case "api.js":
-			target = filepath.Join(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Web, "plugin", info.Package, "api", info.PackageName+".js")
+			target = filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Web, "plugin", info.Package, "api", info.PackageName+".js")
 		}
 	}
 

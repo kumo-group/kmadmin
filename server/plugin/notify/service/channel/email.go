@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 )
 
 // Email 邮件通道。默认使用系统邮件配置，通道配置填了对应字段时按通道覆盖，
@@ -45,7 +45,7 @@ type smtpProfile struct {
 }
 
 func resolveSMTPProfile(settings Settings) (smtpProfile, error) {
-	base := global.GVA_CONFIG.Email
+	base := global.KMA_CONFIG.Email
 	profile := smtpProfile{
 		host:        base.Host,
 		port:        base.Port,

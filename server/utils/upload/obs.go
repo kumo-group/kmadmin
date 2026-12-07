@@ -9,8 +9,8 @@ import (
 	"time"
 
 	"github.com/huaweicloud/huaweicloud-sdk-go-obs/obs"
-	"github.com/kumo-group/kmadmin/global"
-	"github.com/kumo-group/kmadmin/utils/logger"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/core/logger"
 	pkgerrors "github.com/pkg/errors"
 )
 
@@ -19,7 +19,7 @@ var HuaWeiObs = new(Obs)
 type Obs struct{}
 
 func NewHuaWeiObsClient() (client *obs.ObsClient, err error) {
-	return obs.New(global.GVA_CONFIG.HuaWeiObs.AccessKey, global.GVA_CONFIG.HuaWeiObs.SecretKey, global.GVA_CONFIG.HuaWeiObs.Endpoint)
+	return obs.New(global.KMA_CONFIG.HuaWeiObs.AccessKey, global.KMA_CONFIG.HuaWeiObs.SecretKey, global.KMA_CONFIG.HuaWeiObs.Endpoint)
 }
 
 func (o *Obs) UploadFile(ctx context.Context, file *multipart.FileHeader) (string, string, error) {
@@ -35,7 +35,7 @@ func (o *Obs) UploadFile(ctx context.Context, file *multipart.FileHeader) (strin
 	input := &obs.PutObjectInput{
 		PutObjectBasicInput: obs.PutObjectBasicInput{
 			ObjectOperationInput: obs.ObjectOperationInput{
-				Bucket: global.GVA_CONFIG.HuaWeiObs.Bucket,
+				Bucket: global.KMA_CONFIG.HuaWeiObs.Bucket,
 				Key:    filename,
 			},
 			HttpHeader: obs.HttpHeader{
@@ -57,7 +57,7 @@ func (o *Obs) UploadFile(ctx context.Context, file *multipart.FileHeader) (strin
 		logger.WithCtx(ctx).Mod("upload").Err(err).Error("文件上传失败")
 		return "", "", pkgerrors.Wrap(err, "文件上传失败!")
 	}
-	filepath := global.GVA_CONFIG.HuaWeiObs.Path + "/" + filename
+	filepath := global.KMA_CONFIG.HuaWeiObs.Path + "/" + filename
 	return filepath, filename, err
 }
 
@@ -68,7 +68,7 @@ func (o *Obs) DeleteFile(ctx context.Context, key string) error {
 		return pkgerrors.Wrap(err, "获取华为对象存储对象失败!")
 	}
 	input := &obs.DeleteObjectInput{
-		Bucket: global.GVA_CONFIG.HuaWeiObs.Bucket,
+		Bucket: global.KMA_CONFIG.HuaWeiObs.Bucket,
 		Key:    key,
 	}
 	var output *obs.DeleteObjectOutput
@@ -89,7 +89,7 @@ func (o *Obs) Exists(ctx context.Context, key string) (bool, error) {
 	}
 
 	_, err = client.GetObjectMetadata(&obs.GetObjectMetadataInput{
-		Bucket: global.GVA_CONFIG.HuaWeiObs.Bucket,
+		Bucket: global.KMA_CONFIG.HuaWeiObs.Bucket,
 		Key:    key,
 	})
 	if err != nil {
@@ -118,7 +118,7 @@ func (o *Obs) DeleteFiles(ctx context.Context, keys []string) (failed []DeleteFa
 	}
 
 	output, err := client.DeleteObjects(&obs.DeleteObjectsInput{
-		Bucket:  global.GVA_CONFIG.HuaWeiObs.Bucket,
+		Bucket:  global.KMA_CONFIG.HuaWeiObs.Bucket,
 		Objects: objects,
 		Quiet:   true,
 	})
@@ -155,7 +155,7 @@ func (o *Obs) ListFiles(ctx context.Context, prefix, cursor string, limit int) (
 			Prefix:  prefix,
 			MaxKeys: limit,
 		},
-		Bucket: global.GVA_CONFIG.HuaWeiObs.Bucket,
+		Bucket: global.KMA_CONFIG.HuaWeiObs.Bucket,
 		Marker: cursor,
 	})
 	if err != nil {

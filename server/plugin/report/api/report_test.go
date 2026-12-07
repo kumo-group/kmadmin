@@ -12,7 +12,7 @@ import (
 	"testing"
 
 	"github.com/gin-gonic/gin"
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/internal/testutil"
 	"github.com/kumo-group/kmadmin/plugin/report/model"
 	reportPlugin "github.com/kumo-group/kmadmin/plugin/report/plugin"
@@ -58,29 +58,29 @@ func TestDownloadArtifactReadsPrivateLocalFile(t *testing.T) {
 	testutil.NewMemoryDB(t, model.AllModels()...)
 	privateRoot := t.TempDir()
 	publicRoot := t.TempDir()
-	oldOssType := global.GVA_CONFIG.System.OssType
-	oldStorePath := global.GVA_CONFIG.Local.StorePath
+	oldOssType := global.KMA_CONFIG.System.OssType
+	oldStorePath := global.KMA_CONFIG.Local.StorePath
 	oldReportConfig := reportPlugin.GetConfig()
-	global.GVA_CONFIG.System.OssType = "local"
-	global.GVA_CONFIG.Local.StorePath = publicRoot
+	global.KMA_CONFIG.System.OssType = "local"
+	global.KMA_CONFIG.Local.StorePath = publicRoot
 	value := oldReportConfig
 	value.ArtifactLocalPath = privateRoot
 	reportPlugin.SetConfig(value)
 	t.Cleanup(func() {
-		global.GVA_CONFIG.System.OssType = oldOssType
-		global.GVA_CONFIG.Local.StorePath = oldStorePath
+		global.KMA_CONFIG.System.OssType = oldOssType
+		global.KMA_CONFIG.Local.StorePath = oldStorePath
 		reportPlugin.SetConfig(oldReportConfig)
 	})
 
 	report := model.Report{Name: "月报", Code: "monthly", Status: model.ReportStatusEnabled, Version: 1}
-	require.NoError(t, global.GVA_DB.Create(&report).Error)
+	require.NoError(t, global.KMA_DB.Create(&report).Error)
 	revision := model.Revision{ReportID: report.ID, Revision: 1, SchemaVersion: 1, DefinitionJSON: []byte(`{}`), ContractHash: strings.Repeat("0", 64), AuthorUserID: 1}
-	require.NoError(t, global.GVA_DB.Create(&revision).Error)
+	require.NoError(t, global.KMA_DB.Create(&revision).Error)
 	run := model.Run{ReportID: report.ID, RevisionID: revision.ID, Trigger: model.RunTriggerManual, Format: model.ExportFormatCSV, Status: model.RunStatusSuccess, RequestedBy: 1, RequestedAuthority: 888, IdempotencyKey: "download-private-local"}
-	require.NoError(t, global.GVA_DB.Create(&run).Error)
+	require.NoError(t, global.KMA_DB.Create(&run).Error)
 	content := []byte("name,total\n研发,12\n")
 	artifact := model.Artifact{RunID: run.ID, StorageKey: "private.csv", StorageRoot: privateRoot, FileName: "月报.csv", ContentType: "text/csv", Size: int64(len(content)), SHA256: strings.Repeat("0", 64)}
-	require.NoError(t, global.GVA_DB.Create(&artifact).Error)
+	require.NoError(t, global.KMA_DB.Create(&artifact).Error)
 	require.NoError(t, os.WriteFile(filepath.Join(privateRoot, artifact.StorageKey), content, 0o600))
 
 	recorder := httptest.NewRecorder()
@@ -100,10 +100,10 @@ func TestDownloadArtifactReadsPrivateLocalFile(t *testing.T) {
 
 func TestDownloadArtifactReadsRemoteFileThroughReportPlugin(t *testing.T) {
 	testutil.NewMemoryDB(t, model.AllModels()...)
-	oldOssType := global.GVA_CONFIG.System.OssType
-	global.GVA_CONFIG.System.OssType = "report-test-url"
+	oldOssType := global.KMA_CONFIG.System.OssType
+	global.KMA_CONFIG.System.OssType = "report-test-url"
 	t.Cleanup(func() {
-		global.GVA_CONFIG.System.OssType = oldOssType
+		global.KMA_CONFIG.System.OssType = oldOssType
 	})
 
 	content := []byte("name,total\n研发,12\n")
@@ -116,13 +116,13 @@ func TestDownloadArtifactReadsRemoteFileThroughReportPlugin(t *testing.T) {
 	defer artifactServer.Close()
 
 	report := model.Report{Name: "远端月报", Code: "remote-monthly", Status: model.ReportStatusEnabled, Version: 1}
-	require.NoError(t, global.GVA_DB.Create(&report).Error)
+	require.NoError(t, global.KMA_DB.Create(&report).Error)
 	revision := model.Revision{ReportID: report.ID, Revision: 1, SchemaVersion: 1, DefinitionJSON: []byte(`{}`), ContractHash: strings.Repeat("0", 64), AuthorUserID: 1}
-	require.NoError(t, global.GVA_DB.Create(&revision).Error)
+	require.NoError(t, global.KMA_DB.Create(&revision).Error)
 	run := model.Run{ReportID: report.ID, RevisionID: revision.ID, Trigger: model.RunTriggerManual, Format: model.ExportFormatCSV, Status: model.RunStatusSuccess, RequestedBy: 1, RequestedAuthority: 888, IdempotencyKey: "download-remote"}
-	require.NoError(t, global.GVA_DB.Create(&run).Error)
+	require.NoError(t, global.KMA_DB.Create(&run).Error)
 	artifact := model.Artifact{RunID: run.ID, StorageKey: "remote.csv", StorageURL: artifactServer.URL + "/report.csv", FileName: "远端月报.csv", ContentType: "text/csv", Size: int64(len(content)), SHA256: strings.Repeat("0", 64)}
-	require.NoError(t, global.GVA_DB.Create(&artifact).Error)
+	require.NoError(t, global.KMA_DB.Create(&artifact).Error)
 
 	recorder := httptest.NewRecorder()
 	c, _ := gin.CreateTestContext(recorder)

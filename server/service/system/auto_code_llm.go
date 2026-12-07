@@ -9,9 +9,8 @@ import (
 	"strings"
 
 	"github.com/goccy/go-json"
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/model/common"
-	commonResp "github.com/kumo-group/kmadmin/model/common/response"
 	"github.com/kumo-group/kmadmin/utils/request"
 )
 
@@ -45,12 +44,12 @@ func (s *AutoCodeService) LLMAuto(ctx context.Context, llm common.JSONMap) (inte
 		return nil, fmt.Errorf("上游大模型服务返回非 2xx: status=%d content-type=%s body=%s", res.StatusCode, contentType, bodyPreview)
 	}
 
-	var resStruct commonResp.Response
+	var resStruct common.Response
 	if err = json.Unmarshal(body, &resStruct); err != nil {
 		return nil, fmt.Errorf("解析大模型响应失败: status=%d content-type=%s body=%s err=%w", res.StatusCode, contentType, bodyPreview, err)
 	}
 
-	if resStruct.Code != commonResp.SUCCESS {
+	if resStruct.Code != common.SUCCESS {
 		return nil, fmt.Errorf("大模型服务返回业务错误: code=%d msg=%s body=%s", resStruct.Code, resStruct.Msg, bodyPreview)
 	}
 
@@ -89,7 +88,7 @@ func (s *AutoCodeService) LLMAutoStream(ctx context.Context, llm common.JSONMap)
 }
 
 func buildLLMAutoPath(llm common.JSONMap) (string, error) {
-	if global.GVA_CONFIG.AutoCode.AiPath == "" {
+	if global.KMA_CONFIG.AutoCode.AiPath == "" {
 		return "", errors.New("请先前往插件市场个人中心获取 AiPath 并填写到 config.yaml 中")
 	}
 
@@ -98,7 +97,7 @@ func buildLLMAutoPath(llm common.JSONMap) (string, error) {
 		return "", errors.New("llmAuto 缺少 mode 参数")
 	}
 
-	return strings.ReplaceAll(global.GVA_CONFIG.AutoCode.AiPath, "{FUNC}", mode), nil
+	return strings.ReplaceAll(global.KMA_CONFIG.AutoCode.AiPath, "{FUNC}", mode), nil
 }
 
 func cloneLLMAutoJSONMap(src common.JSONMap) common.JSONMap {

@@ -4,15 +4,15 @@ import (
 	"testing"
 
 	"github.com/gin-gonic/gin"
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 )
 
 func TestRouterRegistersCustomFormPrivateEndpoints(t *testing.T) {
 	gin.SetMode(gin.TestMode)
-	oldPrefix := global.GVA_CONFIG.System.RouterPrefix
-	global.GVA_CONFIG.System.RouterPrefix = "/api"
+	oldPrefix := global.KMA_CONFIG.System.RouterPrefix
+	global.KMA_CONFIG.System.RouterPrefix = "/api"
 	t.Cleanup(func() {
-		global.GVA_CONFIG.System.RouterPrefix = oldPrefix
+		global.KMA_CONFIG.System.RouterPrefix = oldPrefix
 	})
 	engine := gin.New()
 	Router(engine)

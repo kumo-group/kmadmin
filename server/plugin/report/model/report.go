@@ -3,7 +3,7 @@ package model
 import (
 	"time"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/pkg/gorm"
 	"gorm.io/datatypes"
 )
 
@@ -28,7 +28,7 @@ const (
 )
 
 type Report struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	Name                string  `json:"name" gorm:"size:128;not null"`
 	Code                string  `json:"code" gorm:"size:64;not null;uniqueIndex"`
 	Description         string  `json:"description" gorm:"size:1024"`
@@ -47,7 +47,7 @@ type Report struct {
 func (Report) TableName() string { return "gva_reports" }
 
 type Revision struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	ReportID       uint           `json:"reportID" gorm:"not null;uniqueIndex:idx_report_revision;index"`
 	Revision       int            `json:"revision" gorm:"not null;uniqueIndex:idx_report_revision"`
 	SchemaVersion  int            `json:"schemaVersion" gorm:"not null;default:1"`
@@ -60,7 +60,7 @@ type Revision struct {
 func (Revision) TableName() string { return "gva_report_revisions" }
 
 type Grant struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	ReportID    uint `json:"reportID" gorm:"not null;uniqueIndex:idx_report_authority;index"`
 	AuthorityID uint `json:"authorityID" gorm:"not null;uniqueIndex:idx_report_authority;index"`
 	CanView     bool `json:"canView"`
@@ -73,7 +73,7 @@ type Grant struct {
 func (Grant) TableName() string { return "gva_report_grants" }
 
 type Run struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	ReportID           uint           `json:"reportID" gorm:"not null;index"`
 	RevisionID         uint           `json:"revisionID" gorm:"not null;index"`
 	Trigger            string         `json:"trigger" gorm:"size:16;not null;index"`
@@ -101,7 +101,7 @@ type Run struct {
 func (Run) TableName() string { return "gva_report_runs" }
 
 type Artifact struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	RunID       uint       `json:"runID" gorm:"not null;uniqueIndex"`
 	StorageKey  string     `json:"-" gorm:"size:512;not null"`
 	StorageRoot string     `json:"-" gorm:"size:512"`
@@ -116,7 +116,7 @@ type Artifact struct {
 func (Artifact) TableName() string { return "gva_report_artifacts" }
 
 type Schedule struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	ReportID       uint           `json:"reportID" gorm:"not null;index"`
 	Name           string         `json:"name" gorm:"size:128;not null"`
 	Spec           string         `json:"spec" gorm:"size:128;not null"`
@@ -134,7 +134,7 @@ type Schedule struct {
 func (Schedule) TableName() string { return "gva_report_schedules" }
 
 type DeliveryLog struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	RunID       uint       `json:"runID" gorm:"not null;uniqueIndex:idx_report_delivery_recipient;index"`
 	ScheduleID  *uint      `json:"scheduleID,omitempty" gorm:"index"`
 	Recipient   string     `json:"recipient" gorm:"size:255;not null;uniqueIndex:idx_report_delivery_recipient"`

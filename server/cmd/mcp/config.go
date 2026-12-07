@@ -10,8 +10,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/kumo-group/kmadmin/config"
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/config"
+	"github.com/kumo-group/kmadmin/core/global"
 	"gopkg.in/yaml.v3"
 )
 
@@ -38,8 +38,8 @@ func loadStandaloneConfig() (string, error) {
 
 	applyStandaloneDefaults(configPath, &cfg)
 
-	global.GVA_CONFIG.MCP = cfg.MCP
-	global.GVA_CONFIG.AutoCode = cfg.AutoCode
+	global.KMA_CONFIG.MCP = cfg.MCP
+	global.KMA_CONFIG.AutoCode = cfg.AutoCode
 
 	return configPath, nil
 }

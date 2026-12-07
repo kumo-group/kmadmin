@@ -6,11 +6,10 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
+	systemReq "github.com/kumo-group/kmadmin/model/request"
+	"github.com/kumo-group/kmadmin/model/response"
 	"github.com/kumo-group/kmadmin/model/system"
-	systemReq "github.com/kumo-group/kmadmin/model/system/request"
-	"github.com/kumo-group/kmadmin/model/system/response"
-	"github.com/kumo-group/kmadmin/utils"
 	"github.com/kumo-group/kmadmin/utils/datascope"
 	"gorm.io/gorm"
 )
@@ -35,8 +34,8 @@ func (authorityService *AuthorityService) CreateAuthority(ctx context.Context, a
 	auth.SysBaseMenus = nil
 	auth.Users = nil
 	auth.Children = nil
-	err = utils.WithPermissionPublication([]uint{auth.AuthorityId}, func() error {
-		return global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	err = system.WithPermissionPublication([]uint{auth.AuthorityId}, func() error {
+		return global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 			if err := LockPermissionSourceMutation(ctx, tx); err != nil {
 				return err
 			}
@@ -91,8 +90,8 @@ func (authorityService *AuthorityService) CopyAuthority(ctx context.Context, act
 	auth.Users = nil
 	auth.Children = nil
 	auth.PermissionRevision = 0
-	err = utils.WithPermissionPublication([]uint{auth.AuthorityId}, func() error {
-		return global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	err = system.WithPermissionPublication([]uint{auth.AuthorityId}, func() error {
+		return global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 			if err := LockPermissionSourceMutation(ctx, tx); err != nil {
 				return err
 			}
@@ -143,8 +142,8 @@ func (authorityService *AuthorityService) UpdateAuthority(ctx context.Context, a
 			return authority, err
 		}
 	}
-	err = utils.WithPermissionPublication([]uint{auth.AuthorityId}, func() error {
-		return global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	err = system.WithPermissionPublication([]uint{auth.AuthorityId}, func() error {
+		return global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 			if err := LockPermissionSourceMutation(ctx, tx); err != nil {
 				return err
 			}
@@ -201,8 +200,8 @@ func (authorityService *AuthorityService) DeleteAuthority(ctx context.Context, a
 	if err := authorityService.CheckAuthorityIDAuth(ctx, actorID, auth.AuthorityId); err != nil {
 		return err
 	}
-	return utils.WithPermissionPublication([]uint{auth.AuthorityId}, func() error {
-		return global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	return system.WithPermissionPublication([]uint{auth.AuthorityId}, func() error {
+		return global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 			if err := LockPermissionSourceMutation(ctx, tx); err != nil {
 				return err
 			}
@@ -256,13 +255,13 @@ func (authorityService *AuthorityService) DeleteAuthority(ctx context.Context, a
 
 func (authorityService *AuthorityService) GetAuthorityInfoList(ctx context.Context, authorityID uint) (list []system.SysAuthority, err error) {
 	var authority system.SysAuthority
-	err = global.GVA_DB.WithContext(ctx).Where("authority_id = ?", authorityID).First(&authority).Error
+	err = global.KMA_DB.WithContext(ctx).Where("authority_id = ?", authorityID).First(&authority).Error
 	if err != nil {
 		return nil, err
 	}
 	var authorities []system.SysAuthority
-	db := global.GVA_DB.WithContext(ctx).Model(&system.SysAuthority{})
-	if global.GVA_CONFIG.System.UseStrictAuth {
+	db := global.KMA_DB.WithContext(ctx).Model(&system.SysAuthority{})
+	if global.KMA_CONFIG.System.UseStrictAuth {
 		// 当开启了严格树形结构后
 		if *authority.ParentId == 0 {
 			// 只有顶级角色可以修改自己的权限和以下权限
@@ -289,9 +288,9 @@ func (authorityService *AuthorityService) GetAuthorityInfoList(ctx context.Conte
 
 func (authorityService *AuthorityService) GetStructAuthorityList(ctx context.Context, authorityID uint) (list []uint, err error) {
 	var auth system.SysAuthority
-	_ = global.GVA_DB.WithContext(ctx).First(&auth, "authority_id = ?", authorityID).Error
+	_ = global.KMA_DB.WithContext(ctx).First(&auth, "authority_id = ?", authorityID).Error
 	var authorities []system.SysAuthority
-	err = global.GVA_DB.WithContext(ctx).Where("parent_id = ?", authorityID).Find(&authorities).Error
+	err = global.KMA_DB.WithContext(ctx).Where("parent_id = ?", authorityID).Find(&authorities).Error
 	if len(authorities) > 0 {
 		for k := range authorities {
 			list = append(list, authorities[k].AuthorityId)
@@ -308,7 +307,7 @@ func (authorityService *AuthorityService) GetStructAuthorityList(ctx context.Con
 }
 
 func (authorityService *AuthorityService) CheckAuthorityIDAuth(ctx context.Context, authorityID, targetID uint) error {
-	return checkAuthorityIDAuthDB(ctx, global.GVA_DB, authorityID, targetID)
+	return checkAuthorityIDAuthDB(ctx, global.KMA_DB, authorityID, targetID)
 }
 
 //@author: [piexlmax](https://github.com/piexlmax)
@@ -318,14 +317,14 @@ func (authorityService *AuthorityService) CheckAuthorityIDAuth(ctx context.Conte
 //@return: sa system.SysAuthority, err error
 
 func (authorityService *AuthorityService) GetAuthorityInfo(ctx context.Context, auth system.SysAuthority) (sa system.SysAuthority, err error) {
-	err = global.GVA_DB.WithContext(ctx).Where("authority_id = ?", auth.AuthorityId).First(&sa).Error
+	err = global.KMA_DB.WithContext(ctx).Where("authority_id = ?", auth.AuthorityId).First(&sa).Error
 	return sa, err
 }
 
 // SetDataScope 设置角色数据权限。data_scope 取值见 datascope 包常量;
 // 档位为"自定义部门集"(5)时以 deptIds 全量覆盖角色的部门集, 其余档位清空部门集避免残留。
 func (authorityService *AuthorityService) SetDataScope(ctx context.Context, authorityID uint, dataScope int, deptIds []uint) error {
-	return global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	return global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		if err := tx.Model(&system.SysAuthority{}).
 			Where("authority_id = ?", authorityID).
 			Update("data_scope", dataScope).Error; err != nil {
@@ -351,7 +350,7 @@ func (authorityService *AuthorityService) SetDataScope(ctx context.Context, auth
 
 // GetDataScopeDepts 获取角色"自定义部门集"配置的部门ID列表
 func (authorityService *AuthorityService) GetDataScopeDepts(ctx context.Context, authorityID uint) (ids []uint, err error) {
-	err = global.GVA_DB.WithContext(ctx).Model(&system.SysAuthorityDepartment{}).
+	err = global.KMA_DB.WithContext(ctx).Model(&system.SysAuthorityDepartment{}).
 		Where("sys_authority_authority_id = ?", authorityID).Pluck("sys_department_id", &ids).Error
 	return
 }
@@ -377,7 +376,7 @@ func (authorityService *AuthorityService) SetMenuAuthority(ctx context.Context, 
 //@return: err error
 
 func (authorityService *AuthorityService) findChildrenAuthority(ctx context.Context, authority *system.SysAuthority) (err error) {
-	err = global.GVA_DB.WithContext(ctx).Where("parent_id = ?", authority.AuthorityId).Find(&authority.Children).Error
+	err = global.KMA_DB.WithContext(ctx).Where("parent_id = ?", authority.AuthorityId).Find(&authority.Children).Error
 	if len(authority.Children) > 0 {
 		for k := range authority.Children {
 			err = authorityService.findChildrenAuthority(ctx, &authority.Children[k])
@@ -388,7 +387,7 @@ func (authorityService *AuthorityService) findChildrenAuthority(ctx context.Cont
 
 func (authorityService *AuthorityService) GetParentAuthorityID(ctx context.Context, authorityID uint) (parentID uint, err error) {
 	var authority system.SysAuthority
-	err = global.GVA_DB.WithContext(ctx).Where("authority_id = ?", authorityID).First(&authority).Error
+	err = global.KMA_DB.WithContext(ctx).Where("authority_id = ?", authorityID).First(&authority).Error
 	if err != nil {
 		return
 	}
@@ -398,7 +397,7 @@ func (authorityService *AuthorityService) GetParentAuthorityID(ctx context.Conte
 // GetUserIdsByAuthorityId 获取拥有指定角色的所有用户ID
 func (authorityService *AuthorityService) GetUserIdsByAuthorityId(ctx context.Context, authorityId uint) (userIds []uint, err error) {
 	var records []system.SysUserAuthority
-	err = global.GVA_DB.WithContext(ctx).Where("sys_authority_authority_id = ?", authorityId).Find(&records).Error
+	err = global.KMA_DB.WithContext(ctx).Where("sys_authority_authority_id = ?", authorityId).Find(&records).Error
 	if err != nil {
 		return nil, err
 	}
@@ -411,7 +410,7 @@ func (authorityService *AuthorityService) GetUserIdsByAuthorityId(ctx context.Co
 // SetRoleUsers 全量覆盖某角色关联的用户列表
 // 入参：角色ID + 目标用户ID列表，保存时将该角色的关联关系完全替换为传入列表
 func (authorityService *AuthorityService) SetRoleUsers(ctx context.Context, authorityId uint, userIds []uint) error {
-	return global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	return global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		// 1. 查出当前拥有该角色的所有用户ID
 		var existingRecords []system.SysUserAuthority
 		if err := tx.Where("sys_authority_authority_id = ?", authorityId).Find(&existingRecords).Error; err != nil {
@@ -477,7 +476,7 @@ func (authorityService *AuthorityService) SetRoleUsers(ctx context.Context, auth
 // checkNewAuthorityParent preserves the existing strict delegation boundary and
 // rejects cycles without introducing runtime role inheritance.
 func (authorityService *AuthorityService) checkNewAuthorityParent(ctx context.Context, actorID, targetID uint, parent *uint) error {
-	return checkNewAuthorityParentDB(ctx, global.GVA_DB, actorID, targetID, parent)
+	return checkNewAuthorityParentDB(ctx, global.KMA_DB, actorID, targetID, parent)
 }
 
 func checkNewAuthorityParentDB(ctx context.Context, db *gorm.DB, actorID, targetID uint, parent *uint) error {
@@ -487,7 +486,7 @@ func checkNewAuthorityParentDB(ctx context.Context, db *gorm.DB, actorID, target
 	if *parent == targetID {
 		return errors.New("不能把角色设为自身的父角色")
 	}
-	if global.GVA_CONFIG.System.UseStrictAuth && *parent == 0 && actorID == targetID {
+	if global.KMA_CONFIG.System.UseStrictAuth && *parent == 0 && actorID == targetID {
 		var existing system.SysAuthority
 		if err := db.WithContext(ctx).First(&existing, "authority_id = ?", targetID).Error; err != nil {
 			return err
@@ -496,7 +495,7 @@ func checkNewAuthorityParentDB(ctx context.Context, db *gorm.DB, actorID, target
 			return nil
 		}
 	}
-	if global.GVA_CONFIG.System.UseStrictAuth && *parent != actorID {
+	if global.KMA_CONFIG.System.UseStrictAuth && *parent != actorID {
 		if err := checkAuthorityIDAuthDB(ctx, db, actorID, *parent); err != nil {
 			return err
 		}
@@ -520,7 +519,7 @@ func checkNewAuthorityParentDB(ctx context.Context, db *gorm.DB, actorID, target
 }
 
 func checkAuthorityIDAuthDB(ctx context.Context, db *gorm.DB, actorID, targetID uint) error {
-	if !global.GVA_CONFIG.System.UseStrictAuth {
+	if !global.KMA_CONFIG.System.UseStrictAuth {
 		return nil
 	}
 	var actor system.SysAuthority

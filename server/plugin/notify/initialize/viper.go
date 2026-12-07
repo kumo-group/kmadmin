@@ -3,7 +3,7 @@ package initialize
 import (
 	"fmt"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	notifyConfig "github.com/kumo-group/kmadmin/plugin/notify/config"
 	"github.com/kumo-group/kmadmin/plugin/notify/plugin"
 	"github.com/pkg/errors"
@@ -16,19 +16,19 @@ import (
 // bool 无法区分"未配置"和"显式 false"，因此这里用 viper 的 IsSet 判定。
 func Viper() {
 	plugin.Config = notifyConfig.Default()
-	if global.GVA_VP == nil {
+	if global.KMA_VP == nil {
 		plugin.Config.WebhookDenyPrivateNetwork = true
 		return
 	}
-	if err := global.GVA_VP.UnmarshalKey("notify", &plugin.Config); err != nil {
+	if err := global.KMA_VP.UnmarshalKey("notify", &plugin.Config); err != nil {
 		err = errors.Wrap(err, "初始化通知中心配置失败!")
 		zap.L().Error(fmt.Sprintf("%+v", err))
 	}
 	plugin.Config = plugin.Config.WithDefaults()
-	if !global.GVA_VP.IsSet("notify.delivery-worker-enabled") {
+	if !global.KMA_VP.IsSet("notify.delivery-worker-enabled") {
 		plugin.Config.DeliveryWorkerEnabled = true
 	}
-	if !global.GVA_VP.IsSet("notify.webhook-deny-private-network") {
+	if !global.KMA_VP.IsSet("notify.webhook-deny-private-network") {
 		plugin.Config.WebhookDenyPrivateNetwork = true
 	}
 }

@@ -7,52 +7,51 @@ import (
 	"sync"
 	"time"
 
-	datasetReq "github.com/kumo-group/kmadmin/plugin/dataset/model/request"
+	"github.com/kumo-group/kmadmin/core/logger"
+	datasetReq "github.com/kumo-group/kmadmin/plugin/dataset/model"
 	datasetService "github.com/kumo-group/kmadmin/plugin/dataset/service"
-	reportReq "github.com/kumo-group/kmadmin/plugin/report/model/request"
-	reportRes "github.com/kumo-group/kmadmin/plugin/report/model/response"
+	"github.com/kumo-group/kmadmin/plugin/report/model"
 	"github.com/kumo-group/kmadmin/plugin/report/plugin"
-	"github.com/kumo-group/kmadmin/utils/logger"
 )
 
 const maxPreviewConcurrency = 4
 
-func (s ReportService) Preview(ctx context.Context, input reportReq.PreviewReport) (reportRes.PreviewResult, error) {
+func (s ReportService) Preview(ctx context.Context, input model.PreviewReport) (model.PreviewResult, error) {
 	if input.Definition != nil {
 		return s.previewDefinition(ctx, *input.Definition, input.Parameters)
 	}
 	if input.ReportID == 0 {
-		return reportRes.PreviewResult{}, validationError("报表 ID 不合法")
+		return model.PreviewResult{}, validationError("报表 ID 不合法")
 	}
 
 	started := time.Now()
 	detail, err := s.Get(ctx, input.ReportID, input.Draft)
 	if err != nil {
-		return reportRes.PreviewResult{}, err
+		return model.PreviewResult{}, err
 	}
 	if detail.Revision == nil {
-		return reportRes.PreviewResult{}, validationError("报表尚未发布")
+		return model.PreviewResult{}, validationError("报表尚未发布")
 	}
 	if !input.Draft && detail.Report.Status != "enabled" {
-		return reportRes.PreviewResult{}, validationError("报表已停用")
+		return model.PreviewResult{}, validationError("报表已停用")
 	}
 	if input.Draft && !detail.Report.CanEdit {
-		return reportRes.PreviewResult{}, ErrReportForbidden
+		return model.PreviewResult{}, ErrReportForbidden
 	}
 	return executeReportDefinition(ctx, input.ReportID, detail.Revision.ID, detail.Definition, input.Parameters, started)
 }
 
-func (s ReportService) previewDefinition(ctx context.Context, definition reportReq.Definition, parameters map[string]any) (reportRes.PreviewResult, error) {
-	input := reportReq.SaveReport{
+func (s ReportService) previewDefinition(ctx context.Context, definition model.Definition, parameters map[string]any) (model.PreviewResult, error) {
+	input := model.SaveReport{
 		Name:       "内容块预览",
 		Code:       "block_preview",
 		Definition: definition,
 	}
 	if err := normalizeAndValidate(&input); err != nil {
-		return reportRes.PreviewResult{}, err
+		return model.PreviewResult{}, err
 	}
 	if err := validateContracts(ctx, &input.Definition); err != nil {
-		return reportRes.PreviewResult{}, err
+		return model.PreviewResult{}, err
 	}
 	return executeReportDefinition(ctx, 0, 0, input.Definition, parameters, time.Now())
 }
@@ -61,14 +60,14 @@ func executeReportDefinition(
 	ctx context.Context,
 	reportID uint,
 	revisionID uint,
-	definition reportReq.Definition,
+	definition model.Definition,
 	parameters map[string]any,
 	started time.Time,
-) (reportRes.PreviewResult, error) {
+) (model.PreviewResult, error) {
 	runCtx, cancel := context.WithTimeout(ctx, time.Duration(plugin.GetConfig().ExportTimeout)*time.Second)
 	defer cancel()
 	blocks := definition.Blocks
-	results := make([]reportRes.BlockResult, len(blocks))
+	results := make([]model.BlockResult, len(blocks))
 	jobs := make(chan int)
 	workers := maxPreviewConcurrency
 	if workers > len(blocks) {
@@ -81,7 +80,7 @@ func executeReportDefinition(
 			defer wait.Done()
 			for index := range jobs {
 				block := blocks[index]
-				result := reportRes.BlockResult{Key: block.Key, Type: block.Type, Title: block.Title, Chart: block.Chart}
+				result := model.BlockResult{Key: block.Key, Type: block.Type, Title: block.Title, Chart: block.Chart}
 				if block.Type != "text" && block.Type != "image" {
 					query, bindErr := bindBlockQuery(block, definition.Parameters, parameters)
 					if bindErr == nil {
@@ -104,21 +103,21 @@ func executeReportDefinition(
 		case jobs <- index:
 		case <-runCtx.Done():
 			for remaining := index; remaining < len(blocks); remaining++ {
-				results[remaining] = reportRes.BlockResult{Key: blocks[remaining].Key, Type: blocks[remaining].Type, Title: blocks[remaining].Title, Error: safeBlockError(runCtx.Err())}
+				results[remaining] = model.BlockResult{Key: blocks[remaining].Key, Type: blocks[remaining].Type, Title: blocks[remaining].Title, Error: safeBlockError(runCtx.Err())}
 			}
 			close(jobs)
 			wait.Wait()
 			logReportExecution(ctx, reportID, revisionID, results, time.Since(started), runCtx.Err())
-			return reportRes.PreviewResult{ReportID: reportID, RevisionID: revisionID, Blocks: results}, nil
+			return model.PreviewResult{ReportID: reportID, RevisionID: revisionID, Blocks: results}, nil
 		}
 	}
 	close(jobs)
 	wait.Wait()
 	logReportExecution(ctx, reportID, revisionID, results, time.Since(started), nil)
-	return reportRes.PreviewResult{ReportID: reportID, RevisionID: revisionID, Blocks: results}, nil
+	return model.PreviewResult{ReportID: reportID, RevisionID: revisionID, Blocks: results}, nil
 }
 
-func bindBlockQuery(block reportReq.BlockConfig, parameters []reportReq.ParameterConfig, values map[string]any) (query datasetReq.ExecuteDataset, err error) {
+func bindBlockQuery(block model.BlockConfig, parameters []model.ParameterConfig, values map[string]any) (query datasetReq.ExecuteDataset, err error) {
 	query = block.Query
 	query.DatasetCode, query.Revision = block.DatasetCode, block.Revision
 	if query.Parameters == nil {
@@ -168,7 +167,7 @@ func safeBlockError(err error) string {
 	return "报表查询失败"
 }
 
-func logReportExecution(ctx context.Context, reportID, revisionID uint, results []reportRes.BlockResult, duration time.Duration, runErr error) {
+func logReportExecution(ctx context.Context, reportID, revisionID uint, results []model.BlockResult, duration time.Duration, runErr error) {
 	failed, rows := 0, 0
 	for _, result := range results {
 		rows += len(result.Result.Rows)

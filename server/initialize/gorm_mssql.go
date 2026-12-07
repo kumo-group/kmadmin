@@ -12,8 +12,8 @@ package initialize
 import (
 	"time"
 
-	"github.com/kumo-group/kmadmin/config"
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/config"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/initialize/internal"
 
 	"gorm.io/driver/sqlserver"
@@ -23,7 +23,7 @@ import (
 // GormMssql 初始化Mssql数据库
 // Author [LouisZhang](191180776@qq.com)
 func GormMssql() *gorm.DB {
-	m := global.GVA_CONFIG.Mssql
+	m := global.KMA_CONFIG.Mssql
 	if m.Dbname == "" {
 		return nil
 	}

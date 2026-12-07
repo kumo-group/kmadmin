@@ -1,11 +1,11 @@
 package model
 
-import "github.com/kumo-group/kmadmin/global"
+import "github.com/kumo-group/kmadmin/pkg/gorm"
 
 // NotifyConfig 单行运行限制，与 dashboard / report 的做法一致：
 // 单行记录 + 版本号，保存后本实例立即生效，其他实例按版本轮询同步。
 type NotifyConfig struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	Version                   uint64 `json:"version" gorm:"not null;default:1"`
 	MaxReceiversPerMessage    int    `json:"maxReceiversPerMessage" gorm:"not null"`
 	MaxAttempts               int    `json:"maxAttempts" gorm:"not null"`

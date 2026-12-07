@@ -2,10 +2,8 @@ package api
 
 import (
 	"github.com/gin-gonic/gin"
-	"github.com/kumo-group/kmadmin/model/common/response"
+	"github.com/kumo-group/kmadmin/model/common"
 	"github.com/kumo-group/kmadmin/plugin/notify/model"
-	notifyReq "github.com/kumo-group/kmadmin/plugin/notify/model/request"
-	notifyRes "github.com/kumo-group/kmadmin/plugin/notify/model/response"
 )
 
 type deliveryAPI struct{}
@@ -15,13 +13,13 @@ type deliveryAPI struct{}
 // @Summary 分页获取投递记录
 // @Security ApiKeyAuth
 // @Produce application/json
-// @Param data query notifyReq.DeliverySearch true "投递查询条件"
-// @Success 200 {object} response.Response{data=response.PageResult{list=[]notifyRes.DeliveryItem},msg=string} "获取成功"
+// @Param data query model.DeliverySearch true "投递查询条件"
+// @Success 200 {object} common.Response{data=common.PageResult{list=[]model.DeliveryItem},msg=string} "获取成功"
 // @Router /notify/deliveries [get]
 func (a *deliveryAPI) List(c *gin.Context) {
-	var search notifyReq.DeliverySearch
+	var search model.DeliverySearch
 	if err := c.ShouldBindQuery(&search); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	list, total, err := serviceDelivery.List(c.Request.Context(), search)
@@ -29,7 +27,7 @@ func (a *deliveryAPI) List(c *gin.Context) {
 		fail(c, err)
 		return
 	}
-	response.OkWithDetailed(response.PageResult{
+	common.OkWithDetailed(common.PageResult{
 		List: list, Total: total, Page: search.Page, PageSize: search.PageSize,
 	}, "获取成功", c)
 }
@@ -40,13 +38,13 @@ func (a *deliveryAPI) List(c *gin.Context) {
 // @Security ApiKeyAuth
 // @Accept application/json
 // @Produce application/json
-// @Param data body notifyReq.DeliveryResend true "投递记录ID列表"
-// @Success 200 {object} response.Response{data=object{affected=integer},msg=string} "已重新入队"
+// @Param data body model.DeliveryResend true "投递记录ID列表"
+// @Success 200 {object} common.Response{data=object{affected=integer},msg=string} "已重新入队"
 // @Router /notify/delivery/resend [post]
 func (a *deliveryAPI) Resend(c *gin.Context) {
-	var input notifyReq.DeliveryResend
+	var input model.DeliveryResend
 	if err := c.ShouldBindJSON(&input); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	affected, err := serviceDelivery.Resend(c.Request.Context(), input.IDs)
@@ -60,7 +58,7 @@ type configAPI struct{}
 // @Summary 获取通知中心运行配置
 // @Security ApiKeyAuth
 // @Produce application/json
-// @Success 200 {object} response.Response{data=model.NotifyConfig,msg=string} "获取成功"
+// @Success 200 {object} common.Response{data=model.NotifyConfig,msg=string} "获取成功"
 // @Router /notify/config [get]
 func (a *configAPI) Get(c *gin.Context) {
 	record, err := serviceConfig.GetConfig(c.Request.Context())
@@ -73,13 +71,13 @@ func (a *configAPI) Get(c *gin.Context) {
 // @Security ApiKeyAuth
 // @Accept application/json
 // @Produce application/json
-// @Param data body notifyReq.ConfigInput true "运行配置"
-// @Success 200 {object} response.Response{data=model.NotifyConfig,msg=string} "保存成功"
+// @Param data body model.ConfigInput true "运行配置"
+// @Success 200 {object} common.Response{data=model.NotifyConfig,msg=string} "保存成功"
 // @Router /notify/config [put]
 func (a *configAPI) Update(c *gin.Context) {
-	var input notifyReq.ConfigInput
+	var input model.ConfigInput
 	if err := c.ShouldBindJSON(&input); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	record, err := serviceConfig.UpdateConfig(c.Request.Context(), input)
@@ -88,5 +86,5 @@ func (a *configAPI) Update(c *gin.Context) {
 
 var (
 	_ model.NotifyConfig
-	_ notifyRes.DeliveryItem
+	_ model.DeliveryItem
 )

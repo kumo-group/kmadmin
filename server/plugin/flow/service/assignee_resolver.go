@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/model/system"
 	"github.com/kumo-group/kmadmin/plugin/flow/model"
 	"gorm.io/datatypes"
@@ -28,7 +28,7 @@ func (flowService *FlowService) expandAssigneeScope(ctx context.Context, scope m
 			return nil, errors.New("按部门办理人未配置部门")
 		}
 		var ids []uint
-		err := global.GVA_DB.WithContext(ctx).
+		err := global.KMA_DB.WithContext(ctx).
 			Model(&system.SysUserDepartment{}).
 			Where("sys_department_id IN ?", scope.IDs).
 			Distinct("sys_user_id").
@@ -46,7 +46,7 @@ func (flowService *FlowService) expandAssigneeScope(ctx context.Context, scope m
 			return nil, errors.New("按岗位办理人未配置岗位")
 		}
 		var ids []uint
-		err := global.GVA_DB.WithContext(ctx).
+		err := global.KMA_DB.WithContext(ctx).
 			Model(&system.SysUserPosition{}).
 			Where("sys_position_id IN ?", scope.IDs).
 			Distinct("sys_user_id").
@@ -65,14 +65,14 @@ func (flowService *FlowService) expandAssigneeScope(ctx context.Context, scope m
 		}
 		// 多角色关联表
 		var viaAuthority []uint
-		_ = global.GVA_DB.WithContext(ctx).
+		_ = global.KMA_DB.WithContext(ctx).
 			Model(&system.SysUserAuthority{}).
 			Where("sys_authority_authority_id IN ?", scope.IDs).
 			Distinct("sys_user_id").
 			Pluck("sys_user_id", &viaAuthority).Error
 		// 主角色 sys_users.authority_id
 		var viaMain []uint
-		_ = global.GVA_DB.WithContext(ctx).
+		_ = global.KMA_DB.WithContext(ctx).
 			Model(&system.SysUser{}).
 			Where("authority_id IN ?", scope.IDs).
 			Pluck("id", &viaMain).Error
@@ -87,7 +87,7 @@ func (flowService *FlowService) expandAssigneeScope(ctx context.Context, scope m
 			return nil, errors.New("部门负责人办理人未配置部门")
 		}
 		var ids []uint
-		err := global.GVA_DB.WithContext(ctx).
+		err := global.KMA_DB.WithContext(ctx).
 			Model(&system.SysDepartment{}).
 			Where("id IN ?", scope.IDs).
 			Where("leader_id > 0").
@@ -113,7 +113,7 @@ func (flowService *FlowService) expandAssigneeScope(ctx context.Context, scope m
 			return nil, err
 		}
 		var ids []uint
-		if qErr := global.GVA_DB.WithContext(ctx).
+		if qErr := global.KMA_DB.WithContext(ctx).
 			Model(&system.SysUserDepartment{}).
 			Where("sys_department_id = ?", deptID).
 			Distinct("sys_user_id").
@@ -158,7 +158,7 @@ func (flowService *FlowService) starterDeptID(ctx context.Context, starter uint)
 		return 0, errors.New("发起人不存在")
 	}
 	var deptID uint
-	err := global.GVA_DB.WithContext(ctx).
+	err := global.KMA_DB.WithContext(ctx).
 		Model(&system.SysUser{}).
 		Where("id = ?", starter).
 		Pluck("dept_id", &deptID).Error
@@ -174,7 +174,7 @@ func (flowService *FlowService) starterDeptID(ctx context.Context, starter uint)
 // deptLeaderID 取指定部门的负责人 ID（leader_id 为 0 视为未配置）。
 func (flowService *FlowService) deptLeaderID(ctx context.Context, deptID uint) (uint, error) {
 	var leaderID uint
-	err := global.GVA_DB.WithContext(ctx).
+	err := global.KMA_DB.WithContext(ctx).
 		Model(&system.SysDepartment{}).
 		Where("id = ?", deptID).
 		Pluck("leader_id", &leaderID).Error
@@ -193,7 +193,7 @@ func (flowService *FlowService) deptLeaderRecursive(ctx context.Context, deptID 
 	visited := map[uint]struct{}{current: {}}
 	for current != 0 {
 		var dept system.SysDepartment
-		err := global.GVA_DB.WithContext(ctx).
+		err := global.KMA_DB.WithContext(ctx).
 			Select("id, leader_id, ancestors, parent_id").
 			First(&dept, current).Error
 		if err != nil {

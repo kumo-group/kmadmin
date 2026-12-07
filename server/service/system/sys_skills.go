@@ -15,9 +15,9 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/model/request"
 	"github.com/kumo-group/kmadmin/model/system"
-	"github.com/kumo-group/kmadmin/model/system/request"
 	"gopkg.in/yaml.v3"
 )
 
@@ -520,7 +520,7 @@ func (s *SkillsService) toolSkillsDir(tool string) (string, error) {
 	if !ok {
 		return "", errors.New("工具类型不支持")
 	}
-	root := strings.TrimSpace(global.GVA_CONFIG.AutoCode.Root)
+	root := strings.TrimSpace(global.KMA_CONFIG.AutoCode.Root)
 	if root == "" {
 		root = "."
 	}

@@ -4,7 +4,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 )
 
 func TestPluginInitializeGorm_Injection(t *testing.T) {
@@ -25,7 +25,7 @@ func TestPluginInitializeGorm_Injection(t *testing.T) {
 			name: "测试 &model.User{} 注入",
 			fields: fields{
 				Type:        TypePluginInitializeGorm,
-				Path:        filepath.Join(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Server, "plugin", "gva", "initialize", "gorm.go"),
+				Path:        filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "plugin", "gva", "initialize", "gorm.go"),
 				ImportPath:  `"github.com/kumo-group/kmadmin/plugin/gva/model"`,
 				StructName:  "User",
 				PackageName: "model",
@@ -36,7 +36,7 @@ func TestPluginInitializeGorm_Injection(t *testing.T) {
 			name: "测试 new(model.ExaCustomer) 注入",
 			fields: fields{
 				Type:        TypePluginInitializeGorm,
-				Path:        filepath.Join(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Server, "plugin", "gva", "initialize", "gorm.go"),
+				Path:        filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "plugin", "gva", "initialize", "gorm.go"),
 				ImportPath:  `"github.com/kumo-group/kmadmin/plugin/gva/model"`,
 				StructName:  "User",
 				PackageName: "model",
@@ -47,7 +47,7 @@ func TestPluginInitializeGorm_Injection(t *testing.T) {
 			name: "测试 new(model.SysUsers) 注入",
 			fields: fields{
 				Type:        TypePluginInitializeGorm,
-				Path:        filepath.Join(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Server, "plugin", "gva", "initialize", "gorm.go"),
+				Path:        filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "plugin", "gva", "initialize", "gorm.go"),
 				ImportPath:  `"github.com/kumo-group/kmadmin/plugin/gva/model"`,
 				StructName:  "SysUser",
 				PackageName: "model",
@@ -96,7 +96,7 @@ func TestPluginInitializeGorm_Rollback(t *testing.T) {
 			name: "测试 &model.User{} 回滚",
 			fields: fields{
 				Type:        TypePluginInitializeGorm,
-				Path:        filepath.Join(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Server, "plugin", "gva", "initialize", "gorm.go"),
+				Path:        filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "plugin", "gva", "initialize", "gorm.go"),
 				ImportPath:  `"github.com/kumo-group/kmadmin/plugin/gva/model"`,
 				StructName:  "User",
 				PackageName: "model",
@@ -107,7 +107,7 @@ func TestPluginInitializeGorm_Rollback(t *testing.T) {
 			name: "测试 new(model.ExaCustomer) 回滚",
 			fields: fields{
 				Type:        TypePluginInitializeGorm,
-				Path:        filepath.Join(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Server, "plugin", "gva", "initialize", "gorm.go"),
+				Path:        filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "plugin", "gva", "initialize", "gorm.go"),
 				ImportPath:  `"github.com/kumo-group/kmadmin/plugin/gva/model"`,
 				StructName:  "User",
 				PackageName: "model",

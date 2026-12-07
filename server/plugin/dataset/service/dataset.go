@@ -6,24 +6,23 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
+	pgorm "github.com/kumo-group/kmadmin/pkg/gorm"
 	"github.com/kumo-group/kmadmin/plugin/dataset/model"
-	datasetReq "github.com/kumo-group/kmadmin/plugin/dataset/model/request"
-	datasetRes "github.com/kumo-group/kmadmin/plugin/dataset/model/response"
 	"gorm.io/gorm"
 )
 
 type DatasetService struct{}
 
-func (s DatasetService) Create(ctx context.Context, input datasetReq.SaveDataset) (dataset model.Dataset, err error) {
+func (s DatasetService) Create(ctx context.Context, input model.SaveDataset) (dataset model.Dataset, err error) {
 	input, err = normalizeAndValidateSave(input)
 	if err != nil {
 		return dataset, err
 	}
-	if global.GVA_DB == nil {
+	if global.KMA_DB == nil {
 		return dataset, fmt.Errorf("数据库尚未初始化")
 	}
-	err = global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	err = global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		dataset = model.Dataset{
 			Name:        input.Name,
 			Code:        input.Code,
@@ -63,7 +62,7 @@ func (s DatasetService) Create(ctx context.Context, input datasetReq.SaveDataset
 	return dataset, err
 }
 
-func (s DatasetService) Update(ctx context.Context, input datasetReq.SaveDataset) (dataset model.Dataset, err error) {
+func (s DatasetService) Update(ctx context.Context, input model.SaveDataset) (dataset model.Dataset, err error) {
 	if input.ID == 0 {
 		return dataset, fmt.Errorf("数据集 ID 不能为空")
 	}
@@ -71,7 +70,7 @@ func (s DatasetService) Update(ctx context.Context, input datasetReq.SaveDataset
 	if err != nil {
 		return dataset, err
 	}
-	err = global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	err = global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		if err := tx.First(&dataset, input.ID).Error; err != nil {
 			if errors.Is(err, gorm.ErrRecordNotFound) {
 				return ErrDatasetNotFound
@@ -124,10 +123,10 @@ func (s DatasetService) Update(ctx context.Context, input datasetReq.SaveDataset
 }
 
 func (s DatasetService) Publish(ctx context.Context, datasetID uint) (dataset model.Dataset, err error) {
-	if global.GVA_DB == nil {
+	if global.KMA_DB == nil {
 		return dataset, fmt.Errorf("数据库尚未初始化")
 	}
-	err = global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	err = global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		if err := tx.First(&dataset, datasetID).Error; err != nil {
 			if errors.Is(err, gorm.ErrRecordNotFound) {
 				return ErrDatasetNotFound
@@ -149,7 +148,7 @@ func (s DatasetService) Publish(ctx context.Context, datasetID uint) (dataset mo
 			return err
 		}
 		next := draft
-		next.GVA_MODEL = global.GVA_MODEL{}
+		next.KMA_MODEL = pgorm.KMA_MODEL{}
 		next.Revision = draft.Revision + 1
 		next.PublishedAt = nil
 		next.Fields = nil
@@ -181,25 +180,25 @@ func (s DatasetService) Publish(ctx context.Context, datasetID uint) (dataset mo
 	return dataset, err
 }
 
-func (s DatasetService) Get(ctx context.Context, id uint) (detail datasetRes.DatasetDetail, err error) {
-	err = global.GVA_DB.WithContext(ctx).First(&detail.Dataset, id).Error
+func (s DatasetService) Get(ctx context.Context, id uint) (detail model.DatasetDetail, err error) {
+	err = global.KMA_DB.WithContext(ctx).First(&detail.Dataset, id).Error
 	if err != nil {
 		return detail, err
 	}
 	if detail.Dataset.DraftRevisionID != nil {
 		var revision model.DatasetRevision
-		if err = global.GVA_DB.WithContext(ctx).Preload("Fields").Preload("Parameters").Preload("Joins", func(db *gorm.DB) *gorm.DB {
+		if err = global.KMA_DB.WithContext(ctx).Preload("Fields").Preload("Parameters").Preload("Joins", func(db *gorm.DB) *gorm.DB {
 			return db.Order("sort ASC, id ASC")
 		}).First(&revision, *detail.Dataset.DraftRevisionID).Error; err != nil {
 			return detail, err
 		}
 		detail.Revision = &revision
 	}
-	err = global.GVA_DB.WithContext(ctx).Where("dataset_id = ?", id).Order("authority_id").Find(&detail.Grants).Error
+	err = global.KMA_DB.WithContext(ctx).Where("dataset_id = ?", id).Order("authority_id").Find(&detail.Grants).Error
 	return detail, err
 }
 
-func revisionFromRequest(datasetID uint, revision int, input datasetReq.SaveDataset) model.DatasetRevision {
+func revisionFromRequest(datasetID uint, revision int, input model.SaveDataset) model.DatasetRevision {
 	return model.DatasetRevision{
 		DatasetID:       datasetID,
 		Revision:        revision,
@@ -214,7 +213,7 @@ func revisionFromRequest(datasetID uint, revision int, input datasetReq.SaveData
 	}
 }
 
-func fieldsFromRequest(revisionID uint, fields []datasetReq.FieldConfig) []model.DatasetField {
+func fieldsFromRequest(revisionID uint, fields []model.FieldConfig) []model.DatasetField {
 	result := make([]model.DatasetField, 0, len(fields))
 	for _, field := range fields {
 		result = append(result, model.DatasetField{
@@ -229,7 +228,7 @@ func fieldsFromRequest(revisionID uint, fields []datasetReq.FieldConfig) []model
 	return result
 }
 
-func joinsFromRequest(revisionID uint, joins []datasetReq.JoinConfig) []model.DatasetJoin {
+func joinsFromRequest(revisionID uint, joins []model.JoinConfig) []model.DatasetJoin {
 	result := make([]model.DatasetJoin, 0, len(joins))
 	for i, join := range joins {
 		result = append(result, model.DatasetJoin{
@@ -246,7 +245,7 @@ func joinsFromRequest(revisionID uint, joins []datasetReq.JoinConfig) []model.Da
 	return result
 }
 
-func replaceJoins(tx *gorm.DB, revisionID uint, joins []datasetReq.JoinConfig) error {
+func replaceJoins(tx *gorm.DB, revisionID uint, joins []model.JoinConfig) error {
 	if err := tx.Unscoped().Where("revision_id = ?", revisionID).Delete(&model.DatasetJoin{}).Error; err != nil {
 		return err
 	}
@@ -257,7 +256,7 @@ func replaceJoins(tx *gorm.DB, revisionID uint, joins []datasetReq.JoinConfig) e
 	return tx.Create(&entities).Error
 }
 
-func parametersFromRequest(revisionID uint, parameters []datasetReq.ParameterConfig) []model.DatasetParameter {
+func parametersFromRequest(revisionID uint, parameters []model.ParameterConfig) []model.DatasetParameter {
 	result := make([]model.DatasetParameter, 0, len(parameters))
 	for _, parameter := range parameters {
 		result = append(result, model.DatasetParameter{
@@ -270,7 +269,7 @@ func parametersFromRequest(revisionID uint, parameters []datasetReq.ParameterCon
 	return result
 }
 
-func replaceGrants(tx *gorm.DB, datasetID uint, grants []datasetReq.GrantConfig) error {
+func replaceGrants(tx *gorm.DB, datasetID uint, grants []model.GrantConfig) error {
 	if err := tx.Unscoped().Where("dataset_id = ?", datasetID).Delete(&model.DatasetGrant{}).Error; err != nil {
 		return err
 	}
@@ -298,7 +297,7 @@ func replaceGrants(tx *gorm.DB, datasetID uint, grants []datasetReq.GrantConfig)
 func cloneFields(revisionID uint, source []model.DatasetField) []model.DatasetField {
 	result := make([]model.DatasetField, 0, len(source))
 	for _, field := range source {
-		field.GVA_MODEL = global.GVA_MODEL{}
+		field.KMA_MODEL = pgorm.KMA_MODEL{}
 		field.RevisionID = revisionID
 		result = append(result, field)
 	}
@@ -308,7 +307,7 @@ func cloneFields(revisionID uint, source []model.DatasetField) []model.DatasetFi
 func cloneParameters(revisionID uint, source []model.DatasetParameter) []model.DatasetParameter {
 	result := make([]model.DatasetParameter, 0, len(source))
 	for _, parameter := range source {
-		parameter.GVA_MODEL = global.GVA_MODEL{}
+		parameter.KMA_MODEL = pgorm.KMA_MODEL{}
 		parameter.RevisionID = revisionID
 		result = append(result, parameter)
 	}
@@ -318,7 +317,7 @@ func cloneParameters(revisionID uint, source []model.DatasetParameter) []model.D
 func cloneJoins(revisionID uint, source []model.DatasetJoin) []model.DatasetJoin {
 	result := make([]model.DatasetJoin, 0, len(source))
 	for _, join := range source {
-		join.GVA_MODEL = global.GVA_MODEL{}
+		join.KMA_MODEL = pgorm.KMA_MODEL{}
 		join.RevisionID = revisionID
 		result = append(result, join)
 	}

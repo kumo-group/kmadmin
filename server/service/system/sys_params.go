@@ -3,9 +3,9 @@ package system
 import (
 	"context"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
+	systemReq "github.com/kumo-group/kmadmin/model/request"
 	"github.com/kumo-group/kmadmin/model/system"
-	systemReq "github.com/kumo-group/kmadmin/model/system/request"
 	"gorm.io/gorm/clause"
 )
 
@@ -14,35 +14,35 @@ type SysParamsService struct{}
 // CreateSysParams 创建参数记录
 // Author [Mr.奇淼](https://github.com/pixelmaxQm)
 func (sysParamsService *SysParamsService) CreateSysParams(ctx context.Context, sysParams *system.SysParams) (err error) {
-	err = global.GVA_DB.WithContext(ctx).Create(sysParams).Error
+	err = global.KMA_DB.WithContext(ctx).Create(sysParams).Error
 	return err
 }
 
 // DeleteSysParams 删除参数记录
 // Author [Mr.奇淼](https://github.com/pixelmaxQm)
 func (sysParamsService *SysParamsService) DeleteSysParams(ctx context.Context, ID string) (err error) {
-	err = global.GVA_DB.WithContext(ctx).Delete(&system.SysParams{}, "id = ?", ID).Error
+	err = global.KMA_DB.WithContext(ctx).Delete(&system.SysParams{}, "id = ?", ID).Error
 	return err
 }
 
 // DeleteSysParamsByIds 批量删除参数记录
 // Author [Mr.奇淼](https://github.com/pixelmaxQm)
 func (sysParamsService *SysParamsService) DeleteSysParamsByIds(ctx context.Context, IDs []string) (err error) {
-	err = global.GVA_DB.WithContext(ctx).Delete(&[]system.SysParams{}, "id in ?", IDs).Error
+	err = global.KMA_DB.WithContext(ctx).Delete(&[]system.SysParams{}, "id in ?", IDs).Error
 	return err
 }
 
 // UpdateSysParams 更新参数记录
 // Author [Mr.奇淼](https://github.com/pixelmaxQm)
 func (sysParamsService *SysParamsService) UpdateSysParams(ctx context.Context, sysParams system.SysParams) (err error) {
-	err = global.GVA_DB.WithContext(ctx).Model(&system.SysParams{}).Where("id = ?", sysParams.ID).Updates(&sysParams).Error
+	err = global.KMA_DB.WithContext(ctx).Model(&system.SysParams{}).Where("id = ?", sysParams.ID).Updates(&sysParams).Error
 	return err
 }
 
 // GetSysParams 根据ID获取参数记录
 // Author [Mr.奇淼](https://github.com/pixelmaxQm)
 func (sysParamsService *SysParamsService) GetSysParams(ctx context.Context, ID string) (sysParams system.SysParams, err error) {
-	err = global.GVA_DB.WithContext(ctx).Where("id = ?", ID).First(&sysParams).Error
+	err = global.KMA_DB.WithContext(ctx).Where("id = ?", ID).First(&sysParams).Error
 	return
 }
 
@@ -51,7 +51,7 @@ func (sysParamsService *SysParamsService) GetSysParams(ctx context.Context, ID s
 func (sysParamsService *SysParamsService) GetSysParamsInfoList(ctx context.Context, info systemReq.SysParamsSearch) (list []system.SysParams, total int64, err error) {
 	limit, offset := info.LimitOffset()
 	// 创建db
-	db := global.GVA_DB.WithContext(ctx).Model(&system.SysParams{})
+	db := global.KMA_DB.WithContext(ctx).Model(&system.SysParams{})
 	var sysParamss []system.SysParams
 	// 如果有条件搜索 下方会自动创建搜索语句
 	if info.StartCreatedAt != nil && info.EndCreatedAt != nil {
@@ -82,6 +82,6 @@ func (sysParamsService *SysParamsService) GetSysParamsInfoList(ctx context.Conte
 // GetSysParam 根据key获取参数value
 // Author [Mr.奇淼](https://github.com/pixelmaxQm)
 func (sysParamsService *SysParamsService) GetSysParam(ctx context.Context, key string) (param system.SysParams, err error) {
-	err = global.GVA_DB.WithContext(ctx).Where(system.SysParams{Key: key}).First(&param).Error
+	err = global.KMA_DB.WithContext(ctx).Where(system.SysParams{Key: key}).First(&param).Error
 	return
 }

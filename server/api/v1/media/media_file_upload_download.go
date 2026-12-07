@@ -4,12 +4,10 @@ import (
 	"strconv"
 
 	"github.com/gin-gonic/gin"
-	"github.com/kumo-group/kmadmin/model/common/response"
+	"github.com/kumo-group/kmadmin/core/logger"
+	"github.com/kumo-group/kmadmin/model/common"
 	"github.com/kumo-group/kmadmin/model/media"
-	"github.com/kumo-group/kmadmin/model/media/request"
-	exampleRes "github.com/kumo-group/kmadmin/model/media/response"
-	"github.com/kumo-group/kmadmin/utils"
-	"github.com/kumo-group/kmadmin/utils/logger"
+	sysReq "github.com/kumo-group/kmadmin/model/request"
 )
 
 type FileUploadAndDownloadApi struct{}
@@ -30,16 +28,16 @@ func (b *FileUploadAndDownloadApi) UploadFile(c *gin.Context) {
 	classId, _ := strconv.Atoi(c.DefaultPostForm("classId", "0"))
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("接收文件失败!")
-		response.FailWithMessage("接收文件失败", c)
+		common.FailWithMessage("接收文件失败", c)
 		return
 	}
-	file, err = fileUploadAndDownloadService.UploadFile(c.Request.Context(), header, noSave, classId, utils.GetUserID(c)) // 文件上传后拿到文件路径
+	file, err = fileUploadAndDownloadService.UploadFile(c.Request.Context(), header, noSave, classId, sysReq.GetUserID(c)) // 文件上传后拿到文件路径
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("上传文件失败!")
-		response.FailWithMessage("上传文件失败", c)
+		common.FailWithMessage("上传文件失败", c)
 		return
 	}
-	response.OkWithDetailed(exampleRes.FileUploadAndDownloadResponse{File: file}, "上传成功", c)
+	common.OkWithDetailed(media.FileUploadAndDownloadResponse{File: file}, "上传成功", c)
 }
 
 // EditFileName 编辑文件名或者备注
@@ -55,16 +53,16 @@ func (b *FileUploadAndDownloadApi) EditFileName(c *gin.Context) {
 	var file media.FileUploadAndDownload
 	err := c.ShouldBindJSON(&file)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	err = fileUploadAndDownloadService.EditFileName(c.Request.Context(), file)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("编辑失败!")
-		response.FailWithMessage("编辑失败", c)
+		common.FailWithMessage("编辑失败", c)
 		return
 	}
-	response.OkWithMessage("编辑成功", c)
+	common.OkWithMessage("编辑成功", c)
 }
 
 // DeleteFile
@@ -79,15 +77,15 @@ func (b *FileUploadAndDownloadApi) DeleteFile(c *gin.Context) {
 	var file media.FileUploadAndDownload
 	err := c.ShouldBindJSON(&file)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	if err := fileUploadAndDownloadService.DeleteFile(c.Request.Context(), file); err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("删除失败!")
-		response.FailWithMessage("删除失败", c)
+		common.FailWithMessage("删除失败", c)
 		return
 	}
-	response.OkWithMessage("删除成功", c)
+	common.OkWithMessage("删除成功", c)
 }
 
 // GetFileList
@@ -100,19 +98,19 @@ func (b *FileUploadAndDownloadApi) DeleteFile(c *gin.Context) {
 // @Success   200   {object}  response.Response{data=response.PageResult,msg=string}  "分页文件列表,返回包括列表,总数,页码,每页数量"
 // @Router    /fileUploadAndDownload/getFileList [post]
 func (b *FileUploadAndDownloadApi) GetFileList(c *gin.Context) {
-	var pageInfo request.AttachmentCategorySearch
+	var pageInfo media.AttachmentCategorySearch
 	err := c.ShouldBindJSON(&pageInfo)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	list, total, err := fileUploadAndDownloadService.GetFileRecordInfoList(c.Request.Context(), pageInfo)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("获取失败!")
-		response.FailWithMessage("获取失败", c)
+		common.FailWithMessage("获取失败", c)
 		return
 	}
-	response.OkWithDetailed(response.PageResult{
+	common.OkWithDetailed(common.PageResult{
 		List:     list,
 		Total:    total,
 		Page:     pageInfo.Page,
@@ -132,15 +130,15 @@ func (b *FileUploadAndDownloadApi) ImportURL(c *gin.Context) {
 	var file []media.FileUploadAndDownload
 	err := c.ShouldBindJSON(&file)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	if err := fileUploadAndDownloadService.ImportURL(c.Request.Context(), &file); err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("导入URL失败!")
-		response.FailWithMessage("导入URL失败", c)
+		common.FailWithMessage("导入URL失败", c)
 		return
 	}
-	response.OkWithMessage("导入URL成功", c)
+	common.OkWithMessage("导入URL成功", c)
 }
 
 // DeleteFiles 批量删除文件
@@ -148,26 +146,26 @@ func (b *FileUploadAndDownloadApi) ImportURL(c *gin.Context) {
 // @Summary   批量删除文件
 // @Security  ApiKeyAuth
 // @Produce   application/json
-// @Param     data  body      request.FileBatchDeleteReq  true  "文件ID列表"
+// @Param     data  body      media.FileBatchDeleteReq  true  "文件ID列表"
 // @Success   200   {object}  response.Response{data=object,msg=string}  "批量删除结果"
 // @Router    /fileUploadAndDownload/deleteFiles [post]
 func (b *FileUploadAndDownloadApi) DeleteFiles(c *gin.Context) {
-	var req request.FileBatchDeleteReq
+	var req media.FileBatchDeleteReq
 	if err := c.ShouldBindJSON(&req); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	failedIDs, err := fileUploadAndDownloadService.DeleteFiles(c.Request.Context(), req.IDs)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("批量删除失败!")
-		response.FailWithMessage("批量删除失败", c)
+		common.FailWithMessage("批量删除失败", c)
 		return
 	}
 	if len(failedIDs) > 0 {
-		response.OkWithDetailed(gin.H{"failedIds": failedIDs}, "部分文件删除失败", c)
+		common.OkWithDetailed(gin.H{"failedIds": failedIDs}, "部分文件删除失败", c)
 		return
 	}
-	response.OkWithMessage("批量删除成功", c)
+	common.OkWithMessage("批量删除成功", c)
 }
 
 // FindFile 查找单个文件详情
@@ -182,16 +180,16 @@ func (b *FileUploadAndDownloadApi) FindFile(c *gin.Context) {
 	idStr := c.Query("id")
 	id, err := strconv.ParseUint(idStr, 10, 64)
 	if err != nil {
-		response.FailWithMessage("文件ID非法", c)
+		common.FailWithMessage("文件ID非法", c)
 		return
 	}
 	file, err := fileUploadAndDownloadService.GetFileDetail(c.Request.Context(), uint(id))
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("查询失败!")
-		response.FailWithMessage("查询失败", c)
+		common.FailWithMessage("查询失败", c)
 		return
 	}
-	response.OkWithData(file, c)
+	common.OkWithData(file, c)
 }
 
 // ListOssFiles 列举 OSS 存储桶内真实文件
@@ -199,20 +197,20 @@ func (b *FileUploadAndDownloadApi) FindFile(c *gin.Context) {
 // @Summary   列举存储桶文件
 // @Security  ApiKeyAuth
 // @Produce   application/json
-// @Param     data  body      request.ListOssFilesReq  true  "前缀/游标/每页数量"
-// @Success   200   {object}  response.Response{data=object,msg=string}  "存储桶文件列表"
+// @Param     data  body      common.ListOssFilesReq  true  "前缀/游标/每页数量"
+// @Success   200   {object}  common.Response{data=object,msg=string}  "存储桶文件列表"
 // @Router    /fileUploadAndDownload/listOssFiles [post]
 func (b *FileUploadAndDownloadApi) ListOssFiles(c *gin.Context) {
-	var req request.ListOssFilesReq
+	var req media.ListOssFilesReq
 	if err := c.ShouldBindJSON(&req); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	files, nextCursor, hasMore, err := fileUploadAndDownloadService.ListOssFiles(c.Request.Context(), req.Prefix, req.Cursor, req.Limit)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("列举存储桶文件失败!")
-		response.FailWithMessage("列举存储桶文件失败", c)
+		common.FailWithMessage("列举存储桶文件失败", c)
 		return
 	}
-	response.OkWithDetailed(gin.H{"list": files, "nextCursor": nextCursor, "hasMore": hasMore}, "获取成功", c)
+	common.OkWithDetailed(gin.H{"list": files, "nextCursor": nextCursor, "hasMore": hasMore}, "获取成功", c)
 }

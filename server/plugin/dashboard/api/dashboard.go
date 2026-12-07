@@ -6,12 +6,10 @@ import (
 	"strconv"
 
 	"github.com/gin-gonic/gin"
-	commonRes "github.com/kumo-group/kmadmin/model/common/response"
+	"github.com/kumo-group/kmadmin/core/logger"
+	"github.com/kumo-group/kmadmin/model/common"
 	"github.com/kumo-group/kmadmin/plugin/dashboard/model"
-	dashboardReq "github.com/kumo-group/kmadmin/plugin/dashboard/model/request"
-	dashboardRes "github.com/kumo-group/kmadmin/plugin/dashboard/model/response"
 	dashboardSvc "github.com/kumo-group/kmadmin/plugin/dashboard/service"
-	"github.com/kumo-group/kmadmin/utils/logger"
 )
 
 type dashboardAPI struct{}
@@ -22,13 +20,13 @@ type dashboardAPI struct{}
 // @Security ApiKeyAuth
 // @Accept application/json
 // @Produce application/json
-// @Param data body dashboardReq.SaveDashboard true "看板配置"
-// @Success 200 {object} commonRes.Response{data=model.Dashboard,msg=string}
+// @Param data body model.SaveDashboard true "看板配置"
+// @Success 200 {object} common.Response{data=model.Dashboard,msg=string}
 // @Router /dashboard/createDashboard [post]
 func (a *dashboardAPI) CreateDashboard(c *gin.Context) {
-	var input dashboardReq.SaveDashboard
+	var input model.SaveDashboard
 	if err := c.ShouldBindJSON(&input); err != nil {
-		commonRes.FailWithMessage("请求参数不合法", c)
+		common.FailWithMessage("请求参数不合法", c)
 		return
 	}
 	dashboard, err := dashboardService.Create(c.Request.Context(), input)
@@ -36,7 +34,7 @@ func (a *dashboardAPI) CreateDashboard(c *gin.Context) {
 		fail(c, "创建看板失败", err)
 		return
 	}
-	commonRes.OkWithData(dashboard, c)
+	common.OkWithData(dashboard, c)
 }
 
 // UpdateDashboard
@@ -45,13 +43,13 @@ func (a *dashboardAPI) CreateDashboard(c *gin.Context) {
 // @Security ApiKeyAuth
 // @Accept application/json
 // @Produce application/json
-// @Param data body dashboardReq.SaveDashboard true "看板配置"
-// @Success 200 {object} commonRes.Response{data=model.Dashboard,msg=string}
+// @Param data body model.SaveDashboard true "看板配置"
+// @Success 200 {object} common.Response{data=model.Dashboard,msg=string}
 // @Router /dashboard/updateDashboard [put]
 func (a *dashboardAPI) UpdateDashboard(c *gin.Context) {
-	var input dashboardReq.SaveDashboard
+	var input model.SaveDashboard
 	if err := c.ShouldBindJSON(&input); err != nil {
-		commonRes.FailWithMessage("请求参数不合法", c)
+		common.FailWithMessage("请求参数不合法", c)
 		return
 	}
 	dashboard, err := dashboardService.Update(c.Request.Context(), input)
@@ -59,7 +57,7 @@ func (a *dashboardAPI) UpdateDashboard(c *gin.Context) {
 		fail(c, "更新看板失败", err)
 		return
 	}
-	commonRes.OkWithData(dashboard, c)
+	common.OkWithData(dashboard, c)
 }
 
 // DeleteDashboard
@@ -68,19 +66,19 @@ func (a *dashboardAPI) UpdateDashboard(c *gin.Context) {
 // @Security ApiKeyAuth
 // @Produce application/json
 // @Param id query int true "看板 ID"
-// @Success 200 {object} commonRes.Response{msg=string}
+// @Success 200 {object} common.Response{msg=string}
 // @Router /dashboard/deleteDashboard [delete]
 func (a *dashboardAPI) DeleteDashboard(c *gin.Context) {
 	id, err := parseID(c.Query("id"))
 	if err != nil {
-		commonRes.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	if err = dashboardService.Delete(c.Request.Context(), id); err != nil {
 		fail(c, "删除看板失败", err)
 		return
 	}
-	commonRes.OkWithMessage("删除成功", c)
+	common.OkWithMessage("删除成功", c)
 }
 
 // GetDashboardList
@@ -88,13 +86,13 @@ func (a *dashboardAPI) DeleteDashboard(c *gin.Context) {
 // @Summary 分页获取看板列表
 // @Security ApiKeyAuth
 // @Produce application/json
-// @Param data query dashboardReq.DashboardSearch true "筛选和分页"
-// @Success 200 {object} commonRes.Response{data=commonRes.PageResult{list=[]model.Dashboard},msg=string}
+// @Param data query model.DashboardSearch true "筛选和分页"
+// @Success 200 {object} common.Response{data=common.PageResult{list=[]model.Dashboard},msg=string}
 // @Router /dashboard/getDashboardList [get]
 func (a *dashboardAPI) GetDashboardList(c *gin.Context) {
-	var input dashboardReq.DashboardSearch
+	var input model.DashboardSearch
 	if err := c.ShouldBindQuery(&input); err != nil {
-		commonRes.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	input.NormalizePagination()
@@ -103,7 +101,7 @@ func (a *dashboardAPI) GetDashboardList(c *gin.Context) {
 		fail(c, "获取看板列表失败", err)
 		return
 	}
-	commonRes.OkWithDetailed(commonRes.PageResult{
+	common.OkWithDetailed(common.PageResult{
 		List: list, Total: total, Page: input.Page, PageSize: input.PageSize,
 	}, "获取成功", c)
 }
@@ -114,12 +112,12 @@ func (a *dashboardAPI) GetDashboardList(c *gin.Context) {
 // @Security ApiKeyAuth
 // @Produce application/json
 // @Param id query int true "看板 ID"
-// @Success 200 {object} commonRes.Response{data=model.Dashboard,msg=string}
+// @Success 200 {object} common.Response{data=model.Dashboard,msg=string}
 // @Router /dashboard/findDashboard [get]
 func (a *dashboardAPI) FindDashboard(c *gin.Context) {
 	id, err := parseID(c.Query("id"))
 	if err != nil {
-		commonRes.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	dashboard, err := dashboardService.Get(c.Request.Context(), id)
@@ -127,7 +125,7 @@ func (a *dashboardAPI) FindDashboard(c *gin.Context) {
 		fail(c, "获取看板失败", err)
 		return
 	}
-	commonRes.OkWithData(dashboard, c)
+	common.OkWithData(dashboard, c)
 }
 
 // RunDashboard
@@ -136,13 +134,13 @@ func (a *dashboardAPI) FindDashboard(c *gin.Context) {
 // @Security ApiKeyAuth
 // @Accept application/json
 // @Produce application/json
-// @Param data body dashboardReq.RunDashboard true "执行参数"
-// @Success 200 {object} commonRes.Response{data=dashboardRes.DashboardResult,msg=string}
+// @Param data body model.RunDashboard true "执行参数"
+// @Success 200 {object} common.Response{data=model.DashboardResult,msg=string}
 // @Router /dashboard/runDashboard [post]
 func (a *dashboardAPI) RunDashboard(c *gin.Context) {
-	var input dashboardReq.RunDashboard
+	var input model.RunDashboard
 	if err := c.ShouldBindJSON(&input); err != nil || input.DashboardID == 0 {
-		commonRes.FailWithMessage("看板 ID 不合法", c)
+		common.FailWithMessage("看板 ID 不合法", c)
 		return
 	}
 	result, err := dashboardService.RunDashboard(c.Request.Context(), input)
@@ -150,7 +148,7 @@ func (a *dashboardAPI) RunDashboard(c *gin.Context) {
 		fail(c, "执行看板失败", err)
 		return
 	}
-	commonRes.OkWithData(result, c)
+	common.OkWithData(result, c)
 }
 
 // RunPanel
@@ -159,13 +157,13 @@ func (a *dashboardAPI) RunDashboard(c *gin.Context) {
 // @Security ApiKeyAuth
 // @Accept application/json
 // @Produce application/json
-// @Param data body dashboardReq.RunPanel true "执行参数"
-// @Success 200 {object} commonRes.Response{data=dashboardRes.PanelResult,msg=string}
+// @Param data body model.RunPanel true "执行参数"
+// @Success 200 {object} common.Response{data=model.PanelResult,msg=string}
 // @Router /dashboard/runPanel [post]
 func (a *dashboardAPI) RunPanel(c *gin.Context) {
-	var input dashboardReq.RunPanel
+	var input model.RunPanel
 	if err := c.ShouldBindJSON(&input); err != nil || input.PanelID == 0 {
-		commonRes.FailWithMessage("图表 ID 不合法", c)
+		common.FailWithMessage("图表 ID 不合法", c)
 		return
 	}
 	result, err := dashboardService.RunPanel(c.Request.Context(), input)
@@ -173,7 +171,7 @@ func (a *dashboardAPI) RunPanel(c *gin.Context) {
 		fail(c, "执行图表失败", err)
 		return
 	}
-	commonRes.OkWithData(result, c)
+	common.OkWithData(result, c)
 }
 
 // PreviewPanel
@@ -182,13 +180,13 @@ func (a *dashboardAPI) RunPanel(c *gin.Context) {
 // @Security ApiKeyAuth
 // @Accept application/json
 // @Produce application/json
-// @Param data body dashboardReq.PreviewPanel true "预览参数"
-// @Success 200 {object} commonRes.Response{data=dashboardRes.PanelResult,msg=string}
+// @Param data body model.PreviewPanel true "预览参数"
+// @Success 200 {object} common.Response{data=model.PanelResult,msg=string}
 // @Router /dashboard/previewPanel [post]
 func (a *dashboardAPI) PreviewPanel(c *gin.Context) {
-	var input dashboardReq.PreviewPanel
+	var input model.PreviewPanel
 	if err := c.ShouldBindJSON(&input); err != nil {
-		commonRes.FailWithMessage("请求参数不合法", c)
+		common.FailWithMessage("请求参数不合法", c)
 		return
 	}
 	result, err := dashboardService.PreviewPanel(c.Request.Context(), input)
@@ -196,7 +194,7 @@ func (a *dashboardAPI) PreviewPanel(c *gin.Context) {
 		fail(c, "预览图表失败", err)
 		return
 	}
-	commonRes.OkWithData(result, c)
+	common.OkWithData(result, c)
 }
 
 // GetDashboardConfig
@@ -204,7 +202,7 @@ func (a *dashboardAPI) PreviewPanel(c *gin.Context) {
 // @Summary 获取看板运行配置
 // @Security ApiKeyAuth
 // @Produce application/json
-// @Success 200 {object} commonRes.Response{data=model.DashboardConfig,msg=string}
+// @Success 200 {object} common.Response{data=model.DashboardConfig,msg=string}
 // @Router /dashboard/getDashboardConfig [get]
 func (a *dashboardAPI) GetDashboardConfig(c *gin.Context) {
 	value, err := configService.Get(c.Request.Context())
@@ -212,7 +210,7 @@ func (a *dashboardAPI) GetDashboardConfig(c *gin.Context) {
 		fail(c, "获取看板配置失败", err)
 		return
 	}
-	commonRes.OkWithData(value, c)
+	common.OkWithData(value, c)
 }
 
 // UpdateDashboardConfig
@@ -221,13 +219,13 @@ func (a *dashboardAPI) GetDashboardConfig(c *gin.Context) {
 // @Security ApiKeyAuth
 // @Accept application/json
 // @Produce application/json
-// @Param data body dashboardReq.UpdateDashboardConfig true "看板运行配置"
-// @Success 200 {object} commonRes.Response{data=model.DashboardConfig,msg=string}
+// @Param data body model.UpdateDashboardConfig true "看板运行配置"
+// @Success 200 {object} common.Response{data=model.DashboardConfig,msg=string}
 // @Router /dashboard/updateDashboardConfig [put]
 func (a *dashboardAPI) UpdateDashboardConfig(c *gin.Context) {
-	var input dashboardReq.UpdateDashboardConfig
+	var input model.UpdateDashboardConfig
 	if err := c.ShouldBindJSON(&input); err != nil {
-		commonRes.FailWithMessage("请求参数不合法", c)
+		common.FailWithMessage("请求参数不合法", c)
 		return
 	}
 	value, err := configService.Update(c.Request.Context(), input)
@@ -235,7 +233,7 @@ func (a *dashboardAPI) UpdateDashboardConfig(c *gin.Context) {
 		fail(c, "更新看板配置失败", err)
 		return
 	}
-	commonRes.OkWithData(value, c)
+	common.OkWithData(value, c)
 }
 
 func parseID(value string) (uint, error) {
@@ -250,31 +248,31 @@ func fail(c *gin.Context, message string, err error) {
 	logger.WithCtx(c.Request.Context()).Mod("dashboard").Err(err).Error(message)
 	switch {
 	case errors.Is(err, dashboardSvc.ErrDashboardForbidden):
-		commonRes.FailWithDetailed(gin.H{"reason": "forbidden"}, "无看板访问权限", c)
+		common.FailWithDetailed(gin.H{"reason": "forbidden"}, "无看板访问权限", c)
 	case errors.Is(err, dashboardSvc.ErrDashboardNotFound):
-		commonRes.FailWithDetailed(gin.H{"reason": "not_found"}, "看板不存在", c)
+		common.FailWithDetailed(gin.H{"reason": "not_found"}, "看板不存在", c)
 	case errors.Is(err, dashboardSvc.ErrDashboardConflict), errors.Is(err, dashboardSvc.ErrDashboardConfigConflict):
-		commonRes.FailWithDetailed(gin.H{"reason": "conflict"}, err.Error(), c)
+		common.FailWithDetailed(gin.H{"reason": "conflict"}, err.Error(), c)
 	case errors.Is(err, dashboardSvc.ErrDashboardLimit):
-		commonRes.FailWithDetailed(gin.H{"reason": "limit"}, err.Error(), c)
+		common.FailWithDetailed(gin.H{"reason": "limit"}, err.Error(), c)
 	case errors.Is(err, dashboardSvc.ErrDashboardBusy):
-		commonRes.FailWithDetailed(gin.H{"reason": "busy"}, dashboardSvc.ErrDashboardBusy.Error(), c)
+		common.FailWithDetailed(gin.H{"reason": "busy"}, dashboardSvc.ErrDashboardBusy.Error(), c)
 	default:
 		var validation *dashboardSvc.ValidationError
 		if errors.As(err, &validation) {
-			commonRes.FailWithDetailed(gin.H{"reason": "validation"}, validation.Error(), c)
+			common.FailWithDetailed(gin.H{"reason": "validation"}, validation.Error(), c)
 			return
 		}
 		traceID := logger.FromCtx(c.Request.Context()).GetTraceID()
 		if traceID == "" {
-			commonRes.FailWithMessage(message, c)
+			common.FailWithMessage(message, c)
 			return
 		}
-		commonRes.FailWithDetailed(gin.H{"traceID": traceID, "reason": "internal"}, message+"，请联系管理员", c)
+		common.FailWithDetailed(gin.H{"traceID": traceID, "reason": "internal"}, message+"，请联系管理员", c)
 	}
 }
 
 var (
 	_ = model.Dashboard{}
-	_ = dashboardRes.DashboardResult{}
+	_ = model.DashboardResult{}
 )

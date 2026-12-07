@@ -1,11 +1,11 @@
 package system
 
 import (
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/pkg/gorm"
 )
 
 type SysBaseMenu struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	MenuLevel     uint                          `json:"-"`
 	ParentId      uint                          `json:"parentId" gorm:"comment:父菜单ID"`     // 父菜单ID
 	Path          string                        `json:"path" gorm:"comment:路由path"`        // 路由path
@@ -34,7 +34,7 @@ type Meta struct {
 }
 
 type SysBaseMenuParameter struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	SysBaseMenuID uint
 	Type          string `json:"type" gorm:"comment:地址栏携带参数为params还是query"` // 地址栏携带参数为params还是query
 	Key           string `json:"key" gorm:"comment:地址栏携带参数的key"`            // 地址栏携带参数的key

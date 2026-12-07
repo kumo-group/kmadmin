@@ -9,11 +9,10 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/core/logger"
 	"github.com/kumo-group/kmadmin/plugin/flow/model"
-	flowReq "github.com/kumo-group/kmadmin/plugin/flow/model/request"
 	"github.com/kumo-group/kmadmin/utils/datascope"
-	"github.com/kumo-group/kmadmin/utils/logger"
 	"gorm.io/gorm"
 )
 
@@ -23,7 +22,7 @@ type TimeoutService struct{}
 
 // ProcessBatch claims and handles one bounded batch of overdue approval tasks.
 func (s *TimeoutService) ProcessBatch(ctx context.Context, workerID string, now time.Time) (int, error) {
-	if global.GVA_DB == nil {
+	if global.KMA_DB == nil {
 		return 0, nil
 	}
 	config := RuntimeFlowConfig()
@@ -34,7 +33,7 @@ func (s *TimeoutService) ProcessBatch(ctx context.Context, workerID string, now 
 	if workerID == "" {
 		workerID = "flow-timeout:" + uuid.NewString()
 	}
-	db := global.GVA_DB.WithContext(datascope.WithSystem(ctx))
+	db := global.KMA_DB.WithContext(datascope.WithSystem(ctx))
 	candidates := timeoutCandidateQuery(db, now, config.NotifyMaxAttempts)
 	var count int64
 	if err := candidates.Count(&count).Error; err != nil || count == 0 {
@@ -119,11 +118,11 @@ func (s *TimeoutService) processClaimedTask(
 	case "remind":
 		err = s.processReminder(ctx, &task, config, now)
 	case "auto_approve":
-		_, err = (&TaskService{}).completeSystem(ctx, flowReq.CompleteTask{
+		_, err = (&TaskService{}).completeSystem(ctx, model.CompleteTask{
 			TaskID: task.ID, Action: model.StepActionApprove, Comment: "系统超时自动同意",
 		})
 	case "auto_reject":
-		_, err = (&TaskService{}).completeSystem(ctx, flowReq.CompleteTask{
+		_, err = (&TaskService{}).completeSystem(ctx, model.CompleteTask{
 			TaskID: task.ID, Action: model.StepActionReject, Comment: "系统超时自动驳回",
 		})
 	default:
@@ -133,7 +132,7 @@ func (s *TimeoutService) processClaimedTask(
 		return nil
 	}
 	if recordErr := recordTimeoutFailure(
-		global.GVA_DB.WithContext(datascope.WithSystem(ctx)), task, now, config.NotifyMaxAttempts, err,
+		global.KMA_DB.WithContext(datascope.WithSystem(ctx)), task, now, config.NotifyMaxAttempts, err,
 	); recordErr != nil {
 		return errors.Join(err, recordErr)
 	}
@@ -146,7 +145,7 @@ func (s *TimeoutService) processReminder(
 	config model.FlowConfig,
 	now time.Time,
 ) error {
-	db := global.GVA_DB.WithContext(datascope.WithSystem(ctx))
+	db := global.KMA_DB.WithContext(datascope.WithSystem(ctx))
 	if task.TimeoutLastError == "" {
 		result := db.Model(new(model.FlowTask)).
 			Where(
@@ -273,7 +272,7 @@ func StartTimeoutWorker(ctx context.Context) {
 }
 
 func pollTimeoutWorker(ctx context.Context, workerID string, config model.FlowConfig) error {
-	if global.GVA_DB == nil || !config.TimeoutWorkerEnabled {
+	if global.KMA_DB == nil || !config.TimeoutWorkerEnabled {
 		return nil
 	}
 	_, err := (&TimeoutService{}).ProcessBatch(ctx, workerID, time.Now().UTC())

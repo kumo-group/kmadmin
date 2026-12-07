@@ -4,11 +4,11 @@ import (
 	"errors"
 
 	"github.com/gin-gonic/gin"
-	"github.com/kumo-group/kmadmin/model/common/response"
-	systemReq "github.com/kumo-group/kmadmin/model/system/request"
-	systemRes "github.com/kumo-group/kmadmin/model/system/response"
+	"github.com/kumo-group/kmadmin/core/logger"
+	"github.com/kumo-group/kmadmin/model/common"
+	systemReq "github.com/kumo-group/kmadmin/model/request"
+	systemRes "github.com/kumo-group/kmadmin/model/response"
 	systemService "github.com/kumo-group/kmadmin/service/system"
-	"github.com/kumo-group/kmadmin/utils/logger"
 )
 
 type LogViewerApi struct{}
@@ -19,12 +19,12 @@ type LogViewerApi struct{}
 // @Security  ApiKeyAuth
 // @Produce   application/json
 // @Param     month  query     string  true  "月份(YYYY-MM)"
-// @Success   200    {object}  response.Response{data=systemRes.LogDateList,msg=string}  "返回日志日期和文件数量"
+// @Success   200    {object}  common.Response{data=systemRes.LogDateList,msg=string}  "返回日志日期和文件数量"
 // @Router    /logViewer/dates [get]
 func (l *LogViewerApi) GetLogDates(c *gin.Context) {
 	var query systemReq.LogMonthQuery
 	if err := c.ShouldBindQuery(&query); err != nil {
-		response.FailWithMessage("参数错误", c)
+		common.FailWithMessage("参数错误", c)
 		return
 	}
 	var data systemRes.LogDateList
@@ -33,7 +33,7 @@ func (l *LogViewerApi) GetLogDates(c *gin.Context) {
 		failLogViewerRequest(c, err, "获取日志日期失败")
 		return
 	}
-	response.OkWithDetailed(data, "获取成功", c)
+	common.OkWithDetailed(data, "获取成功", c)
 }
 
 // GetLogFiles
@@ -42,12 +42,12 @@ func (l *LogViewerApi) GetLogDates(c *gin.Context) {
 // @Security  ApiKeyAuth
 // @Produce   application/json
 // @Param     date  query     string  true  "日期(YYYY-MM-DD)"
-// @Success   200   {object}  response.Response{data=systemRes.LogFileList,msg=string}  "返回递归日志文件列表"
+// @Success   200   {object}  common.Response{data=systemRes.LogFileList,msg=string}  "返回递归日志文件列表"
 // @Router    /logViewer/files [get]
 func (l *LogViewerApi) GetLogFiles(c *gin.Context) {
 	var query systemReq.LogDateQuery
 	if err := c.ShouldBindQuery(&query); err != nil {
-		response.FailWithMessage("参数错误", c)
+		common.FailWithMessage("参数错误", c)
 		return
 	}
 	var data systemRes.LogFileList
@@ -56,7 +56,7 @@ func (l *LogViewerApi) GetLogFiles(c *gin.Context) {
 		failLogViewerRequest(c, err, "获取日志文件失败")
 		return
 	}
-	response.OkWithDetailed(data, "获取成功", c)
+	common.OkWithDetailed(data, "获取成功", c)
 }
 
 // GetLogContent
@@ -67,12 +67,12 @@ func (l *LogViewerApi) GetLogFiles(c *gin.Context) {
 // @Param     date    query     string  true   "日期(YYYY-MM-DD)"
 // @Param     path    query     string  true   "日期目录内的日志相对路径"
 // @Param     cursor  query     int     false  "向前读取的字节游标"
-// @Success   200     {object}  response.Response{data=systemRes.LogContent,msg=string}  "返回最多500行且不超过2MiB的日志内容"
+// @Success   200     {object}  common.Response{data=systemRes.LogContent,msg=string}  "返回最多500行且不超过2MiB的日志内容"
 // @Router    /logViewer/content [get]
 func (l *LogViewerApi) GetLogContent(c *gin.Context) {
 	var query systemReq.LogContentQuery
 	if err := c.ShouldBindQuery(&query); err != nil {
-		response.FailWithMessage("参数错误", c)
+		common.FailWithMessage("参数错误", c)
 		return
 	}
 	var data systemRes.LogContent
@@ -81,7 +81,7 @@ func (l *LogViewerApi) GetLogContent(c *gin.Context) {
 		failLogViewerRequest(c, err, "读取日志内容失败")
 		return
 	}
-	response.OkWithDetailed(data, "获取成功", c)
+	common.OkWithDetailed(data, "获取成功", c)
 }
 
 func failLogViewerRequest(c *gin.Context, err error, logMessage string) {
@@ -101,5 +101,5 @@ func failLogViewerRequest(c *gin.Context, err error, logMessage string) {
 	case errors.Is(err, systemService.ErrLogRootUnavailable):
 		message = "日志目录不可读取"
 	}
-	response.FailWithMessage(message, c)
+	common.FailWithMessage(message, c)
 }

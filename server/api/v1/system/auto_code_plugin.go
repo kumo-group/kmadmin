@@ -6,12 +6,12 @@ import (
 	"path/filepath"
 
 	"github.com/gin-gonic/gin"
-	"github.com/kumo-group/kmadmin/global"
-	"github.com/kumo-group/kmadmin/model/common/response"
-	"github.com/kumo-group/kmadmin/model/system/request"
-	systemRes "github.com/kumo-group/kmadmin/model/system/response"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/core/logger"
+	"github.com/kumo-group/kmadmin/model/common"
+	"github.com/kumo-group/kmadmin/model/request"
+	systemRes "github.com/kumo-group/kmadmin/model/response"
 	"github.com/kumo-group/kmadmin/plugin/plugin-tool/utils"
-	"github.com/kumo-group/kmadmin/utils/logger"
 )
 
 type AutoCodePluginApi struct{}
@@ -24,12 +24,12 @@ type AutoCodePluginApi struct{}
 // @Produce   application/json
 // @Param     plug  formData  file                                              true  "this is a test file"
 // @Param     parentPlugin  formData  string                                    false  "optional parent plugin"
-// @Success   200   {object}  response.Response{data=[]interface{},msg=string}  "安装插件成功"
+// @Success   200   {object}  common.Response{data=[]interface{},msg=string}  "安装插件成功"
 // @Router    /autoCode/installPlugin [post]
 func (a *AutoCodePluginApi) Install(c *gin.Context) {
 	header, err := c.FormFile("plug")
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	parentPlugin := c.PostForm("parentPlugin")
@@ -43,10 +43,10 @@ func (a *AutoCodePluginApi) Install(c *gin.Context) {
 		serverStr = "server端插件未成功安装，请按照文档自行解压安装，如果为纯前端插件请忽略此条提示"
 	}
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
-	response.OkWithData([]interface{}{
+	common.OkWithData([]interface{}{
 		gin.H{
 			"code": web,
 			"msg":  webStr,
@@ -64,17 +64,17 @@ func (a *AutoCodePluginApi) Install(c *gin.Context) {
 // @accept    application/json
 // @Produce   application/json
 // @Param     plugName  query    string  true  "插件名称"
-// @Success   200   {object}  response.Response{data=map[string]interface{},msg=string}  "打包插件成功"
+// @Success   200   {object}  common.Response{data=map[string]interface{},msg=string}  "打包插件成功"
 // @Router    /autoCode/pubPlug [post]
 func (a *AutoCodePluginApi) Packaged(c *gin.Context) {
 	plugName := c.Query("plugName")
 	zipPath, err := autoCodePluginService.PubPlug(plugName)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("打包失败!")
-		response.FailWithMessage("打包失败"+err.Error(), c)
+		common.FailWithMessage("打包失败"+err.Error(), c)
 		return
 	}
-	response.OkWithMessage(fmt.Sprintf("打包成功,文件路径为:%s", zipPath), c)
+	common.OkWithMessage(fmt.Sprintf("打包成功,文件路径为:%s", zipPath), c)
 }
 
 // InitMenu
@@ -83,22 +83,22 @@ func (a *AutoCodePluginApi) Packaged(c *gin.Context) {
 // @Security  ApiKeyAuth
 // @accept    application/json
 // @Produce   application/json
-// @Success   200   {object}  response.Response{data=map[string]interface{},msg=string}  "打包插件成功"
+// @Success   200   {object}  common.Response{data=map[string]interface{},msg=string}  "打包插件成功"
 // @Router    /autoCode/initMenu [post]
 func (a *AutoCodePluginApi) InitMenu(c *gin.Context) {
 	var menuInfo request.InitMenu
 	err := c.ShouldBindJSON(&menuInfo)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	err = autoCodePluginService.InitMenu(c.Request.Context(), menuInfo)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("创建初始化Menu失败!")
-		response.FailWithMessage("创建初始化Menu失败"+err.Error(), c)
+		common.FailWithMessage("创建初始化Menu失败"+err.Error(), c)
 		return
 	}
-	response.OkWithMessage("文件变更成功", c)
+	common.OkWithMessage("文件变更成功", c)
 }
 
 // InitAPI
@@ -107,22 +107,22 @@ func (a *AutoCodePluginApi) InitMenu(c *gin.Context) {
 // @Security  ApiKeyAuth
 // @accept    application/json
 // @Produce   application/json
-// @Success   200   {object}  response.Response{data=map[string]interface{},msg=string}  "打包插件成功"
+// @Success   200   {object}  common.Response{data=map[string]interface{},msg=string}  "打包插件成功"
 // @Router    /autoCode/initAPI [post]
 func (a *AutoCodePluginApi) InitAPI(c *gin.Context) {
 	var apiInfo request.InitApi
 	err := c.ShouldBindJSON(&apiInfo)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	err = autoCodePluginService.InitAPI(c.Request.Context(), apiInfo)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("创建初始化API失败!")
-		response.FailWithMessage("创建初始化API失败"+err.Error(), c)
+		common.FailWithMessage("创建初始化API失败"+err.Error(), c)
 		return
 	}
-	response.OkWithMessage("文件变更成功", c)
+	common.OkWithMessage("文件变更成功", c)
 }
 
 // InitDictionary
@@ -131,22 +131,22 @@ func (a *AutoCodePluginApi) InitAPI(c *gin.Context) {
 // @Security  ApiKeyAuth
 // @accept    application/json
 // @Produce   application/json
-// @Success   200   {object}  response.Response{data=map[string]interface{},msg=string}  "打包插件成功"
+// @Success   200   {object}  common.Response{data=map[string]interface{},msg=string}  "打包插件成功"
 // @Router    /autoCode/initDictionary [post]
 func (a *AutoCodePluginApi) InitDictionary(c *gin.Context) {
 	var dictInfo request.InitDictionary
 	err := c.ShouldBindJSON(&dictInfo)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	err = autoCodePluginService.InitDictionary(c.Request.Context(), dictInfo)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("创建初始化Dictionary失败!")
-		response.FailWithMessage("创建初始化Dictionary失败"+err.Error(), c)
+		common.FailWithMessage("创建初始化Dictionary失败"+err.Error(), c)
 		return
 	}
-	response.OkWithMessage("文件变更成功", c)
+	common.OkWithMessage("文件变更成功", c)
 }
 
 // GetPluginList
@@ -154,11 +154,11 @@ func (a *AutoCodePluginApi) InitDictionary(c *gin.Context) {
 // @Summary   获取插件列表
 // @Security  ApiKeyAuth
 // @Produce   application/json
-// @Success   200   {object}  response.Response{data=[]systemRes.PluginInfo}  "获取插件列表成功"
+// @Success   200   {object}  common.Response{data=[]systemRes.PluginInfo}  "获取插件列表成功"
 // @Router    /autoCode/getPluginList [get]
 func (a *AutoCodePluginApi) GetPluginList(c *gin.Context) {
-	serverDir := filepath.Join(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Server, "plugin")
-	webDir := filepath.Join(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Web, "plugin")
+	serverDir := filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "plugin")
+	webDir := filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Web, "plugin")
 
 	serverEntries, _ := os.ReadDir(serverDir)
 	webEntries, _ := os.ReadDir(webDir)
@@ -195,7 +195,7 @@ func (a *AutoCodePluginApi) GetPluginList(c *gin.Context) {
 		})
 	}
 
-	response.OkWithDetailed(list, "获取成功", c)
+	common.OkWithDetailed(list, "获取成功", c)
 }
 
 // Remove
@@ -205,7 +205,7 @@ func (a *AutoCodePluginApi) GetPluginList(c *gin.Context) {
 // @Produce   application/json
 // @Param     pluginName  query    string  true  "插件名称"
 // @Param     pluginType  query    string  true  "插件类型"
-// @Success   200   {object}  response.Response{msg=string}  "删除插件成功"
+// @Success   200   {object}  common.Response{msg=string}  "删除插件成功"
 // @Router    /autoCode/removePlugin [post]
 func (a *AutoCodePluginApi) Remove(c *gin.Context) {
 	pluginName := c.Query("pluginName")
@@ -213,8 +213,8 @@ func (a *AutoCodePluginApi) Remove(c *gin.Context) {
 	err := autoCodePluginService.Remove(c.Request.Context(), pluginName, pluginType)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("删除失败!")
-		response.FailWithMessage("删除失败"+err.Error(), c)
+		common.FailWithMessage("删除失败"+err.Error(), c)
 		return
 	}
-	response.OkWithMessage("删除成功", c)
+	common.OkWithMessage("删除成功", c)
 }

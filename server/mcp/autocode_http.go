@@ -3,9 +3,9 @@ package mcpTool
 import (
 	"context"
 
-	commonReq "github.com/kumo-group/kmadmin/model/common/request"
+	"github.com/kumo-group/kmadmin/model/common"
+	systemReq "github.com/kumo-group/kmadmin/model/request"
 	model "github.com/kumo-group/kmadmin/model/system"
-	systemReq "github.com/kumo-group/kmadmin/model/system/request"
 )
 
 func fetchAutoCodePackages(ctx context.Context) ([]model.SysAutoCodePackage, error) {
@@ -17,7 +17,7 @@ func fetchAutoCodePackages(ctx context.Context) ([]model.SysAutoCodePackage, err
 }
 
 func fetchAutoCodeHistories(ctx context.Context) ([]model.SysAutoCodeHistory, error) {
-	resp, err := postUpstream[pageResultData[[]model.SysAutoCodeHistory]](ctx, "/autoCode/getSysHistory", commonReq.PageInfo{
+	resp, err := postUpstream[pageResultData[[]model.SysAutoCodeHistory]](ctx, "/autoCode/getSysHistory", common.PageInfo{
 		Page:     1,
 		PageSize: 10000,
 	})
@@ -38,11 +38,11 @@ func createAutoCodeModule(ctx context.Context, info systemReq.AutoCode) error {
 }
 
 func deleteAutoCodePackage(ctx context.Context, id uint) error {
-	_, err := postUpstream[map[string]any](ctx, "/autoCode/delPackage", commonReq.GetById{ID: int(id)})
+	_, err := postUpstream[map[string]any](ctx, "/autoCode/delPackage", common.GetById{ID: int(id)})
 	return err
 }
 
 func deleteAutoCodeHistory(ctx context.Context, id uint) error {
-	_, err := postUpstream[map[string]any](ctx, "/autoCode/delSysHistory", commonReq.GetById{ID: int(id)})
+	_, err := postUpstream[map[string]any](ctx, "/autoCode/delSysHistory", common.GetById{ID: int(id)})
 	return err
 }

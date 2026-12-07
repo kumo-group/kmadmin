@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/internal/testutil"
 	sysModel "github.com/kumo-group/kmadmin/model/system"
 	"github.com/kumo-group/kmadmin/task"
@@ -18,7 +18,7 @@ import (
 
 // setupTimedTaskTestDB 内存库 + 必需表(runner 失败路径会查 sys_user_authority 发告警)。
 // 复用 testutil.NewMemoryDB：内部完成 nop logger 兜底、sqlite :memory:、AutoMigrate、
-// 赋值 global.GVA_DB 并在 t.Cleanup 还原，替代原先手写的整套样板。
+// 赋值 global.KMA_DB 并在 t.Cleanup 还原，替代原先手写的整套样板。
 func setupTimedTaskTestDB(t *testing.T) {
 	t.Helper()
 	testutil.NewMemoryDB(t, &sysModel.SysTimedTask{}, &sysModel.SysTimedTaskLog{}, &sysModel.SysUserAuthority{})
@@ -27,7 +27,7 @@ func setupTimedTaskTestDB(t *testing.T) {
 func lastLog(t *testing.T) sysModel.SysTimedTaskLog {
 	t.Helper()
 	var row sysModel.SysTimedTaskLog
-	if err := global.GVA_DB.Order("id desc").First(&row).Error; err != nil {
+	if err := global.KMA_DB.Order("id desc").First(&row).Error; err != nil {
 		t.Fatalf("读日志失败: %v", err)
 	}
 	return row

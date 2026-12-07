@@ -4,15 +4,15 @@ import (
 	"time"
 
 	oracle "github.com/dzwvip/gorm-oracle"
-	"github.com/kumo-group/kmadmin/config"
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/config"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/initialize/internal"
 	"gorm.io/gorm"
 )
 
 // GormOracle 初始化oracle数据库
 func GormOracle() *gorm.DB {
-	m := global.GVA_CONFIG.Oracle
+	m := global.KMA_CONFIG.Oracle
 	return initOracleDatabase(m)
 }
 

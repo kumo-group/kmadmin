@@ -3,7 +3,7 @@ package testutil
 import (
 	"testing"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"gorm.io/gorm"
 )
 
@@ -16,18 +16,18 @@ type dummyModel struct {
 func (dummyModel) TableName() string { return "testutil_dummy_models" }
 
 func TestNewMemoryDB_AssignsGlobalAndMigrates(t *testing.T) {
-	old := global.GVA_DB
-	t.Cleanup(func() { global.GVA_DB = old })
+	old := global.KMA_DB
+	t.Cleanup(func() { global.KMA_DB = old })
 
 	db := NewMemoryDB(t, &dummyModel{})
 	if db == nil {
 		t.Fatal("NewMemoryDB 返回 nil")
 	}
-	if global.GVA_DB == nil {
-		t.Fatal("global.GVA_DB 未被赋值")
+	if global.KMA_DB == nil {
+		t.Fatal("global.KMA_DB 未被赋值")
 	}
-	if global.GVA_DB != db {
-		t.Fatal("global.GVA_DB 与返回值不一致")
+	if global.KMA_DB != db {
+		t.Fatal("global.KMA_DB 与返回值不一致")
 	}
 
 	// 验证 AutoMigrate 已建表
@@ -44,22 +44,22 @@ func TestNewMemoryDB_AssignsGlobalAndMigrates(t *testing.T) {
 func TestNewMemoryDB_RestoresOldValueOnCleanup(t *testing.T) {
 	// 先放一个已知的旧值
 	sentinel := &gorm.DB{}
-	old := global.GVA_DB
-	global.GVA_DB = sentinel
-	t.Cleanup(func() { global.GVA_DB = old })
+	old := global.KMA_DB
+	global.KMA_DB = sentinel
+	t.Cleanup(func() { global.KMA_DB = old })
 
 	sub := &fakeT{TB: t}
 	NewMemoryDB(sub, &dummyModel{})
 	sub.runCleanup()
 
-	if global.GVA_DB != sentinel {
-		t.Fatal("cleanup 未还原 global.GVA_DB 到旧值")
+	if global.KMA_DB != sentinel {
+		t.Fatal("cleanup 未还原 global.KMA_DB 到旧值")
 	}
 }
 
 func TestNewMemoryDB_OptionsChain(t *testing.T) {
-	old := global.GVA_DB
-	t.Cleanup(func() { global.GVA_DB = old })
+	old := global.KMA_DB
+	t.Cleanup(func() { global.KMA_DB = old })
 
 	// 混用 model 与 DBOption
 	db := NewMemoryDB(t, &dummyModel{}, WithModels(&dummyModel{}), WithDataScopeCallbacks())
@@ -70,8 +70,8 @@ func TestNewMemoryDB_OptionsChain(t *testing.T) {
 }
 
 func TestNewMemoryDB_SkipAutoMigrate(t *testing.T) {
-	old := global.GVA_DB
-	t.Cleanup(func() { global.GVA_DB = old })
+	old := global.KMA_DB
+	t.Cleanup(func() { global.KMA_DB = old })
 
 	db := NewMemoryDB(t, WithoutAutoMigrate())
 	if db.Migrator().HasTable(&dummyModel{}) {
@@ -81,16 +81,16 @@ func TestNewMemoryDB_SkipAutoMigrate(t *testing.T) {
 
 func TestNewMemoryDBWithoutGlobal_DoesNotTouchGlobal(t *testing.T) {
 	sentinel := &gorm.DB{}
-	old := global.GVA_DB
-	global.GVA_DB = sentinel
-	t.Cleanup(func() { global.GVA_DB = old })
+	old := global.KMA_DB
+	global.KMA_DB = sentinel
+	t.Cleanup(func() { global.KMA_DB = old })
 
 	db := NewMemoryDBWithoutGlobal(t, &dummyModel{})
 	if db == nil {
 		t.Fatal("NewMemoryDBWithoutGlobal 返回 nil")
 	}
-	if global.GVA_DB != sentinel {
-		t.Fatal("NewMemoryDBWithoutGlobal 不应修改 global.GVA_DB")
+	if global.KMA_DB != sentinel {
+		t.Fatal("NewMemoryDBWithoutGlobal 不应修改 global.KMA_DB")
 	}
 	if !db.Migrator().HasTable(&dummyModel{}) {
 		t.Fatal("AutoMigrate 未生效")

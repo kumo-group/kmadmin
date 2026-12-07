@@ -4,16 +4,16 @@ package initialize
 import (
 	"context"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/core/logger"
 	"github.com/kumo-group/kmadmin/service/system"
 	"github.com/kumo-group/kmadmin/utils/datascope"
-	"github.com/kumo-group/kmadmin/utils/logger"
 )
 
 // LoadTimedTasks 从 sys_timed_tasks 恢复调度(仅 enabled; 幂等, 可在启动/重载/initdb 后重复调用)。
 // 必须在 RegisterTables(建表)之后调用。
 func LoadTimedTasks() {
-	if global.GVA_DB == nil {
+	if global.KMA_DB == nil {
 		return
 	}
 	ctx := datascope.WithSystem(context.Background())

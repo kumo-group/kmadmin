@@ -9,7 +9,7 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	system "github.com/kumo-group/kmadmin/model/system"
 	"github.com/kumo-group/kmadmin/plugin/flow/model"
 	"gorm.io/datatypes"
@@ -18,8 +18,8 @@ import (
 
 func (flowService *FlowService) validatePublishNodeConfiguration(ctx context.Context, graph model.Graph) error {
 	var db *gorm.DB
-	if global.GVA_DB != nil {
-		db = global.GVA_DB.WithContext(ctx)
+	if global.KMA_DB != nil {
+		db = global.KMA_DB.WithContext(ctx)
 	}
 	return flowService.validatePublishNodeConfigurationTx(ctx, db, graph)
 }

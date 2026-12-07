@@ -9,8 +9,8 @@ import (
 	"net/url"
 	"time"
 
-	"github.com/kumo-group/kmadmin/global"
-	"github.com/kumo-group/kmadmin/utils/logger"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/core/logger"
 
 	"github.com/tencentyun/cos-go-sdk-v5"
 )
@@ -28,18 +28,18 @@ func (*TencentCOS) UploadFile(ctx context.Context, file *multipart.FileHeader) (
 	defer f.Close() // 创建文件 defer 关闭
 	fileKey := fmt.Sprintf("%d%s", time.Now().Unix(), file.Filename)
 
-	_, err := client.Object.Put(context.Background(), global.GVA_CONFIG.TencentCOS.PathPrefix+"/"+fileKey, f, nil)
+	_, err := client.Object.Put(context.Background(), global.KMA_CONFIG.TencentCOS.PathPrefix+"/"+fileKey, f, nil)
 	if err != nil {
 		logger.WithCtx(ctx).Mod("upload").Err(err).Error("function client.Object.Put() failed")
 		return "", "", errors.New("function client.Object.Put() failed, err:" + err.Error())
 	}
-	return global.GVA_CONFIG.TencentCOS.BaseURL + "/" + global.GVA_CONFIG.TencentCOS.PathPrefix + "/" + fileKey, fileKey, nil
+	return global.KMA_CONFIG.TencentCOS.BaseURL + "/" + global.KMA_CONFIG.TencentCOS.PathPrefix + "/" + fileKey, fileKey, nil
 }
 
 // DeleteFile delete file form COS
 func (*TencentCOS) DeleteFile(ctx context.Context, key string) error {
 	client := NewClient()
-	name := global.GVA_CONFIG.TencentCOS.PathPrefix + "/" + key
+	name := global.KMA_CONFIG.TencentCOS.PathPrefix + "/" + key
 	_, err := client.Object.Delete(context.Background(), name)
 	if err != nil {
 		logger.WithCtx(ctx).Mod("upload").Err(err).Error("function bucketManager.Delete() failed")
@@ -51,7 +51,7 @@ func (*TencentCOS) DeleteFile(ctx context.Context, key string) error {
 // Exists 通过 Object.Head 检查对象是否存在；404 统一降级为 (false, nil)。
 func (*TencentCOS) Exists(ctx context.Context, key string) (bool, error) {
 	client := NewClient()
-	name := global.GVA_CONFIG.TencentCOS.PathPrefix + "/" + key
+	name := global.KMA_CONFIG.TencentCOS.PathPrefix + "/" + key
 	_, err := client.Object.Head(ctx, name, nil)
 	if err != nil {
 		if cos.IsNotFoundError(err) {
@@ -69,7 +69,7 @@ func (*TencentCOS) DeleteFiles(ctx context.Context, keys []string) (failed []Del
 	client := NewClient()
 	objects := make([]cos.Object, 0, len(keys))
 	for _, k := range keys {
-		objects = append(objects, cos.Object{Key: global.GVA_CONFIG.TencentCOS.PathPrefix + "/" + k})
+		objects = append(objects, cos.Object{Key: global.KMA_CONFIG.TencentCOS.PathPrefix + "/" + k})
 	}
 
 	res, _, err := client.Object.DeleteMulti(ctx, &cos.ObjectDeleteMultiOptions{
@@ -141,12 +141,12 @@ func parseCOSLastModified(s string) time.Time {
 
 // NewClient init COS client
 func NewClient() *cos.Client {
-	urlStr, _ := url.Parse("https://" + global.GVA_CONFIG.TencentCOS.Bucket + ".cos." + global.GVA_CONFIG.TencentCOS.Region + ".myqcloud.com")
+	urlStr, _ := url.Parse("https://" + global.KMA_CONFIG.TencentCOS.Bucket + ".cos." + global.KMA_CONFIG.TencentCOS.Region + ".myqcloud.com")
 	baseURL := &cos.BaseURL{BucketURL: urlStr}
 	client := cos.NewClient(baseURL, &http.Client{
 		Transport: &cos.AuthorizationTransport{
-			SecretID:  global.GVA_CONFIG.TencentCOS.SecretID,
-			SecretKey: global.GVA_CONFIG.TencentCOS.SecretKey,
+			SecretID:  global.KMA_CONFIG.TencentCOS.SecretID,
+			SecretKey: global.KMA_CONFIG.TencentCOS.SecretKey,
 		},
 	})
 	return client

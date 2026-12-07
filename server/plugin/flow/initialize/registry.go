@@ -5,7 +5,7 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/model/system"
 	"github.com/kumo-group/kmadmin/utils/datascope"
 	"gorm.io/gorm"
@@ -14,14 +14,14 @@ import (
 const legacyFlowMenuName = "flowGroup"
 
 func upsertFlowMenus(ctx context.Context, entities []system.SysBaseMenu) error {
-	if global.GVA_DB == nil {
+	if global.KMA_DB == nil {
 		return errors.New("flow 菜单初始化失败: 数据库未初始化")
 	}
 	if len(entities) == 0 {
 		return nil
 	}
 
-	db := global.GVA_DB.WithContext(datascope.WithSystem(ctx))
+	db := global.KMA_DB.WithContext(datascope.WithSystem(ctx))
 	return db.Transaction(func(tx *gorm.DB) error {
 		parent, err := upsertFlowMenu(tx, entities[0], entities[0].ParentId, 0)
 		if err != nil {
@@ -146,10 +146,10 @@ func hideLegacyFlowMenu(tx *gorm.DB) error {
 }
 
 func upsertFlowAPIs(ctx context.Context, entities []system.SysApi) error {
-	if global.GVA_DB == nil {
+	if global.KMA_DB == nil {
 		return errors.New("flow API 初始化失败: 数据库未初始化")
 	}
-	db := global.GVA_DB.WithContext(datascope.WithSystem(ctx))
+	db := global.KMA_DB.WithContext(datascope.WithSystem(ctx))
 	// 默认授权由框架在插件注册完成后统一补齐；插件只维护资源定义，
 	// 避免每次重启复活管理员已撤销的授权。
 	return db.Transaction(func(tx *gorm.DB) error {
@@ -190,10 +190,10 @@ func upsertFlowAPIs(ctx context.Context, entities []system.SysApi) error {
 }
 
 func upsertFlowDictionaries(ctx context.Context, entities []system.SysDictionary) error {
-	if global.GVA_DB == nil {
+	if global.KMA_DB == nil {
 		return errors.New("flow 字典初始化失败: 数据库未初始化")
 	}
-	db := global.GVA_DB.WithContext(datascope.WithSystem(ctx))
+	db := global.KMA_DB.WithContext(datascope.WithSystem(ctx))
 	return db.Transaction(func(tx *gorm.DB) error {
 		for _, desired := range entities {
 			details := desired.SysDictionaryDetails

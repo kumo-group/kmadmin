@@ -3,11 +3,11 @@ package request
 import (
 	"time"
 
-	"github.com/kumo-group/kmadmin/model/common/request"
+	"github.com/kumo-group/kmadmin/model/common"
 )
 
 type InfoSearch struct {
 	StartCreatedAt *time.Time `json:"startCreatedAt" form:"startCreatedAt"`
 	EndCreatedAt   *time.Time `json:"endCreatedAt" form:"endCreatedAt"`
-	request.PageInfo
+	common.PageInfo
 }

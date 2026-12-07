@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 
-	"github.com/kumo-group/kmadmin/utils/sse"
+	"github.com/kumo-group/kmadmin/pkg/sse"
 )
 
 // EventMessage 与 model.EventMessage 保持一致；channel 包不反向依赖 model，避免循环。

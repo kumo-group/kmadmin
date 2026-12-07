@@ -1,11 +1,11 @@
 package initialize
 
 import (
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 )
 
 func bizModel() error {
-	db := global.GVA_DB
+	db := global.KMA_DB
 	err := db.AutoMigrate()
 	if err != nil {
 		return err

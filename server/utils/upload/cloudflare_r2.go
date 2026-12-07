@@ -15,8 +15,8 @@ import (
 	"github.com/aws/aws-sdk-go-v2/service/s3"
 	"github.com/aws/aws-sdk-go-v2/service/s3/types"
 	smithyhttp "github.com/aws/smithy-go/transport/http"
-	"github.com/kumo-group/kmadmin/global"
-	"github.com/kumo-group/kmadmin/utils/logger"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/core/logger"
 )
 
 type CloudflareR2 struct{}
@@ -29,7 +29,7 @@ func (c *CloudflareR2) UploadFile(ctx context.Context, file *multipart.FileHeade
 	uploader := manager.NewUploader(client)
 
 	fileKey := fmt.Sprintf("%d_%s", time.Now().Unix(), file.Filename)
-	fileName = fmt.Sprintf("%s/%s", global.GVA_CONFIG.CloudflareR2.Path, fileKey)
+	fileName = fmt.Sprintf("%s/%s", global.KMA_CONFIG.CloudflareR2.Path, fileKey)
 	f, openError := file.Open()
 	if openError != nil {
 		logger.WithCtx(ctx).Mod("upload").Err(openError).Error("function file.Open() failed")
@@ -38,7 +38,7 @@ func (c *CloudflareR2) UploadFile(ctx context.Context, file *multipart.FileHeade
 	defer f.Close() // 创建文件 defer 关闭
 
 	_, err = uploader.Upload(context.TODO(), &s3.PutObjectInput{
-		Bucket: aws.String(global.GVA_CONFIG.CloudflareR2.Bucket),
+		Bucket: aws.String(global.KMA_CONFIG.CloudflareR2.Bucket),
 		Key:    aws.String(fileName),
 		Body:   f,
 	})
@@ -47,7 +47,7 @@ func (c *CloudflareR2) UploadFile(ctx context.Context, file *multipart.FileHeade
 		return "", "", err
 	}
 
-	return fmt.Sprintf("%s/%s", global.GVA_CONFIG.CloudflareR2.BaseURL, fileName), fileKey, nil
+	return fmt.Sprintf("%s/%s", global.KMA_CONFIG.CloudflareR2.BaseURL, fileName), fileKey, nil
 }
 
 func (c *CloudflareR2) DeleteFile(ctx context.Context, key string) error {
@@ -55,8 +55,8 @@ func (c *CloudflareR2) DeleteFile(ctx context.Context, key string) error {
 	if err != nil {
 		return err
 	}
-	filename := global.GVA_CONFIG.CloudflareR2.Path + "/" + key
-	bucket := global.GVA_CONFIG.CloudflareR2.Bucket
+	filename := global.KMA_CONFIG.CloudflareR2.Path + "/" + key
+	bucket := global.KMA_CONFIG.CloudflareR2.Bucket
 
 	_, err = client.DeleteObject(context.TODO(), &s3.DeleteObjectInput{
 		Bucket: aws.String(bucket),
@@ -82,8 +82,8 @@ func (c *CloudflareR2) Exists(ctx context.Context, key string) (bool, error) {
 	if err != nil {
 		return false, err
 	}
-	bucket := global.GVA_CONFIG.CloudflareR2.Bucket
-	fullKey := global.GVA_CONFIG.CloudflareR2.Path + "/" + key
+	bucket := global.KMA_CONFIG.CloudflareR2.Bucket
+	fullKey := global.KMA_CONFIG.CloudflareR2.Path + "/" + key
 
 	_, err = client.HeadObject(ctx, &s3.HeadObjectInput{
 		Bucket: aws.String(bucket),
@@ -109,8 +109,8 @@ func (c *CloudflareR2) DeleteFiles(ctx context.Context, keys []string) (failed [
 	if err != nil {
 		return nil, err
 	}
-	bucket := global.GVA_CONFIG.CloudflareR2.Bucket
-	prefix := global.GVA_CONFIG.CloudflareR2.Path
+	bucket := global.KMA_CONFIG.CloudflareR2.Bucket
+	prefix := global.KMA_CONFIG.CloudflareR2.Path
 
 	objects := make([]types.ObjectIdentifier, 0, len(keys))
 	for _, key := range keys {
@@ -153,7 +153,7 @@ func (c *CloudflareR2) ListFiles(ctx context.Context, prefix, cursor string, lim
 	if err != nil {
 		return nil, "", false, err
 	}
-	bucket := global.GVA_CONFIG.CloudflareR2.Bucket
+	bucket := global.KMA_CONFIG.CloudflareR2.Bucket
 
 	if limit <= 0 {
 		limit = 100
@@ -197,13 +197,13 @@ func (c *CloudflareR2) ListFiles(ctx context.Context, prefix, cursor string, lim
 }
 
 func (*CloudflareR2) newR2Client() (*s3.Client, error) {
-	endpoint := fmt.Sprintf("https://%s.r2.cloudflarestorage.com", global.GVA_CONFIG.CloudflareR2.AccountID)
+	endpoint := fmt.Sprintf("https://%s.r2.cloudflarestorage.com", global.KMA_CONFIG.CloudflareR2.AccountID)
 
 	cfg, err := config.LoadDefaultConfig(context.TODO(),
 		config.WithRegion("auto"),
 		config.WithCredentialsProvider(credentials.NewStaticCredentialsProvider(
-			global.GVA_CONFIG.CloudflareR2.AccessKeyID,
-			global.GVA_CONFIG.CloudflareR2.SecretAccessKey,
+			global.KMA_CONFIG.CloudflareR2.AccessKeyID,
+			global.KMA_CONFIG.CloudflareR2.SecretAccessKey,
 			"",
 		)),
 	)

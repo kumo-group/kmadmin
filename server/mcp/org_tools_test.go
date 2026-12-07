@@ -11,9 +11,9 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
+	systemReq "github.com/kumo-group/kmadmin/model/request"
 	"github.com/kumo-group/kmadmin/model/system"
-	systemReq "github.com/kumo-group/kmadmin/model/system/request"
 	"github.com/mark3labs/mcp-go/mcp"
 	"github.com/stretchr/testify/require"
 )
@@ -143,9 +143,9 @@ func newUpstreamMock(t *testing.T) *upstreamMock {
 	}))
 	t.Cleanup(m.server.Close)
 
-	original := global.GVA_CONFIG.MCP
-	global.GVA_CONFIG.MCP.UpstreamBaseURL = m.server.URL
-	t.Cleanup(func() { global.GVA_CONFIG.MCP = original })
+	original := global.KMA_CONFIG.MCP
+	global.KMA_CONFIG.MCP.UpstreamBaseURL = m.server.URL
+	t.Cleanup(func() { global.KMA_CONFIG.MCP = original })
 	return m
 }
 

@@ -186,7 +186,7 @@ func (a *PluginInitializeGorm) dbExpr() ast.Expr {
 	if a.Business == "" {
 		return &ast.SelectorExpr{
 			X:   &ast.Ident{Name: "global"},
-			Sel: &ast.Ident{Name: "GVA_DB"},
+			Sel: &ast.Ident{Name: "KMA_DB"},
 		}
 	}
 	return &ast.CallExpr{

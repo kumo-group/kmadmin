@@ -9,12 +9,11 @@ import (
 	"time"
 
 	"github.com/gin-gonic/gin"
-	"github.com/kumo-group/kmadmin/model/common/response"
+	"github.com/kumo-group/kmadmin/core/logger"
+	"github.com/kumo-group/kmadmin/model/common"
+	systemReq "github.com/kumo-group/kmadmin/model/request"
+	systemRes "github.com/kumo-group/kmadmin/model/response"
 	"github.com/kumo-group/kmadmin/model/system"
-	systemReq "github.com/kumo-group/kmadmin/model/system/request"
-	systemRes "github.com/kumo-group/kmadmin/model/system/response"
-	"github.com/kumo-group/kmadmin/utils"
-	"github.com/kumo-group/kmadmin/utils/logger"
 )
 
 type SysVersionApi struct{}
@@ -112,7 +111,7 @@ func convertMenuToStruct(menu system.SysBaseMenu, menuMap map[uint]*system.SysBa
 // @Accept application/json
 // @Produce application/json
 // @Param data body system.SysVersion true "删除版本管理"
-// @Success 200 {object} response.Response{msg=string} "删除成功"
+// @Success 200 {object} common.Response{msg=string} "删除成功"
 // @Router /sysVersion/deleteSysVersion [delete]
 func (sysVersionApi *SysVersionApi) DeleteSysVersion(c *gin.Context) {
 	// 创建业务用Context
@@ -122,10 +121,10 @@ func (sysVersionApi *SysVersionApi) DeleteSysVersion(c *gin.Context) {
 	err := sysVersionService.DeleteSysVersion(ctx, ID)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("删除失败!")
-		response.FailWithMessage("删除失败:"+err.Error(), c)
+		common.FailWithMessage("删除失败:"+err.Error(), c)
 		return
 	}
-	response.OkWithMessage("删除成功", c)
+	common.OkWithMessage("删除成功", c)
 }
 
 // DeleteSysVersionByIds 批量删除版本管理
@@ -134,7 +133,7 @@ func (sysVersionApi *SysVersionApi) DeleteSysVersion(c *gin.Context) {
 // @Security ApiKeyAuth
 // @Accept application/json
 // @Produce application/json
-// @Success 200 {object} response.Response{msg=string} "批量删除成功"
+// @Success 200 {object} common.Response{msg=string} "批量删除成功"
 // @Router /sysVersion/deleteSysVersionByIds [delete]
 func (sysVersionApi *SysVersionApi) DeleteSysVersionByIds(c *gin.Context) {
 	// 创建业务用Context
@@ -144,10 +143,10 @@ func (sysVersionApi *SysVersionApi) DeleteSysVersionByIds(c *gin.Context) {
 	err := sysVersionService.DeleteSysVersionByIds(ctx, IDs)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("批量删除失败!")
-		response.FailWithMessage("批量删除失败:"+err.Error(), c)
+		common.FailWithMessage("批量删除失败:"+err.Error(), c)
 		return
 	}
-	response.OkWithMessage("批量删除成功", c)
+	common.OkWithMessage("批量删除成功", c)
 }
 
 // FindSysVersion 用id查询版本管理
@@ -157,7 +156,7 @@ func (sysVersionApi *SysVersionApi) DeleteSysVersionByIds(c *gin.Context) {
 // @Accept application/json
 // @Produce application/json
 // @Param ID query uint true "用id查询版本管理"
-// @Success 200 {object} response.Response{data=system.SysVersion,msg=string} "查询成功"
+// @Success 200 {object} common.Response{data=system.SysVersion,msg=string} "查询成功"
 // @Router /sysVersion/findSysVersion [get]
 func (sysVersionApi *SysVersionApi) FindSysVersion(c *gin.Context) {
 	// 创建业务用Context
@@ -167,10 +166,10 @@ func (sysVersionApi *SysVersionApi) FindSysVersion(c *gin.Context) {
 	resysVersion, err := sysVersionService.GetSysVersion(ctx, ID)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("查询失败!")
-		response.FailWithMessage("查询失败:"+err.Error(), c)
+		common.FailWithMessage("查询失败:"+err.Error(), c)
 		return
 	}
-	response.OkWithData(resysVersion, c)
+	common.OkWithData(resysVersion, c)
 }
 
 // GetSysVersionList 分页获取版本管理列表
@@ -180,7 +179,7 @@ func (sysVersionApi *SysVersionApi) FindSysVersion(c *gin.Context) {
 // @Accept application/json
 // @Produce application/json
 // @Param data query systemReq.SysVersionSearch true "分页获取版本管理列表"
-// @Success 200 {object} response.Response{data=response.PageResult,msg=string} "获取成功"
+// @Success 200 {object} common.Response{data=common.PageResult,msg=string} "获取成功"
 // @Router /sysVersion/getSysVersionList [get]
 func (sysVersionApi *SysVersionApi) GetSysVersionList(c *gin.Context) {
 	// 创建业务用Context
@@ -189,16 +188,16 @@ func (sysVersionApi *SysVersionApi) GetSysVersionList(c *gin.Context) {
 	var pageInfo systemReq.SysVersionSearch
 	err := c.ShouldBindQuery(&pageInfo)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	list, total, err := sysVersionService.GetSysVersionInfoList(ctx, pageInfo)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("获取失败!")
-		response.FailWithMessage("获取失败:"+err.Error(), c)
+		common.FailWithMessage("获取失败:"+err.Error(), c)
 		return
 	}
-	response.OkWithDetailed(response.PageResult{
+	common.OkWithDetailed(common.PageResult{
 		List:     list,
 		Total:    total,
 		Page:     pageInfo.Page,
@@ -211,7 +210,7 @@ func (sysVersionApi *SysVersionApi) GetSysVersionList(c *gin.Context) {
 // @Summary 不需要鉴权的版本管理接口
 // @Accept application/json
 // @Produce application/json
-// @Success 200 {object} response.Response{data=object,msg=string} "获取成功"
+// @Success 200 {object} common.Response{data=object,msg=string} "获取成功"
 // @Router /sysVersion/getSysVersionPublic [get]
 func (sysVersionApi *SysVersionApi) GetSysVersionPublic(c *gin.Context) {
 	// 创建业务用Context
@@ -220,7 +219,7 @@ func (sysVersionApi *SysVersionApi) GetSysVersionPublic(c *gin.Context) {
 	// 此接口不需要鉴权
 	// 示例为返回了一个固定的消息接口，一般本接口用于C端服务，需要自己实现业务逻辑
 	sysVersionService.GetSysVersionPublic(ctx)
-	response.OkWithDetailed(gin.H{
+	common.OkWithDetailed(gin.H{
 		"info": "不需要鉴权的版本管理接口信息",
 	}, "获取成功", c)
 }
@@ -232,7 +231,7 @@ func (sysVersionApi *SysVersionApi) GetSysVersionPublic(c *gin.Context) {
 // @Accept application/json
 // @Produce application/json
 // @Param data body systemReq.ExportVersionRequest true "创建发版数据"
-// @Success 200 {object} response.Response{msg=string} "创建成功"
+// @Success 200 {object} common.Response{msg=string} "创建成功"
 // @Router /sysVersion/exportVersion [post]
 func (sysVersionApi *SysVersionApi) ExportVersion(c *gin.Context) {
 	ctx := c.Request.Context()
@@ -240,7 +239,7 @@ func (sysVersionApi *SysVersionApi) ExportVersion(c *gin.Context) {
 	var req systemReq.ExportVersionRequest
 	err := c.ShouldBindJSON(&req)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 
@@ -250,7 +249,7 @@ func (sysVersionApi *SysVersionApi) ExportVersion(c *gin.Context) {
 		menuData, err = sysVersionService.GetMenusByIds(ctx, req.MenuIds)
 		if err != nil {
 			logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("获取菜单数据失败!")
-			response.FailWithMessage("获取菜单数据失败:"+err.Error(), c)
+			common.FailWithMessage("获取菜单数据失败:"+err.Error(), c)
 			return
 		}
 	}
@@ -261,7 +260,7 @@ func (sysVersionApi *SysVersionApi) ExportVersion(c *gin.Context) {
 		apiData, err = sysVersionService.GetApisByIds(ctx, req.ApiIds)
 		if err != nil {
 			logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("获取API数据失败!")
-			response.FailWithMessage("获取API数据失败:"+err.Error(), c)
+			common.FailWithMessage("获取API数据失败:"+err.Error(), c)
 			return
 		}
 	}
@@ -272,7 +271,7 @@ func (sysVersionApi *SysVersionApi) ExportVersion(c *gin.Context) {
 		dictData, err = sysVersionService.GetDictionariesByIds(ctx, req.DictIds)
 		if err != nil {
 			logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("获取字典数据失败!")
-			response.FailWithMessage("获取字典数据失败:"+err.Error(), c)
+			common.FailWithMessage("获取字典数据失败:"+err.Error(), c)
 			return
 		}
 	}
@@ -337,26 +336,26 @@ func (sysVersionApi *SysVersionApi) ExportVersion(c *gin.Context) {
 	jsonData, err := json.MarshalIndent(exportData, "", "  ")
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("JSON序列化失败!")
-		response.FailWithMessage("JSON序列化失败:"+err.Error(), c)
+		common.FailWithMessage("JSON序列化失败:"+err.Error(), c)
 		return
 	}
 
 	// 保存版本记录
 	version := system.SysVersion{
-		VersionName: utils.Pointer(req.VersionName),
-		VersionCode: utils.Pointer(req.VersionCode),
-		Description: utils.Pointer(req.Description),
-		VersionData: utils.Pointer(string(jsonData)),
+		VersionName: common.Pointer(req.VersionName),
+		VersionCode: common.Pointer(req.VersionCode),
+		Description: common.Pointer(req.Description),
+		VersionData: common.Pointer(string(jsonData)),
 	}
 
 	err = sysVersionService.CreateSysVersion(ctx, &version)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("保存版本记录失败!")
-		response.FailWithMessage("保存版本记录失败:"+err.Error(), c)
+		common.FailWithMessage("保存版本记录失败:"+err.Error(), c)
 		return
 	}
 
-	response.OkWithMessage("创建发版成功", c)
+	common.OkWithMessage("创建发版成功", c)
 }
 
 // DownloadVersionJson 下载版本JSON数据
@@ -366,14 +365,14 @@ func (sysVersionApi *SysVersionApi) ExportVersion(c *gin.Context) {
 // @Accept application/json
 // @Produce application/json
 // @Param ID query string true "版本ID"
-// @Success 200 {object} response.Response{data=object,msg=string} "下载成功"
+// @Success 200 {object} common.Response{data=object,msg=string} "下载成功"
 // @Router /sysVersion/downloadVersionJson [get]
 func (sysVersionApi *SysVersionApi) DownloadVersionJson(c *gin.Context) {
 	ctx := c.Request.Context()
 
 	ID := c.Query("ID")
 	if ID == "" {
-		response.FailWithMessage("版本ID不能为空", c)
+		common.FailWithMessage("版本ID不能为空", c)
 		return
 	}
 
@@ -381,7 +380,7 @@ func (sysVersionApi *SysVersionApi) DownloadVersionJson(c *gin.Context) {
 	version, err := sysVersionService.GetSysVersion(ctx, ID)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("获取版本记录失败!")
-		response.FailWithMessage("获取版本记录失败:"+err.Error(), c)
+		common.FailWithMessage("获取版本记录失败:"+err.Error(), c)
 		return
 	}
 
@@ -420,7 +419,7 @@ func (sysVersionApi *SysVersionApi) DownloadVersionJson(c *gin.Context) {
 // @Accept application/json
 // @Produce application/json
 // @Param data body systemReq.ImportVersionRequest true "版本JSON数据"
-// @Success 200 {object} response.Response{msg=string} "导入成功"
+// @Success 200 {object} common.Response{msg=string} "导入成功"
 // @Router /sysVersion/importVersion [post]
 func (sysVersionApi *SysVersionApi) ImportVersion(c *gin.Context) {
 	ctx := c.Request.Context()
@@ -429,13 +428,13 @@ func (sysVersionApi *SysVersionApi) ImportVersion(c *gin.Context) {
 	var importData systemReq.ImportVersionRequest
 	err := c.ShouldBindJSON(&importData)
 	if err != nil {
-		response.FailWithMessage("解析JSON数据失败:"+err.Error(), c)
+		common.FailWithMessage("解析JSON数据失败:"+err.Error(), c)
 		return
 	}
 
 	// 验证数据格式
 	if importData.VersionInfo.Name == "" || importData.VersionInfo.Code == "" {
-		response.FailWithMessage("版本信息格式错误", c)
+		common.FailWithMessage("版本信息格式错误", c)
 		return
 	}
 
@@ -443,7 +442,7 @@ func (sysVersionApi *SysVersionApi) ImportVersion(c *gin.Context) {
 	if len(importData.ExportMenu) > 0 {
 		if err := sysVersionService.ImportMenus(ctx, importData.ExportMenu); err != nil {
 			logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("导入菜单失败!")
-			response.FailWithMessage("导入菜单失败: "+err.Error(), c)
+			common.FailWithMessage("导入菜单失败: "+err.Error(), c)
 			return
 		}
 	}
@@ -452,7 +451,7 @@ func (sysVersionApi *SysVersionApi) ImportVersion(c *gin.Context) {
 	if len(importData.ExportApi) > 0 {
 		if err := sysVersionService.ImportApis(ctx, importData.ExportApi); err != nil {
 			logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("导入API失败!")
-			response.FailWithMessage("导入API失败: "+err.Error(), c)
+			common.FailWithMessage("导入API失败: "+err.Error(), c)
 			return
 		}
 	}
@@ -461,7 +460,7 @@ func (sysVersionApi *SysVersionApi) ImportVersion(c *gin.Context) {
 	if len(importData.ExportDictionary) > 0 {
 		if err := sysVersionService.ImportDictionaries(ctx, importData.ExportDictionary); err != nil {
 			logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("导入字典失败!")
-			response.FailWithMessage("导入字典失败: "+err.Error(), c)
+			common.FailWithMessage("导入字典失败: "+err.Error(), c)
 			return
 		}
 	}
@@ -469,10 +468,10 @@ func (sysVersionApi *SysVersionApi) ImportVersion(c *gin.Context) {
 	// 创建导入记录
 	jsonData, _ := json.Marshal(importData)
 	version := system.SysVersion{
-		VersionName: utils.Pointer(importData.VersionInfo.Name),
-		VersionCode: utils.Pointer(fmt.Sprintf("%s_imported_%s", importData.VersionInfo.Code, time.Now().Format("20060102150405"))),
-		Description: utils.Pointer(fmt.Sprintf("导入版本: %s", importData.VersionInfo.Description)),
-		VersionData: utils.Pointer(string(jsonData)),
+		VersionName: common.Pointer(importData.VersionInfo.Name),
+		VersionCode: common.Pointer(fmt.Sprintf("%s_imported_%s", importData.VersionInfo.Code, time.Now().Format("20060102150405"))),
+		Description: common.Pointer(fmt.Sprintf("导入版本: %s", importData.VersionInfo.Description)),
+		VersionData: common.Pointer(string(jsonData)),
 	}
 
 	err = sysVersionService.CreateSysVersion(ctx, &version)
@@ -481,5 +480,5 @@ func (sysVersionApi *SysVersionApi) ImportVersion(c *gin.Context) {
 		// 这里不返回错误，因为数据已经导入成功
 	}
 
-	response.OkWithMessage("导入成功", c)
+	common.OkWithMessage("导入成功", c)
 }

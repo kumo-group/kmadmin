@@ -7,13 +7,13 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/core/logger"
+	pgorm "github.com/kumo-group/kmadmin/pkg/gorm"
 	notifyConfig "github.com/kumo-group/kmadmin/plugin/notify/config"
 	"github.com/kumo-group/kmadmin/plugin/notify/model"
-	notifyReq "github.com/kumo-group/kmadmin/plugin/notify/model/request"
 	"github.com/kumo-group/kmadmin/plugin/notify/plugin"
 	"github.com/kumo-group/kmadmin/utils/datascope"
-	"github.com/kumo-group/kmadmin/utils/logger"
 	"gorm.io/gorm"
 )
 
@@ -38,7 +38,7 @@ func RuntimeConfig() notifyConfig.Config {
 func defaultConfigRecord() model.NotifyConfig {
 	value := plugin.Config.WithDefaults()
 	return model.NotifyConfig{
-		GVA_MODEL:                 global.GVA_MODEL{ID: notifyConfigID},
+		KMA_MODEL:                 pgorm.KMA_MODEL{ID: notifyConfigID},
 		Version:                   1,
 		MaxReceiversPerMessage:    value.MaxReceiversPerMessage,
 		MaxAttempts:               value.MaxAttempts,
@@ -90,7 +90,7 @@ func findNotifyConfig(db *gorm.DB) (record model.NotifyConfig, exists bool, err 
 // EnsureConfig 保证单行配置存在并载入内存，插件启动时调用。
 func EnsureConfig(ctx context.Context) error {
 	systemCtx := datascope.WithSystem(ctx)
-	db := global.GVA_DB.WithContext(systemCtx)
+	db := global.KMA_DB.WithContext(systemCtx)
 	record, exists, err := findNotifyConfig(db)
 	if err != nil {
 		return err
@@ -127,10 +127,10 @@ func StartConfigReloader(ctx context.Context) {
 				case <-ctx.Done():
 					return
 				case <-ticker.C:
-					if global.GVA_DB == nil {
+					if global.KMA_DB == nil {
 						continue
 					}
-					record, exists, err := findNotifyConfig(global.GVA_DB.WithContext(datascope.WithSystem(ctx)))
+					record, exists, err := findNotifyConfig(global.KMA_DB.WithContext(datascope.WithSystem(ctx)))
 					if err != nil || !exists {
 						continue
 					}
@@ -145,7 +145,7 @@ func StartConfigReloader(ctx context.Context) {
 
 // GetConfig 读取运行配置
 func (s *configService) GetConfig(ctx context.Context) (record model.NotifyConfig, err error) {
-	record, exists, err := findNotifyConfig(global.GVA_DB.WithContext(ctx))
+	record, exists, err := findNotifyConfig(global.KMA_DB.WithContext(ctx))
 	if err != nil {
 		return record, err
 	}
@@ -156,7 +156,7 @@ func (s *configService) GetConfig(ctx context.Context) (record model.NotifyConfi
 }
 
 // UpdateConfig 更新运行配置。保存后本实例立即生效，其他实例按版本轮询同步。
-func (s *configService) UpdateConfig(ctx context.Context, input notifyReq.ConfigInput) (model.NotifyConfig, error) {
+func (s *configService) UpdateConfig(ctx context.Context, input model.ConfigInput) (model.NotifyConfig, error) {
 	value := notifyConfig.Config{
 		MaxReceiversPerMessage:    input.MaxReceiversPerMessage,
 		MaxAttempts:               input.MaxAttempts,
@@ -173,7 +173,7 @@ func (s *configService) UpdateConfig(ctx context.Context, input notifyReq.Config
 		WebhookDenyPrivateNetwork: input.WebhookDenyPrivateNetwork,
 	}.WithDefaults()
 
-	db := global.GVA_DB.WithContext(ctx)
+	db := global.KMA_DB.WithContext(ctx)
 	record, exists, err := findNotifyConfig(db)
 	if err != nil {
 		return record, err

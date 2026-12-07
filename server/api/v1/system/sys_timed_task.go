@@ -3,12 +3,11 @@ package system
 
 import (
 	"github.com/gin-gonic/gin"
-	"github.com/kumo-group/kmadmin/model/common/response"
+	"github.com/kumo-group/kmadmin/core/logger"
+	"github.com/kumo-group/kmadmin/model/common"
+	systemReq "github.com/kumo-group/kmadmin/model/request"
 	"github.com/kumo-group/kmadmin/model/system"
-	systemReq "github.com/kumo-group/kmadmin/model/system/request"
-	"github.com/kumo-group/kmadmin/utils"
-	"github.com/kumo-group/kmadmin/utils/logger"
-	"github.com/kumo-group/kmadmin/utils/sse"
+	"github.com/kumo-group/kmadmin/pkg/sse"
 )
 
 type TimedTaskApi struct{}
@@ -20,20 +19,20 @@ type TimedTaskApi struct{}
 // @accept    application/json
 // @Produce   application/json
 // @Param     data  body      system.SysTimedTask            true  "任务定义"
-// @Success   200   {object}  response.Response{msg=string}  "创建成功"
+// @Success   200   {object}  common.Response{msg=string}  "创建成功"
 // @Router    /timedTask/createTimedTask [post]
 func (a *TimedTaskApi) CreateTimedTask(c *gin.Context) {
 	var t system.SysTimedTask
 	if err := c.ShouldBindJSON(&t); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	if err := timedTaskService.CreateTimedTask(c.Request.Context(), &t); err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("timedTask").Err(err).Error("创建失败!")
-		response.FailWithMessage("创建失败: "+err.Error(), c)
+		common.FailWithMessage("创建失败: "+err.Error(), c)
 		return
 	}
-	response.OkWithMessage("创建成功", c)
+	common.OkWithMessage("创建成功", c)
 }
 
 // UpdateTimedTask
@@ -43,20 +42,20 @@ func (a *TimedTaskApi) CreateTimedTask(c *gin.Context) {
 // @accept    application/json
 // @Produce   application/json
 // @Param     data  body      system.SysTimedTask            true  "任务定义(含ID)"
-// @Success   200   {object}  response.Response{msg=string}  "更新成功"
+// @Success   200   {object}  common.Response{msg=string}  "更新成功"
 // @Router    /timedTask/updateTimedTask [put]
 func (a *TimedTaskApi) UpdateTimedTask(c *gin.Context) {
 	var t system.SysTimedTask
 	if err := c.ShouldBindJSON(&t); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	if err := timedTaskService.UpdateTimedTask(c.Request.Context(), &t); err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("timedTask").Err(err).Error("更新失败!")
-		response.FailWithMessage("更新失败: "+err.Error(), c)
+		common.FailWithMessage("更新失败: "+err.Error(), c)
 		return
 	}
-	response.OkWithMessage("更新成功", c)
+	common.OkWithMessage("更新成功", c)
 }
 
 // DeleteTimedTask
@@ -66,20 +65,20 @@ func (a *TimedTaskApi) UpdateTimedTask(c *gin.Context) {
 // @accept    application/json
 // @Produce   application/json
 // @Param     data  body      systemReq.TriggerTimedTask     true  "任务ID"
-// @Success   200   {object}  response.Response{msg=string}  "删除成功"
+// @Success   200   {object}  common.Response{msg=string}  "删除成功"
 // @Router    /timedTask/deleteTimedTask [delete]
 func (a *TimedTaskApi) DeleteTimedTask(c *gin.Context) {
 	var req systemReq.TriggerTimedTask
 	if err := c.ShouldBindJSON(&req); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	if err := timedTaskService.DeleteTimedTask(c.Request.Context(), req.ID); err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("timedTask").Err(err).Error("删除失败!")
-		response.FailWithMessage("删除失败", c)
+		common.FailWithMessage("删除失败", c)
 		return
 	}
-	response.OkWithMessage("删除成功", c)
+	common.OkWithMessage("删除成功", c)
 }
 
 // ToggleTimedTask
@@ -89,20 +88,20 @@ func (a *TimedTaskApi) DeleteTimedTask(c *gin.Context) {
 // @accept    application/json
 // @Produce   application/json
 // @Param     data  body      systemReq.ToggleTimedTask      true  "ID与目标状态"
-// @Success   200   {object}  response.Response{msg=string}  "操作成功"
+// @Success   200   {object}  common.Response{msg=string}  "操作成功"
 // @Router    /timedTask/toggleTimedTask [post]
 func (a *TimedTaskApi) ToggleTimedTask(c *gin.Context) {
 	var req systemReq.ToggleTimedTask
 	if err := c.ShouldBindJSON(&req); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	if err := timedTaskService.ToggleTimedTask(c.Request.Context(), req.ID, req.Enabled); err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("timedTask").Err(err).Error("启停失败!")
-		response.FailWithMessage("操作失败: "+err.Error(), c)
+		common.FailWithMessage("操作失败: "+err.Error(), c)
 		return
 	}
-	response.OkWithMessage("操作成功", c)
+	common.OkWithMessage("操作成功", c)
 }
 
 // TriggerTimedTask
@@ -112,20 +111,20 @@ func (a *TimedTaskApi) ToggleTimedTask(c *gin.Context) {
 // @accept    application/json
 // @Produce   application/json
 // @Param     data  body      systemReq.TriggerTimedTask     true  "任务ID"
-// @Success   200   {object}  response.Response{msg=string}  "已触发"
+// @Success   200   {object}  common.Response{msg=string}  "已触发"
 // @Router    /timedTask/triggerTimedTask [post]
 func (a *TimedTaskApi) TriggerTimedTask(c *gin.Context) {
 	var req systemReq.TriggerTimedTask
 	if err := c.ShouldBindJSON(&req); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	if err := timedTaskService.TriggerTimedTask(c.Request.Context(), req.ID); err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("timedTask").Err(err).Error("手动触发失败!")
-		response.FailWithMessage("触发失败: "+err.Error(), c)
+		common.FailWithMessage("触发失败: "+err.Error(), c)
 		return
 	}
-	response.OkWithMessage("已触发, 执行结果见执行日志", c)
+	common.OkWithMessage("已触发, 执行结果见执行日志", c)
 }
 
 // GetTimedTaskList
@@ -135,21 +134,21 @@ func (a *TimedTaskApi) TriggerTimedTask(c *gin.Context) {
 // @accept    application/json
 // @Produce   application/json
 // @Param     data  query     systemReq.SysTimedTaskSearch                            true  "分页与筛选"
-// @Success   200   {object}  response.Response{data=response.PageResult,msg=string}  "获取成功"
+// @Success   200   {object}  common.Response{data=common.PageResult,msg=string}  "获取成功"
 // @Router    /timedTask/getTimedTaskList [get]
 func (a *TimedTaskApi) GetTimedTaskList(c *gin.Context) {
 	var pageInfo systemReq.SysTimedTaskSearch
 	if err := c.ShouldBindQuery(&pageInfo); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	list, total, err := timedTaskService.GetTimedTaskList(c.Request.Context(), pageInfo)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("timedTask").Err(err).Error("获取失败!")
-		response.FailWithMessage("获取失败", c)
+		common.FailWithMessage("获取失败", c)
 		return
 	}
-	response.OkWithDetailed(response.PageResult{
+	common.OkWithDetailed(common.PageResult{
 		List:     list,
 		Total:    total,
 		Page:     pageInfo.Page,
@@ -164,21 +163,21 @@ func (a *TimedTaskApi) GetTimedTaskList(c *gin.Context) {
 // @accept    application/json
 // @Produce   application/json
 // @Param     data  query     systemReq.SysTimedTaskLogSearch                         true  "分页与筛选"
-// @Success   200   {object}  response.Response{data=response.PageResult,msg=string}  "获取成功"
+// @Success   200   {object}  common.Response{data=common.PageResult,msg=string}  "获取成功"
 // @Router    /timedTask/getTimedTaskLogList [get]
 func (a *TimedTaskApi) GetTimedTaskLogList(c *gin.Context) {
 	var pageInfo systemReq.SysTimedTaskLogSearch
 	if err := c.ShouldBindQuery(&pageInfo); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	list, total, err := timedTaskService.GetTimedTaskLogList(c.Request.Context(), pageInfo)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("timedTask").Err(err).Error("获取执行日志失败!")
-		response.FailWithMessage("获取失败", c)
+		common.FailWithMessage("获取失败", c)
 		return
 	}
-	response.OkWithDetailed(response.PageResult{
+	common.OkWithDetailed(common.PageResult{
 		List:     list,
 		Total:    total,
 		Page:     pageInfo.Page,
@@ -191,10 +190,10 @@ func (a *TimedTaskApi) GetTimedTaskLogList(c *gin.Context) {
 // @Summary   获取已注册方法列表(供下拉选择)
 // @Security  ApiKeyAuth
 // @Produce   application/json
-// @Success   200  {object}  response.Response{data=map[string]interface{},msg=string}  "获取成功"
+// @Success   200  {object}  common.Response{data=map[string]interface{},msg=string}  "获取成功"
 // @Router    /timedTask/getRegisteredMethods [get]
 func (a *TimedTaskApi) GetRegisteredMethods(c *gin.Context) {
-	response.OkWithDetailed(gin.H{"methods": timedTaskService.GetRegisteredMethods()}, "获取成功", c)
+	common.OkWithDetailed(gin.H{"methods": timedTaskService.GetRegisteredMethods()}, "获取成功", c)
 }
 
 // AlertStream 失败告警 SSE 订阅(全仓首个业务级 Hub.Stream 挂载点)。
@@ -207,9 +206,9 @@ func (a *TimedTaskApi) GetRegisteredMethods(c *gin.Context) {
 // @Success   200  {string}  string  "SSE 流"
 // @Router    /timedTask/alertStream [get]
 func (a *TimedTaskApi) AlertStream(c *gin.Context) {
-	userID := utils.GetUserID(c)
+	userID := systemReq.GetUserID(c)
 	if userID == 0 {
-		response.FailWithMessage("未获取到用户身份", c)
+		common.FailWithMessage("未获取到用户身份", c)
 		return
 	}
 	sse.Default().Stream(c, userID, 0)

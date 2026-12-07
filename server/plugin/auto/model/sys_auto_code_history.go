@@ -6,13 +6,14 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
+	pgorm "github.com/kumo-group/kmadmin/pkg/gorm"
 	"gorm.io/gorm"
 )
 
 // SysAutoCodeHistory 自动代码生成记录，用于回滚与重放。
 type SysAutoCodeHistory struct {
-	global.GVA_MODEL
+	pgorm.KMA_MODEL
 	Table            string             `json:"tableName" gorm:"column:table_name;comment:表名"`
 	Package          string             `json:"package" gorm:"column:package;comment:模块名或插件名"`
 	Request          string             `json:"request" gorm:"type:text;column:request;comment:前端传入的结构化信息"`
@@ -34,14 +35,14 @@ func (s *SysAutoCodeHistory) BeforeCreate(db *gorm.DB) error {
 	_ = db
 	templates := make(map[string]string, len(s.Templates))
 	for key, value := range s.Templates {
-		server := filepath.Join(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Server)
+		server := filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server)
 		if hasServer := strings.Index(key, server); hasServer != -1 {
 			key = strings.TrimPrefix(key, server)
 			keys := strings.Split(key, string(os.PathSeparator))
 			key = path.Join(keys...)
 		}
 
-		web := filepath.Join(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.WebRoot())
+		web := filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.WebRoot())
 		if hasWeb := strings.Index(value, web); hasWeb != -1 {
 			value = strings.TrimPrefix(value, web)
 			values := strings.Split(value, string(os.PathSeparator))

@@ -171,7 +171,7 @@
       <!-- 代码行 -->
       <text x="298" y="530" xml:space="preserve"><tspan fill="#9db8ff">type</tspan><tspan fill="#ffffff" font-weight="500"> KumoAdmin </tspan><tspan fill="#9db8ff">struct</tspan><tspan fill="rgba(220,230,255,.75)"> {</tspan></text>
 
-      <text x="298" y="574" xml:space="preserve"><tspan fill="#7fa5ff">    gorm.Model</tspan></text>
+      <text x="298" y="574" xml:space="preserve"><tspan fill="#7fa5ff">    gorm.KMA_MODEL</tspan></text>
 
       <text x="298" y="618" xml:space="preserve"><tspan fill="#e8eeff">    Name    </tspan><tspan fill="#7fa5ff">string</tspan><tspan fill="rgba(190,208,255,.55)" font-style="italic"> `mapstructure:"name"`</tspan></text>
 

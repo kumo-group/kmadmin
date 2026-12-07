@@ -5,14 +5,14 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/kumo-group/kmadmin/config"
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/config"
+	"github.com/kumo-group/kmadmin/core/global"
 )
 
 func TestListConnectionsReturnsOnlyEnabledAliases(t *testing.T) {
-	old := global.GVA_CONFIG.DBList
-	t.Cleanup(func() { global.GVA_CONFIG.DBList = old })
-	global.GVA_CONFIG.DBList = []config.SpecializedDB{
+	old := global.KMA_CONFIG.DBList
+	t.Cleanup(func() { global.KMA_CONFIG.DBList = old })
+	global.KMA_CONFIG.DBList = []config.SpecializedDB{
 		{AliasName: "analytics"},
 		{AliasName: "disabled", Disable: true},
 	}

@@ -2,10 +2,10 @@ package api
 
 import (
 	"github.com/gin-gonic/gin"
-	"github.com/kumo-group/kmadmin/model/common/response"
+	"github.com/kumo-group/kmadmin/core/logger"
+	"github.com/kumo-group/kmadmin/model/common"
 	email_response "github.com/kumo-group/kmadmin/plugin/email/model/response"
 	"github.com/kumo-group/kmadmin/plugin/email/service"
-	"github.com/kumo-group/kmadmin/utils/logger"
 )
 
 type EmailApi struct{}
@@ -21,10 +21,10 @@ func (s *EmailApi) EmailTest(c *gin.Context) {
 	err := service.ServiceGroupApp.EmailTest()
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("发送失败!")
-		response.FailWithMessage("发送失败", c)
+		common.FailWithMessage("发送失败", c)
 		return
 	}
-	response.OkWithMessage("发送成功", c)
+	common.OkWithMessage("发送成功", c)
 }
 
 // SendEmail
@@ -39,14 +39,14 @@ func (s *EmailApi) SendEmail(c *gin.Context) {
 	var email email_response.Email
 	err := c.ShouldBindJSON(&email)
 	if err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	err = service.ServiceGroupApp.SendEmail(email.To, email.Subject, email.Body)
 	if err != nil {
 		logger.WithCtx(c.Request.Context()).Mod("biz").Err(err).Error("发送失败!")
-		response.FailWithMessage("发送失败", c)
+		common.FailWithMessage("发送失败", c)
 		return
 	}
-	response.OkWithMessage("发送成功", c)
+	common.OkWithMessage("发送成功", c)
 }

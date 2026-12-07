@@ -7,14 +7,14 @@ import (
 	"strings"
 	"time"
 
-	datasetRes "github.com/kumo-group/kmadmin/plugin/dataset/model/response"
+	"github.com/kumo-group/kmadmin/plugin/dataset/model"
 )
 
 const sqlInspectionTimeout = 10 * time.Second
 
 // InspectSQL validates a Dataset SQL query against its configured database and
 // returns result metadata without reading result rows.
-func (s DatasetService) InspectSQL(ctx context.Context, alias, query string) ([]datasetRes.ColumnInfo, error) {
+func (s DatasetService) InspectSQL(ctx context.Context, alias, query string) ([]model.ColumnInfo, error) {
 	parameters, optionalParameters, err := analyzeDatasetSQL(query)
 	if err != nil {
 		return nil, err
@@ -59,7 +59,7 @@ func (s DatasetService) InspectSQL(ctx context.Context, alias, query string) ([]
 	if err != nil {
 		return nil, err
 	}
-	columns := make([]datasetRes.ColumnInfo, 0, len(columnTypes))
+	columns := make([]model.ColumnInfo, 0, len(columnTypes))
 	seen := make(map[string]struct{}, len(columnTypes))
 	for _, column := range columnTypes {
 		name := column.Name()
@@ -68,7 +68,7 @@ func (s DatasetService) InspectSQL(ctx context.Context, alias, query string) ([]
 		}
 		seen[name] = struct{}{}
 		nullable, _ := column.Nullable()
-		columns = append(columns, datasetRes.ColumnInfo{
+		columns = append(columns, model.ColumnInfo{
 			Name:         name,
 			DatabaseType: column.DatabaseTypeName(),
 			Nullable:     nullable,

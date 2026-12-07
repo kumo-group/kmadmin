@@ -4,8 +4,8 @@ import (
 	"context"
 	"net/url"
 
+	"github.com/kumo-group/kmadmin/model/common"
 	"github.com/kumo-group/kmadmin/model/system"
-	"github.com/kumo-group/kmadmin/utils"
 )
 
 func fetchDictionaryList(ctx context.Context, keyword string) ([]system.SysDictionary, error) {
@@ -67,5 +67,5 @@ func createDictionaryDetail(ctx context.Context, detail system.SysDictionaryDeta
 }
 
 func enabledBoolPointer() *bool {
-	return utils.Pointer(true)
+	return common.Pointer(true)
 }

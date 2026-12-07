@@ -1,10 +1,10 @@
 package model
 
-import "github.com/kumo-group/kmadmin/global"
+import "github.com/kumo-group/kmadmin/pkg/gorm"
 
 // SysMcp 一组 MCP 配置（一个 MCP 实例 + 它对外暴露的 tool 集合）
 type SysMcp struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	Name          string `json:"name" gorm:"column:name;size:128;not null;uniqueIndex;comment:MCP唯一标识"`
 	DisplayName   string `json:"displayName" gorm:"column:display_name;size:128;not null;comment:MCP展示名称"`
 	Description   string `json:"description" gorm:"column:description;type:text;comment:MCP描述"`
@@ -19,7 +19,7 @@ func (SysMcp) TableName() string {
 
 // SysMcpApi MCP 与 API 的绑定关系。每个绑定的 API 会被动态注册为一个 MCP tool。
 type SysMcpApi struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	McpID            uint   `json:"mcpId" gorm:"column:mcp_id;not null;uniqueIndex:idx_mcp_api;comment:MCP ID"`
 	ApiID            uint   `json:"apiId" gorm:"column:api_id;not null;uniqueIndex:idx_mcp_api;comment:API ID"`
 	CommandName      string `json:"commandName" gorm:"column:command_name;size:128;comment:工具名覆盖"`

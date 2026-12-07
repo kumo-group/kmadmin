@@ -6,15 +6,15 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/plugin/dataset/model"
-	datasetReq "github.com/kumo-group/kmadmin/plugin/dataset/model/request"
+	datasetReq "github.com/kumo-group/kmadmin/plugin/dataset/model"
 	"gorm.io/gorm"
 )
 
 func (s DatasetService) List(ctx context.Context, info datasetReq.DatasetSearch) (list []model.Dataset, total int64, err error) {
 	limit, offset := info.LimitOffset()
-	db := global.GVA_DB.WithContext(ctx).Model(&model.Dataset{})
+	db := global.KMA_DB.WithContext(ctx).Model(&model.Dataset{})
 	if info.Name != "" {
 		db = db.Where("name LIKE ?", "%"+strings.TrimSpace(info.Name)+"%")
 	}
@@ -39,7 +39,7 @@ func (s DatasetService) List(ctx context.Context, info datasetReq.DatasetSearch)
 }
 
 func (s DatasetService) Delete(ctx context.Context, id uint) error {
-	result := global.GVA_DB.WithContext(ctx).Delete(&model.Dataset{}, id)
+	result := global.KMA_DB.WithContext(ctx).Delete(&model.Dataset{}, id)
 	if result.Error != nil {
 		return result.Error
 	}
@@ -50,7 +50,7 @@ func (s DatasetService) Delete(ctx context.Context, id uint) error {
 }
 
 func (s DatasetService) UpdateFields(ctx context.Context, input datasetReq.UpdateFields) error {
-	return global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	return global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		revisionID, err := findDraftRevisionID(tx, input.DatasetID)
 		if err != nil {
 			return err
@@ -76,7 +76,7 @@ func (s DatasetService) UpdateFields(ctx context.Context, input datasetReq.Updat
 }
 
 func (s DatasetService) UpdateParameters(ctx context.Context, input datasetReq.UpdateParameters) error {
-	return global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	return global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		revisionID, err := findDraftRevisionID(tx, input.DatasetID)
 		if err != nil {
 			return err
@@ -110,7 +110,7 @@ func (s DatasetService) UpdateParameters(ctx context.Context, input datasetReq.U
 }
 
 func (s DatasetService) UpdateGrants(ctx context.Context, input datasetReq.UpdateGrants) error {
-	return global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	return global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		var dataset model.Dataset
 		if err := tx.Select("id").First(&dataset, input.DatasetID).Error; err != nil {
 			if errors.Is(err, gorm.ErrRecordNotFound) {

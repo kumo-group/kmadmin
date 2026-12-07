@@ -7,10 +7,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/plugin/notify/model"
-	notifyReq "github.com/kumo-group/kmadmin/plugin/notify/model/request"
-	notifyRes "github.com/kumo-group/kmadmin/plugin/notify/model/response"
 	"gorm.io/datatypes"
 	"gorm.io/gorm"
 )
@@ -18,13 +16,13 @@ import (
 type templateService struct{}
 
 // Create 新建模板
-func (s *templateService) Create(ctx context.Context, input notifyReq.TemplateInput) (model.Template, error) {
+func (s *templateService) Create(ctx context.Context, input model.TemplateInput) (model.Template, error) {
 	record := model.Template{}
 	normalized, err := normalizeTemplateInput(input)
 	if err != nil {
 		return record, err
 	}
-	db := global.GVA_DB.WithContext(ctx)
+	db := global.KMA_DB.WithContext(ctx)
 	var count int64
 	if err = db.Model(new(model.Template)).Where("code = ?", normalized.Code).Count(&count).Error; err != nil {
 		return record, err
@@ -39,7 +37,7 @@ func (s *templateService) Create(ctx context.Context, input notifyReq.TemplateIn
 }
 
 // Update 更新模板，用版本号做乐观锁，避免多人同时编辑互相静默覆盖
-func (s *templateService) Update(ctx context.Context, input notifyReq.TemplateInput) (model.Template, error) {
+func (s *templateService) Update(ctx context.Context, input model.TemplateInput) (model.Template, error) {
 	var record model.Template
 	if input.ID == 0 {
 		return record, errors.New("缺少模板ID")
@@ -48,7 +46,7 @@ func (s *templateService) Update(ctx context.Context, input notifyReq.TemplateIn
 	if err != nil {
 		return record, err
 	}
-	db := global.GVA_DB.WithContext(ctx)
+	db := global.KMA_DB.WithContext(ctx)
 	if err = db.First(&record, input.ID).Error; err != nil {
 		if errors.Is(err, gorm.ErrRecordNotFound) {
 			return record, ErrTemplateNotFound
@@ -97,13 +95,13 @@ func (s *templateService) Delete(ctx context.Context, id uint) error {
 	if id == 0 {
 		return errors.New("缺少模板ID")
 	}
-	return global.GVA_DB.WithContext(ctx).Where("id = ?", id).Delete(new(model.Template)).Error
+	return global.KMA_DB.WithContext(ctx).Where("id = ?", id).Delete(new(model.Template)).Error
 }
 
 // Get 模板详情
 func (s *templateService) Get(ctx context.Context, id uint) (model.Template, error) {
 	var record model.Template
-	err := global.GVA_DB.WithContext(ctx).First(&record, id).Error
+	err := global.KMA_DB.WithContext(ctx).First(&record, id).Error
 	if errors.Is(err, gorm.ErrRecordNotFound) {
 		return record, ErrTemplateNotFound
 	}
@@ -111,9 +109,9 @@ func (s *templateService) Get(ctx context.Context, id uint) (model.Template, err
 }
 
 // List 分页查询模板
-func (s *templateService) List(ctx context.Context, search notifyReq.TemplateSearch) ([]model.Template, int64, error) {
+func (s *templateService) List(ctx context.Context, search model.TemplateSearch) ([]model.Template, int64, error) {
 	limit, offset := search.LimitOffset()
-	db := global.GVA_DB.WithContext(ctx).Model(new(model.Template))
+	db := global.KMA_DB.WithContext(ctx).Model(new(model.Template))
 	if search.Category != "" {
 		db = db.Where("category = ?", search.Category)
 	}
@@ -140,8 +138,8 @@ func (s *templateService) List(ctx context.Context, search notifyReq.TemplateSea
 }
 
 // Preview 渲染预览。支持直接传模板文本预览未保存的草稿，也支持按 code 预览已存模板。
-func (s *templateService) Preview(ctx context.Context, input notifyReq.TemplatePreview) (notifyRes.RenderedPreview, error) {
-	preview := notifyRes.RenderedPreview{}
+func (s *templateService) Preview(ctx context.Context, input model.TemplatePreview) (model.RenderedPreview, error) {
+	preview := model.RenderedPreview{}
 	channelCode := input.Channel
 	if channelCode == "" {
 		channelCode = model.ChannelInApp
@@ -161,14 +159,14 @@ func (s *templateService) Preview(ctx context.Context, input notifyReq.TemplateP
 		if err != nil {
 			return preview, err
 		}
-		return notifyRes.RenderedPreview{Title: content.Title, Body: content.Body}, nil
+		return model.RenderedPreview{Title: content.Title, Body: content.Body}, nil
 	}
 
 	content, err := renderPair(titleTpl, bodyTpl, channelCode, vars)
 	if err != nil {
 		return preview, err
 	}
-	return notifyRes.RenderedPreview{Title: content.Title, Body: content.Body}, nil
+	return model.RenderedPreview{Title: content.Title, Body: content.Body}, nil
 }
 
 // exampleVars 用模板变量声明里的示例值兜底，让预览不至于全是空洞
@@ -184,7 +182,7 @@ func exampleVars(tpl model.Template) map[string]any {
 	return vars
 }
 
-func normalizeTemplateInput(input notifyReq.TemplateInput) (model.Template, error) {
+func normalizeTemplateInput(input model.TemplateInput) (model.Template, error) {
 	record := model.Template{}
 	code := strings.TrimSpace(input.Code)
 	if code == "" {

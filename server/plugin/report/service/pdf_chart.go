@@ -9,14 +9,14 @@ import (
 	"strconv"
 	"strings"
 
-	reportReq "github.com/kumo-group/kmadmin/plugin/report/model/request"
+	"github.com/kumo-group/kmadmin/plugin/report/model"
 )
 
 const maxPDFChartPoints = 500
 
 var pdfChartColors = []string{"#2563eb", "#16a34a", "#ea580c", "#0891b2", "#dc2626", "#7c3aed", "#ca8a04", "#475569"}
 
-func writePDFVisualization(w io.Writer, block reportReq.BlockConfig, columns []reportReq.ColumnConfig, rows []map[string]any) error {
+func writePDFVisualization(w io.Writer, block model.BlockConfig, columns []model.ColumnConfig, rows []map[string]any) error {
 	if block.Type == "stat" {
 		field := ""
 		if len(block.Chart.ValueFields) > 0 {
@@ -40,7 +40,7 @@ func writePDFVisualization(w io.Writer, block reportReq.BlockConfig, columns []r
 	return writePDFCartesianChart(w, block, rows)
 }
 
-func writePDFCartesianChart(w io.Writer, block reportReq.BlockConfig, rows []map[string]any) error {
+func writePDFCartesianChart(w io.Writer, block model.BlockConfig, rows []map[string]any) error {
 	const width, height = 800.0, 320.0
 	const left, right, top, bottom = 58.0, 20.0, 25.0, 58.0
 	plotWidth, plotHeight := width-left-right, height-top-bottom
@@ -123,7 +123,7 @@ func writePDFCartesianChart(w io.Writer, block reportReq.BlockConfig, rows []map
 	return err
 }
 
-func writePDFPieChart(w io.Writer, block reportReq.BlockConfig, rows []map[string]any) error {
+func writePDFPieChart(w io.Writer, block model.BlockConfig, rows []map[string]any) error {
 	const width, height, cx, cy, radius = 800.0, 320.0, 275.0, 155.0, 105.0
 	if len(rows) > 12 {
 		rows = rows[:12]
@@ -177,7 +177,7 @@ func writePDFLegend(b *strings.Builder, fields []string) {
 	}
 }
 
-func exportColumnLabel(columns []reportReq.ColumnConfig, field string) string {
+func exportColumnLabel(columns []model.ColumnConfig, field string) string {
 	for _, column := range columns {
 		if column.Field == field {
 			return column.Label

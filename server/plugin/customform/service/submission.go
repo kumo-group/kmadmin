@@ -10,14 +10,13 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/plugin/customform/model"
-	customRequest "github.com/kumo-group/kmadmin/plugin/customform/model/request"
 	"gorm.io/datatypes"
 	"gorm.io/gorm"
 )
 
-func (s *formService) CreateSubmission(ctx context.Context, input customRequest.SubmissionInput) (submission model.Submission, err error) {
+func (s *formService) CreateSubmission(ctx context.Context, input model.SubmissionInput) (submission model.Submission, err error) {
 	definition, err := s.GetDefinition(ctx, input.FormID)
 	if err != nil {
 		return submission, err
@@ -32,7 +31,7 @@ func (s *formService) CreateSubmission(ctx context.Context, input customRequest.
 		return submission, ErrVersionOutdated
 	}
 	var version model.Version
-	if err = global.GVA_DB.WithContext(ctx).Where("id = ? AND form_id = ?", input.VersionID, input.FormID).First(&version).Error; err != nil {
+	if err = global.KMA_DB.WithContext(ctx).Where("id = ? AND form_id = ?", input.VersionID, input.FormID).First(&version).Error; err != nil {
 		if errors.Is(err, gorm.ErrRecordNotFound) {
 			return submission, ErrVersionNotFound
 		}
@@ -51,16 +50,16 @@ func (s *formService) CreateSubmission(ctx context.Context, input customRequest.
 		VersionNumber: version.Version,
 		Data:          datatypes.JSON(payload),
 	}
-	err = global.GVA_DB.WithContext(ctx).Create(&submission).Error
+	err = global.KMA_DB.WithContext(ctx).Create(&submission).Error
 	return submission, err
 }
 
-func (s *formService) ListSubmissions(ctx context.Context, info customRequest.SubmissionSearch) (list []model.Submission, total int64, err error) {
+func (s *formService) ListSubmissions(ctx context.Context, info model.SubmissionSearch) (list []model.Submission, total int64, err error) {
 	if _, err = s.GetDefinition(ctx, info.FormID); err != nil {
 		return nil, 0, err
 	}
 	limit, offset := info.LimitOffset()
-	db := global.GVA_DB.WithContext(ctx).Model(&model.Submission{}).Where("form_id = ?", info.FormID)
+	db := global.KMA_DB.WithContext(ctx).Model(&model.Submission{}).Where("form_id = ?", info.FormID)
 	if err = db.Count(&total).Error; err != nil {
 		return nil, 0, err
 	}
@@ -75,7 +74,7 @@ func (s *formService) GetSubmission(ctx context.Context, formID, id uint) (submi
 	if _, err = s.GetDefinition(ctx, formID); err != nil {
 		return submission, err
 	}
-	err = global.GVA_DB.WithContext(ctx).Where("id = ? AND form_id = ?", id, formID).First(&submission).Error
+	err = global.KMA_DB.WithContext(ctx).Where("id = ? AND form_id = ?", id, formID).First(&submission).Error
 	if errors.Is(err, gorm.ErrRecordNotFound) {
 		return submission, ErrSubmissionNotFound
 	}
@@ -88,11 +87,11 @@ func (s *formService) ExportSubmissions(ctx context.Context, formID uint) (filen
 		return "", nil, err
 	}
 	var versions []model.Version
-	if err = global.GVA_DB.WithContext(ctx).Where("form_id = ?", formID).Order("version ASC").Find(&versions).Error; err != nil {
+	if err = global.KMA_DB.WithContext(ctx).Where("form_id = ?", formID).Order("version ASC").Find(&versions).Error; err != nil {
 		return "", nil, err
 	}
 	var submissions []model.Submission
-	if err = global.GVA_DB.WithContext(ctx).Where("form_id = ?", formID).Order("id ASC").Limit(100001).Find(&submissions).Error; err != nil {
+	if err = global.KMA_DB.WithContext(ctx).Where("form_id = ?", formID).Order("id ASC").Limit(100001).Find(&submissions).Error; err != nil {
 		return "", nil, err
 	}
 	if len(submissions) > 100000 {

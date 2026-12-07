@@ -8,12 +8,11 @@ import (
 	"strings"
 
 	gormadapter "github.com/casbin/gorm-adapter/v3"
-	"github.com/kumo-group/kmadmin/global"
-	"github.com/kumo-group/kmadmin/model/common/request"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/model/common"
+	systemReq "github.com/kumo-group/kmadmin/model/request"
+	systemRes "github.com/kumo-group/kmadmin/model/response"
 	"github.com/kumo-group/kmadmin/model/system"
-	systemReq "github.com/kumo-group/kmadmin/model/system/request"
-	systemRes "github.com/kumo-group/kmadmin/model/system/response"
-	"github.com/kumo-group/kmadmin/utils"
 	"gorm.io/gorm"
 )
 
@@ -28,17 +27,17 @@ type ApiService struct{}
 var ApiServiceApp = new(ApiService)
 
 func (apiService *ApiService) CreateApi(ctx context.Context, api system.SysApi) (system.SysApi, error) {
-	if !errors.Is(global.GVA_DB.WithContext(ctx).Where("path = ? AND method = ?", api.Path, api.Method).First(&system.SysApi{}).Error, gorm.ErrRecordNotFound) {
+	if !errors.Is(global.KMA_DB.WithContext(ctx).Where("path = ? AND method = ?", api.Path, api.Method).First(&system.SysApi{}).Error, gorm.ErrRecordNotFound) {
 		return system.SysApi{}, errors.New("存在相同api")
 	}
 	// Create 会把自增主键回写进 api,直接返回创建后的实体(含 ID),免去调用方二次回查
-	err := global.GVA_DB.WithContext(ctx).Create(&api).Error
+	err := global.KMA_DB.WithContext(ctx).Create(&api).Error
 	return api, err
 }
 
 func (apiService *ApiService) GetApiGroups(ctx context.Context) (groups []string, groupApiMap map[string]string, err error) {
 	var apis []system.SysApi
-	err = global.GVA_DB.WithContext(ctx).Find(&apis).Error
+	err = global.KMA_DB.WithContext(ctx).Find(&apis).Error
 	if err != nil {
 		return
 	}
@@ -64,12 +63,12 @@ func (apiService *ApiService) SyncApi(ctx context.Context) (newApis, deleteApis,
 	deleteApis = make([]system.SysApi, 0)
 	ignoreApis = make([]system.SysApi, 0)
 	var apis []system.SysApi
-	err = global.GVA_DB.WithContext(ctx).Find(&apis).Error
+	err = global.KMA_DB.WithContext(ctx).Find(&apis).Error
 	if err != nil {
 		return
 	}
 	var ignores []system.SysIgnoreApi
-	err = global.GVA_DB.WithContext(ctx).Find(&ignores).Error
+	err = global.KMA_DB.WithContext(ctx).Find(&ignores).Error
 	if err != nil {
 		return
 	}
@@ -84,17 +83,17 @@ func (apiService *ApiService) SyncApi(ctx context.Context) (newApis, deleteApis,
 	}
 
 	var cacheApis []system.SysApi
-	for i := range global.GVA_ROUTERS {
+	for i := range global.KMA_ROUTERS {
 		ignoresFlag := false
 		for j := range ignores {
-			if ignores[j].Path == global.GVA_ROUTERS[i].Path && ignores[j].Method == global.GVA_ROUTERS[i].Method {
+			if ignores[j].Path == global.KMA_ROUTERS[i].Path && ignores[j].Method == global.KMA_ROUTERS[i].Method {
 				ignoresFlag = true
 			}
 		}
 		if !ignoresFlag {
 			cacheApis = append(cacheApis, system.SysApi{
-				Path:   global.GVA_ROUTERS[i].Path,
-				Method: global.GVA_ROUTERS[i].Method,
+				Path:   global.KMA_ROUTERS[i].Path,
+				Method: global.KMA_ROUTERS[i].Method,
 			})
 		}
 	}
@@ -135,16 +134,16 @@ func (apiService *ApiService) SyncApi(ctx context.Context) (newApis, deleteApis,
 
 func (apiService *ApiService) IgnoreApi(ctx context.Context, ignoreApi system.SysIgnoreApi) (err error) {
 	if ignoreApi.Flag {
-		return global.GVA_DB.WithContext(ctx).Create(&ignoreApi).Error
+		return global.KMA_DB.WithContext(ctx).Create(&ignoreApi).Error
 	}
-	return global.GVA_DB.WithContext(ctx).Unscoped().Delete(&ignoreApi, "path = ? AND method = ?", ignoreApi.Path, ignoreApi.Method).Error
+	return global.KMA_DB.WithContext(ctx).Unscoped().Delete(&ignoreApi, "path = ? AND method = ?", ignoreApi.Path, ignoreApi.Method).Error
 }
 
 func (apiService *ApiService) EnterSyncApi(ctx context.Context, syncApis systemRes.SysSyncApis) error {
 	var ids []uint
 	for _, api := range syncApis.DeleteApis {
 		var current system.SysApi
-		if err := global.GVA_DB.WithContext(ctx).Where("path = ? AND method = ?", api.Path, api.Method).First(&current).Error; err != nil {
+		if err := global.KMA_DB.WithContext(ctx).Where("path = ? AND method = ?", api.Path, api.Method).First(&current).Error; err != nil {
 			return err
 		}
 		ids = append(ids, current.ID)
@@ -168,9 +167,9 @@ func (apiService *ApiService) DeleteApi(ctx context.Context, api system.SysApi) 
 //@param: api model.SysApi, info request.PageInfo, order string, desc bool
 //@return: list interface{}, total int64, err error
 
-func (apiService *ApiService) GetAPIInfoList(ctx context.Context, api system.SysApi, info request.PageInfo, order string, desc bool) (list interface{}, total int64, err error) {
+func (apiService *ApiService) GetAPIInfoList(ctx context.Context, api system.SysApi, info common.PageInfo, order string, desc bool) (list interface{}, total int64, err error) {
 	limit, offset := info.LimitOffset()
-	db := global.GVA_DB.WithContext(ctx).Model(&system.SysApi{})
+	db := global.KMA_DB.WithContext(ctx).Model(&system.SysApi{})
 	var apiList []system.SysApi
 
 	if api.Path != "" {
@@ -227,12 +226,12 @@ func (apiService *ApiService) GetAllApis(ctx context.Context, authorityID uint) 
 	if err != nil {
 		return nil, err
 	}
-	err = global.GVA_DB.WithContext(ctx).Order("id desc").Find(&apis).Error
-	if err != nil || parentAuthorityID == 0 || !global.GVA_CONFIG.System.UseStrictAuth {
+	err = global.KMA_DB.WithContext(ctx).Order("id desc").Find(&apis).Error
+	if err != nil || parentAuthorityID == 0 || !global.KMA_CONFIG.System.UseStrictAuth {
 		return
 	}
 	// 严格模式下按角色的生效权限过滤：单独授权与权限组授予的 API 都可以继续下放。
-	effective, err := loadRoleEffective(global.GVA_DB.WithContext(ctx), authorityID)
+	effective, err := loadRoleEffective(global.KMA_DB.WithContext(ctx), authorityID)
 	if err != nil {
 		return nil, err
 	}
@@ -256,7 +255,7 @@ func (apiService *ApiService) GetAllApis(ctx context.Context, authorityID uint) 
 //@return: api model.SysApi, err error
 
 func (apiService *ApiService) GetApiById(ctx context.Context, id int) (api system.SysApi, err error) {
-	err = global.GVA_DB.WithContext(ctx).First(&api, "id = ?", id).Error
+	err = global.KMA_DB.WithContext(ctx).First(&api, "id = ?", id).Error
 	return
 }
 
@@ -268,15 +267,15 @@ func (apiService *ApiService) GetApiById(ctx context.Context, id int) (api syste
 
 func (apiService *ApiService) UpdateApi(ctx context.Context, api system.SysApi) error {
 	var old system.SysApi
-	if err := global.GVA_DB.WithContext(ctx).First(&old, "id = ?", api.ID).Error; err != nil {
+	if err := global.KMA_DB.WithContext(ctx).First(&old, "id = ?", api.ID).Error; err != nil {
 		return err
 	}
 	roles, err := CasbinServiceApp.GetAuthoritiesByApi(ctx, old.Path, old.Method)
 	if err != nil {
 		return err
 	}
-	return utils.WithPermissionPublication(roles, func() error {
-		return global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	return system.WithPermissionPublication(roles, func() error {
+		return global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 			if err := LockPermissionSourceMutation(ctx, tx); err != nil {
 				return err
 			}
@@ -323,7 +322,7 @@ func (apiService *ApiService) UpdateApi(ctx context.Context, api system.SysApi) 
 //@param: apis []model.SysApi
 //@return: err error
 
-func (apiService *ApiService) DeleteApisByIds(ctx context.Context, ids request.IdsReq) error {
+func (apiService *ApiService) DeleteApisByIds(ctx context.Context, ids common.IdsReq) error {
 	apiIDs := make([]uint, 0, len(ids.Ids))
 	for _, id := range ids.Ids {
 		if id <= 0 {
@@ -339,7 +338,7 @@ func (apiService *ApiService) DeleteApisByIds(ctx context.Context, ids request.I
 func (apiService *ApiService) deleteAPIsAndCreate(ctx context.Context, ids []uint, create []system.SysApi) error {
 	var apis []system.SysApi
 	if len(ids) > 0 {
-		if err := global.GVA_DB.WithContext(ctx).Find(&apis, "id in ?", ids).Error; err != nil {
+		if err := global.KMA_DB.WithContext(ctx).Find(&apis, "id in ?", ids).Error; err != nil {
 			return err
 		}
 		if len(apis) != len(uniquePermissionIDs(ids)) {
@@ -355,8 +354,8 @@ func (apiService *ApiService) deleteAPIsAndCreate(ctx context.Context, ids []uin
 		roles = append(roles, affected...)
 	}
 	roles = uniquePermissionIDs(roles)
-	return utils.WithPermissionPublication(roles, func() error {
-		return global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	return system.WithPermissionPublication(roles, func() error {
+		return global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 			if err := LockPermissionSourceMutation(ctx, tx); err != nil {
 				return err
 			}

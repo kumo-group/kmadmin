@@ -6,10 +6,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/plugin/notify/model"
-	notifyReq "github.com/kumo-group/kmadmin/plugin/notify/model/request"
-	notifyRes "github.com/kumo-group/kmadmin/plugin/notify/model/response"
 	"gorm.io/gorm"
 )
 
@@ -34,7 +32,7 @@ type inboxRow struct {
 }
 
 func inboxQuery(ctx context.Context, userID uint) *gorm.DB {
-	return global.GVA_DB.WithContext(ctx).
+	return global.KMA_DB.WithContext(ctx).
 		Model(new(model.Delivery)).
 		Joins("JOIN gva_notify_messages ON gva_notify_messages.id = gva_notify_deliveries.message_id AND gva_notify_messages.deleted_at IS NULL").
 		Where("gva_notify_deliveries.channel = ?", model.ChannelInApp).
@@ -45,7 +43,7 @@ func inboxQuery(ctx context.Context, userID uint) *gorm.DB {
 }
 
 // List 我的站内信
-func (s *inboxService) List(ctx context.Context, userID uint, search notifyReq.InboxSearch) ([]notifyRes.InboxItem, int64, error) {
+func (s *inboxService) List(ctx context.Context, userID uint, search model.InboxSearch) ([]model.InboxItem, int64, error) {
 	limit, offset := search.LimitOffset()
 	db := inboxQuery(ctx, userID)
 	if search.Category != "" {
@@ -97,10 +95,10 @@ func (s *inboxService) List(ctx context.Context, userID uint, search notifyReq.I
 		return nil, 0, err
 	}
 
-	items := make([]notifyRes.InboxItem, 0, len(rows))
+	items := make([]model.InboxItem, 0, len(rows))
 	templates := map[string]model.Template{}
 	for _, row := range rows {
-		item := notifyRes.InboxItem{
+		item := model.InboxItem{
 			ID: row.ID, MessageID: row.MessageID, Category: row.Category,
 			TemplateCode: row.TemplateCode, Title: row.Title, Link: row.Link,
 			Priority: row.Priority, SenderID: row.SenderID, BizType: row.BizType, BizID: row.BizID,
@@ -131,8 +129,8 @@ func renderInboxBody(ctx context.Context, cache map[string]model.Template, row i
 }
 
 // UnreadCount 未读数，总数与分类分组，供菜单角标消费
-func (s *inboxService) UnreadCount(ctx context.Context, userID uint) (notifyRes.UnreadCount, error) {
-	result := notifyRes.UnreadCount{Categories: map[string]int64{}}
+func (s *inboxService) UnreadCount(ctx context.Context, userID uint) (model.UnreadCount, error) {
+	result := model.UnreadCount{Categories: map[string]int64{}}
 	type groupRow struct {
 		Category string
 		Total    int64
@@ -159,7 +157,7 @@ func (s *inboxService) MarkRead(ctx context.Context, userID uint, ids []uint) (i
 		return 0, errors.New("请选择要标记的消息")
 	}
 	now := time.Now().UTC()
-	result := global.GVA_DB.WithContext(ctx).Model(new(model.Delivery)).
+	result := global.KMA_DB.WithContext(ctx).Model(new(model.Delivery)).
 		Where("id IN ? AND receiver_id = ? AND channel = ? AND read_at IS NULL", ids, userID, model.ChannelInApp).
 		Update("read_at", now)
 	return result.RowsAffected, result.Error
@@ -168,11 +166,11 @@ func (s *inboxService) MarkRead(ctx context.Context, userID uint, ids []uint) (i
 // MarkAllRead 全部已读，可按分类
 func (s *inboxService) MarkAllRead(ctx context.Context, userID uint, category string) (int64, error) {
 	now := time.Now().UTC()
-	db := global.GVA_DB.WithContext(ctx).Model(new(model.Delivery)).
+	db := global.KMA_DB.WithContext(ctx).Model(new(model.Delivery)).
 		Where("receiver_id = ? AND channel = ? AND read_at IS NULL", userID, model.ChannelInApp)
 	if category != "" {
 		db = db.Where("message_id IN (?)",
-			global.GVA_DB.WithContext(ctx).Model(new(model.Message)).Select("id").Where("category = ?", category))
+			global.KMA_DB.WithContext(ctx).Model(new(model.Message)).Select("id").Where("category = ?", category))
 	}
 	result := db.Update("read_at", now)
 	return result.RowsAffected, result.Error
@@ -183,7 +181,7 @@ func (s *inboxService) Remove(ctx context.Context, userID uint, ids []uint) (int
 	if len(ids) == 0 {
 		return 0, errors.New("请选择要移除的消息")
 	}
-	result := global.GVA_DB.WithContext(ctx).
+	result := global.KMA_DB.WithContext(ctx).
 		Where("id IN ? AND receiver_id = ? AND channel = ?", ids, userID, model.ChannelInApp).
 		Delete(new(model.Delivery))
 	return result.RowsAffected, result.Error

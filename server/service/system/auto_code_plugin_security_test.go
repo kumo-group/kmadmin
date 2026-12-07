@@ -6,20 +6,20 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/internal/testutil"
+	"github.com/kumo-group/kmadmin/model/request"
 	model "github.com/kumo-group/kmadmin/model/system"
-	"github.com/kumo-group/kmadmin/model/system/request"
 )
 
 func configurePluginSecurityTest(t *testing.T) string {
 	t.Helper()
 	root := t.TempDir()
-	old := global.GVA_CONFIG.AutoCode
-	global.GVA_CONFIG.AutoCode.Root = root
-	global.GVA_CONFIG.AutoCode.Server = "server"
-	global.GVA_CONFIG.AutoCode.Web = "web"
-	t.Cleanup(func() { global.GVA_CONFIG.AutoCode = old })
+	old := global.KMA_CONFIG.AutoCode
+	global.KMA_CONFIG.AutoCode.Root = root
+	global.KMA_CONFIG.AutoCode.Server = "server"
+	global.KMA_CONFIG.AutoCode.Web = "web"
+	t.Cleanup(func() { global.KMA_CONFIG.AutoCode = old })
 	return root
 }
 

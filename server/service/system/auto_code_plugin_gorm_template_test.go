@@ -7,9 +7,9 @@ import (
 	"runtime"
 	"testing"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/model/request"
 	model "github.com/kumo-group/kmadmin/model/system"
-	"github.com/kumo-group/kmadmin/model/system/request"
 	utilsAst "github.com/kumo-group/kmadmin/utils/ast"
 )
 
@@ -20,16 +20,16 @@ func TestPluginInitializeGormInjectionCarriesBusinessDB(t *testing.T) {
 	}
 	repoRoot := filepath.Clean(filepath.Join(filepath.Dir(currentFile), "..", "..", ".."))
 
-	oldRoot := global.GVA_CONFIG.AutoCode.Root
-	oldServer := global.GVA_CONFIG.AutoCode.Server
-	oldModule := global.GVA_CONFIG.AutoCode.Module
-	global.GVA_CONFIG.AutoCode.Root = repoRoot
-	global.GVA_CONFIG.AutoCode.Server = "server"
-	global.GVA_CONFIG.AutoCode.Module = "github.com/kumo-group/kmadmin"
+	oldRoot := global.KMA_CONFIG.AutoCode.Root
+	oldServer := global.KMA_CONFIG.AutoCode.Server
+	oldModule := global.KMA_CONFIG.AutoCode.Module
+	global.KMA_CONFIG.AutoCode.Root = repoRoot
+	global.KMA_CONFIG.AutoCode.Server = "server"
+	global.KMA_CONFIG.AutoCode.Module = "github.com/kumo-group/kmadmin"
 	defer func() {
-		global.GVA_CONFIG.AutoCode.Root = oldRoot
-		global.GVA_CONFIG.AutoCode.Server = oldServer
-		global.GVA_CONFIG.AutoCode.Module = oldModule
+		global.KMA_CONFIG.AutoCode.Root = oldRoot
+		global.KMA_CONFIG.AutoCode.Server = oldServer
+		global.KMA_CONFIG.AutoCode.Module = oldModule
 	}()
 
 	info := request.AutoCode{

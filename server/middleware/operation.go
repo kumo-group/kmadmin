@@ -9,11 +9,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/kumo-group/kmadmin/utils"
-	"github.com/kumo-group/kmadmin/utils/logger"
-
 	"github.com/gin-gonic/gin"
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/core/logger"
+	"github.com/kumo-group/kmadmin/model/request"
 	"github.com/kumo-group/kmadmin/model/system"
 )
 
@@ -37,7 +36,7 @@ func OperationRecord() gin.HandlerFunc {
 			}
 			body, _ = json.Marshal(&m)
 		}
-		claims, _ := utils.GetClaims(c)
+		claims, _ := request.GetClaims(c)
 		if claims != nil && claims.BaseClaims.ID != 0 {
 			userId = int(claims.BaseClaims.ID)
 		} else {
@@ -98,7 +97,7 @@ func OperationRecord() gin.HandlerFunc {
 				record.Resp = "[超出记录长度]"
 			}
 		}
-		if err := global.GVA_DB.Create(&record).Error; err != nil {
+		if err := global.KMA_DB.Create(&record).Error; err != nil {
 			logger.WithCtx(c.Request.Context()).Mod("http").Err(err).Error("create operation record error")
 		}
 	}

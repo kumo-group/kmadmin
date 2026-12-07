@@ -7,10 +7,9 @@ import (
 	"sort"
 
 	"github.com/google/uuid"
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	system "github.com/kumo-group/kmadmin/model/system"
 	"github.com/kumo-group/kmadmin/plugin/flow/model"
-	flowResp "github.com/kumo-group/kmadmin/plugin/flow/model/response"
 	"github.com/kumo-group/kmadmin/utils/datascope"
 	"gorm.io/gorm"
 )
@@ -34,7 +33,7 @@ func (s *GrantService) GetGrants(ctx context.Context, flowUUID uuid.UUID) ([]mod
 		return nil, err
 	}
 	var grants []model.FlowGrant
-	err := global.GVA_DB.WithContext(ctx).Where("flow_uuid = ?", flowUUID).
+	err := global.KMA_DB.WithContext(ctx).Where("flow_uuid = ?", flowUUID).
 		Order("authority_id asc, id asc").Find(&grants).Error
 	return grants, err
 }
@@ -63,7 +62,7 @@ func (s *GrantService) SetGrants(ctx context.Context, flowUUID uuid.UUID, input 
 	}
 
 	sort.Slice(grants, func(i, j int) bool { return grants[i].AuthorityID < grants[j].AuthorityID })
-	err = global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	err = global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		if err := tx.Unscoped().Where("flow_uuid = ?", flowUUID).Delete(new(model.FlowGrant)).Error; err != nil {
 			return err
 		}
@@ -105,38 +104,38 @@ func (s *GrantService) HasPermission(ctx context.Context, flowUUID uuid.UUID, pe
 	}
 }
 
-func (s *GrantService) GetPermissions(ctx context.Context, flowUUID uuid.UUID) (flowResp.FlowDefinitionPermissions, error) {
+func (s *GrantService) GetPermissions(ctx context.Context, flowUUID uuid.UUID) (model.FlowDefinitionPermissions, error) {
 	identity, ok := datascope.FromContext(ctx)
 	if !ok {
-		return flowResp.FlowDefinitionPermissions{}, errors.New("缺少数据权限身份")
+		return model.FlowDefinitionPermissions{}, errors.New("缺少数据权限身份")
 	}
 	if identity.IsSystem || identity.AuthorityID == 888 {
-		return flowResp.FlowDefinitionPermissions{
+		return model.FlowDefinitionPermissions{
 			CanStart: true, CanView: true, CanEdit: true, CanManage: true,
 		}, nil
 	}
 	if flowUUID == uuid.Nil || identity.AuthorityID == 0 {
-		return flowResp.FlowDefinitionPermissions{}, nil
+		return model.FlowDefinitionPermissions{}, nil
 	}
 
-	query := global.GVA_DB.WithContext(ctx).Model(new(model.FlowGrant)).
+	query := global.KMA_DB.WithContext(ctx).Model(new(model.FlowGrant)).
 		Where("flow_uuid = ? AND authority_id = ?", flowUUID, identity.AuthorityID)
 	var count int64
 	if err := query.Count(&count).Error; err != nil {
-		return flowResp.FlowDefinitionPermissions{}, err
+		return model.FlowDefinitionPermissions{}, err
 	}
 	if count == 0 {
-		return flowResp.FlowDefinitionPermissions{}, nil
+		return model.FlowDefinitionPermissions{}, nil
 	}
 	var grant model.FlowGrant
 	result := query.Limit(1).Find(&grant)
 	if result.Error != nil {
-		return flowResp.FlowDefinitionPermissions{}, result.Error
+		return model.FlowDefinitionPermissions{}, result.Error
 	}
 	if result.RowsAffected == 0 {
-		return flowResp.FlowDefinitionPermissions{}, nil
+		return model.FlowDefinitionPermissions{}, nil
 	}
-	permissions := flowResp.FlowDefinitionPermissions{
+	permissions := model.FlowDefinitionPermissions{
 		CanStart: grant.CanStart, CanView: grant.CanView,
 		CanEdit: grant.CanEdit, CanManage: grant.CanManage,
 	}
@@ -205,7 +204,7 @@ func validateGrantAuthorities(ctx context.Context, grants []model.FlowGrant) err
 		ids = append(ids, grant.AuthorityID)
 	}
 	var count int64
-	err := global.GVA_DB.WithContext(ctx).Model(new(system.SysAuthority)).
+	err := global.KMA_DB.WithContext(ctx).Model(new(system.SysAuthority)).
 		Where("authority_id IN ?", ids).
 		Distinct("authority_id").
 		Count(&count).Error

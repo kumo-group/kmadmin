@@ -4,11 +4,9 @@ import (
 	"strconv"
 
 	"github.com/gin-gonic/gin"
-	"github.com/kumo-group/kmadmin/model/common/response"
+	"github.com/kumo-group/kmadmin/model/common"
+	"github.com/kumo-group/kmadmin/model/request"
 	"github.com/kumo-group/kmadmin/plugin/notify/model"
-	notifyReq "github.com/kumo-group/kmadmin/plugin/notify/model/request"
-	notifyRes "github.com/kumo-group/kmadmin/plugin/notify/model/response"
-	"github.com/kumo-group/kmadmin/utils"
 )
 
 type templateAPI struct{}
@@ -19,13 +17,13 @@ type templateAPI struct{}
 // @Security ApiKeyAuth
 // @Accept application/json
 // @Produce application/json
-// @Param data body notifyReq.TemplateInput true "模板内容"
-// @Success 200 {object} response.Response{data=model.Template,msg=string} "创建成功"
+// @Param data body model.TemplateInput true "模板内容"
+// @Success 200 {object} common.Response{data=model.Template,msg=string} "创建成功"
 // @Router /notify/template [post]
 func (a *templateAPI) Create(c *gin.Context) {
-	var input notifyReq.TemplateInput
+	var input model.TemplateInput
 	if err := c.ShouldBindJSON(&input); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	record, err := serviceTemplate.Create(c.Request.Context(), input)
@@ -38,13 +36,13 @@ func (a *templateAPI) Create(c *gin.Context) {
 // @Security ApiKeyAuth
 // @Accept application/json
 // @Produce application/json
-// @Param data body notifyReq.TemplateInput true "模板内容"
-// @Success 200 {object} response.Response{data=model.Template,msg=string} "保存成功"
+// @Param data body model.TemplateInput true "模板内容"
+// @Success 200 {object} common.Response{data=model.Template,msg=string} "保存成功"
 // @Router /notify/template [put]
 func (a *templateAPI) Update(c *gin.Context) {
-	var input notifyReq.TemplateInput
+	var input model.TemplateInput
 	if err := c.ShouldBindJSON(&input); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	record, err := serviceTemplate.Update(c.Request.Context(), input)
@@ -57,12 +55,12 @@ func (a *templateAPI) Update(c *gin.Context) {
 // @Security ApiKeyAuth
 // @Produce application/json
 // @Param ID query integer true "模板ID"
-// @Success 200 {object} response.Response{msg=string} "删除成功"
+// @Success 200 {object} common.Response{msg=string} "删除成功"
 // @Router /notify/template [delete]
 func (a *templateAPI) Delete(c *gin.Context) {
 	id, err := strconv.ParseUint(c.Query("ID"), 10, 64)
 	if err != nil {
-		response.FailWithMessage("模板ID非法", c)
+		common.FailWithMessage("模板ID非法", c)
 		return
 	}
 	respond(c, nil, "删除成功", serviceTemplate.Delete(c.Request.Context(), uint(id)))
@@ -74,12 +72,12 @@ func (a *templateAPI) Delete(c *gin.Context) {
 // @Security ApiKeyAuth
 // @Produce application/json
 // @Param ID query integer true "模板ID"
-// @Success 200 {object} response.Response{data=model.Template,msg=string} "获取成功"
+// @Success 200 {object} common.Response{data=model.Template,msg=string} "获取成功"
 // @Router /notify/template [get]
 func (a *templateAPI) Get(c *gin.Context) {
 	id, err := strconv.ParseUint(c.Query("ID"), 10, 64)
 	if err != nil {
-		response.FailWithMessage("模板ID非法", c)
+		common.FailWithMessage("模板ID非法", c)
 		return
 	}
 	record, err := serviceTemplate.Get(c.Request.Context(), uint(id))
@@ -91,13 +89,13 @@ func (a *templateAPI) Get(c *gin.Context) {
 // @Summary 分页获取消息模板列表
 // @Security ApiKeyAuth
 // @Produce application/json
-// @Param data query notifyReq.TemplateSearch true "模板查询条件"
-// @Success 200 {object} response.Response{data=response.PageResult{list=[]model.Template},msg=string} "获取成功"
+// @Param data query model.TemplateSearch true "模板查询条件"
+// @Success 200 {object} common.Response{data=common.PageResult{list=[]model.Template},msg=string} "获取成功"
 // @Router /notify/templates [get]
 func (a *templateAPI) List(c *gin.Context) {
-	var search notifyReq.TemplateSearch
+	var search model.TemplateSearch
 	if err := c.ShouldBindQuery(&search); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	list, total, err := serviceTemplate.List(c.Request.Context(), search)
@@ -105,7 +103,7 @@ func (a *templateAPI) List(c *gin.Context) {
 		fail(c, err)
 		return
 	}
-	response.OkWithDetailed(response.PageResult{
+	common.OkWithDetailed(common.PageResult{
 		List: list, Total: total, Page: search.Page, PageSize: search.PageSize,
 	}, "获取成功", c)
 }
@@ -116,13 +114,13 @@ func (a *templateAPI) List(c *gin.Context) {
 // @Security ApiKeyAuth
 // @Accept application/json
 // @Produce application/json
-// @Param data body notifyReq.TemplatePreview true "预览请求"
-// @Success 200 {object} response.Response{data=notifyRes.RenderedPreview,msg=string} "预览成功"
+// @Param data body model.TemplatePreview true "预览请求"
+// @Success 200 {object} common.Response{data=model.RenderedPreview,msg=string} "预览成功"
 // @Router /notify/template/preview [post]
 func (a *templateAPI) Preview(c *gin.Context) {
-	var input notifyReq.TemplatePreview
+	var input model.TemplatePreview
 	if err := c.ShouldBindJSON(&input); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	preview, err := serviceTemplate.Preview(c.Request.Context(), input)
@@ -134,13 +132,13 @@ func (a *templateAPI) Preview(c *gin.Context) {
 // @Summary 获取消息模板测试动态表单
 // @Security ApiKeyAuth
 // @Produce application/json
-// @Param data query notifyReq.TemplateTestFormQuery true "模板与通道"
-// @Success 200 {object} response.Response{data=notifyRes.TemplateTestForm,msg=string} "获取成功"
+// @Param data query model.TemplateTestFormQuery true "模板与通道"
+// @Success 200 {object} common.Response{data=model.TemplateTestForm,msg=string} "获取成功"
 // @Router /notify/template/test-form [get]
 func (a *templateAPI) TestForm(c *gin.Context) {
-	var query notifyReq.TemplateTestFormQuery
+	var query model.TemplateTestFormQuery
 	if err := c.ShouldBindQuery(&query); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
 	form, err := serviceTemplate.TestForm(c.Request.Context(), query.ID, query.ChannelCode)
@@ -153,16 +151,16 @@ func (a *templateAPI) TestForm(c *gin.Context) {
 // @Security ApiKeyAuth
 // @Accept application/json
 // @Produce application/json
-// @Param data body notifyReq.TemplateTest true "测试消息"
-// @Success 200 {object} response.Response{data=notifyRes.SendResult,msg=string} "测试消息已提交"
+// @Param data body model.TemplateTest true "测试消息"
+// @Success 200 {object} common.Response{data=model.SendResult,msg=string} "测试消息已提交"
 // @Router /notify/template/test [post]
 func (a *templateAPI) Test(c *gin.Context) {
-	var input notifyReq.TemplateTest
+	var input model.TemplateTest
 	if err := c.ShouldBindJSON(&input); err != nil {
-		response.FailWithMessage(err.Error(), c)
+		common.FailWithMessage(err.Error(), c)
 		return
 	}
-	result, err := serviceTemplate.Test(c.Request.Context(), input, utils.GetUserID(c))
+	result, err := serviceTemplate.Test(c.Request.Context(), input, request.GetUserID(c))
 	respond(c, result, "测试消息已提交", err)
 }
 
@@ -171,10 +169,10 @@ func (a *templateAPI) Test(c *gin.Context) {
 // @Summary 获取通知中心枚举元数据
 // @Security ApiKeyAuth
 // @Produce application/json
-// @Success 200 {object} response.Response{data=object{categories=[]string,channels=[]string,webhookProviders=[]string,smsProviders=[]string},msg=string} "获取成功"
+// @Success 200 {object} common.Response{data=object{categories=[]string,channels=[]string,webhookProviders=[]string,smsProviders=[]string},msg=string} "获取成功"
 // @Router /notify/meta [get]
 func (a *templateAPI) GetMeta(c *gin.Context) {
-	response.OkWithDetailed(gin.H{
+	common.OkWithDetailed(gin.H{
 		"categories":       model.Categories(),
 		"channels":         model.Channels(),
 		"webhookProviders": model.WebhookProviders(),
@@ -184,7 +182,7 @@ func (a *templateAPI) GetMeta(c *gin.Context) {
 
 var (
 	_ model.Template
-	_ notifyRes.RenderedPreview
-	_ notifyRes.TemplateTestForm
-	_ notifyRes.SendResult
+	_ model.RenderedPreview
+	_ model.TemplateTestForm
+	_ model.SendResult
 )

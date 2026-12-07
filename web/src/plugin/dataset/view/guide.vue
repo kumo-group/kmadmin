@@ -25,7 +25,7 @@
     <div class="py-5">
       <el-alert type="info" :closable="false" show-icon>
         <template #title>
-          Dataset 复用 GVA 已初始化的 GORM 连接，不维护数据库地址、账号、密码或连接池。
+          Dataset 复用 KMA 已初始化的 GORM 连接，不维护数据库地址、账号、密码或连接池。
         </template>
       </el-alert>
     </div>

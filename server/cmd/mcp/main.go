@@ -3,9 +3,9 @@ package main
 import (
 	"fmt"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/core/logger"
 	mcpTool "github.com/kumo-group/kmadmin/mcp"
-	"github.com/kumo-group/kmadmin/utils/logger"
 	_ "go.uber.org/automaxprocs"
 )
 
@@ -19,14 +19,14 @@ func main() {
 		panic(err)
 	}
 
-	addr := fmt.Sprintf(":%d", global.GVA_CONFIG.MCP.Addr)
+	addr := fmt.Sprintf(":%d", global.KMA_CONFIG.MCP.Addr)
 	server := mcpTool.NewStreamableHTTPServer()
 
 	logger.Bg().Mod("cli").
 		Field("config", configPath).
 		Field("addr", addr).
-		Field("path", global.GVA_CONFIG.MCP.Path).
-		Field("upstream", global.GVA_CONFIG.MCP.UpstreamBaseURL).
+		Field("path", global.KMA_CONFIG.MCP.Path).
+		Field("upstream", global.KMA_CONFIG.MCP.UpstreamBaseURL).
 		Info("mcp独立服务启动")
 
 	if err := server.Start(addr); err != nil {

@@ -8,7 +8,8 @@ import (
 	"strings"
 
 	"github.com/google/uuid"
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/pkg/gorm"
 	"github.com/kumo-group/kmadmin/plugin/flow/model"
 	"github.com/kumo-group/kmadmin/plugin/flow/service"
 	"github.com/kumo-group/kmadmin/utils/datascope"
@@ -57,7 +58,7 @@ func SeedDefaultFlows(ctx context.Context) error {
 }
 
 func ensureDefaultFlow(ctx context.Context, spec defaultFlowSpec) error {
-	db := global.GVA_DB.WithContext(ctx)
+	db := global.KMA_DB.WithContext(ctx)
 	flowQuery := db.Model(new(model.Flow)).Where("uuid = ?", spec.UUID)
 	var flowCount int64
 	if err := flowQuery.Count(&flowCount).Error; err != nil {
@@ -749,7 +750,7 @@ func onlyDefaultAuthority(ids []uint) bool {
 }
 
 func resetGraphPersistenceIDs(graph *model.Graph) {
-	graph.GVA_MODEL = global.GVA_MODEL{}
+	graph.KMA_MODEL = gorm.KMA_MODEL{}
 	for index := range graph.Nodes {
 		graph.Nodes[index].PID = 0
 		graph.Nodes[index].GraphID = 0

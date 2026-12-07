@@ -7,11 +7,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/core/logger"
 	"github.com/kumo-group/kmadmin/plugin/notify/model"
-	notifyRes "github.com/kumo-group/kmadmin/plugin/notify/model/response"
 	"github.com/kumo-group/kmadmin/plugin/notify/service/channel"
-	"github.com/kumo-group/kmadmin/utils/logger"
 	"gorm.io/gorm"
 )
 
@@ -34,7 +33,7 @@ type Message struct {
 
 // Send 发送一条消息。同步部分只做落库，外发一律交给 Worker 异步执行，
 // 因此可以安全地在业务事务里调用，不会因为 SMTP 慢而拖长业务事务。
-func Send(ctx context.Context, message Message) (notifyRes.SendResult, error) {
+func Send(ctx context.Context, message Message) (model.SendResult, error) {
 	return sendWithTemplateLoader(ctx, message, func(ctx context.Context) (model.Template, error) {
 		return loadEnabledTemplate(ctx, message.TemplateCode)
 	})
@@ -44,8 +43,8 @@ func sendWithTemplateLoader(
 	ctx context.Context,
 	message Message,
 	loadTemplate func(context.Context) (model.Template, error),
-) (notifyRes.SendResult, error) {
-	result := notifyRes.SendResult{}
+) (model.SendResult, error) {
+	result := model.SendResult{}
 	bizKey := strings.TrimSpace(message.BizKey)
 	if bizKey == "" {
 		return result, errors.New("bizKey 不能为空")
@@ -53,7 +52,7 @@ func sendWithTemplateLoader(
 
 	// 幂等：同一业务键重复调用直接返回既有消息，不产生第二次投递
 	var existing model.Message
-	existingQuery := global.GVA_DB.WithContext(ctx).Model(new(model.Message)).Where("biz_key = ?", bizKey)
+	existingQuery := global.KMA_DB.WithContext(ctx).Model(new(model.Message)).Where("biz_key = ?", bizKey)
 	var existingCount int64
 	if err := existingQuery.Count(&existingCount).Error; err != nil {
 		return result, err
@@ -149,7 +148,7 @@ func sendWithTemplateLoader(
 		}
 	}
 
-	err = global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	err = global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		if createErr := tx.Create(&record).Error; createErr != nil {
 			return createErr
 		}
@@ -309,7 +308,7 @@ func applySuppressWindow(ctx context.Context, templateCode string, deliveries []
 		ReceiverKey string
 	}
 	var rows []recentRow
-	err := global.GVA_DB.WithContext(ctx).
+	err := global.KMA_DB.WithContext(ctx).
 		Model(new(model.Delivery)).
 		Select("gva_notify_deliveries.channel", "gva_notify_deliveries.receiver_key").
 		Joins("JOIN gva_notify_messages ON gva_notify_messages.id = gva_notify_deliveries.message_id").
@@ -394,7 +393,7 @@ func loadEnabledTemplate(ctx context.Context, code string) (model.Template, erro
 	if code == "" {
 		return tpl, ErrTemplateNotFound
 	}
-	err := global.GVA_DB.WithContext(ctx).Where("code = ?", code).First(&tpl).Error
+	err := global.KMA_DB.WithContext(ctx).Where("code = ?", code).First(&tpl).Error
 	if errors.Is(err, gorm.ErrRecordNotFound) {
 		return tpl, fmt.Errorf("%w: %s", ErrTemplateNotFound, code)
 	}

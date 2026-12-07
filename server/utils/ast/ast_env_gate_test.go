@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 )
 
 // TestMain 环境门禁: 本包测试依赖自动化代码生成产物(server/plugin/gva)存在,
@@ -14,7 +14,7 @@ import (
 // 干净检出(未生成 gva 插件)时整包跳过, 避免误报失败与污染工作区;
 // 开发者按原工作流生成 gva 插件后, 测试行为与之前完全一致。
 func TestMain(m *testing.M) {
-	fixture := filepath.Join(global.GVA_CONFIG.AutoCode.Root, global.GVA_CONFIG.AutoCode.Server, "plugin", "gva")
+	fixture := filepath.Join(global.KMA_CONFIG.AutoCode.Root, global.KMA_CONFIG.AutoCode.Server, "plugin", "gva")
 	if _, err := os.Stat(fixture); os.IsNotExist(err) {
 		fmt.Printf("SKIP utils/ast: 测试夹具 %s 不存在(需先经代码生成器生成 gva 插件), 整包跳过\n", fixture)
 		os.Exit(0)

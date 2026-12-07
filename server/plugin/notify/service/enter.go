@@ -4,9 +4,9 @@ import (
 	"context"
 	"time"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/core/logger"
 	"github.com/kumo-group/kmadmin/utils/datascope"
-	"github.com/kumo-group/kmadmin/utils/logger"
 )
 
 var Service = new(serviceGroup)
@@ -36,7 +36,7 @@ func startInboxPurger(ctx context.Context) {
 			case <-ctx.Done():
 				return
 			case <-ticker.C:
-				if global.GVA_DB == nil {
+				if global.KMA_DB == nil {
 					continue
 				}
 				removed, err := PurgeExpiredInbox(datascope.WithSystem(ctx))

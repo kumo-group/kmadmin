@@ -11,10 +11,8 @@ import (
 	"unicode/utf8"
 
 	datasetModel "github.com/kumo-group/kmadmin/plugin/dataset/model"
-	datasetRes "github.com/kumo-group/kmadmin/plugin/dataset/model/response"
 	datasetService "github.com/kumo-group/kmadmin/plugin/dataset/service"
 	reportModel "github.com/kumo-group/kmadmin/plugin/report/model"
-	reportReq "github.com/kumo-group/kmadmin/plugin/report/model/request"
 	"github.com/kumo-group/kmadmin/plugin/report/plugin"
 	"github.com/kumo-group/kmadmin/utils/datascope"
 )
@@ -35,7 +33,7 @@ var reportParameterTypes = map[string]bool{
 	"date": true, "datetime": true, "date_range": true, "select": true, "multi_select": true,
 }
 
-func normalizeAndValidate(input *reportReq.SaveReport) error {
+func normalizeAndValidate(input *reportModel.SaveReport) error {
 	limits := plugin.GetConfig()
 	input.Name, input.Code = strings.TrimSpace(input.Name), strings.TrimSpace(input.Code)
 	input.Description = strings.TrimSpace(input.Description)
@@ -178,7 +176,7 @@ func normalizeAndValidate(input *reportReq.SaveReport) error {
 	return nil
 }
 
-func normalizePage(page *reportReq.PageConfig) {
+func normalizePage(page *reportModel.PageConfig) {
 	page.Size, page.Orientation = strings.ToUpper(strings.TrimSpace(page.Size)), strings.ToLower(strings.TrimSpace(page.Orientation))
 	if page.Size != "A3" && page.Size != "A4" {
 		page.Size = "A4"
@@ -200,9 +198,9 @@ func normalizePage(page *reportReq.PageConfig) {
 	}
 }
 
-func validateContracts(ctx context.Context, definition *reportReq.Definition) error {
-	descriptions := make(map[string]datasetRes.DatasetDescription)
-	outputs := make(map[string]map[string]datasetRes.Column)
+func validateContracts(ctx context.Context, definition *reportModel.Definition) error {
+	descriptions := make(map[string]datasetModel.DatasetDescription)
+	outputs := make(map[string]map[string]datasetModel.Column)
 	for i := range definition.Blocks {
 		block := &definition.Blocks[i]
 		if block.Type == "text" || block.Type == "image" {
@@ -220,7 +218,7 @@ func validateContracts(ctx context.Context, definition *reportReq.Definition) er
 		descriptions[block.Key], outputs[block.Key] = description, output
 		if len(block.Columns) == 0 && (block.Type == "table" || block.Type == "group_table") {
 			for _, column := range orderedOutputColumns(*block, description, output) {
-				block.Columns = append(block.Columns, reportReq.ColumnConfig{Field: column.Name, Label: column.Label, Width: 140, Align: defaultColumnAlign(column.Type)})
+				block.Columns = append(block.Columns, reportModel.ColumnConfig{Field: column.Name, Label: column.Label, Width: 140, Align: defaultColumnAlign(column.Type)})
 			}
 		}
 		for _, column := range block.Columns {
@@ -274,7 +272,7 @@ func validateContracts(ctx context.Context, definition *reportReq.Definition) er
 	return nil
 }
 
-func orderedOutputColumns(block reportReq.BlockConfig, description datasetRes.DatasetDescription, output map[string]datasetRes.Column) []datasetRes.Column {
+func orderedOutputColumns(block reportModel.BlockConfig, description datasetModel.DatasetDescription, output map[string]datasetModel.Column) []datasetModel.Column {
 	names := make([]string, 0, len(output))
 	if block.Query.Mode == datasetModel.QueryModeAggregate {
 		names = append(names, block.Query.Dimensions...)
@@ -288,7 +286,7 @@ func orderedOutputColumns(block reportReq.BlockConfig, description datasetRes.Da
 			names = append(names, column.Name)
 		}
 	}
-	columns := make([]datasetRes.Column, 0, len(names))
+	columns := make([]datasetModel.Column, 0, len(names))
 	seen := make(map[string]struct{}, len(names))
 	for _, name := range names {
 		if _, exists := seen[name]; exists {
@@ -302,8 +300,8 @@ func orderedOutputColumns(block reportReq.BlockConfig, description datasetRes.Da
 	return columns
 }
 
-func validateBlockContract(block *reportReq.BlockConfig, description datasetRes.DatasetDescription) (map[string]datasetRes.Column, error) {
-	columns := make(map[string]datasetRes.Column, len(description.Columns))
+func validateBlockContract(block *reportModel.BlockConfig, description datasetModel.DatasetDescription) (map[string]datasetModel.Column, error) {
+	columns := make(map[string]datasetModel.Column, len(description.Columns))
 	for _, column := range description.Columns {
 		columns[column.Name] = column
 	}
@@ -321,7 +319,7 @@ func validateBlockContract(block *reportReq.BlockConfig, description datasetRes.
 			return nil, validationError(fmt.Sprintf("字段 %s 不存在", name))
 		}
 	}
-	output := make(map[string]datasetRes.Column)
+	output := make(map[string]datasetModel.Column)
 	if block.Query.Mode == datasetModel.QueryModeAggregate {
 		if !description.Capabilities.Aggregate {
 			return nil, validationError("当前 Dataset 不支持聚合")
@@ -439,16 +437,16 @@ func validateBlockContract(block *reportReq.BlockConfig, description datasetRes.
 	return output, nil
 }
 
-func datasetParameterByName(parameters []datasetRes.Parameter, name string) (datasetRes.Parameter, bool) {
+func datasetParameterByName(parameters []datasetModel.Parameter, name string) (datasetModel.Parameter, bool) {
 	for _, parameter := range parameters {
 		if parameter.Name == name {
 			return parameter, true
 		}
 	}
-	return datasetRes.Parameter{}, false
+	return datasetModel.Parameter{}, false
 }
 
-func definitionPayload(definition reportReq.Definition) ([]byte, string, error) {
+func definitionPayload(definition reportModel.Definition) ([]byte, string, error) {
 	payload, err := json.Marshal(definition)
 	if err != nil {
 		return nil, "", fmt.Errorf("报表定义序列化失败: %w", err)
@@ -458,7 +456,7 @@ func definitionPayload(definition reportReq.Definition) ([]byte, string, error) 
 }
 
 func validateStoredRevisionContracts(ctx context.Context, revision reportModel.Revision) error {
-	var definition reportReq.Definition
+	var definition reportModel.Definition
 	if err := json.Unmarshal(revision.DefinitionJSON, &definition); err != nil {
 		return validationError("报表版本定义已损坏")
 	}
@@ -482,7 +480,7 @@ func defaultColumnAlign(columnType string) string {
 	return "left"
 }
 
-func numericColumn(column datasetRes.Column) bool {
+func numericColumn(column datasetModel.Column) bool {
 	return column.Role == "measure" || column.Type == "number" || column.Type == "integer"
 }
 

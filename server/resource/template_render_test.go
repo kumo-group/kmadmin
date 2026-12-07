@@ -6,14 +6,14 @@ import (
 	"testing"
 	"text/template"
 
-	"github.com/kumo-group/kmadmin/model/system/request"
+	"github.com/kumo-group/kmadmin/model/request"
 	"github.com/kumo-group/kmadmin/utils/autocode"
 )
 
 // 渲染 api/service 模板，断言：
 //  1. 模板能正常执行（无模板语法错误）
 //  2. 产物是合法 Go 源码（go/format 可解析）
-//  3. 产物不再含旧的 global.GVA_LOG / go.uber.org/zap 形态
+//  3. 产物不再含旧的 global.KMA_LOG / go.uber.org/zap 形态
 //
 // 这是对「代码生成模板」的静态门禁——go build 照不到 .tpl，必须显式渲染验证。
 // 参考 service/system/auto_code_template.go:228 的渲染方式（text/template + GetTemplateFuncMap）。
@@ -73,8 +73,8 @@ func assertGoSource(t *testing.T, src, label string) {
 func TestPackageApiTemplate(t *testing.T) {
 	out := renderTB(t, "api.go.tpl", "package/server/api/api.go.tpl", baseData())
 	assertGoSource(t, out, "package/api")
-	if strings.Contains(out, "global.GVA_LOG") {
-		t.Error("package/api 模板产物仍含 global.GVA_LOG")
+	if strings.Contains(out, "global.KMA_LOG") {
+		t.Error("package/api 模板产物仍含 global.KMA_LOG")
 	}
 	if strings.Contains(out, `"go.uber.org/zap"`) {
 		t.Error("package/api 模板产物仍含 zap import")
@@ -99,8 +99,8 @@ func TestPackageServiceTemplate(t *testing.T) {
 func TestPluginApiTemplate(t *testing.T) {
 	out := renderTB(t, "api.go.tpl", "plugin/server/api/api.go.tpl", baseData())
 	assertGoSource(t, out, "plugin/api")
-	if strings.Contains(out, "global.GVA_LOG") {
-		t.Error("plugin/api 模板产物仍含 global.GVA_LOG")
+	if strings.Contains(out, "global.KMA_LOG") {
+		t.Error("plugin/api 模板产物仍含 global.KMA_LOG")
 	}
 	if !strings.Contains(out, "utils/logger") {
 		t.Error("plugin/api 模板产物缺 logger import")
@@ -122,9 +122,9 @@ func TestFunctionApiTemplate(t *testing.T) {
 	// 非 plugin 分支（else）
 	data := baseData()
 	out := renderTB(t, "api.go.tpl", "function/api.go.tpl", data)
-	wrapped := "package p\nimport (\n\"context\"\n\"github.com/gin-gonic/gin\"\n\"github.com/kumo-group/kmadmin/utils/logger\"\n)\nvar _ = context.Background\nvar _ = (*gin.Context)(nil)\nvar _ = logger.WithCtx\n" + out
+	wrapped := "package p\nimport (\n\"context\"\n\"github.com/gin-gonic/gin\"\n\"github.com/kumo-group/kmadmin/core/logger\"\n)\nvar _ = context.Background\nvar _ = (*gin.Context)(nil)\nvar _ = logger.WithCtx\n" + out
 	assertGoSource(t, wrapped, "function/api")
-	if strings.Contains(out, "global.GVA_LOG") {
-		t.Error("function/api 模板产物仍含 global.GVA_LOG")
+	if strings.Contains(out, "global.KMA_LOG") {
+		t.Error("function/api 模板产物仍含 global.KMA_LOG")
 	}
 }

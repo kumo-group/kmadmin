@@ -10,11 +10,9 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/model/system"
 	"github.com/kumo-group/kmadmin/plugin/flow/model"
-	flowReq "github.com/kumo-group/kmadmin/plugin/flow/model/request"
-	flowResp "github.com/kumo-group/kmadmin/plugin/flow/model/response"
 	"github.com/kumo-group/kmadmin/utils/datascope"
 	"gorm.io/gorm"
 )
@@ -44,9 +42,9 @@ type TaskActivation struct {
 	DueAt        *time.Time
 }
 
-type TaskCompleteResult = flowResp.TaskCompleteResult
+type TaskCompleteResult = model.TaskCompleteResult
 
-func (s *TaskService) Complete(ctx context.Context, req flowReq.CompleteTask) (TaskCompleteResult, error) {
+func (s *TaskService) Complete(ctx context.Context, req model.CompleteTask) (TaskCompleteResult, error) {
 	identity, ok := datascope.FromContext(ctx)
 	if !ok || identity.IsSystem || identity.UserID == 0 {
 		return TaskCompleteResult{}, errors.New("办理任务需要登录用户身份")
@@ -54,13 +52,13 @@ func (s *TaskService) Complete(ctx context.Context, req flowReq.CompleteTask) (T
 	return s.complete(ctx, req, identity.UserID, false)
 }
 
-func (s *TaskService) completeSystem(ctx context.Context, req flowReq.CompleteTask) (TaskCompleteResult, error) {
+func (s *TaskService) completeSystem(ctx context.Context, req model.CompleteTask) (TaskCompleteResult, error) {
 	return s.complete(datascope.WithSystem(ctx), req, 0, true)
 }
 
 func (s *TaskService) complete(
 	ctx context.Context,
-	req flowReq.CompleteTask,
+	req model.CompleteTask,
 	operatorID uint,
 	systemAction bool,
 ) (TaskCompleteResult, error) {
@@ -70,7 +68,7 @@ func (s *TaskService) complete(
 		return result, errors.New("任务动作必须为 approve 或 reject")
 	}
 
-	err := global.GVA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	err := global.KMA_DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		task, exists, err := findTaskByID(tx, req.TaskID)
 		if err != nil {
 			return err

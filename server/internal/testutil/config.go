@@ -6,19 +6,19 @@ import (
 	"testing"
 
 	"github.com/gin-gonic/gin"
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/spf13/viper"
 )
 
 // 以下常量与 core/internal/constant.go 保持一致，但 core/internal 为 internal 包，
 // 无法跨包导入，这里硬编码以保持同步（如修改请一并更新 core/internal）。
 const (
-	configEnv         = "GVA_CONFIG"
+	configEnv         = "KMA_CONFIG"
 	configDefaultFile = "config.yaml"
 	configTestFile    = "config.test.yaml"
 )
 
-// LoadConfig 自建 viper 实例读取指定 yaml 文件，并 Unmarshal 到 global.GVA_CONFIG。
+// LoadConfig 自建 viper 实例读取指定 yaml 文件，并 Unmarshal 到 global.KMA_CONFIG。
 //
 // 与 core.Viper() 的区别：
 //   - 不调用 flag.Parse（避免与 go test 的 flag 冲突）
@@ -34,7 +34,7 @@ const (
 //	    m.Run()
 //	}
 //
-// 注意：本函数会覆盖全局 GVA_CONFIG，且不还原（测试通常只加载一次）。
+// 注意：本函数会覆盖全局 KMA_CONFIG，且不还原（测试通常只加载一次）。
 // 如需还原请调用方自行保存旧值。
 func LoadConfig(t testing.TB, path string) *viper.Viper {
 	t.Helper()
@@ -50,15 +50,15 @@ func LoadConfig(t testing.TB, path string) *viper.Viper {
 	if err := v.ReadInConfig(); err != nil {
 		t.Fatalf("testutil: ReadInConfig 失败 (%s): %v", path, err)
 	}
-	if err := v.Unmarshal(&global.GVA_CONFIG); err != nil {
+	if err := v.Unmarshal(&global.KMA_CONFIG); err != nil {
 		t.Fatalf("testutil: Unmarshal 配置失败 (%s): %v", path, err)
 	}
 	return v
 }
 
-// LoadDefaultTestConfig 按 TestMode 优先级加载配置到 global.GVA_CONFIG：
+// LoadDefaultTestConfig 按 TestMode 优先级加载配置到 global.KMA_CONFIG：
 //
-//  1. 环境变量 GVA_CONFIG 指定的路径
+//  1. 环境变量 KMA_CONFIG 指定的路径
 //  2. config.test.yaml（若存在）
 //  3. config.yaml（兜底）
 //
@@ -103,7 +103,7 @@ func loadConfigOrFail(t testing.TB, path string) *viper.Viper {
 		if err := v.ReadInConfig(); err != nil {
 			panic(fmt.Sprintf("testutil: ReadInConfig 失败 (%s): %v", path, err))
 		}
-		if err := v.Unmarshal(&global.GVA_CONFIG); err != nil {
+		if err := v.Unmarshal(&global.KMA_CONFIG); err != nil {
 			panic(fmt.Sprintf("testutil: Unmarshal 配置失败 (%s): %v", path, err))
 		}
 		return v

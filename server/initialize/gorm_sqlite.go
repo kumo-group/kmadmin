@@ -3,8 +3,8 @@ package initialize
 import (
 	"time"
 
-	"github.com/kumo-group/kmadmin/config"
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/core/config"
+	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/initialize/internal"
 
 	"github.com/glebarez/sqlite"
@@ -13,7 +13,7 @@ import (
 
 // GormSqlite 初始化Sqlite数据库
 func GormSqlite() *gorm.DB {
-	s := global.GVA_CONFIG.Sqlite
+	s := global.KMA_CONFIG.Sqlite
 	return initSqliteDatabase(s)
 }
 

@@ -1,6 +1,6 @@
 package media
 
-import "github.com/kumo-group/kmadmin/global"
+import "github.com/kumo-group/kmadmin/pkg/gorm"
 
 const (
 	UploadStatusUploading = "uploading"
@@ -11,7 +11,7 @@ const (
 
 // MediaUpload 大文件上传会话
 type MediaUpload struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	UserID     uint   `json:"userId" gorm:"index;column:user_id;comment:上传者"`
 	FileName   string `json:"fileName" gorm:"column:file_name;comment:文件名"`
 	FileHash   string `json:"fileHash" gorm:"index;column:file_hash;comment:整文件MD5"`
@@ -27,7 +27,7 @@ func (MediaUpload) TableName() string { return "media_uploads" }
 
 // MediaUploadChunk 分片收讫记录
 type MediaUploadChunk struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	UploadID   uint   `json:"uploadId" gorm:"uniqueIndex:idx_upload_chunk;column:upload_id"`
 	ChunkIndex int    `json:"chunkIndex" gorm:"uniqueIndex:idx_upload_chunk;column:chunk_index"`
 	ChunkHash  string `json:"chunkHash" gorm:"column:chunk_hash"`

@@ -1,10 +1,10 @@
 package model
 
-import "github.com/kumo-group/kmadmin/global"
+import "github.com/kumo-group/kmadmin/pkg/gorm"
 
 // DashboardConfig stores the singleton runtime limits for the Dashboard plugin.
 type DashboardConfig struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	Version              uint64 `json:"version" gorm:"not null;default:1"`
 	MaxPanels            int    `json:"maxPanels" gorm:"not null"`
 	MaxVariables         int    `json:"maxVariables" gorm:"not null"`

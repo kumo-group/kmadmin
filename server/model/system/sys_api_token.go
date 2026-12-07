@@ -3,11 +3,11 @@ package system
 import (
 	"time"
 
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/pkg/gorm"
 )
 
 type SysApiToken struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	UserID      uint      `json:"userId" gorm:"comment:用户ID"`
 	User        SysUser   `json:"user" form:"-" gorm:"foreignKey:UserID;"` // 所属用户(Preload 填充);form:"-" 阻止 gin 查询绑定递归进 SysUser
 	AuthorityID uint      `json:"authorityId" gorm:"comment:角色ID"`

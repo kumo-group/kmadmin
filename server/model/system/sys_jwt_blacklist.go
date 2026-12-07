@@ -1,10 +1,10 @@
 package system
 
 import (
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/pkg/gorm"
 )
 
 type JwtBlacklist struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	Jwt string `gorm:"type:text;comment:jwt"`
 }

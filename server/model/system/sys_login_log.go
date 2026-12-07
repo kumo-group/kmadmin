@@ -1,11 +1,11 @@
 package system
 
 import (
-	"github.com/kumo-group/kmadmin/global"
+	"github.com/kumo-group/kmadmin/pkg/gorm"
 )
 
 type SysLoginLog struct {
-	global.GVA_MODEL
+	gorm.KMA_MODEL
 	Username     string  `json:"username" gorm:"column:username;comment:用户名"`
 	Ip           string  `json:"ip" gorm:"column:ip;comment:请求ip"`
 	Status       bool    `json:"status" gorm:"column:status;comment:登录状态"`
