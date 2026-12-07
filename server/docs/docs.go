@@ -49,7 +49,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -99,7 +99,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -139,7 +139,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.IdsReq"
+                            "$ref": "#/definitions/common.IdsReq"
                         }
                     }
                 ],
@@ -149,7 +149,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -188,7 +188,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -222,7 +222,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -261,7 +261,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -304,7 +304,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.GetById"
+                            "$ref": "#/definitions/common.GetById"
                         }
                     }
                 ],
@@ -314,7 +314,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -353,7 +353,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -403,13 +403,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/response.PageResult"
+                                            "$ref": "#/definitions/common.PageResult"
                                         },
                                         "msg": {
                                             "type": "string"
@@ -461,7 +461,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -503,7 +503,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -553,7 +553,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -592,7 +592,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -642,7 +642,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -713,7 +713,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.GetById"
+                            "$ref": "#/definitions/common.GetById"
                         }
                     }
                 ],
@@ -723,7 +723,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -759,7 +759,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -812,7 +812,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -865,7 +865,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -918,7 +918,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -958,7 +958,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.PageInfo"
+                            "$ref": "#/definitions/common.PageInfo"
                         }
                     }
                 ],
@@ -968,13 +968,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/response.PageResult"
+                                            "$ref": "#/definitions/common.PageResult"
                                         },
                                         "msg": {
                                             "type": "string"
@@ -1016,7 +1016,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -1070,7 +1070,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -1126,7 +1126,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -1176,7 +1176,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -1226,7 +1226,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -1268,7 +1268,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -1318,7 +1318,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -1371,7 +1371,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -1407,7 +1407,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -1460,7 +1460,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -1513,7 +1513,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -1566,7 +1566,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -1657,7 +1657,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -1739,7 +1739,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.GetById"
+                            "$ref": "#/definitions/common.GetById"
                         }
                     }
                 ],
@@ -1749,7 +1749,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -1793,7 +1793,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.GetById"
+                            "$ref": "#/definitions/common.GetById"
                         }
                     }
                 ],
@@ -1803,7 +1803,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -1862,7 +1862,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -1913,7 +1913,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -1957,7 +1957,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.GetById"
+                            "$ref": "#/definitions/common.GetById"
                         }
                     }
                 ],
@@ -1967,7 +1967,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -2010,7 +2010,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -2050,7 +2050,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -2093,7 +2093,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.PageInfo"
+                            "$ref": "#/definitions/common.PageInfo"
                         }
                     }
                 ],
@@ -2103,13 +2103,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/response.PageResult"
+                                            "$ref": "#/definitions/common.PageResult"
                                         },
                                         "msg": {
                                             "type": "string"
@@ -2159,7 +2159,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -2202,7 +2202,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -2245,7 +2245,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -2288,7 +2288,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -2331,7 +2331,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -2389,7 +2389,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -2438,7 +2438,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -2522,7 +2522,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -2561,7 +2561,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -2603,7 +2603,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -2645,7 +2645,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -2687,7 +2687,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -2729,7 +2729,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -2782,7 +2782,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -2836,7 +2836,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -2888,7 +2888,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -2944,7 +2944,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -2994,7 +2994,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -3028,7 +3028,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -3073,7 +3073,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -3126,7 +3126,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -3176,7 +3176,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -3219,7 +3219,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.AddSysCliApisRequest"
+                            "$ref": "#/definitions/model.AddSysCliApisRequest"
                         }
                     }
                 ],
@@ -3229,7 +3229,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -3272,7 +3272,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.BuildSysCliBinaryRequest"
+                            "$ref": "#/definitions/model.BuildSysCliBinaryRequest"
                         }
                     }
                 ],
@@ -3310,7 +3310,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.CreateSysCliRequest"
+                            "$ref": "#/definitions/model.CreateSysCliRequest"
                         }
                     }
                 ],
@@ -3320,7 +3320,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -3363,7 +3363,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.DeleteSysCliRequest"
+                            "$ref": "#/definitions/model.DeleteSysCliRequest"
                         }
                     }
                 ],
@@ -3373,7 +3373,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -3413,7 +3413,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.PreviewSysCliManifestRequest"
+                            "$ref": "#/definitions/model.PreviewSysCliManifestRequest"
                         }
                     }
                 ],
@@ -3451,7 +3451,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.BuildSysCliBinaryRequest"
+                            "$ref": "#/definitions/model.BuildSysCliBinaryRequest"
                         }
                     }
                 ],
@@ -3489,7 +3489,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.FindSysCliRequest"
+                            "$ref": "#/definitions/model.FindSysCliRequest"
                         }
                     }
                 ],
@@ -3499,7 +3499,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -3542,7 +3542,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.SysCliSearch"
+                            "$ref": "#/definitions/model.SysCliSearch"
                         }
                     }
                 ],
@@ -3552,7 +3552,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -3595,7 +3595,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.PreviewApiCommandRequest"
+                            "$ref": "#/definitions/model.PreviewApiCommandRequest"
                         }
                     }
                 ],
@@ -3605,7 +3605,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -3648,7 +3648,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.PreviewSysCliManifestRequest"
+                            "$ref": "#/definitions/model.PreviewSysCliManifestRequest"
                         }
                     }
                 ],
@@ -3658,7 +3658,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -3701,7 +3701,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.RemoveSysCliApisRequest"
+                            "$ref": "#/definitions/model.RemoveSysCliApisRequest"
                         }
                     }
                 ],
@@ -3711,7 +3711,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -3754,7 +3754,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.UpdateSysCliRequest"
+                            "$ref": "#/definitions/model.UpdateSysCliRequest"
                         }
                     }
                 ],
@@ -3764,7 +3764,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -3807,7 +3807,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.ActivateVersionRequest"
+                            "$ref": "#/definitions/model.ActivateVersionRequest"
                         }
                     }
                 ],
@@ -3817,13 +3817,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/model.Definition"
+                                            "$ref": "#/definitions/github_com_kumo-group_kmadmin_plugin_customform_model.Definition"
                                         },
                                         "msg": {
                                             "type": "string"
@@ -3860,7 +3860,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.RevisionRequest"
+                            "$ref": "#/definitions/model.RevisionRequest"
                         }
                     }
                 ],
@@ -3870,7 +3870,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -3915,13 +3915,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/model.Definition"
+                                            "$ref": "#/definitions/github_com_kumo-group_kmadmin_plugin_customform_model.Definition"
                                         },
                                         "msg": {
                                             "type": "string"
@@ -3956,7 +3956,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.DefinitionInput"
+                            "$ref": "#/definitions/model.DefinitionInput"
                         }
                     }
                 ],
@@ -3966,13 +3966,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/model.Definition"
+                                            "$ref": "#/definitions/github_com_kumo-group_kmadmin_plugin_customform_model.Definition"
                                         },
                                         "msg": {
                                             "type": "string"
@@ -4007,7 +4007,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.DefinitionInput"
+                            "$ref": "#/definitions/model.DefinitionInput"
                         }
                     }
                 ],
@@ -4017,13 +4017,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/model.Definition"
+                                            "$ref": "#/definitions/github_com_kumo-group_kmadmin_plugin_customform_model.Definition"
                                         },
                                         "msg": {
                                             "type": "string"
@@ -4081,7 +4081,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -4089,7 +4089,7 @@ const docTemplate = `{
                                         "data": {
                                             "allOf": [
                                                 {
-                                                    "$ref": "#/definitions/response.PageResult"
+                                                    "$ref": "#/definitions/common.PageResult"
                                                 },
                                                 {
                                                     "type": "object",
@@ -4097,7 +4097,7 @@ const docTemplate = `{
                                                         "list": {
                                                             "type": "array",
                                                             "items": {
-                                                                "$ref": "#/definitions/response.DefinitionSummary"
+                                                                "$ref": "#/definitions/model.DefinitionSummary"
                                                             }
                                                         }
                                                     }
@@ -4139,7 +4139,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.RevisionRequest"
+                            "$ref": "#/definitions/model.RevisionRequest"
                         }
                     }
                 ],
@@ -4149,7 +4149,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -4203,13 +4203,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/github_com_flipped-aurora_gin-vue-admin_server_plugin_customform_model_response.RuntimeForm"
+                                            "$ref": "#/definitions/github_com_kumo-group_kmadmin_plugin_customform_model.RuntimeForm"
                                         },
                                         "msg": {
                                             "type": "string"
@@ -4258,7 +4258,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -4322,7 +4322,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -4330,7 +4330,7 @@ const docTemplate = `{
                                         "data": {
                                             "allOf": [
                                                 {
-                                                    "$ref": "#/definitions/response.PageResult"
+                                                    "$ref": "#/definitions/common.PageResult"
                                                 },
                                                 {
                                                     "type": "object",
@@ -4378,7 +4378,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.SubmissionInput"
+                            "$ref": "#/definitions/model.SubmissionInput"
                         }
                     }
                 ],
@@ -4388,7 +4388,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -4469,7 +4469,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -4511,13 +4511,11 @@ const docTemplate = `{
                 "parameters": [
                     {
                         "type": "integer",
-                        "description": "主键ID",
                         "name": "ID",
                         "in": "query"
                     },
                     {
                         "type": "string",
-                        "description": "创建时间",
                         "name": "createdAt",
                         "in": "query"
                     },
@@ -4559,7 +4557,6 @@ const docTemplate = `{
                     },
                     {
                         "type": "string",
-                        "description": "更新时间",
                         "name": "updatedAt",
                         "in": "query"
                     }
@@ -4570,13 +4567,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/response.ExaCustomerResponse"
+                                            "$ref": "#/definitions/example.ExaCustomerResponse"
                                         },
                                         "msg": {
                                             "type": "string"
@@ -4621,7 +4618,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -4669,7 +4666,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -4717,7 +4714,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -4776,13 +4773,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/response.PageResult"
+                                            "$ref": "#/definitions/common.PageResult"
                                         },
                                         "msg": {
                                             "type": "string"
@@ -4819,7 +4816,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.SaveDashboard"
+                            "$ref": "#/definitions/model.SaveDashboard"
                         }
                     }
                 ],
@@ -4829,7 +4826,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -4877,7 +4874,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -4922,7 +4919,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -4961,7 +4958,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -5035,7 +5032,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -5043,7 +5040,7 @@ const docTemplate = `{
                                         "data": {
                                             "allOf": [
                                                 {
-                                                    "$ref": "#/definitions/response.PageResult"
+                                                    "$ref": "#/definitions/common.PageResult"
                                                 },
                                                 {
                                                     "type": "object",
@@ -5093,7 +5090,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.PreviewPanel"
+                            "$ref": "#/definitions/model.PreviewPanel"
                         }
                     }
                 ],
@@ -5103,13 +5100,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/response.PanelResult"
+                                            "$ref": "#/definitions/model.PanelResult"
                                         },
                                         "msg": {
                                             "type": "string"
@@ -5146,7 +5143,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.RunDashboard"
+                            "$ref": "#/definitions/model.RunDashboard"
                         }
                     }
                 ],
@@ -5156,13 +5153,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/response.DashboardResult"
+                                            "$ref": "#/definitions/model.DashboardResult"
                                         },
                                         "msg": {
                                             "type": "string"
@@ -5199,7 +5196,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.RunPanel"
+                            "$ref": "#/definitions/model.RunPanel"
                         }
                     }
                 ],
@@ -5209,13 +5206,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/response.PanelResult"
+                                            "$ref": "#/definitions/model.PanelResult"
                                         },
                                         "msg": {
                                             "type": "string"
@@ -5252,7 +5249,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.SaveDashboard"
+                            "$ref": "#/definitions/model.SaveDashboard"
                         }
                     }
                 ],
@@ -5262,7 +5259,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -5305,7 +5302,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.UpdateDashboardConfig"
+                            "$ref": "#/definitions/model.UpdateDashboardConfig"
                         }
                     }
                 ],
@@ -5315,7 +5312,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -5358,7 +5355,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.IdsReq"
+                            "$ref": "#/definitions/common.IdsReq"
                         }
                     }
                 ],
@@ -5368,7 +5365,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -5418,7 +5415,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -5426,7 +5423,7 @@ const docTemplate = `{
                                         "data": {
                                             "allOf": [
                                                 {
-                                                    "$ref": "#/definitions/response.PageResult"
+                                                    "$ref": "#/definitions/common.PageResult"
                                                 },
                                                 {
                                                     "type": "object",
@@ -5476,7 +5473,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.SaveDataset"
+                            "$ref": "#/definitions/model.SaveDataset"
                         }
                     }
                 ],
@@ -5486,7 +5483,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -5534,7 +5531,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -5585,13 +5582,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/response.DatasetDescription"
+                                            "$ref": "#/definitions/model.DatasetDescription"
                                         },
                                         "msg": {
                                             "type": "string"
@@ -5628,7 +5625,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.ExecuteDataset"
+                            "$ref": "#/definitions/model.ExecuteDataset"
                         }
                     }
                 ],
@@ -5638,13 +5635,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/response.DatasetResult"
+                                            "$ref": "#/definitions/model.DatasetResult"
                                         },
                                         "msg": {
                                             "type": "string"
@@ -5686,13 +5683,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/response.DatasetDetail"
+                                            "$ref": "#/definitions/model.DatasetDetail"
                                         },
                                         "msg": {
                                             "type": "string"
@@ -5737,7 +5734,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -5745,7 +5742,7 @@ const docTemplate = `{
                                         "data": {
                                             "type": "array",
                                             "items": {
-                                                "$ref": "#/definitions/response.ColumnInfo"
+                                                "$ref": "#/definitions/model.ColumnInfo"
                                             }
                                         },
                                         "msg": {
@@ -5779,7 +5776,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -5861,7 +5858,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -5869,7 +5866,7 @@ const docTemplate = `{
                                         "data": {
                                             "allOf": [
                                                 {
-                                                    "$ref": "#/definitions/response.PageResult"
+                                                    "$ref": "#/definitions/common.PageResult"
                                                 },
                                                 {
                                                     "type": "object",
@@ -5945,7 +5942,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -5953,7 +5950,7 @@ const docTemplate = `{
                                         "data": {
                                             "allOf": [
                                                 {
-                                                    "$ref": "#/definitions/response.PageResult"
+                                                    "$ref": "#/definitions/common.PageResult"
                                                 },
                                                 {
                                                     "type": "object",
@@ -6024,7 +6021,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -6032,7 +6029,7 @@ const docTemplate = `{
                                         "data": {
                                             "allOf": [
                                                 {
-                                                    "$ref": "#/definitions/response.PageResult"
+                                                    "$ref": "#/definitions/common.PageResult"
                                                 },
                                                 {
                                                     "type": "object",
@@ -6040,7 +6037,7 @@ const docTemplate = `{
                                                         "list": {
                                                             "type": "array",
                                                             "items": {
-                                                                "$ref": "#/definitions/response.TableInfo"
+                                                                "$ref": "#/definitions/model.TableInfo"
                                                             }
                                                         }
                                                     }
@@ -6082,7 +6079,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.ParseSQL"
+                            "$ref": "#/definitions/model.ParseSQL"
                         }
                     }
                 ],
@@ -6092,13 +6089,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/response.SQLParameters"
+                                            "$ref": "#/definitions/model.SQLParameters"
                                         },
                                         "msg": {
                                             "type": "string"
@@ -6135,7 +6132,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.GetById"
+                            "$ref": "#/definitions/common.GetById"
                         }
                     }
                 ],
@@ -6145,7 +6142,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -6188,7 +6185,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.TestDataset"
+                            "$ref": "#/definitions/model.TestDataset"
                         }
                     }
                 ],
@@ -6198,13 +6195,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/response.DatasetResult"
+                                            "$ref": "#/definitions/model.DatasetResult"
                                         },
                                         "msg": {
                                             "type": "string"
@@ -6241,7 +6238,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.SaveDataset"
+                            "$ref": "#/definitions/model.SaveDataset"
                         }
                     }
                 ],
@@ -6251,7 +6248,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -6294,7 +6291,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.UpdateFields"
+                            "$ref": "#/definitions/model.UpdateFields"
                         }
                     }
                 ],
@@ -6304,7 +6301,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -6344,7 +6341,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.UpdateGrants"
+                            "$ref": "#/definitions/model.UpdateGrants"
                         }
                     }
                 ],
@@ -6354,7 +6351,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -6394,7 +6391,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.UpdateParameters"
+                            "$ref": "#/definitions/model.UpdateParameters"
                         }
                     }
                 ],
@@ -6404,7 +6401,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -6454,7 +6451,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -6494,7 +6491,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.GetById"
+                            "$ref": "#/definitions/common.GetById"
                         }
                     }
                 ],
@@ -6504,7 +6501,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -6552,7 +6549,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -6605,7 +6602,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -6656,7 +6653,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -6712,7 +6709,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -6762,7 +6759,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -6868,7 +6865,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -6905,7 +6902,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.FileBatchDeleteReq"
+                            "$ref": "#/definitions/media.FileBatchDeleteReq"
                         }
                     }
                 ],
@@ -6915,7 +6912,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -6968,7 +6965,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -7013,7 +7010,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -7056,7 +7053,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.AttachmentCategorySearch"
+                            "$ref": "#/definitions/media.AttachmentCategorySearch"
                         }
                     }
                 ],
@@ -7066,13 +7063,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/response.PageResult"
+                                            "$ref": "#/definitions/common.PageResult"
                                         },
                                         "msg": {
                                             "type": "string"
@@ -7119,7 +7116,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -7156,7 +7153,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.ListOssFilesReq"
+                            "$ref": "#/definitions/media.ListOssFilesReq"
                         }
                     }
                 ],
@@ -7166,7 +7163,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -7217,13 +7214,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/response.FileUploadAndDownloadResponse"
+                                            "$ref": "#/definitions/media.FileUploadAndDownloadResponse"
                                         },
                                         "msg": {
                                             "type": "string"
@@ -7288,7 +7285,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -7296,7 +7293,7 @@ const docTemplate = `{
                                         "data": {
                                             "allOf": [
                                                 {
-                                                    "$ref": "#/definitions/response.PageResult"
+                                                    "$ref": "#/definitions/common.PageResult"
                                                 },
                                                 {
                                                     "type": "object",
@@ -7304,7 +7301,7 @@ const docTemplate = `{
                                                         "list": {
                                                             "type": "array",
                                                             "items": {
-                                                                "$ref": "#/definitions/response.CheckupIssue"
+                                                                "$ref": "#/definitions/model.CheckupIssue"
                                                             }
                                                         }
                                                     }
@@ -7374,7 +7371,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -7382,7 +7379,7 @@ const docTemplate = `{
                                         "data": {
                                             "allOf": [
                                                 {
-                                                    "$ref": "#/definitions/response.PageResult"
+                                                    "$ref": "#/definitions/common.PageResult"
                                                 },
                                                 {
                                                     "type": "object",
@@ -7390,7 +7387,7 @@ const docTemplate = `{
                                                         "list": {
                                                             "type": "array",
                                                             "items": {
-                                                                "$ref": "#/definitions/response.CheckupIssue"
+                                                                "$ref": "#/definitions/model.CheckupIssue"
                                                             }
                                                         }
                                                     }
@@ -7426,7 +7423,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.RetryNotification"
+                            "$ref": "#/definitions/model.RetryNotification"
                         }
                     }
                 ],
@@ -7436,13 +7433,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/response.NotificationRetryResult"
+                                            "$ref": "#/definitions/model.NotificationRetryResult"
                                         },
                                         "msg": {
                                             "type": "string"
@@ -7472,7 +7469,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -7519,7 +7516,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -7562,7 +7559,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.FlowCreate"
+                            "$ref": "#/definitions/model.FlowCreate"
                         }
                     }
                 ],
@@ -7572,7 +7569,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -7609,7 +7606,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.DelegationCreate"
+                            "$ref": "#/definitions/model.DelegationCreate"
                         }
                     }
                 ],
@@ -7619,7 +7616,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -7664,7 +7661,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -7697,7 +7694,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -7705,7 +7702,7 @@ const docTemplate = `{
                                         "data": {
                                             "type": "array",
                                             "items": {
-                                                "$ref": "#/definitions/response.FlowOption"
+                                                "$ref": "#/definitions/model.FlowOption"
                                             }
                                         },
                                         "msg": {
@@ -7736,7 +7733,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -7776,7 +7773,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.DelegationUpdate"
+                            "$ref": "#/definitions/model.DelegationUpdate"
                         }
                     }
                 ],
@@ -7786,7 +7783,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -7837,7 +7834,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -7889,7 +7886,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -7942,13 +7939,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/response.FlowDefinitionDetail"
+                                            "$ref": "#/definitions/model.FlowDefinitionDetail"
                                         },
                                         "msg": {
                                             "type": "string"
@@ -7993,7 +7990,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -8105,7 +8102,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -8113,7 +8110,7 @@ const docTemplate = `{
                                         "data": {
                                             "allOf": [
                                                 {
-                                                    "$ref": "#/definitions/response.PageResult"
+                                                    "$ref": "#/definitions/common.PageResult"
                                                 },
                                                 {
                                                     "type": "object",
@@ -8121,7 +8118,7 @@ const docTemplate = `{
                                                         "list": {
                                                             "type": "array",
                                                             "items": {
-                                                                "$ref": "#/definitions/response.FlowDefinitionListItem"
+                                                                "$ref": "#/definitions/model.FlowDefinitionListItem"
                                                             }
                                                         }
                                                     }
@@ -8164,7 +8161,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -8204,7 +8201,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.GrantUpdate"
+                            "$ref": "#/definitions/model.GrantUpdate"
                         }
                     }
                 ],
@@ -8214,7 +8211,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -8270,7 +8267,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -8304,7 +8301,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.AddSignTask"
+                            "$ref": "#/definitions/model.AddSignTask"
                         }
                     }
                 ],
@@ -8314,7 +8311,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -8354,7 +8351,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.ClaimTask"
+                            "$ref": "#/definitions/model.ClaimTask"
                         }
                     }
                 ],
@@ -8364,7 +8361,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -8401,7 +8398,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.CommentCC"
+                            "$ref": "#/definitions/model.CommentCC"
                         }
                     }
                 ],
@@ -8411,7 +8408,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -8448,7 +8445,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.CompleteTask"
+                            "$ref": "#/definitions/model.CompleteTask"
                         }
                     }
                 ],
@@ -8458,13 +8455,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/response.TaskCompleteResult"
+                                            "$ref": "#/definitions/model.TaskCompleteResult"
                                         },
                                         "msg": {
                                             "type": "string"
@@ -8548,7 +8545,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -8556,7 +8553,7 @@ const docTemplate = `{
                                         "data": {
                                             "allOf": [
                                                 {
-                                                    "$ref": "#/definitions/response.PageResult"
+                                                    "$ref": "#/definitions/common.PageResult"
                                                 },
                                                 {
                                                     "type": "object",
@@ -8564,7 +8561,7 @@ const docTemplate = `{
                                                         "list": {
                                                             "type": "array",
                                                             "items": {
-                                                                "$ref": "#/definitions/response.TaskListItem"
+                                                                "$ref": "#/definitions/model.TaskListItem"
                                                             }
                                                         }
                                                     }
@@ -8599,13 +8596,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/response.TaskCounts"
+                                            "$ref": "#/definitions/model.TaskCounts"
                                         },
                                         "msg": {
                                             "type": "string"
@@ -8689,7 +8686,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -8697,7 +8694,7 @@ const docTemplate = `{
                                         "data": {
                                             "allOf": [
                                                 {
-                                                    "$ref": "#/definitions/response.PageResult"
+                                                    "$ref": "#/definitions/common.PageResult"
                                                 },
                                                 {
                                                     "type": "object",
@@ -8705,7 +8702,7 @@ const docTemplate = `{
                                                         "list": {
                                                             "type": "array",
                                                             "items": {
-                                                                "$ref": "#/definitions/response.TaskListItem"
+                                                                "$ref": "#/definitions/model.TaskListItem"
                                                             }
                                                         }
                                                     }
@@ -8794,7 +8791,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -8802,7 +8799,7 @@ const docTemplate = `{
                                         "data": {
                                             "allOf": [
                                                 {
-                                                    "$ref": "#/definitions/response.PageResult"
+                                                    "$ref": "#/definitions/common.PageResult"
                                                 },
                                                 {
                                                     "type": "object",
@@ -8810,7 +8807,7 @@ const docTemplate = `{
                                                         "list": {
                                                             "type": "array",
                                                             "items": {
-                                                                "$ref": "#/definitions/response.WorkListItem"
+                                                                "$ref": "#/definitions/model.WorkListItem"
                                                             }
                                                         }
                                                     }
@@ -8899,7 +8896,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -8907,7 +8904,7 @@ const docTemplate = `{
                                         "data": {
                                             "allOf": [
                                                 {
-                                                    "$ref": "#/definitions/response.PageResult"
+                                                    "$ref": "#/definitions/common.PageResult"
                                                 },
                                                 {
                                                     "type": "object",
@@ -8915,7 +8912,7 @@ const docTemplate = `{
                                                         "list": {
                                                             "type": "array",
                                                             "items": {
-                                                                "$ref": "#/definitions/response.TaskListItem"
+                                                                "$ref": "#/definitions/model.TaskListItem"
                                                             }
                                                         }
                                                     }
@@ -8951,7 +8948,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.TaskID"
+                            "$ref": "#/definitions/model.TaskID"
                         }
                     }
                 ],
@@ -8961,7 +8958,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -8998,7 +8995,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.TransferTask"
+                            "$ref": "#/definitions/model.TransferTask"
                         }
                     }
                 ],
@@ -9008,7 +9005,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -9061,7 +9058,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -9102,7 +9099,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -9110,7 +9107,7 @@ const docTemplate = `{
                                         "data": {
                                             "type": "array",
                                             "items": {
-                                                "$ref": "#/definitions/response.VersionListItem"
+                                                "$ref": "#/definitions/model.VersionListItem"
                                             }
                                         },
                                         "msg": {
@@ -9142,7 +9139,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.PublishVersion"
+                            "$ref": "#/definitions/model.PublishVersion"
                         }
                     }
                 ],
@@ -9152,7 +9149,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -9189,7 +9186,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.VersionAction"
+                            "$ref": "#/definitions/model.VersionAction"
                         }
                     }
                 ],
@@ -9199,7 +9196,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -9236,7 +9233,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.VersionStatus"
+                            "$ref": "#/definitions/model.VersionStatus"
                         }
                     }
                 ],
@@ -9246,7 +9243,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -9283,7 +9280,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.WorkAction"
+                            "$ref": "#/definitions/model.WorkAction"
                         }
                     }
                 ],
@@ -9293,7 +9290,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -9337,13 +9334,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/response.WorkDetail"
+                                            "$ref": "#/definitions/model.WorkDetail"
                                         },
                                         "msg": {
                                             "type": "string"
@@ -9382,7 +9379,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -9390,7 +9387,7 @@ const docTemplate = `{
                                         "data": {
                                             "type": "array",
                                             "items": {
-                                                "$ref": "#/definitions/response.FlowOption"
+                                                "$ref": "#/definitions/model.FlowOption"
                                             }
                                         },
                                         "msg": {
@@ -9490,7 +9487,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -9498,7 +9495,7 @@ const docTemplate = `{
                                         "data": {
                                             "allOf": [
                                                 {
-                                                    "$ref": "#/definitions/response.PageResult"
+                                                    "$ref": "#/definitions/common.PageResult"
                                                 },
                                                 {
                                                     "type": "object",
@@ -9506,7 +9503,7 @@ const docTemplate = `{
                                                         "list": {
                                                             "type": "array",
                                                             "items": {
-                                                                "$ref": "#/definitions/response.WorkListItem"
+                                                                "$ref": "#/definitions/model.WorkListItem"
                                                             }
                                                         }
                                                     }
@@ -9541,7 +9538,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -9549,7 +9546,7 @@ const docTemplate = `{
                                         "data": {
                                             "type": "array",
                                             "items": {
-                                                "$ref": "#/definitions/response.StartableFlow"
+                                                "$ref": "#/definitions/model.StartableFlow"
                                             }
                                         },
                                         "msg": {
@@ -9588,7 +9585,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -9596,7 +9593,7 @@ const docTemplate = `{
                                         "data": {
                                             "type": "array",
                                             "items": {
-                                                "$ref": "#/definitions/response.TimelineItem"
+                                                "$ref": "#/definitions/model.TimelineItem"
                                             }
                                         },
                                         "msg": {
@@ -9628,7 +9625,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.StartWork"
+                            "$ref": "#/definitions/model.StartWork"
                         }
                     }
                 ],
@@ -9638,7 +9635,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -9675,7 +9672,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.WorkAction"
+                            "$ref": "#/definitions/model.WorkAction"
                         }
                     }
                 ],
@@ -9685,13 +9682,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/response.UrgeResult"
+                                            "$ref": "#/definitions/model.UrgeResult"
                                         },
                                         "msg": {
                                             "type": "string"
@@ -9722,7 +9719,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.WorkAction"
+                            "$ref": "#/definitions/model.WorkAction"
                         }
                     }
                 ],
@@ -9732,7 +9729,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -9785,7 +9782,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -9835,7 +9832,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -9874,7 +9871,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -9910,7 +9907,6 @@ const docTemplate = `{
                 "parameters": [
                     {
                         "type": "integer",
-                        "description": "主键ID",
                         "name": "ID",
                         "in": "query"
                     },
@@ -9922,7 +9918,6 @@ const docTemplate = `{
                     },
                     {
                         "type": "string",
-                        "description": "创建时间",
                         "name": "createdAt",
                         "in": "query"
                     },
@@ -9934,7 +9929,6 @@ const docTemplate = `{
                     },
                     {
                         "type": "string",
-                        "description": "更新时间",
                         "name": "updatedAt",
                         "in": "query"
                     },
@@ -9951,7 +9945,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -9988,7 +9982,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -10060,13 +10054,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/response.PageResult"
+                                            "$ref": "#/definitions/common.PageResult"
                                         },
                                         "msg": {
                                             "type": "string"
@@ -10127,7 +10121,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -10180,7 +10174,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -10211,7 +10205,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -10257,7 +10251,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -10296,7 +10290,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -10354,7 +10348,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -10402,7 +10396,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -10450,7 +10444,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -10493,7 +10487,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.AddSysMcpApisRequest"
+                            "$ref": "#/definitions/model.AddSysMcpApisRequest"
                         }
                     }
                 ],
@@ -10503,7 +10497,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -10546,7 +10540,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.CreateSysMcpRequest"
+                            "$ref": "#/definitions/model.CreateSysMcpRequest"
                         }
                     }
                 ],
@@ -10556,7 +10550,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -10599,7 +10593,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.DeleteSysMcpRequest"
+                            "$ref": "#/definitions/model.DeleteSysMcpRequest"
                         }
                     }
                 ],
@@ -10609,7 +10603,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -10649,7 +10643,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.FindSysMcpRequest"
+                            "$ref": "#/definitions/model.FindSysMcpRequest"
                         }
                     }
                 ],
@@ -10659,7 +10653,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -10702,7 +10696,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.SysMcpSearch"
+                            "$ref": "#/definitions/model.SysMcpSearch"
                         }
                     }
                 ],
@@ -10712,7 +10706,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -10746,7 +10740,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -10780,7 +10774,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -10833,7 +10827,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -10886,7 +10880,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -10939,7 +10933,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -10982,7 +10976,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.RemoveSysMcpApisRequest"
+                            "$ref": "#/definitions/model.RemoveSysMcpApisRequest"
                         }
                     }
                 ],
@@ -10992,7 +10986,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -11035,7 +11029,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.UpdateSysMcpRequest"
+                            "$ref": "#/definitions/model.UpdateSysMcpRequest"
                         }
                     }
                 ],
@@ -11045,7 +11039,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -11105,7 +11099,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.UploadCompleteReq"
+                            "$ref": "#/definitions/media.UploadCompleteReq"
                         }
                     }
                 ],
@@ -11115,13 +11109,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/response.UploadCompleteResp"
+                                            "$ref": "#/definitions/media.UploadCompleteResp"
                                         }
                                     }
                                 }
@@ -11152,7 +11146,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.UploadInitReq"
+                            "$ref": "#/definitions/media.UploadInitReq"
                         }
                     }
                 ],
@@ -11162,13 +11156,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/response.UploadInitResp"
+                                            "$ref": "#/definitions/media.UploadInitResp"
                                         }
                                     }
                                 }
@@ -11238,7 +11232,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -11288,7 +11282,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -11328,7 +11322,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.GetById"
+                            "$ref": "#/definitions/common.GetById"
                         }
                     }
                 ],
@@ -11338,7 +11332,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -11378,7 +11372,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.GetById"
+                            "$ref": "#/definitions/common.GetById"
                         }
                     }
                 ],
@@ -11388,7 +11382,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -11428,7 +11422,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.Empty"
+                            "$ref": "#/definitions/common.Empty"
                         }
                     }
                 ],
@@ -11438,7 +11432,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -11478,7 +11472,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.Empty"
+                            "$ref": "#/definitions/common.Empty"
                         }
                     }
                 ],
@@ -11488,7 +11482,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -11531,7 +11525,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.GetAuthorityId"
+                            "$ref": "#/definitions/common.GetAuthorityId"
                         }
                     }
                 ],
@@ -11541,7 +11535,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -11585,7 +11579,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.PageInfo"
+                            "$ref": "#/definitions/common.PageInfo"
                         }
                     }
                 ],
@@ -11595,13 +11589,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/response.PageResult"
+                                            "$ref": "#/definitions/common.PageResult"
                                         },
                                         "msg": {
                                             "type": "string"
@@ -11646,7 +11640,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -11699,7 +11693,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -11749,7 +11743,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -11789,7 +11783,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.ChannelInput"
+                            "$ref": "#/definitions/model.ChannelInput"
                         }
                     }
                 ],
@@ -11799,7 +11793,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -11840,7 +11834,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.ChannelInput"
+                            "$ref": "#/definitions/model.ChannelInput"
                         }
                     }
                 ],
@@ -11850,7 +11844,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -11896,7 +11890,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -11936,7 +11930,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.ChannelTest"
+                            "$ref": "#/definitions/model.ChannelTest"
                         }
                     }
                 ],
@@ -11946,7 +11940,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -12012,7 +12006,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -12020,7 +12014,7 @@ const docTemplate = `{
                                         "data": {
                                             "allOf": [
                                                 {
-                                                    "$ref": "#/definitions/response.PageResult"
+                                                    "$ref": "#/definitions/common.PageResult"
                                                 },
                                                 {
                                                     "type": "object",
@@ -12028,7 +12022,7 @@ const docTemplate = `{
                                                         "list": {
                                                             "type": "array",
                                                             "items": {
-                                                                "$ref": "#/definitions/response.ChannelView"
+                                                                "$ref": "#/definitions/model.ChannelView"
                                                             }
                                                         }
                                                     }
@@ -12066,7 +12060,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -12107,7 +12101,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.ConfigInput"
+                            "$ref": "#/definitions/model.ConfigInput"
                         }
                     }
                 ],
@@ -12117,7 +12111,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -12206,7 +12200,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -12214,7 +12208,7 @@ const docTemplate = `{
                                         "data": {
                                             "allOf": [
                                                 {
-                                                    "$ref": "#/definitions/response.PageResult"
+                                                    "$ref": "#/definitions/common.PageResult"
                                                 },
                                                 {
                                                     "type": "object",
@@ -12222,7 +12216,7 @@ const docTemplate = `{
                                                         "list": {
                                                             "type": "array",
                                                             "items": {
-                                                                "$ref": "#/definitions/response.DeliveryItem"
+                                                                "$ref": "#/definitions/model.DeliveryItem"
                                                             }
                                                         }
                                                     }
@@ -12264,7 +12258,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.DeliveryResend"
+                            "$ref": "#/definitions/model.DeliveryResend"
                         }
                     }
                 ],
@@ -12274,7 +12268,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -12358,7 +12352,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -12366,7 +12360,7 @@ const docTemplate = `{
                                         "data": {
                                             "allOf": [
                                                 {
-                                                    "$ref": "#/definitions/response.PageResult"
+                                                    "$ref": "#/definitions/common.PageResult"
                                                 },
                                                 {
                                                     "type": "object",
@@ -12374,7 +12368,7 @@ const docTemplate = `{
                                                         "list": {
                                                             "type": "array",
                                                             "items": {
-                                                                "$ref": "#/definitions/response.InboxItem"
+                                                                "$ref": "#/definitions/model.InboxItem"
                                                             }
                                                         }
                                                     }
@@ -12412,13 +12406,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/response.UnreadCount"
+                                            "$ref": "#/definitions/model.UnreadCount"
                                         },
                                         "msg": {
                                             "type": "string"
@@ -12455,7 +12449,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.InboxMarkAll"
+                            "$ref": "#/definitions/model.InboxMarkAll"
                         }
                     }
                 ],
@@ -12465,7 +12459,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -12513,7 +12507,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.InboxIDs"
+                            "$ref": "#/definitions/model.InboxIDs"
                         }
                     }
                 ],
@@ -12523,7 +12517,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -12571,7 +12565,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.InboxIDs"
+                            "$ref": "#/definitions/model.InboxIDs"
                         }
                     }
                 ],
@@ -12581,7 +12575,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -12629,7 +12623,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.MessageRecall"
+                            "$ref": "#/definitions/model.MessageRecall"
                         }
                     }
                 ],
@@ -12639,13 +12633,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/response.RecallResult"
+                                            "$ref": "#/definitions/model.RecallResult"
                                         },
                                         "msg": {
                                             "type": "string"
@@ -12678,7 +12672,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -12743,13 +12737,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/response.PreferenceView"
+                                            "$ref": "#/definitions/model.PreferenceView"
                                         },
                                         "msg": {
                                             "type": "string"
@@ -12786,7 +12780,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.PreferenceUpdate"
+                            "$ref": "#/definitions/model.PreferenceUpdate"
                         }
                     }
                 ],
@@ -12796,7 +12790,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -12865,7 +12859,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -12906,7 +12900,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.TemplateInput"
+                            "$ref": "#/definitions/model.TemplateInput"
                         }
                     }
                 ],
@@ -12916,7 +12910,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -12957,7 +12951,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.TemplateInput"
+                            "$ref": "#/definitions/model.TemplateInput"
                         }
                     }
                 ],
@@ -12967,7 +12961,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -13013,7 +13007,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -13053,7 +13047,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.TemplatePreview"
+                            "$ref": "#/definitions/model.TemplatePreview"
                         }
                     }
                 ],
@@ -13063,13 +13057,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/response.RenderedPreview"
+                                            "$ref": "#/definitions/model.RenderedPreview"
                                         },
                                         "msg": {
                                             "type": "string"
@@ -13106,7 +13100,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.TemplateTest"
+                            "$ref": "#/definitions/model.TemplateTest"
                         }
                     }
                 ],
@@ -13116,13 +13110,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/response.SendResult"
+                                            "$ref": "#/definitions/model.SendResult"
                                         },
                                         "msg": {
                                             "type": "string"
@@ -13168,13 +13162,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/response.TemplateTestForm"
+                                            "$ref": "#/definitions/model.TemplateTestForm"
                                         },
                                         "msg": {
                                             "type": "string"
@@ -13242,7 +13236,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -13250,7 +13244,7 @@ const docTemplate = `{
                                         "data": {
                                             "allOf": [
                                                 {
-                                                    "$ref": "#/definitions/response.PageResult"
+                                                    "$ref": "#/definitions/common.PageResult"
                                                 },
                                                 {
                                                     "type": "object",
@@ -13310,7 +13304,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -13363,7 +13357,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -13416,7 +13410,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -13466,7 +13460,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -13519,7 +13513,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -13527,7 +13521,7 @@ const docTemplate = `{
                                         "data": {
                                             "allOf": [
                                                 {
-                                                    "$ref": "#/definitions/response.PageResult"
+                                                    "$ref": "#/definitions/common.PageResult"
                                                 },
                                                 {
                                                     "type": "object",
@@ -13587,7 +13581,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -13640,7 +13634,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -13696,7 +13690,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -13749,7 +13743,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -13789,7 +13783,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.GetById"
+                            "$ref": "#/definitions/common.GetById"
                         }
                     }
                 ],
@@ -13799,7 +13793,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -13847,7 +13841,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -13900,7 +13894,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -13908,7 +13902,7 @@ const docTemplate = `{
                                         "data": {
                                             "allOf": [
                                                 {
-                                                    "$ref": "#/definitions/response.PageResult"
+                                                    "$ref": "#/definitions/common.PageResult"
                                                 },
                                                 {
                                                     "type": "object",
@@ -13963,7 +13957,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -14019,7 +14013,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -14069,7 +14063,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -14114,7 +14108,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -14154,7 +14148,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.CopyReport"
+                            "$ref": "#/definitions/model.CopyReport"
                         }
                     }
                 ],
@@ -14164,13 +14158,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/response.ReportDetail"
+                                            "$ref": "#/definitions/model.ReportDetail"
                                         },
                                         "msg": {
                                             "type": "string"
@@ -14207,7 +14201,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.CreateExport"
+                            "$ref": "#/definitions/model.CreateExport"
                         }
                     }
                 ],
@@ -14217,7 +14211,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -14260,7 +14254,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.SaveReport"
+                            "$ref": "#/definitions/model.SaveReport"
                         }
                     }
                 ],
@@ -14270,13 +14264,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/response.ReportDetail"
+                                            "$ref": "#/definitions/model.ReportDetail"
                                         },
                                         "msg": {
                                             "type": "string"
@@ -14318,7 +14312,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -14363,7 +14357,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -14447,13 +14441,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/response.ReportDetail"
+                                            "$ref": "#/definitions/model.ReportDetail"
                                         },
                                         "msg": {
                                             "type": "string"
@@ -14495,7 +14489,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -14534,7 +14528,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -14608,7 +14602,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -14616,7 +14610,7 @@ const docTemplate = `{
                                         "data": {
                                             "allOf": [
                                                 {
-                                                    "$ref": "#/definitions/response.PageResult"
+                                                    "$ref": "#/definitions/common.PageResult"
                                                 },
                                                 {
                                                     "type": "object",
@@ -14687,7 +14681,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -14695,7 +14689,7 @@ const docTemplate = `{
                                         "data": {
                                             "allOf": [
                                                 {
-                                                    "$ref": "#/definitions/response.PageResult"
+                                                    "$ref": "#/definitions/common.PageResult"
                                                 },
                                                 {
                                                     "type": "object",
@@ -14703,7 +14697,7 @@ const docTemplate = `{
                                                         "list": {
                                                             "type": "array",
                                                             "items": {
-                                                                "$ref": "#/definitions/response.RevisionSummary"
+                                                                "$ref": "#/definitions/model.RevisionSummary"
                                                             }
                                                         }
                                                     }
@@ -14771,7 +14765,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -14779,7 +14773,7 @@ const docTemplate = `{
                                         "data": {
                                             "allOf": [
                                                 {
-                                                    "$ref": "#/definitions/response.PageResult"
+                                                    "$ref": "#/definitions/common.PageResult"
                                                 },
                                                 {
                                                     "type": "object",
@@ -14850,7 +14844,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -14858,7 +14852,7 @@ const docTemplate = `{
                                         "data": {
                                             "allOf": [
                                                 {
-                                                    "$ref": "#/definitions/response.PageResult"
+                                                    "$ref": "#/definitions/common.PageResult"
                                                 },
                                                 {
                                                     "type": "object",
@@ -14908,7 +14902,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.PreviewReport"
+                            "$ref": "#/definitions/model.PreviewReport"
                         }
                     }
                 ],
@@ -14918,13 +14912,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/response.PreviewResult"
+                                            "$ref": "#/definitions/model.PreviewResult"
                                         },
                                         "msg": {
                                             "type": "string"
@@ -14961,7 +14955,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.PublishReport"
+                            "$ref": "#/definitions/model.PublishReport"
                         }
                     }
                 ],
@@ -14971,13 +14965,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/response.ReportDetail"
+                                            "$ref": "#/definitions/model.ReportDetail"
                                         },
                                         "msg": {
                                             "type": "string"
@@ -15014,7 +15008,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.RollbackReport"
+                            "$ref": "#/definitions/model.RollbackReport"
                         }
                     }
                 ],
@@ -15024,13 +15018,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/response.ReportDetail"
+                                            "$ref": "#/definitions/model.ReportDetail"
                                         },
                                         "msg": {
                                             "type": "string"
@@ -15067,7 +15061,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.SaveSchedule"
+                            "$ref": "#/definitions/model.SaveSchedule"
                         }
                     }
                 ],
@@ -15077,7 +15071,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -15120,7 +15114,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.SetReportEnabled"
+                            "$ref": "#/definitions/model.SetReportEnabled"
                         }
                     }
                 ],
@@ -15130,13 +15124,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/response.ReportDetail"
+                                            "$ref": "#/definitions/model.ReportDetail"
                                         },
                                         "msg": {
                                             "type": "string"
@@ -15173,7 +15167,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.SaveReport"
+                            "$ref": "#/definitions/model.SaveReport"
                         }
                     }
                 ],
@@ -15183,13 +15177,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/response.ReportDetail"
+                                            "$ref": "#/definitions/model.ReportDetail"
                                         },
                                         "msg": {
                                             "type": "string"
@@ -15226,7 +15220,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.UpdateReportConfig"
+                            "$ref": "#/definitions/model.UpdateReportConfig"
                         }
                     }
                 ],
@@ -15236,7 +15230,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -15278,7 +15272,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -15331,7 +15325,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -15384,7 +15378,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -15437,7 +15431,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -15490,7 +15484,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -15543,7 +15537,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -15596,7 +15590,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -15641,7 +15635,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -15691,7 +15685,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -15744,7 +15738,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -15797,7 +15791,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -15850,7 +15844,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -15903,7 +15897,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -15956,7 +15950,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -16009,7 +16003,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -16051,7 +16045,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -16142,7 +16136,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -16192,7 +16186,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -16242,7 +16236,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -16292,7 +16286,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -16342,7 +16336,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -16392,7 +16386,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -16442,7 +16436,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -16495,7 +16489,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -16545,13 +16539,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/response.PageResult"
+                                            "$ref": "#/definitions/common.PageResult"
                                         },
                                         "msg": {
                                             "type": "string"
@@ -16598,7 +16592,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -16648,7 +16642,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -16684,13 +16678,11 @@ const docTemplate = `{
                 "parameters": [
                     {
                         "type": "integer",
-                        "description": "主键ID",
                         "name": "ID",
                         "in": "query"
                     },
                     {
                         "type": "string",
-                        "description": "创建时间",
                         "name": "createdAt",
                         "in": "query"
                     },
@@ -16726,7 +16718,6 @@ const docTemplate = `{
                     },
                     {
                         "type": "string",
-                        "description": "更新时间",
                         "name": "updatedAt",
                         "in": "query"
                     }
@@ -16737,7 +16728,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -16777,13 +16768,11 @@ const docTemplate = `{
                 "parameters": [
                     {
                         "type": "integer",
-                        "description": "主键ID",
                         "name": "ID",
                         "in": "query"
                     },
                     {
                         "type": "string",
-                        "description": "创建时间",
                         "name": "createdAt",
                         "in": "query"
                     },
@@ -16819,7 +16808,6 @@ const docTemplate = `{
                     },
                     {
                         "type": "string",
-                        "description": "更新时间",
                         "name": "updatedAt",
                         "in": "query"
                     }
@@ -16830,7 +16818,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -16881,13 +16869,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/response.PageResult"
+                                            "$ref": "#/definitions/common.PageResult"
                                         },
                                         "msg": {
                                             "type": "string"
@@ -16931,7 +16919,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -16987,7 +16975,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -17037,7 +17025,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -17087,7 +17075,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -17137,7 +17125,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -17173,13 +17161,11 @@ const docTemplate = `{
                 "parameters": [
                     {
                         "type": "integer",
-                        "description": "主键ID",
                         "name": "ID",
                         "in": "query"
                     },
                     {
                         "type": "string",
-                        "description": "创建时间",
                         "name": "createdAt",
                         "in": "query"
                     },
@@ -17239,7 +17225,6 @@ const docTemplate = `{
                     },
                     {
                         "type": "string",
-                        "description": "更新时间",
                         "name": "updatedAt",
                         "in": "query"
                     },
@@ -17256,7 +17241,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -17320,7 +17305,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -17374,7 +17359,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -17428,7 +17413,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -17482,7 +17467,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -17524,13 +17509,11 @@ const docTemplate = `{
                 "parameters": [
                     {
                         "type": "integer",
-                        "description": "主键ID",
                         "name": "ID",
                         "in": "query"
                     },
                     {
                         "type": "string",
-                        "description": "创建时间",
                         "name": "createdAt",
                         "in": "query"
                     },
@@ -17608,7 +17591,6 @@ const docTemplate = `{
                     },
                     {
                         "type": "string",
-                        "description": "更新时间",
                         "name": "updatedAt",
                         "in": "query"
                     },
@@ -17625,13 +17607,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/response.PageResult"
+                                            "$ref": "#/definitions/common.PageResult"
                                         },
                                         "msg": {
                                             "type": "string"
@@ -17678,7 +17660,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -17728,7 +17710,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -17778,7 +17760,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -17817,7 +17799,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -17865,7 +17847,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -17946,13 +17928,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/response.PageResult"
+                                            "$ref": "#/definitions/common.PageResult"
                                         },
                                         "msg": {
                                             "type": "string"
@@ -17997,7 +17979,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -18047,7 +18029,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -18163,7 +18145,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.IdsReq"
+                            "$ref": "#/definitions/common.IdsReq"
                         }
                     }
                 ],
@@ -18209,7 +18191,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -18289,7 +18271,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -18357,13 +18339,11 @@ const docTemplate = `{
                 "parameters": [
                     {
                         "type": "integer",
-                        "description": "主键ID",
                         "name": "ID",
                         "in": "query"
                     },
                     {
                         "type": "string",
-                        "description": "创建时间",
                         "name": "createdAt",
                         "in": "query"
                     },
@@ -18421,7 +18401,6 @@ const docTemplate = `{
                     },
                     {
                         "type": "string",
-                        "description": "更新时间",
                         "name": "updatedAt",
                         "in": "query"
                     }
@@ -18456,13 +18435,11 @@ const docTemplate = `{
                 "parameters": [
                     {
                         "type": "integer",
-                        "description": "主键ID",
                         "name": "ID",
                         "in": "query"
                     },
                     {
                         "type": "string",
-                        "description": "创建时间",
                         "name": "createdAt",
                         "in": "query"
                     },
@@ -18548,7 +18525,6 @@ const docTemplate = `{
                     },
                     {
                         "type": "string",
-                        "description": "更新时间",
                         "name": "updatedAt",
                         "in": "query"
                     }
@@ -18602,7 +18578,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -18656,7 +18632,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -18747,7 +18723,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -18787,7 +18763,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.IdsReq"
+                            "$ref": "#/definitions/common.IdsReq"
                         }
                     }
                 ],
@@ -18797,7 +18773,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -18833,7 +18809,6 @@ const docTemplate = `{
                 "parameters": [
                     {
                         "type": "integer",
-                        "description": "主键ID",
                         "name": "ID",
                         "in": "query"
                     },
@@ -18844,7 +18819,6 @@ const docTemplate = `{
                     },
                     {
                         "type": "string",
-                        "description": "创建时间",
                         "name": "createdAt",
                         "in": "query"
                     },
@@ -18865,7 +18839,6 @@ const docTemplate = `{
                     },
                     {
                         "type": "string",
-                        "description": "更新时间",
                         "name": "updatedAt",
                         "in": "query"
                     },
@@ -18886,7 +18859,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -18925,7 +18898,6 @@ const docTemplate = `{
                 "parameters": [
                     {
                         "type": "integer",
-                        "description": "主键ID",
                         "name": "ID",
                         "in": "query"
                     },
@@ -18936,7 +18908,6 @@ const docTemplate = `{
                     },
                     {
                         "type": "string",
-                        "description": "创建时间",
                         "name": "createdAt",
                         "in": "query"
                     },
@@ -18975,7 +18946,6 @@ const docTemplate = `{
                     },
                     {
                         "type": "string",
-                        "description": "更新时间",
                         "name": "updatedAt",
                         "in": "query"
                     },
@@ -18996,13 +18966,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/response.PageResult"
+                                            "$ref": "#/definitions/common.PageResult"
                                         },
                                         "msg": {
                                             "type": "string"
@@ -19049,7 +19019,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -19089,7 +19059,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.IdsReq"
+                            "$ref": "#/definitions/common.IdsReq"
                         }
                     }
                 ],
@@ -19099,7 +19069,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -19135,7 +19105,6 @@ const docTemplate = `{
                 "parameters": [
                     {
                         "type": "integer",
-                        "description": "主键ID",
                         "name": "ID",
                         "in": "query"
                     },
@@ -19153,7 +19122,6 @@ const docTemplate = `{
                     },
                     {
                         "type": "string",
-                        "description": "创建时间",
                         "name": "createdAt",
                         "in": "query"
                     },
@@ -19219,7 +19187,6 @@ const docTemplate = `{
                     },
                     {
                         "type": "string",
-                        "description": "更新时间",
                         "name": "updatedAt",
                         "in": "query"
                     },
@@ -19236,7 +19203,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -19276,7 +19243,6 @@ const docTemplate = `{
                 "parameters": [
                     {
                         "type": "integer",
-                        "description": "主键ID",
                         "name": "ID",
                         "in": "query"
                     },
@@ -19294,7 +19260,6 @@ const docTemplate = `{
                     },
                     {
                         "type": "string",
-                        "description": "创建时间",
                         "name": "createdAt",
                         "in": "query"
                     },
@@ -19378,7 +19343,6 @@ const docTemplate = `{
                     },
                     {
                         "type": "string",
-                        "description": "更新时间",
                         "name": "updatedAt",
                         "in": "query"
                     },
@@ -19395,13 +19359,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/response.PageResult"
+                                            "$ref": "#/definitions/common.PageResult"
                                         },
                                         "msg": {
                                             "type": "string"
@@ -19448,7 +19412,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -19498,7 +19462,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -19537,7 +19501,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -19573,13 +19537,11 @@ const docTemplate = `{
                 "parameters": [
                     {
                         "type": "integer",
-                        "description": "主键ID",
                         "name": "ID",
                         "in": "query"
                     },
                     {
                         "type": "string",
-                        "description": "创建时间",
                         "name": "createdAt",
                         "in": "query"
                     },
@@ -19605,7 +19567,6 @@ const docTemplate = `{
                     },
                     {
                         "type": "string",
-                        "description": "更新时间",
                         "name": "updatedAt",
                         "in": "query"
                     },
@@ -19623,7 +19584,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -19674,7 +19635,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -19756,13 +19717,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/response.PageResult"
+                                            "$ref": "#/definitions/common.PageResult"
                                         },
                                         "msg": {
                                             "type": "string"
@@ -19809,7 +19770,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -19859,7 +19820,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -19898,7 +19859,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -19946,7 +19907,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -19999,7 +19960,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -20047,7 +20008,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -20128,13 +20089,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/response.PageResult"
+                                            "$ref": "#/definitions/common.PageResult"
                                         },
                                         "msg": {
                                             "type": "string"
@@ -20165,7 +20126,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -20218,7 +20179,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -20254,7 +20215,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -20294,7 +20255,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -20333,7 +20294,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -20380,7 +20341,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -20454,7 +20415,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -20504,7 +20465,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -20540,7 +20501,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -20618,13 +20579,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/response.PageResult"
+                                            "$ref": "#/definitions/common.PageResult"
                                         },
                                         "msg": {
                                             "type": "string"
@@ -20690,13 +20651,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/response.PageResult"
+                                            "$ref": "#/definitions/common.PageResult"
                                         },
                                         "msg": {
                                             "type": "string"
@@ -20743,7 +20704,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -20793,7 +20754,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -20843,7 +20804,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -20893,7 +20854,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -20948,7 +20909,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -20994,7 +20955,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -21044,7 +21005,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -21084,7 +21045,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/request.GetById"
+                            "$ref": "#/definitions/common.GetById"
                         }
                     }
                 ],
@@ -21094,7 +21055,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -21133,7 +21094,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -21187,13 +21148,13 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/definitions/response.PageResult"
+                                            "$ref": "#/definitions/common.PageResult"
                                         },
                                         "msg": {
                                             "type": "string"
@@ -21237,7 +21198,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -21287,7 +21248,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -21337,7 +21298,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -21387,7 +21348,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -21437,7 +21398,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -21491,7 +21452,7 @@ const docTemplate = `{
                         "schema": {
                             "allOf": [
                                 {
-                                    "$ref": "#/definitions/response.Response"
+                                    "$ref": "#/definitions/common.Response"
                                 },
                                 {
                                     "type": "object",
@@ -21509,9 +21470,85 @@ const docTemplate = `{
         }
     },
     "definitions": {
+        "common.Empty": {
+            "type": "object"
+        },
+        "common.GetAuthorityId": {
+            "type": "object",
+            "properties": {
+                "authorityId": {
+                    "description": "角色ID",
+                    "type": "integer"
+                }
+            }
+        },
+        "common.GetById": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "description": "主键ID",
+                    "type": "integer"
+                }
+            }
+        },
+        "common.IdsReq": {
+            "type": "object",
+            "properties": {
+                "ids": {
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    }
+                }
+            }
+        },
         "common.JSONMap": {
             "type": "object",
             "additionalProperties": {}
+        },
+        "common.PageInfo": {
+            "type": "object",
+            "properties": {
+                "keyword": {
+                    "description": "关键字",
+                    "type": "string"
+                },
+                "page": {
+                    "description": "页码",
+                    "type": "integer"
+                },
+                "pageSize": {
+                    "description": "每页大小",
+                    "type": "integer"
+                }
+            }
+        },
+        "common.PageResult": {
+            "type": "object",
+            "properties": {
+                "list": {},
+                "page": {
+                    "type": "integer"
+                },
+                "pageSize": {
+                    "type": "integer"
+                },
+                "total": {
+                    "type": "integer"
+                }
+            }
+        },
+        "common.Response": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "integer"
+                },
+                "data": {},
+                "msg": {
+                    "type": "string"
+                }
+            }
         },
         "config.AliyunOSS": {
             "type": "object",
@@ -22334,7 +22371,7 @@ const docTemplate = `{
                     "$ref": "#/definitions/config.Dm"
                 },
                 "email": {
-                    "$ref": "#/definitions/github_com_flipped-aurora_gin-vue-admin_server_config.Email"
+                    "$ref": "#/definitions/github_com_kumo-group_kmadmin_core_config.Email"
                 },
                 "hua-wei-obs": {
                     "$ref": "#/definitions/config.HuaWeiObs"
@@ -22675,11 +22712,9 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "createdBy": {
@@ -22715,12 +22750,19 @@ const docTemplate = `{
                     "type": "integer"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
                 }
             }
         },
-        "github_com_flipped-aurora_gin-vue-admin_server_config.Email": {
+        "example.ExaCustomerResponse": {
+            "type": "object",
+            "properties": {
+                "customer": {
+                    "$ref": "#/definitions/example.ExaCustomer"
+                }
+            }
+        },
+        "github_com_kumo-group_kmadmin_core_config.Email": {
             "type": "object",
             "properties": {
                 "from": {
@@ -22757,7 +22799,69 @@ const docTemplate = `{
                 }
             }
         },
-        "github_com_flipped-aurora_gin-vue-admin_server_plugin_customform_model_response.RuntimeForm": {
+        "github_com_kumo-group_kmadmin_plugin_customform_model.Definition": {
+            "type": "object",
+            "properties": {
+                "ID": {
+                    "type": "integer"
+                },
+                "code": {
+                    "type": "string"
+                },
+                "createdAt": {
+                    "type": "string"
+                },
+                "createdBy": {
+                    "type": "integer"
+                },
+                "currentVersionID": {
+                    "type": "integer"
+                },
+                "currentVersionNumber": {
+                    "type": "integer"
+                },
+                "deletedBy": {
+                    "type": "integer"
+                },
+                "deptId": {
+                    "type": "integer"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "draftOptions": {
+                    "type": "object"
+                },
+                "draftSchema": {
+                    "type": "array",
+                    "items": {
+                        "type": "object"
+                    }
+                },
+                "name": {
+                    "type": "string"
+                },
+                "publishedAt": {
+                    "type": "string"
+                },
+                "publishedRevision": {
+                    "type": "integer"
+                },
+                "revision": {
+                    "type": "integer"
+                },
+                "status": {
+                    "type": "string"
+                },
+                "updatedAt": {
+                    "type": "string"
+                },
+                "updatedBy": {
+                    "type": "integer"
+                }
+            }
+        },
+        "github_com_kumo-group_kmadmin_plugin_customform_model.RuntimeForm": {
             "type": "object",
             "properties": {
                 "ID": {
@@ -22777,7 +22881,7 @@ const docTemplate = `{
                 }
             }
         },
-        "github_com_flipped-aurora_gin-vue-admin_server_plugin_dashboard_model_request.ChartConfig": {
+        "github_com_kumo-group_kmadmin_plugin_dashboard_model.ChartConfig": {
             "type": "object",
             "properties": {
                 "categoryField": {
@@ -22804,7 +22908,7 @@ const docTemplate = `{
                 "tableColumns": {
                     "type": "array",
                     "items": {
-                        "$ref": "#/definitions/request.TableColumnConfig"
+                        "$ref": "#/definitions/model.TableColumnConfig"
                     }
                 },
                 "tableHorizontalScroll": {
@@ -22818,7 +22922,7 @@ const docTemplate = `{
                 }
             }
         },
-        "github_com_flipped-aurora_gin-vue-admin_server_plugin_dashboard_model_request.GrantConfig": {
+        "github_com_kumo-group_kmadmin_plugin_dashboard_model.GrantConfig": {
             "type": "object",
             "properties": {
                 "authorityID": {
@@ -22835,7 +22939,7 @@ const docTemplate = `{
                 }
             }
         },
-        "github_com_flipped-aurora_gin-vue-admin_server_plugin_dataset_model_request.GrantConfig": {
+        "github_com_kumo-group_kmadmin_plugin_dataset_model.GrantConfig": {
             "type": "object",
             "properties": {
                 "authorityID": {
@@ -22849,7 +22953,7 @@ const docTemplate = `{
                 }
             }
         },
-        "github_com_flipped-aurora_gin-vue-admin_server_plugin_dataset_model_request.ParameterConfig": {
+        "github_com_kumo-group_kmadmin_plugin_dataset_model.ParameterConfig": {
             "type": "object",
             "properties": {
                 "defaultValue": {
@@ -22884,7 +22988,863 @@ const docTemplate = `{
                 }
             }
         },
-        "github_com_flipped-aurora_gin-vue-admin_server_plugin_dataset_model_response.Column": {
+        "github_com_kumo-group_kmadmin_plugin_flow_model.RuntimeForm": {
+            "type": "object",
+            "properties": {
+                "description": {
+                    "type": "string"
+                },
+                "formID": {
+                    "type": "integer"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "options": {
+                    "type": "object"
+                },
+                "schema": {
+                    "type": "object"
+                },
+                "source": {
+                    "type": "string"
+                },
+                "version": {
+                    "type": "integer"
+                },
+                "versionID": {
+                    "type": "integer"
+                }
+            }
+        },
+        "github_com_kumo-group_kmadmin_plugin_report_model.ChartConfig": {
+            "type": "object",
+            "properties": {
+                "categoryField": {
+                    "type": "string"
+                },
+                "seriesField": {
+                    "type": "string"
+                },
+                "showLegend": {
+                    "type": "boolean"
+                },
+                "smooth": {
+                    "type": "boolean"
+                },
+                "stacked": {
+                    "type": "boolean"
+                },
+                "valueFields": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "github_com_kumo-group_kmadmin_plugin_report_model.Definition": {
+            "type": "object",
+            "properties": {
+                "blocks": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.BlockConfig"
+                    }
+                },
+                "footer": {
+                    "type": "string"
+                },
+                "header": {
+                    "type": "string"
+                },
+                "page": {
+                    "$ref": "#/definitions/model.PageConfig"
+                },
+                "parameters": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/github_com_kumo-group_kmadmin_plugin_report_model.ParameterConfig"
+                    }
+                },
+                "schemaVersion": {
+                    "type": "integer"
+                }
+            }
+        },
+        "github_com_kumo-group_kmadmin_plugin_report_model.GrantConfig": {
+            "type": "object",
+            "properties": {
+                "authorityID": {
+                    "type": "integer"
+                },
+                "canEdit": {
+                    "type": "boolean"
+                },
+                "canExport": {
+                    "type": "boolean"
+                },
+                "canManage": {
+                    "type": "boolean"
+                },
+                "canSchedule": {
+                    "type": "boolean"
+                },
+                "canView": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "github_com_kumo-group_kmadmin_plugin_report_model.ParameterConfig": {
+            "type": "object",
+            "properties": {
+                "bindings": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.ParameterBinding"
+                    }
+                },
+                "defaultValue": {
+                    "type": "object"
+                },
+                "label": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "options": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.ParameterOption"
+                    }
+                },
+                "required": {
+                    "type": "boolean"
+                },
+                "type": {
+                    "type": "string"
+                }
+            }
+        },
+        "media.AttachmentCategory": {
+            "type": "object",
+            "properties": {
+                "ID": {
+                    "type": "integer"
+                },
+                "children": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/media.AttachmentCategory"
+                    }
+                },
+                "createdAt": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "pid": {
+                    "type": "integer"
+                },
+                "updatedAt": {
+                    "type": "string"
+                }
+            }
+        },
+        "media.AttachmentCategorySearch": {
+            "type": "object",
+            "properties": {
+                "classId": {
+                    "description": "分类id",
+                    "type": "integer"
+                },
+                "desc": {
+                    "description": "是否倒序",
+                    "type": "boolean"
+                },
+                "endCreatedAt": {
+                    "description": "创建时间止（不含）",
+                    "type": "string"
+                },
+                "keyword": {
+                    "description": "关键字",
+                    "type": "string"
+                },
+                "orderKey": {
+                    "description": "排序字段（如 id/size/created_at）",
+                    "type": "string"
+                },
+                "page": {
+                    "description": "页码",
+                    "type": "integer"
+                },
+                "pageSize": {
+                    "description": "每页大小",
+                    "type": "integer"
+                },
+                "startCreatedAt": {
+                    "description": "创建时间起（含）",
+                    "type": "string"
+                },
+                "tag": {
+                    "description": "文件类型/标签（扩展名，如 jpg/pdf）",
+                    "type": "string"
+                },
+                "userId": {
+                    "description": "上传者ID",
+                    "type": "integer"
+                }
+            }
+        },
+        "media.FileBatchDeleteReq": {
+            "type": "object",
+            "required": [
+                "ids"
+            ],
+            "properties": {
+                "ids": {
+                    "description": "文件记录ID列表",
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    }
+                }
+            }
+        },
+        "media.FileUploadAndDownload": {
+            "type": "object",
+            "properties": {
+                "ID": {
+                    "type": "integer"
+                },
+                "classId": {
+                    "description": "分类id",
+                    "type": "integer"
+                },
+                "createdAt": {
+                    "type": "string"
+                },
+                "key": {
+                    "description": "编号",
+                    "type": "string"
+                },
+                "md5": {
+                    "description": "文件MD5",
+                    "type": "string"
+                },
+                "mime": {
+                    "description": "MIME类型",
+                    "type": "string"
+                },
+                "name": {
+                    "description": "文件名",
+                    "type": "string"
+                },
+                "size": {
+                    "description": "文件大小(字节)",
+                    "type": "integer"
+                },
+                "tag": {
+                    "description": "文件标签",
+                    "type": "string"
+                },
+                "updatedAt": {
+                    "type": "string"
+                },
+                "url": {
+                    "description": "文件地址",
+                    "type": "string"
+                },
+                "userId": {
+                    "description": "上传者ID",
+                    "type": "integer"
+                }
+            }
+        },
+        "media.FileUploadAndDownloadResponse": {
+            "type": "object",
+            "properties": {
+                "file": {
+                    "$ref": "#/definitions/media.FileUploadAndDownload"
+                }
+            }
+        },
+        "media.ListOssFilesReq": {
+            "type": "object",
+            "properties": {
+                "cursor": {
+                    "description": "分页游标（上次返回的 nextCursor）",
+                    "type": "string"
+                },
+                "limit": {
+                    "description": "每页数量（\u003c=0 默认 100）",
+                    "type": "integer"
+                },
+                "prefix": {
+                    "description": "对象 key 前缀过滤",
+                    "type": "string"
+                }
+            }
+        },
+        "media.UploadCompleteReq": {
+            "type": "object",
+            "required": [
+                "uploadId"
+            ],
+            "properties": {
+                "uploadId": {
+                    "type": "integer"
+                }
+            }
+        },
+        "media.UploadCompleteResp": {
+            "type": "object",
+            "properties": {
+                "media": {
+                    "$ref": "#/definitions/media.FileUploadAndDownload"
+                }
+            }
+        },
+        "media.UploadInitReq": {
+            "type": "object",
+            "required": [
+                "chunkSize",
+                "chunkTotal",
+                "fileHash",
+                "fileName",
+                "fileSize"
+            ],
+            "properties": {
+                "chunkSize": {
+                    "type": "integer"
+                },
+                "chunkTotal": {
+                    "type": "integer"
+                },
+                "fileHash": {
+                    "type": "string"
+                },
+                "fileName": {
+                    "type": "string"
+                },
+                "fileSize": {
+                    "type": "integer"
+                },
+                "mime": {
+                    "type": "string"
+                }
+            }
+        },
+        "media.UploadInitResp": {
+            "type": "object",
+            "properties": {
+                "instant": {
+                    "type": "boolean"
+                },
+                "media": {
+                    "$ref": "#/definitions/media.FileUploadAndDownload"
+                },
+                "uploadId": {
+                    "type": "integer"
+                },
+                "uploadedChunks": {
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    }
+                }
+            }
+        },
+        "model.ActivateVersionRequest": {
+            "type": "object",
+            "properties": {
+                "ID": {
+                    "type": "integer"
+                },
+                "versionID": {
+                    "type": "integer"
+                }
+            }
+        },
+        "model.AddSignTask": {
+            "type": "object",
+            "required": [
+                "assigneeIDs",
+                "operationKey",
+                "position",
+                "taskID"
+            ],
+            "properties": {
+                "assigneeIDs": {
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    }
+                },
+                "comment": {
+                    "type": "string"
+                },
+                "operationKey": {
+                    "type": "string"
+                },
+                "position": {
+                    "type": "string"
+                },
+                "taskID": {
+                    "type": "integer"
+                }
+            }
+        },
+        "model.AddSysCliApisRequest": {
+            "type": "object",
+            "properties": {
+                "bindings": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.SysCliApiBindingItem"
+                    }
+                },
+                "cliId": {
+                    "type": "integer"
+                }
+            }
+        },
+        "model.AddSysMcpApisRequest": {
+            "type": "object",
+            "properties": {
+                "bindings": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.SysMcpApiBindingItem"
+                    }
+                },
+                "mcpId": {
+                    "type": "integer"
+                }
+            }
+        },
+        "model.AllowedAction": {
+            "type": "object",
+            "properties": {
+                "action": {
+                    "type": "string"
+                },
+                "taskID": {
+                    "type": "integer"
+                }
+            }
+        },
+        "model.Artifact": {
+            "type": "object",
+            "properties": {
+                "ID": {
+                    "type": "integer"
+                },
+                "contentType": {
+                    "type": "string"
+                },
+                "createdAt": {
+                    "type": "string"
+                },
+                "expiresAt": {
+                    "type": "string"
+                },
+                "fileName": {
+                    "type": "string"
+                },
+                "runID": {
+                    "type": "integer"
+                },
+                "sha256": {
+                    "type": "string"
+                },
+                "size": {
+                    "type": "integer"
+                },
+                "updatedAt": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.BlockConfig": {
+            "type": "object",
+            "properties": {
+                "chart": {
+                    "$ref": "#/definitions/github_com_kumo-group_kmadmin_plugin_report_model.ChartConfig"
+                },
+                "chartType": {
+                    "type": "string"
+                },
+                "columns": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.ColumnConfig"
+                    }
+                },
+                "content": {
+                    "type": "string"
+                },
+                "datasetCode": {
+                    "type": "string"
+                },
+                "groupBy": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "height": {
+                    "type": "integer"
+                },
+                "key": {
+                    "type": "string"
+                },
+                "pageBreak": {
+                    "type": "boolean"
+                },
+                "pivot": {
+                    "$ref": "#/definitions/model.PivotConfig"
+                },
+                "query": {
+                    "$ref": "#/definitions/model.ExecuteDataset"
+                },
+                "revision": {
+                    "type": "integer"
+                },
+                "span": {
+                    "type": "integer"
+                },
+                "title": {
+                    "type": "string"
+                },
+                "type": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.BlockResult": {
+            "type": "object",
+            "properties": {
+                "chart": {
+                    "$ref": "#/definitions/github_com_kumo-group_kmadmin_plugin_report_model.ChartConfig"
+                },
+                "error": {
+                    "type": "string"
+                },
+                "key": {
+                    "type": "string"
+                },
+                "result": {
+                    "$ref": "#/definitions/model.DatasetResult"
+                },
+                "title": {
+                    "type": "string"
+                },
+                "type": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.BuildSysCliBinaryRequest": {
+            "type": "object",
+            "properties": {
+                "baseUrl": {
+                    "type": "string"
+                },
+                "cliId": {
+                    "type": "integer"
+                },
+                "goarch": {
+                    "type": "string"
+                },
+                "goos": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.Capabilities": {
+            "type": "object",
+            "properties": {
+                "aggregate": {
+                    "type": "boolean"
+                },
+                "filter": {
+                    "type": "boolean"
+                },
+                "pagination": {
+                    "type": "boolean"
+                },
+                "sort": {
+                    "type": "boolean"
+                },
+                "streamExport": {
+                    "type": "boolean"
+                },
+                "timeGrain": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "model.ChannelConfig": {
+            "type": "object",
+            "properties": {
+                "ID": {
+                    "type": "integer"
+                },
+                "code": {
+                    "type": "string"
+                },
+                "createdAt": {
+                    "type": "string"
+                },
+                "enabled": {
+                    "type": "boolean"
+                },
+                "endpoint": {
+                    "type": "string"
+                },
+                "isDefault": {
+                    "type": "boolean"
+                },
+                "lastTestSucceeded": {
+                    "type": "boolean"
+                },
+                "lastTestedAt": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "provider": {
+                    "type": "string"
+                },
+                "rateLimitPerMin": {
+                    "type": "integer"
+                },
+                "region": {
+                    "type": "string"
+                },
+                "remark": {
+                    "type": "string"
+                },
+                "sdkAppID": {
+                    "type": "string"
+                },
+                "signName": {
+                    "type": "string"
+                },
+                "templateID": {
+                    "type": "string"
+                },
+                "type": {
+                    "type": "string"
+                },
+                "updatedAt": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.ChannelInput": {
+            "type": "object",
+            "required": [
+                "code",
+                "name",
+                "type"
+            ],
+            "properties": {
+                "ID": {
+                    "type": "integer"
+                },
+                "accessKeyID": {
+                    "type": "string"
+                },
+                "accessKeySecret": {
+                    "type": "string"
+                },
+                "code": {
+                    "type": "string"
+                },
+                "enabled": {
+                    "type": "boolean"
+                },
+                "endpoint": {
+                    "type": "string"
+                },
+                "isDefault": {
+                    "type": "boolean"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "provider": {
+                    "type": "string"
+                },
+                "rateLimitPerMin": {
+                    "type": "integer"
+                },
+                "region": {
+                    "type": "string"
+                },
+                "remark": {
+                    "type": "string"
+                },
+                "sdkAppID": {
+                    "type": "string"
+                },
+                "secret": {
+                    "type": "string"
+                },
+                "signName": {
+                    "type": "string"
+                },
+                "templateID": {
+                    "type": "string"
+                },
+                "type": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.ChannelTest": {
+            "type": "object",
+            "required": [
+                "code"
+            ],
+            "properties": {
+                "code": {
+                    "type": "string"
+                },
+                "content": {
+                    "type": "string"
+                },
+                "receiver": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.ChannelView": {
+            "type": "object",
+            "properties": {
+                "ID": {
+                    "type": "integer"
+                },
+                "accessKeyIDMasked": {
+                    "type": "string"
+                },
+                "accessKeySecretMasked": {
+                    "type": "string"
+                },
+                "code": {
+                    "type": "string"
+                },
+                "createdAt": {
+                    "type": "string"
+                },
+                "enabled": {
+                    "type": "boolean"
+                },
+                "endpoint": {
+                    "type": "string"
+                },
+                "isDefault": {
+                    "type": "boolean"
+                },
+                "lastTestSucceeded": {
+                    "type": "boolean"
+                },
+                "lastTestedAt": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "provider": {
+                    "type": "string"
+                },
+                "rateLimitPerMin": {
+                    "type": "integer"
+                },
+                "region": {
+                    "type": "string"
+                },
+                "remark": {
+                    "type": "string"
+                },
+                "sdkAppID": {
+                    "type": "string"
+                },
+                "secretMasked": {
+                    "type": "string"
+                },
+                "signName": {
+                    "type": "string"
+                },
+                "templateID": {
+                    "type": "string"
+                },
+                "type": {
+                    "type": "string"
+                },
+                "updatedAt": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.CheckupIssue": {
+            "type": "object",
+            "properties": {
+                "flowName": {
+                    "type": "string"
+                },
+                "flowUUID": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "level": {
+                    "type": "string"
+                },
+                "link": {
+                    "type": "string"
+                },
+                "message": {
+                    "type": "string"
+                },
+                "nodeID": {
+                    "type": "string"
+                },
+                "retryable": {
+                    "type": "boolean"
+                },
+                "scope": {
+                    "type": "string"
+                },
+                "taskID": {
+                    "type": "integer"
+                },
+                "type": {
+                    "type": "string"
+                },
+                "workUUID": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.ClaimTask": {
+            "type": "object",
+            "required": [
+                "taskID"
+            ],
+            "properties": {
+                "taskID": {
+                    "type": "integer"
+                }
+            }
+        },
+        "model.Column": {
             "type": "object",
             "properties": {
                 "aggregatable": {
@@ -22931,291 +23891,211 @@ const docTemplate = `{
                 }
             }
         },
-        "github_com_flipped-aurora_gin-vue-admin_server_plugin_flow_model_response.RuntimeForm": {
+        "model.ColumnConfig": {
+            "type": "object",
+            "properties": {
+                "aggregate": {
+                    "type": "string"
+                },
+                "align": {
+                    "type": "string"
+                },
+                "field": {
+                    "type": "string"
+                },
+                "format": {
+                    "type": "string"
+                },
+                "label": {
+                    "type": "string"
+                },
+                "width": {
+                    "type": "integer"
+                }
+            }
+        },
+        "model.ColumnInfo": {
+            "type": "object",
+            "properties": {
+                "comment": {
+                    "type": "string"
+                },
+                "databaseType": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "nullable": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "model.CommentCC": {
+            "type": "object",
+            "required": [
+                "comment",
+                "taskID"
+            ],
+            "properties": {
+                "comment": {
+                    "type": "string"
+                },
+                "taskID": {
+                    "type": "integer"
+                }
+            }
+        },
+        "model.CompleteTask": {
+            "type": "object",
+            "required": [
+                "action",
+                "taskID"
+            ],
+            "properties": {
+                "action": {
+                    "type": "string"
+                },
+                "attr": {
+                    "type": "object"
+                },
+                "comment": {
+                    "type": "string"
+                },
+                "logic": {
+                    "type": "string"
+                },
+                "taskID": {
+                    "type": "integer"
+                }
+            }
+        },
+        "model.ConfigInput": {
+            "type": "object",
+            "properties": {
+                "defaultQuietEnd": {
+                    "type": "string"
+                },
+                "defaultQuietStart": {
+                    "type": "string"
+                },
+                "defaultTimezone": {
+                    "type": "string"
+                },
+                "deliveryTimeout": {
+                    "type": "integer"
+                },
+                "deliveryWorkerEnabled": {
+                    "type": "boolean"
+                },
+                "inboxRetentionDays": {
+                    "type": "integer"
+                },
+                "leaseSeconds": {
+                    "type": "integer"
+                },
+                "maxAttempts": {
+                    "type": "integer"
+                },
+                "maxReceiversPerMessage": {
+                    "type": "integer"
+                },
+                "suppressWindowMinutes": {
+                    "type": "integer"
+                },
+                "webhookDenyPrivateNetwork": {
+                    "type": "boolean"
+                },
+                "webhookHostWhitelist": {
+                    "type": "string"
+                },
+                "workerConcurrency": {
+                    "type": "integer"
+                }
+            }
+        },
+        "model.CopyReport": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "reportID": {
+                    "type": "integer"
+                }
+            }
+        },
+        "model.CreateExport": {
+            "type": "object",
+            "properties": {
+                "format": {
+                    "type": "string"
+                },
+                "idempotencyKey": {
+                    "type": "string"
+                },
+                "parameters": {
+                    "type": "object"
+                },
+                "reportID": {
+                    "type": "integer"
+                }
+            }
+        },
+        "model.CreateSysCliRequest": {
+            "type": "object",
+            "properties": {
+                "command": {
+                    "type": "string"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "displayName": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "scenariosJson": {
+                    "type": "string"
+                },
+                "skillDescription": {
+                    "type": "string"
+                },
+                "skillName": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "string"
+                },
+                "version": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.CreateSysMcpRequest": {
             "type": "object",
             "properties": {
                 "description": {
                     "type": "string"
                 },
-                "formID": {
-                    "type": "integer"
+                "displayName": {
+                    "type": "string"
                 },
                 "name": {
                     "type": "string"
                 },
-                "options": {
-                    "type": "object"
+                "scenariosJson": {
+                    "type": "string"
                 },
-                "schema": {
-                    "type": "object"
-                },
-                "source": {
+                "status": {
                     "type": "string"
                 },
                 "version": {
-                    "type": "integer"
-                },
-                "versionID": {
-                    "type": "integer"
-                }
-            }
-        },
-        "github_com_flipped-aurora_gin-vue-admin_server_plugin_report_model_request.ChartConfig": {
-            "type": "object",
-            "properties": {
-                "categoryField": {
-                    "type": "string"
-                },
-                "seriesField": {
-                    "type": "string"
-                },
-                "showLegend": {
-                    "type": "boolean"
-                },
-                "smooth": {
-                    "type": "boolean"
-                },
-                "stacked": {
-                    "type": "boolean"
-                },
-                "valueFields": {
-                    "type": "array",
-                    "items": {
-                        "type": "string"
-                    }
-                }
-            }
-        },
-        "github_com_flipped-aurora_gin-vue-admin_server_plugin_report_model_request.GrantConfig": {
-            "type": "object",
-            "properties": {
-                "authorityID": {
-                    "type": "integer"
-                },
-                "canEdit": {
-                    "type": "boolean"
-                },
-                "canExport": {
-                    "type": "boolean"
-                },
-                "canManage": {
-                    "type": "boolean"
-                },
-                "canSchedule": {
-                    "type": "boolean"
-                },
-                "canView": {
-                    "type": "boolean"
-                }
-            }
-        },
-        "github_com_flipped-aurora_gin-vue-admin_server_plugin_report_model_request.ParameterConfig": {
-            "type": "object",
-            "properties": {
-                "bindings": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/request.ParameterBinding"
-                    }
-                },
-                "defaultValue": {
-                    "type": "object"
-                },
-                "label": {
-                    "type": "string"
-                },
-                "name": {
-                    "type": "string"
-                },
-                "options": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/request.ParameterOption"
-                    }
-                },
-                "required": {
-                    "type": "boolean"
-                },
-                "type": {
-                    "type": "string"
-                }
-            }
-        },
-        "media.AttachmentCategory": {
-            "type": "object",
-            "properties": {
-                "ID": {
-                    "description": "主键ID",
-                    "type": "integer"
-                },
-                "children": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/media.AttachmentCategory"
-                    }
-                },
-                "createdAt": {
-                    "description": "创建时间",
-                    "type": "string"
-                },
-                "name": {
-                    "type": "string"
-                },
-                "pid": {
-                    "type": "integer"
-                },
-                "updatedAt": {
-                    "description": "更新时间",
-                    "type": "string"
-                }
-            }
-        },
-        "media.FileUploadAndDownload": {
-            "type": "object",
-            "properties": {
-                "ID": {
-                    "description": "主键ID",
-                    "type": "integer"
-                },
-                "classId": {
-                    "description": "分类id",
-                    "type": "integer"
-                },
-                "createdAt": {
-                    "description": "创建时间",
-                    "type": "string"
-                },
-                "key": {
-                    "description": "编号",
-                    "type": "string"
-                },
-                "md5": {
-                    "description": "文件MD5",
-                    "type": "string"
-                },
-                "mime": {
-                    "description": "MIME类型",
-                    "type": "string"
-                },
-                "name": {
-                    "description": "文件名",
-                    "type": "string"
-                },
-                "size": {
-                    "description": "文件大小(字节)",
-                    "type": "integer"
-                },
-                "tag": {
-                    "description": "文件标签",
-                    "type": "string"
-                },
-                "updatedAt": {
-                    "description": "更新时间",
-                    "type": "string"
-                },
-                "url": {
-                    "description": "文件地址",
-                    "type": "string"
-                },
-                "userId": {
-                    "description": "上传者ID",
-                    "type": "integer"
-                }
-            }
-        },
-        "model.Artifact": {
-            "type": "object",
-            "properties": {
-                "ID": {
-                    "description": "主键ID",
-                    "type": "integer"
-                },
-                "contentType": {
-                    "type": "string"
-                },
-                "createdAt": {
-                    "description": "创建时间",
-                    "type": "string"
-                },
-                "expiresAt": {
-                    "type": "string"
-                },
-                "fileName": {
-                    "type": "string"
-                },
-                "runID": {
-                    "type": "integer"
-                },
-                "sha256": {
-                    "type": "string"
-                },
-                "size": {
-                    "type": "integer"
-                },
-                "updatedAt": {
-                    "description": "更新时间",
-                    "type": "string"
-                }
-            }
-        },
-        "model.ChannelConfig": {
-            "type": "object",
-            "properties": {
-                "ID": {
-                    "description": "主键ID",
-                    "type": "integer"
-                },
-                "code": {
-                    "type": "string"
-                },
-                "createdAt": {
-                    "description": "创建时间",
-                    "type": "string"
-                },
-                "enabled": {
-                    "type": "boolean"
-                },
-                "endpoint": {
-                    "type": "string"
-                },
-                "isDefault": {
-                    "type": "boolean"
-                },
-                "lastTestSucceeded": {
-                    "type": "boolean"
-                },
-                "lastTestedAt": {
-                    "type": "string"
-                },
-                "name": {
-                    "type": "string"
-                },
-                "provider": {
-                    "type": "string"
-                },
-                "rateLimitPerMin": {
-                    "type": "integer"
-                },
-                "region": {
-                    "type": "string"
-                },
-                "remark": {
-                    "type": "string"
-                },
-                "sdkAppID": {
-                    "type": "string"
-                },
-                "signName": {
-                    "type": "string"
-                },
-                "templateID": {
-                    "type": "string"
-                },
-                "type": {
-                    "type": "string"
-                },
-                "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
                 }
             }
@@ -23224,7 +24104,6 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "canEdit": {
@@ -23240,7 +24119,6 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "description": {
@@ -23271,7 +24149,6 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
                 },
                 "variables": {
@@ -23289,11 +24166,9 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "dashboardTimeout": {
@@ -23324,7 +24199,6 @@ const docTemplate = `{
                     "type": "integer"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
                 },
                 "version": {
@@ -23336,7 +24210,6 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "authorityID": {
@@ -23352,15 +24225,21 @@ const docTemplate = `{
                     "type": "boolean"
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "dashboardID": {
                     "type": "integer"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
+                }
+            }
+        },
+        "model.DashboardLayout": {
+            "type": "object",
+            "properties": {
+                "columns": {
+                    "type": "integer"
                 }
             }
         },
@@ -23368,7 +24247,6 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "chart": {
@@ -23378,7 +24256,6 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "dashboardID": {
@@ -23409,8 +24286,21 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
+                }
+            }
+        },
+        "model.DashboardResult": {
+            "type": "object",
+            "properties": {
+                "dashboardID": {
+                    "type": "integer"
+                },
+                "results": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.PanelResult"
+                    }
                 }
             }
         },
@@ -23418,11 +24308,9 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "dashboardID": {
@@ -23459,7 +24347,6 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
                 }
             }
@@ -23468,14 +24355,12 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "code": {
                     "type": "string"
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "description": {
@@ -23500,8 +24385,56 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
+                }
+            }
+        },
+        "model.DatasetDescription": {
+            "type": "object",
+            "properties": {
+                "capabilities": {
+                    "$ref": "#/definitions/model.Capabilities"
+                },
+                "code": {
+                    "type": "string"
+                },
+                "columns": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.Column"
+                    }
+                },
+                "name": {
+                    "type": "string"
+                },
+                "parameters": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.Parameter"
+                    }
+                },
+                "revision": {
+                    "type": "integer"
+                },
+                "type": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.DatasetDetail": {
+            "type": "object",
+            "properties": {
+                "dataset": {
+                    "$ref": "#/definitions/model.Dataset"
+                },
+                "grants": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.DatasetGrant"
+                    }
+                },
+                "revision": {
+                    "$ref": "#/definitions/model.DatasetRevision"
                 }
             }
         },
@@ -23509,14 +24442,12 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "aggregatable": {
                     "type": "boolean"
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "defaultAggregation": {
@@ -23571,7 +24502,6 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
                 },
                 "visible": {
@@ -23583,7 +24513,6 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "authorityID": {
@@ -23596,14 +24525,12 @@ const docTemplate = `{
                     "type": "boolean"
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "datasetID": {
                     "type": "integer"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
                 }
             }
@@ -23612,14 +24539,12 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "alias": {
                     "type": "string"
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "leftField": {
@@ -23644,7 +24569,6 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
                 }
             }
@@ -23653,11 +24577,9 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "defaultValue": {
@@ -23694,7 +24616,6 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
                 }
             }
@@ -23703,14 +24624,12 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "authorityID": {
                     "type": "integer"
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "datasetCode": {
@@ -23741,7 +24660,6 @@ const docTemplate = `{
                     "type": "boolean"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
                 },
                 "userID": {
@@ -23749,11 +24667,48 @@ const docTemplate = `{
                 }
             }
         },
+        "model.DatasetResult": {
+            "type": "object",
+            "properties": {
+                "columns": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.Column"
+                    }
+                },
+                "duration": {
+                    "type": "integer"
+                },
+                "metadata": {
+                    "type": "object"
+                },
+                "page": {
+                    "type": "integer"
+                },
+                "pageSize": {
+                    "type": "integer"
+                },
+                "revision": {
+                    "type": "integer"
+                },
+                "rows": {
+                    "type": "array",
+                    "items": {
+                        "type": "object"
+                    }
+                },
+                "total": {
+                    "type": "integer"
+                },
+                "truncated": {
+                    "type": "boolean"
+                }
+            }
+        },
         "model.DatasetRevision": {
             "type": "object",
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "cacheEnabled": {
@@ -23766,7 +24721,6 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "datasetID": {
@@ -23812,27 +24766,53 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
                 }
             }
         },
-        "model.Definition": {
+        "model.DefinitionInput": {
             "type": "object",
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "code": {
                     "type": "string"
                 },
-                "createdAt": {
-                    "description": "创建时间",
+                "description": {
                     "type": "string"
                 },
-                "createdBy": {
+                "name": {
+                    "type": "string"
+                },
+                "options": {
+                    "type": "object"
+                },
+                "revision": {
                     "type": "integer"
+                },
+                "schema": {
+                    "type": "array",
+                    "items": {
+                        "type": "object"
+                    }
+                }
+            }
+        },
+        "model.DefinitionSummary": {
+            "type": "object",
+            "properties": {
+                "CreatedAt": {
+                    "type": "string"
+                },
+                "ID": {
+                    "type": "integer"
+                },
+                "UpdatedAt": {
+                    "type": "string"
+                },
+                "code": {
+                    "type": "string"
                 },
                 "currentVersionID": {
                     "type": "integer"
@@ -23840,23 +24820,8 @@ const docTemplate = `{
                 "currentVersionNumber": {
                     "type": "integer"
                 },
-                "deletedBy": {
-                    "type": "integer"
-                },
-                "deptId": {
-                    "type": "integer"
-                },
                 "description": {
                     "type": "string"
-                },
-                "draftOptions": {
-                    "type": "object"
-                },
-                "draftSchema": {
-                    "type": "array",
-                    "items": {
-                        "type": "object"
-                    }
                 },
                 "name": {
                     "type": "string"
@@ -23872,13 +24837,144 @@ const docTemplate = `{
                 },
                 "status": {
                     "type": "string"
+                }
+            }
+        },
+        "model.DelegationCreate": {
+            "type": "object",
+            "required": [
+                "delegateUserID",
+                "endAt",
+                "startAt"
+            ],
+            "properties": {
+                "delegateUserID": {
+                    "type": "integer"
                 },
-                "updatedAt": {
-                    "description": "更新时间",
+                "enabled": {
+                    "type": "boolean"
+                },
+                "endAt": {
                     "type": "string"
                 },
-                "updatedBy": {
+                "flowUUID": {
+                    "type": "string"
+                },
+                "startAt": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.DelegationUpdate": {
+            "type": "object",
+            "required": [
+                "ID",
+                "delegateUserID",
+                "endAt",
+                "startAt"
+            ],
+            "properties": {
+                "ID": {
                     "type": "integer"
+                },
+                "delegateUserID": {
+                    "type": "integer"
+                },
+                "enabled": {
+                    "type": "boolean"
+                },
+                "endAt": {
+                    "type": "string"
+                },
+                "flowUUID": {
+                    "type": "string"
+                },
+                "startAt": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.DeleteSysCliRequest": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "integer"
+                }
+            }
+        },
+        "model.DeleteSysMcpRequest": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "integer"
+                }
+            }
+        },
+        "model.DeliveryItem": {
+            "type": "object",
+            "properties": {
+                "ID": {
+                    "type": "integer"
+                },
+                "attempt": {
+                    "type": "integer"
+                },
+                "category": {
+                    "type": "string"
+                },
+                "channel": {
+                    "type": "string"
+                },
+                "channelCode": {
+                    "type": "string"
+                },
+                "createdAt": {
+                    "type": "string"
+                },
+                "error": {
+                    "type": "string"
+                },
+                "messageID": {
+                    "type": "integer"
+                },
+                "nextRetryAt": {
+                    "type": "string"
+                },
+                "readAt": {
+                    "type": "string"
+                },
+                "recalledAt": {
+                    "type": "string"
+                },
+                "receiverAddr": {
+                    "type": "string"
+                },
+                "receiverID": {
+                    "type": "integer"
+                },
+                "receiverKey": {
+                    "type": "string"
+                },
+                "receiverName": {
+                    "type": "string"
+                },
+                "receiverType": {
+                    "type": "string"
+                },
+                "sentAt": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "string"
+                },
+                "templateCode": {
+                    "type": "string"
+                },
+                "title": {
+                    "type": "string"
+                },
+                "updatedAt": {
+                    "type": "string"
                 }
             }
         },
@@ -23886,14 +24982,12 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "attempt": {
                     "type": "integer"
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "error": {
@@ -23918,8 +25012,21 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
+                }
+            }
+        },
+        "model.DeliveryResend": {
+            "type": "object",
+            "required": [
+                "IDs"
+            ],
+            "properties": {
+                "IDs": {
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    }
                 }
             }
         },
@@ -23983,6 +25090,137 @@ const docTemplate = `{
                 }
             }
         },
+        "model.ExecuteDataset": {
+            "type": "object",
+            "properties": {
+                "datasetCode": {
+                    "type": "string"
+                },
+                "dimensions": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "fields": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "filters": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.QueryFilter"
+                    }
+                },
+                "measures": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.QueryMeasure"
+                    }
+                },
+                "mode": {
+                    "type": "string"
+                },
+                "page": {
+                    "type": "integer"
+                },
+                "pageSize": {
+                    "type": "integer"
+                },
+                "parameters": {
+                    "type": "object"
+                },
+                "revision": {
+                    "type": "integer"
+                },
+                "sort": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.QuerySort"
+                    }
+                },
+                "timeGrain": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.FieldConfig": {
+            "type": "object",
+            "properties": {
+                "aggregatable": {
+                    "type": "boolean"
+                },
+                "defaultAggregation": {
+                    "type": "string"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "filterable": {
+                    "type": "boolean"
+                },
+                "format": {
+                    "type": "string"
+                },
+                "label": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "originalType": {
+                    "type": "string"
+                },
+                "precision": {
+                    "type": "integer"
+                },
+                "role": {
+                    "type": "string"
+                },
+                "sort": {
+                    "type": "integer"
+                },
+                "sortable": {
+                    "type": "boolean"
+                },
+                "sourceAlias": {
+                    "type": "string"
+                },
+                "sourceField": {
+                    "type": "string"
+                },
+                "timeGrain": {
+                    "type": "string"
+                },
+                "type": {
+                    "type": "string"
+                },
+                "unit": {
+                    "type": "string"
+                },
+                "visible": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "model.FindSysCliRequest": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "integer"
+                }
+            }
+        },
+        "model.FindSysMcpRequest": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "integer"
+                }
+            }
+        },
         "model.Flow": {
             "type": "object",
             "required": [
@@ -23990,7 +25228,6 @@ const docTemplate = `{
             ],
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "category": {
@@ -24000,7 +25237,6 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "currentVersionID": {
@@ -24020,7 +25256,6 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
                 },
                 "uuid": {
@@ -24032,11 +25267,9 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "httpDenyPrivateNetwork": {
@@ -24112,7 +25345,6 @@ const docTemplate = `{
                     "type": "boolean"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
                 },
                 "version": {
@@ -24120,15 +25352,118 @@ const docTemplate = `{
                 }
             }
         },
+        "model.FlowCreate": {
+            "type": "object",
+            "required": [
+                "name"
+            ],
+            "properties": {
+                "category": {
+                    "type": "string"
+                },
+                "code": {
+                    "type": "string"
+                },
+                "desc": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "uuid": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.FlowDefinitionDetail": {
+            "type": "object",
+            "properties": {
+                "permissions": {
+                    "$ref": "#/definitions/model.FlowDefinitionPermissions"
+                },
+                "reflow": {
+                    "$ref": "#/definitions/model.Flow"
+                }
+            }
+        },
+        "model.FlowDefinitionListItem": {
+            "type": "object",
+            "required": [
+                "name"
+            ],
+            "properties": {
+                "ID": {
+                    "type": "integer"
+                },
+                "activeWorkCount": {
+                    "type": "integer"
+                },
+                "category": {
+                    "type": "string"
+                },
+                "checkupErrorCount": {
+                    "type": "integer"
+                },
+                "checkupWarningCount": {
+                    "type": "integer"
+                },
+                "code": {
+                    "type": "string"
+                },
+                "createdAt": {
+                    "type": "string"
+                },
+                "currentVersionID": {
+                    "type": "integer"
+                },
+                "desc": {
+                    "type": "string"
+                },
+                "draftVersionID": {
+                    "type": "integer"
+                },
+                "enabled": {
+                    "type": "boolean"
+                },
+                "name": {
+                    "description": "流程名称",
+                    "type": "string"
+                },
+                "permissions": {
+                    "$ref": "#/definitions/model.FlowDefinitionPermissions"
+                },
+                "updatedAt": {
+                    "type": "string"
+                },
+                "uuid": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.FlowDefinitionPermissions": {
+            "type": "object",
+            "properties": {
+                "canEdit": {
+                    "type": "boolean"
+                },
+                "canManage": {
+                    "type": "boolean"
+                },
+                "canStart": {
+                    "type": "boolean"
+                },
+                "canView": {
+                    "type": "boolean"
+                }
+            }
+        },
         "model.FlowDelegation": {
             "type": "object",
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "delegateUserID": {
@@ -24153,7 +25488,6 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
                 }
             }
@@ -24162,7 +25496,6 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "authorityID": {
@@ -24181,14 +25514,29 @@ const docTemplate = `{
                     "type": "boolean"
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "flowUUID": {
                     "type": "string"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
+                    "type": "string"
+                }
+            }
+        },
+        "model.FlowOption": {
+            "type": "object",
+            "properties": {
+                "category": {
+                    "type": "string"
+                },
+                "code": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "uuid": {
                     "type": "string"
                 }
             }
@@ -24197,7 +25545,6 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "action": {
@@ -24216,7 +25563,6 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "dueAt": {
@@ -24289,7 +25635,6 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
                 },
                 "workUUID": {
@@ -24301,14 +25646,12 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "checksum": {
                     "type": "string"
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "flowUUID": {
@@ -24327,7 +25670,6 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
                 },
                 "versionNumber": {
@@ -24339,7 +25681,6 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "authorityID": {
@@ -24361,15 +25702,30 @@ const docTemplate = `{
                     "type": "boolean"
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "reportID": {
                     "type": "integer"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
+                }
+            }
+        },
+        "model.GrantUpdate": {
+            "type": "object",
+            "required": [
+                "flowUUID"
+            ],
+            "properties": {
+                "flowUUID": {
+                    "type": "string"
+                },
+                "grants": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.FlowGrant"
+                    }
                 }
             }
         },
@@ -24381,11 +25737,9 @@ const docTemplate = `{
             ],
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "edges": {
@@ -24407,7 +25761,75 @@ const docTemplate = `{
                     }
                 },
                 "updatedAt": {
-                    "description": "更新时间",
+                    "type": "string"
+                }
+            }
+        },
+        "model.InboxIDs": {
+            "type": "object",
+            "required": [
+                "IDs"
+            ],
+            "properties": {
+                "IDs": {
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    }
+                }
+            }
+        },
+        "model.InboxItem": {
+            "type": "object",
+            "properties": {
+                "ID": {
+                    "type": "integer"
+                },
+                "bizID": {
+                    "type": "string"
+                },
+                "bizType": {
+                    "type": "string"
+                },
+                "body": {
+                    "type": "string"
+                },
+                "category": {
+                    "type": "string"
+                },
+                "createdAt": {
+                    "type": "string"
+                },
+                "link": {
+                    "type": "string"
+                },
+                "messageID": {
+                    "type": "integer"
+                },
+                "priority": {
+                    "type": "string"
+                },
+                "readAt": {
+                    "type": "string"
+                },
+                "recalledAt": {
+                    "type": "string"
+                },
+                "senderID": {
+                    "type": "integer"
+                },
+                "templateCode": {
+                    "type": "string"
+                },
+                "title": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.InboxMarkAll": {
+            "type": "object",
+            "properties": {
+                "category": {
                     "type": "string"
                 }
             }
@@ -24416,7 +25838,6 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "attachments": {
@@ -24431,7 +25852,6 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "title": {
@@ -24439,12 +25859,48 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
                 },
                 "userID": {
                     "description": "作者",
                     "type": "integer"
+                }
+            }
+        },
+        "model.JoinConfig": {
+            "type": "object",
+            "properties": {
+                "alias": {
+                    "type": "string"
+                },
+                "leftField": {
+                    "type": "string"
+                },
+                "leftSource": {
+                    "type": "string"
+                },
+                "rightField": {
+                    "type": "string"
+                },
+                "tableName": {
+                    "type": "string"
+                },
+                "type": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.MessageRecall": {
+            "type": "object",
+            "required": [
+                "messageID"
+            ],
+            "properties": {
+                "messageID": {
+                    "type": "integer"
+                },
+                "reason": {
+                    "type": "string"
                 }
             }
         },
@@ -24568,15 +26024,30 @@ const docTemplate = `{
                 }
             }
         },
+        "model.NotificationRetryResult": {
+            "type": "object",
+            "properties": {
+                "state": {
+                    "type": "string"
+                },
+                "target": {
+                    "type": "string"
+                },
+                "taskID": {
+                    "type": "integer"
+                },
+                "workUUID": {
+                    "type": "string"
+                }
+            }
+        },
         "model.NotifyConfig": {
             "type": "object",
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "defaultQuietEnd": {
@@ -24610,7 +26081,6 @@ const docTemplate = `{
                     "type": "integer"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
                 },
                 "version": {
@@ -24627,11 +26097,202 @@ const docTemplate = `{
                 }
             }
         },
+        "model.PageConfig": {
+            "type": "object",
+            "properties": {
+                "marginBottom": {
+                    "type": "integer"
+                },
+                "marginLeft": {
+                    "type": "integer"
+                },
+                "marginRight": {
+                    "type": "integer"
+                },
+                "marginTop": {
+                    "type": "integer"
+                },
+                "orientation": {
+                    "type": "string"
+                },
+                "size": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.PanelConfig": {
+            "type": "object",
+            "properties": {
+                "ID": {
+                    "type": "integer"
+                },
+                "chart": {
+                    "$ref": "#/definitions/github_com_kumo-group_kmadmin_plugin_dashboard_model.ChartConfig"
+                },
+                "chartType": {
+                    "type": "string"
+                },
+                "datasetCode": {
+                    "type": "string"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "layout": {
+                    "$ref": "#/definitions/model.PanelLayout"
+                },
+                "query": {
+                    "$ref": "#/definitions/model.ExecuteDataset"
+                },
+                "revision": {
+                    "type": "integer"
+                },
+                "sort": {
+                    "type": "integer"
+                },
+                "status": {
+                    "type": "string"
+                },
+                "title": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.PanelLayout": {
+            "type": "object",
+            "properties": {
+                "h": {
+                    "type": "integer"
+                },
+                "height": {
+                    "type": "integer"
+                },
+                "span": {
+                    "type": "integer"
+                },
+                "w": {
+                    "type": "integer"
+                },
+                "x": {
+                    "type": "integer"
+                },
+                "y": {
+                    "type": "integer"
+                }
+            }
+        },
+        "model.PanelResult": {
+            "type": "object",
+            "properties": {
+                "chart": {
+                    "$ref": "#/definitions/github_com_kumo-group_kmadmin_plugin_dashboard_model.ChartConfig"
+                },
+                "chartType": {
+                    "type": "string"
+                },
+                "error": {
+                    "type": "string"
+                },
+                "panelID": {
+                    "type": "integer"
+                },
+                "result": {
+                    "$ref": "#/definitions/model.DatasetResult"
+                }
+            }
+        },
+        "model.Parameter": {
+            "type": "object",
+            "properties": {
+                "defaultValue": {
+                    "type": "string"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "field": {
+                    "type": "string"
+                },
+                "label": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "operator": {
+                    "type": "string"
+                },
+                "optionsJSON": {
+                    "type": "string"
+                },
+                "required": {
+                    "type": "boolean"
+                },
+                "sort": {
+                    "type": "integer"
+                },
+                "type": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.ParameterBinding": {
+            "type": "object",
+            "properties": {
+                "blockKey": {
+                    "type": "string"
+                },
+                "parameter": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.ParameterOption": {
+            "type": "object",
+            "properties": {
+                "label": {
+                    "type": "string"
+                },
+                "value": {
+                    "type": "object"
+                }
+            }
+        },
+        "model.ParseSQL": {
+            "type": "object",
+            "properties": {
+                "connectionAlias": {
+                    "type": "string"
+                },
+                "inspect": {
+                    "type": "boolean"
+                },
+                "sql": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.PivotConfig": {
+            "type": "object",
+            "properties": {
+                "columnField": {
+                    "type": "string"
+                },
+                "rowFields": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "valueField": {
+                    "type": "string"
+                }
+            }
+        },
         "model.Preference": {
             "type": "object",
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "category": {
@@ -24641,14 +26302,12 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "enabled": {
                     "type": "boolean"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
                 },
                 "userID": {
@@ -24656,11 +26315,258 @@ const docTemplate = `{
                 }
             }
         },
+        "model.PreferenceItem": {
+            "type": "object",
+            "required": [
+                "category",
+                "channel"
+            ],
+            "properties": {
+                "category": {
+                    "type": "string"
+                },
+                "channel": {
+                    "type": "string"
+                },
+                "enabled": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "model.PreferenceUpdate": {
+            "type": "object",
+            "properties": {
+                "items": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.PreferenceItem"
+                    }
+                },
+                "quietEnabled": {
+                    "type": "boolean"
+                },
+                "quietEnd": {
+                    "type": "string"
+                },
+                "quietStart": {
+                    "type": "string"
+                },
+                "timezone": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.PreferenceView": {
+            "type": "object",
+            "properties": {
+                "items": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.Preference"
+                    }
+                },
+                "quietEnabled": {
+                    "type": "boolean"
+                },
+                "quietEnd": {
+                    "type": "string"
+                },
+                "quietStart": {
+                    "type": "string"
+                },
+                "timezone": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.PreviewApiCommandRequest": {
+            "type": "object",
+            "properties": {
+                "apiId": {
+                    "type": "integer"
+                },
+                "cliId": {
+                    "type": "integer"
+                }
+            }
+        },
+        "model.PreviewPanel": {
+            "type": "object",
+            "properties": {
+                "panel": {
+                    "$ref": "#/definitions/model.PanelConfig"
+                }
+            }
+        },
+        "model.PreviewReport": {
+            "type": "object",
+            "properties": {
+                "definition": {
+                    "$ref": "#/definitions/github_com_kumo-group_kmadmin_plugin_report_model.Definition"
+                },
+                "draft": {
+                    "type": "boolean"
+                },
+                "parameters": {
+                    "type": "object"
+                },
+                "reportID": {
+                    "type": "integer"
+                }
+            }
+        },
+        "model.PreviewResult": {
+            "type": "object",
+            "properties": {
+                "blocks": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.BlockResult"
+                    }
+                },
+                "reportID": {
+                    "type": "integer"
+                },
+                "revisionID": {
+                    "type": "integer"
+                }
+            }
+        },
+        "model.PreviewSysCliManifestRequest": {
+            "type": "object",
+            "properties": {
+                "cliId": {
+                    "type": "integer"
+                }
+            }
+        },
+        "model.PublishReport": {
+            "type": "object",
+            "properties": {
+                "reportID": {
+                    "type": "integer"
+                },
+                "version": {
+                    "type": "integer"
+                }
+            }
+        },
+        "model.PublishVersion": {
+            "type": "object",
+            "required": [
+                "flowUUID"
+            ],
+            "properties": {
+                "flowUUID": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.QueryFilter": {
+            "type": "object",
+            "properties": {
+                "field": {
+                    "type": "string"
+                },
+                "operator": {
+                    "type": "string"
+                },
+                "value": {
+                    "type": "object"
+                }
+            }
+        },
+        "model.QueryMeasure": {
+            "type": "object",
+            "properties": {
+                "aggregation": {
+                    "type": "string"
+                },
+                "alias": {
+                    "type": "string"
+                },
+                "field": {
+                    "type": "string"
+                },
+                "label": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.QuerySort": {
+            "type": "object",
+            "properties": {
+                "direction": {
+                    "type": "string"
+                },
+                "field": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.RecallResult": {
+            "type": "object",
+            "properties": {
+                "inAppAlreadyRead": {
+                    "type": "integer"
+                },
+                "inAppRecalled": {
+                    "type": "integer"
+                },
+                "messageID": {
+                    "type": "integer"
+                },
+                "outboundSent": {
+                    "type": "integer"
+                },
+                "outboundStopped": {
+                    "type": "integer"
+                }
+            }
+        },
+        "model.RemoveSysCliApisRequest": {
+            "type": "object",
+            "properties": {
+                "apiIds": {
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    }
+                },
+                "cliId": {
+                    "type": "integer"
+                }
+            }
+        },
+        "model.RemoveSysMcpApisRequest": {
+            "type": "object",
+            "properties": {
+                "apiIds": {
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    }
+                },
+                "mcpId": {
+                    "type": "integer"
+                }
+            }
+        },
+        "model.RenderedPreview": {
+            "type": "object",
+            "properties": {
+                "body": {
+                    "type": "string"
+                },
+                "title": {
+                    "type": "string"
+                }
+            }
+        },
         "model.Report": {
             "type": "object",
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "canEdit": {
@@ -24682,7 +26588,6 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "description": {
@@ -24707,7 +26612,6 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
                 },
                 "version": {
@@ -24719,7 +26623,6 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "artifactLocalPath": {
@@ -24729,7 +26632,6 @@ const docTemplate = `{
                     "type": "integer"
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "deliveryWorkerEnabled": {
@@ -24775,7 +26677,6 @@ const docTemplate = `{
                     "type": "integer"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
                 },
                 "version": {
@@ -24783,11 +26684,35 @@ const docTemplate = `{
                 }
             }
         },
+        "model.ReportDetail": {
+            "type": "object",
+            "properties": {
+                "definition": {
+                    "$ref": "#/definitions/github_com_kumo-group_kmadmin_plugin_report_model.Definition"
+                },
+                "report": {
+                    "$ref": "#/definitions/model.Report"
+                },
+                "revision": {
+                    "$ref": "#/definitions/model.Revision"
+                }
+            }
+        },
+        "model.RetryNotification": {
+            "type": "object",
+            "properties": {
+                "taskID": {
+                    "type": "integer"
+                },
+                "workUUID": {
+                    "type": "string"
+                }
+            }
+        },
         "model.Revision": {
             "type": "object",
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "authorUserID": {
@@ -24797,7 +26722,6 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "definition": {
@@ -24816,8 +26740,58 @@ const docTemplate = `{
                     "type": "integer"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
+                }
+            }
+        },
+        "model.RevisionRequest": {
+            "type": "object",
+            "properties": {
+                "ID": {
+                    "type": "integer"
+                },
+                "revision": {
+                    "type": "integer"
+                }
+            }
+        },
+        "model.RevisionSummary": {
+            "type": "object",
+            "properties": {
+                "ID": {
+                    "type": "integer"
+                },
+                "authorUserID": {
+                    "type": "integer"
+                },
+                "contractHash": {
+                    "type": "string"
+                },
+                "createdAt": {
+                    "type": "string"
+                },
+                "publishedAt": {
+                    "type": "string"
+                },
+                "revision": {
+                    "type": "integer"
+                },
+                "schemaVersion": {
+                    "type": "integer"
+                }
+            }
+        },
+        "model.RollbackReport": {
+            "type": "object",
+            "properties": {
+                "reportID": {
+                    "type": "integer"
+                },
+                "revision": {
+                    "type": "integer"
+                },
+                "version": {
+                    "type": "integer"
                 }
             }
         },
@@ -24825,7 +26799,6 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "artifact": {
@@ -24838,7 +26811,6 @@ const docTemplate = `{
                     "type": "boolean"
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "deliveries": {
@@ -24896,7 +26868,206 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
+                    "type": "string"
+                }
+            }
+        },
+        "model.RunDashboard": {
+            "type": "object",
+            "properties": {
+                "dashboardID": {
+                    "type": "integer"
+                },
+                "variables": {
+                    "type": "object"
+                }
+            }
+        },
+        "model.RunPanel": {
+            "type": "object",
+            "properties": {
+                "panelID": {
+                    "type": "integer"
+                },
+                "variables": {
+                    "type": "object"
+                }
+            }
+        },
+        "model.SQLParameters": {
+            "type": "object",
+            "properties": {
+                "columns": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.ColumnInfo"
+                    }
+                },
+                "optionalParameters": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "parameters": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "model.SaveDashboard": {
+            "type": "object",
+            "properties": {
+                "ID": {
+                    "type": "integer"
+                },
+                "code": {
+                    "type": "string"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "grants": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/github_com_kumo-group_kmadmin_plugin_dashboard_model.GrantConfig"
+                    }
+                },
+                "layout": {
+                    "$ref": "#/definitions/model.DashboardLayout"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "panels": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.PanelConfig"
+                    }
+                },
+                "refreshInterval": {
+                    "type": "integer"
+                },
+                "status": {
+                    "type": "string"
+                },
+                "variables": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.VariableConfig"
+                    }
+                },
+                "version": {
+                    "type": "integer"
+                }
+            }
+        },
+        "model.SaveDataset": {
+            "type": "object",
+            "properties": {
+                "ID": {
+                    "type": "integer"
+                },
+                "code": {
+                    "type": "string"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "fields": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.FieldConfig"
+                    }
+                },
+                "grants": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/github_com_kumo-group_kmadmin_plugin_dataset_model.GrantConfig"
+                    }
+                },
+                "name": {
+                    "type": "string"
+                },
+                "parameters": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/github_com_kumo-group_kmadmin_plugin_dataset_model.ParameterConfig"
+                    }
+                },
+                "source": {
+                    "$ref": "#/definitions/model.SourceConfig"
+                },
+                "status": {
+                    "type": "string"
+                },
+                "type": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.SaveReport": {
+            "type": "object",
+            "properties": {
+                "ID": {
+                    "type": "integer"
+                },
+                "code": {
+                    "type": "string"
+                },
+                "definition": {
+                    "$ref": "#/definitions/github_com_kumo-group_kmadmin_plugin_report_model.Definition"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "grants": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/github_com_kumo-group_kmadmin_plugin_report_model.GrantConfig"
+                    }
+                },
+                "name": {
+                    "type": "string"
+                },
+                "version": {
+                    "type": "integer"
+                }
+            }
+        },
+        "model.SaveSchedule": {
+            "type": "object",
+            "properties": {
+                "ID": {
+                    "type": "integer"
+                },
+                "enabled": {
+                    "type": "boolean"
+                },
+                "format": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "parameters": {
+                    "type": "object"
+                },
+                "recipients": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "reportID": {
+                    "type": "integer"
+                },
+                "spec": {
+                    "type": "string"
+                },
+                "timezone": {
                     "type": "string"
                 }
             }
@@ -24905,11 +27076,9 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "enabled": {
@@ -24952,8 +27121,38 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
+                }
+            }
+        },
+        "model.SendResult": {
+            "type": "object",
+            "properties": {
+                "deliveries": {
+                    "type": "integer"
+                },
+                "duplicated": {
+                    "type": "boolean"
+                },
+                "messageID": {
+                    "type": "integer"
+                },
+                "suppressed": {
+                    "type": "integer"
+                }
+            }
+        },
+        "model.SetReportEnabled": {
+            "type": "object",
+            "properties": {
+                "enabled": {
+                    "type": "boolean"
+                },
+                "reportID": {
+                    "type": "integer"
+                },
+                "version": {
+                    "type": "integer"
                 }
             }
         },
@@ -24975,15 +27174,140 @@ const docTemplate = `{
                 }
             }
         },
+        "model.SourceConfig": {
+            "type": "object",
+            "properties": {
+                "cacheEnabled": {
+                    "type": "boolean"
+                },
+                "cacheTTL": {
+                    "type": "integer"
+                },
+                "connectionAlias": {
+                    "type": "string"
+                },
+                "joins": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.JoinConfig"
+                    }
+                },
+                "maxRows": {
+                    "type": "integer"
+                },
+                "sql": {
+                    "type": "string"
+                },
+                "tableName": {
+                    "type": "string"
+                },
+                "timeout": {
+                    "type": "integer"
+                }
+            }
+        },
+        "model.StartOperatorNode": {
+            "type": "object",
+            "properties": {
+                "nodeID": {
+                    "type": "string"
+                },
+                "required": {
+                    "type": "boolean"
+                },
+                "title": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.StartWork": {
+            "type": "object",
+            "required": [
+                "flowUUID",
+                "operationKey",
+                "title"
+            ],
+            "properties": {
+                "attr": {
+                    "type": "object"
+                },
+                "bizID": {
+                    "type": "string"
+                },
+                "bizType": {
+                    "type": "string"
+                },
+                "flowUUID": {
+                    "type": "string"
+                },
+                "nodeOperators": {
+                    "type": "object"
+                },
+                "operationKey": {
+                    "type": "string"
+                },
+                "title": {
+                    "type": "string"
+                },
+                "urgency": {
+                    "type": "string"
+                },
+                "versionID": {
+                    "type": "integer"
+                },
+                "workType": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.StartableFlow": {
+            "type": "object",
+            "properties": {
+                "category": {
+                    "type": "string"
+                },
+                "code": {
+                    "type": "string"
+                },
+                "defaultTimeoutMinutes": {
+                    "type": "integer"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "operatorNodes": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.StartOperatorNode"
+                    }
+                },
+                "publishedAt": {
+                    "type": "string"
+                },
+                "startForm": {
+                    "$ref": "#/definitions/github_com_kumo-group_kmadmin_plugin_flow_model.RuntimeForm"
+                },
+                "uuid": {
+                    "type": "string"
+                },
+                "versionID": {
+                    "type": "integer"
+                },
+                "versionNumber": {
+                    "type": "integer"
+                }
+            }
+        },
         "model.Submission": {
             "type": "object",
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "createdBy": {
@@ -25002,7 +27326,6 @@ const docTemplate = `{
                     "type": "integer"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
                 },
                 "updatedBy": {
@@ -25013,6 +27336,150 @@ const docTemplate = `{
                 },
                 "versionNumber": {
                     "type": "integer"
+                }
+            }
+        },
+        "model.SubmissionInput": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "type": "object",
+                    "additionalProperties": {}
+                },
+                "formID": {
+                    "type": "integer"
+                },
+                "versionID": {
+                    "type": "integer"
+                }
+            }
+        },
+        "model.SysCliApiBindingItem": {
+            "type": "object",
+            "properties": {
+                "apiBrief": {
+                    "type": "string"
+                },
+                "apiId": {
+                    "type": "integer"
+                },
+                "commandDesc": {
+                    "type": "string"
+                },
+                "commandName": {
+                    "type": "string"
+                },
+                "enabled": {
+                    "type": "boolean"
+                },
+                "paramsOverride": {
+                    "type": "string"
+                },
+                "responseOverride": {
+                    "type": "string"
+                },
+                "sort": {
+                    "type": "integer"
+                }
+            }
+        },
+        "model.SysCliSearch": {
+            "type": "object",
+            "properties": {
+                "keyword": {
+                    "description": "关键字",
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "page": {
+                    "description": "页码",
+                    "type": "integer"
+                },
+                "pageSize": {
+                    "description": "每页大小",
+                    "type": "integer"
+                },
+                "status": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.SysMcpApiBindingItem": {
+            "type": "object",
+            "properties": {
+                "apiBrief": {
+                    "type": "string"
+                },
+                "apiId": {
+                    "type": "integer"
+                },
+                "commandDesc": {
+                    "type": "string"
+                },
+                "commandName": {
+                    "type": "string"
+                },
+                "enabled": {
+                    "type": "boolean"
+                },
+                "paramsOverride": {
+                    "type": "string"
+                },
+                "responseOverride": {
+                    "type": "string"
+                },
+                "sort": {
+                    "type": "integer"
+                }
+            }
+        },
+        "model.SysMcpSearch": {
+            "type": "object",
+            "properties": {
+                "keyword": {
+                    "description": "关键字",
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "page": {
+                    "description": "页码",
+                    "type": "integer"
+                },
+                "pageSize": {
+                    "description": "每页大小",
+                    "type": "integer"
+                },
+                "status": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.TableColumnConfig": {
+            "type": "object",
+            "properties": {
+                "field": {
+                    "type": "string"
+                },
+                "fixed": {
+                    "type": "string"
+                },
+                "maxWidth": {
+                    "type": "integer"
+                },
+                "minWidth": {
+                    "type": "integer"
+                }
+            }
+        },
+        "model.TableInfo": {
+            "type": "object",
+            "properties": {
+                "name": {
+                    "type": "string"
                 }
             }
         },
@@ -25034,11 +27501,81 @@ const docTemplate = `{
                 }
             }
         },
+        "model.TaskCompleteResult": {
+            "type": "object",
+            "properties": {
+                "advanced": {
+                    "type": "boolean"
+                },
+                "duplicated": {
+                    "type": "boolean"
+                },
+                "step": {
+                    "$ref": "#/definitions/model.TransitionExampleStep"
+                },
+                "task": {
+                    "$ref": "#/definitions/model.FlowTask"
+                },
+                "work": {
+                    "$ref": "#/definitions/model.TransitionExample"
+                }
+            }
+        },
+        "model.TaskCounts": {
+            "type": "object",
+            "properties": {
+                "ccUnread": {
+                    "type": "integer"
+                },
+                "done": {
+                    "type": "integer"
+                },
+                "started": {
+                    "type": "integer"
+                },
+                "todo": {
+                    "type": "integer"
+                }
+            }
+        },
+        "model.TaskID": {
+            "type": "object",
+            "required": [
+                "taskID"
+            ],
+            "properties": {
+                "taskID": {
+                    "type": "integer"
+                }
+            }
+        },
+        "model.TaskListItem": {
+            "type": "object",
+            "properties": {
+                "allowedActions": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.AllowedAction"
+                    }
+                },
+                "flowName": {
+                    "type": "string"
+                },
+                "nodeTitle": {
+                    "type": "string"
+                },
+                "task": {
+                    "$ref": "#/definitions/model.FlowTask"
+                },
+                "work": {
+                    "$ref": "#/definitions/model.TransitionExample"
+                }
+            }
+        },
         "model.Template": {
             "type": "object",
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "bodyTpl": {
@@ -25060,7 +27597,6 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "description": {
@@ -25076,7 +27612,6 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
                 },
                 "vars": {
@@ -25087,6 +27622,146 @@ const docTemplate = `{
                 },
                 "version": {
                     "type": "integer"
+                }
+            }
+        },
+        "model.TemplateInput": {
+            "type": "object",
+            "required": [
+                "category",
+                "code",
+                "name",
+                "titleTpl"
+            ],
+            "properties": {
+                "ID": {
+                    "type": "integer"
+                },
+                "bodyTpl": {
+                    "type": "string"
+                },
+                "category": {
+                    "type": "string"
+                },
+                "channelOverrides": {
+                    "type": "object"
+                },
+                "channels": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "code": {
+                    "type": "string"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "enabled": {
+                    "type": "boolean"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "titleTpl": {
+                    "type": "string"
+                },
+                "vars": {
+                    "type": "array",
+                    "items": {
+                        "type": "object"
+                    }
+                },
+                "version": {
+                    "type": "integer"
+                }
+            }
+        },
+        "model.TemplatePreview": {
+            "type": "object",
+            "properties": {
+                "bodyTpl": {
+                    "type": "string"
+                },
+                "channel": {
+                    "type": "string"
+                },
+                "code": {
+                    "type": "string"
+                },
+                "titleTpl": {
+                    "type": "string"
+                },
+                "vars": {
+                    "type": "object"
+                }
+            }
+        },
+        "model.TemplateTest": {
+            "type": "object",
+            "required": [
+                "ID",
+                "channelCode"
+            ],
+            "properties": {
+                "ID": {
+                    "type": "integer"
+                },
+                "channelCode": {
+                    "type": "string"
+                },
+                "receiver": {
+                    "type": "string"
+                },
+                "vars": {
+                    "type": "object"
+                }
+            }
+        },
+        "model.TemplateTestChannel": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "provider": {
+                    "type": "string"
+                },
+                "type": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.TemplateTestForm": {
+            "type": "object",
+            "properties": {
+                "ID": {
+                    "type": "integer"
+                },
+                "channel": {
+                    "type": "string"
+                },
+                "channelCode": {
+                    "type": "string"
+                },
+                "channels": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.TemplateTestChannel"
+                    }
+                },
+                "name": {
+                    "type": "string"
+                },
+                "vars": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.TemplateVar"
+                    }
                 }
             }
         },
@@ -25110,11 +27785,75 @@ const docTemplate = `{
                 }
             }
         },
+        "model.TestDataset": {
+            "type": "object",
+            "properties": {
+                "datasetID": {
+                    "type": "integer"
+                },
+                "query": {
+                    "$ref": "#/definitions/model.ExecuteDataset"
+                }
+            }
+        },
+        "model.TimelineItem": {
+            "type": "object",
+            "properties": {
+                "action": {
+                    "type": "string"
+                },
+                "comment": {
+                    "type": "string"
+                },
+                "createdAt": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "kind": {
+                    "type": "string"
+                },
+                "operatorID": {
+                    "type": "integer"
+                },
+                "stepID": {
+                    "type": "integer"
+                },
+                "taskID": {
+                    "type": "integer"
+                },
+                "title": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.TransferTask": {
+            "type": "object",
+            "required": [
+                "assigneeID",
+                "operationKey",
+                "taskID"
+            ],
+            "properties": {
+                "assigneeID": {
+                    "type": "integer"
+                },
+                "comment": {
+                    "type": "string"
+                },
+                "operationKey": {
+                    "type": "string"
+                },
+                "taskID": {
+                    "type": "integer"
+                }
+            }
+        },
         "model.TransitionExample": {
             "type": "object",
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "attr": {
@@ -25128,7 +27867,6 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "currentNodeIDs": {
@@ -25203,7 +27941,6 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
                 },
                 "urgency": {
@@ -25226,7 +27963,6 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "action": {
@@ -25263,7 +27999,6 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "dueAt": {
@@ -25348,7 +28083,6 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
                 },
                 "workType": {
@@ -25361,18 +28095,284 @@ const docTemplate = `{
                 }
             }
         },
+        "model.UnreadCount": {
+            "type": "object",
+            "properties": {
+                "categories": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "integer"
+                    }
+                },
+                "total": {
+                    "type": "integer"
+                }
+            }
+        },
+        "model.UpdateDashboardConfig": {
+            "type": "object",
+            "properties": {
+                "dashboardTimeout": {
+                    "type": "integer"
+                },
+                "maxConcurrentQueries": {
+                    "type": "integer"
+                },
+                "maxConcurrentRunsPerUser": {
+                    "type": "integer"
+                },
+                "maxGrants": {
+                    "type": "integer"
+                },
+                "maxPanelConcurrency": {
+                    "type": "integer"
+                },
+                "maxPanelResultRows": {
+                    "type": "integer"
+                },
+                "maxPanels": {
+                    "type": "integer"
+                },
+                "maxVariables": {
+                    "type": "integer"
+                },
+                "minRefreshInterval": {
+                    "type": "integer"
+                },
+                "version": {
+                    "type": "integer"
+                }
+            }
+        },
+        "model.UpdateFields": {
+            "type": "object",
+            "properties": {
+                "datasetID": {
+                    "type": "integer"
+                },
+                "fields": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.FieldConfig"
+                    }
+                }
+            }
+        },
+        "model.UpdateGrants": {
+            "type": "object",
+            "properties": {
+                "datasetID": {
+                    "type": "integer"
+                },
+                "grants": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/github_com_kumo-group_kmadmin_plugin_dataset_model.GrantConfig"
+                    }
+                }
+            }
+        },
+        "model.UpdateParameters": {
+            "type": "object",
+            "properties": {
+                "datasetID": {
+                    "type": "integer"
+                },
+                "parameters": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/github_com_kumo-group_kmadmin_plugin_dataset_model.ParameterConfig"
+                    }
+                }
+            }
+        },
+        "model.UpdateReportConfig": {
+            "type": "object",
+            "properties": {
+                "artifactLocalPath": {
+                    "type": "string"
+                },
+                "artifactRetentionDays": {
+                    "type": "integer"
+                },
+                "deliveryWorkerEnabled": {
+                    "type": "boolean"
+                },
+                "exportTimeout": {
+                    "type": "integer"
+                },
+                "exportWorkerEnabled": {
+                    "type": "boolean"
+                },
+                "maxBlocks": {
+                    "type": "integer"
+                },
+                "maxConcurrentExports": {
+                    "type": "integer"
+                },
+                "maxExportRows": {
+                    "type": "integer"
+                },
+                "maxExportsPerUser": {
+                    "type": "integer"
+                },
+                "maxFileSizeMB": {
+                    "type": "integer"
+                },
+                "maxGrants": {
+                    "type": "integer"
+                },
+                "maxPDFRows": {
+                    "type": "integer"
+                },
+                "maxParameters": {
+                    "type": "integer"
+                },
+                "maxQueuedExports": {
+                    "type": "integer"
+                },
+                "maxSchedulesPerReport": {
+                    "type": "integer"
+                },
+                "previewRows": {
+                    "type": "integer"
+                },
+                "version": {
+                    "type": "integer"
+                }
+            }
+        },
+        "model.UpdateSysCliRequest": {
+            "type": "object",
+            "properties": {
+                "command": {
+                    "type": "string"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "displayName": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "scenariosJson": {
+                    "type": "string"
+                },
+                "skillDescription": {
+                    "type": "string"
+                },
+                "skillName": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "string"
+                },
+                "version": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.UpdateSysMcpRequest": {
+            "type": "object",
+            "properties": {
+                "description": {
+                    "type": "string"
+                },
+                "displayName": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "scenariosJson": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "string"
+                },
+                "version": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.UrgeResult": {
+            "type": "object",
+            "properties": {
+                "taskCount": {
+                    "type": "integer"
+                },
+                "work": {
+                    "$ref": "#/definitions/model.TransitionExample"
+                }
+            }
+        },
+        "model.VariableConfig": {
+            "type": "object",
+            "properties": {
+                "ID": {
+                    "type": "integer"
+                },
+                "datasetCode": {
+                    "type": "string"
+                },
+                "defaultValue": {
+                    "type": "object"
+                },
+                "label": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "options": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.VariableOption"
+                    }
+                },
+                "parameter": {
+                    "type": "string"
+                },
+                "required": {
+                    "type": "boolean"
+                },
+                "sort": {
+                    "type": "integer"
+                },
+                "type": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.VariableOption": {
+            "type": "object",
+            "properties": {
+                "label": {
+                    "type": "string"
+                },
+                "value": {
+                    "type": "object"
+                }
+            }
+        },
         "model.Version": {
             "type": "object",
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "checksum": {
                     "type": "string"
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "createdBy": {
@@ -25403,7 +28403,6 @@ const docTemplate = `{
                     "type": "integer"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
                 },
                 "updatedBy": {
@@ -25414,14 +28413,116 @@ const docTemplate = `{
                 }
             }
         },
-        "request.ActivateVersionRequest": {
+        "model.VersionAction": {
             "type": "object",
+            "required": [
+                "flowUUID",
+                "versionID"
+            ],
             "properties": {
-                "ID": {
-                    "type": "integer"
+                "flowUUID": {
+                    "type": "string"
                 },
                 "versionID": {
                     "type": "integer"
+                }
+            }
+        },
+        "model.VersionListItem": {
+            "type": "object",
+            "properties": {
+                "version": {
+                    "$ref": "#/definitions/model.FlowVersion"
+                },
+                "workCount": {
+                    "type": "integer"
+                }
+            }
+        },
+        "model.VersionStatus": {
+            "type": "object",
+            "required": [
+                "flowUUID",
+                "versionID"
+            ],
+            "properties": {
+                "enabled": {
+                    "type": "boolean"
+                },
+                "flowUUID": {
+                    "type": "string"
+                },
+                "versionID": {
+                    "type": "integer"
+                }
+            }
+        },
+        "model.WorkAction": {
+            "type": "object",
+            "required": [
+                "workUUID"
+            ],
+            "properties": {
+                "comment": {
+                    "type": "string"
+                },
+                "workUUID": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.WorkDetail": {
+            "type": "object",
+            "properties": {
+                "allowedActions": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.AllowedAction"
+                    }
+                },
+                "flow": {
+                    "$ref": "#/definitions/model.Flow"
+                },
+                "graph": {
+                    "$ref": "#/definitions/model.Graph"
+                },
+                "runtimeForms": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "$ref": "#/definitions/github_com_kumo-group_kmadmin_plugin_flow_model.RuntimeForm"
+                    }
+                },
+                "steps": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.TransitionExampleStep"
+                    }
+                },
+                "tasks": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.FlowTask"
+                    }
+                },
+                "work": {
+                    "$ref": "#/definitions/model.TransitionExample"
+                }
+            }
+        },
+        "model.WorkListItem": {
+            "type": "object",
+            "properties": {
+                "allowedActions": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.AllowedAction"
+                    }
+                },
+                "flowName": {
+                    "type": "string"
+                },
+                "work": {
+                    "$ref": "#/definitions/model.TransitionExample"
                 }
             }
         },
@@ -25437,108 +28538,6 @@ const docTemplate = `{
                     "items": {
                         "$ref": "#/definitions/system.SysBaseMenu"
                     }
-                }
-            }
-        },
-        "request.AddSignTask": {
-            "type": "object",
-            "required": [
-                "assigneeIDs",
-                "operationKey",
-                "position",
-                "taskID"
-            ],
-            "properties": {
-                "assigneeIDs": {
-                    "type": "array",
-                    "items": {
-                        "type": "integer"
-                    }
-                },
-                "comment": {
-                    "type": "string"
-                },
-                "operationKey": {
-                    "type": "string"
-                },
-                "position": {
-                    "type": "string"
-                },
-                "taskID": {
-                    "type": "integer"
-                }
-            }
-        },
-        "request.AddSysCliApisRequest": {
-            "type": "object",
-            "properties": {
-                "bindings": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/request.SysCliApiBindingItem"
-                    }
-                },
-                "cliId": {
-                    "type": "integer"
-                }
-            }
-        },
-        "request.AddSysMcpApisRequest": {
-            "type": "object",
-            "properties": {
-                "bindings": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/request.SysMcpApiBindingItem"
-                    }
-                },
-                "mcpId": {
-                    "type": "integer"
-                }
-            }
-        },
-        "request.AttachmentCategorySearch": {
-            "type": "object",
-            "properties": {
-                "classId": {
-                    "description": "分类id",
-                    "type": "integer"
-                },
-                "desc": {
-                    "description": "是否倒序",
-                    "type": "boolean"
-                },
-                "endCreatedAt": {
-                    "description": "创建时间止（不含）",
-                    "type": "string"
-                },
-                "keyword": {
-                    "description": "关键字",
-                    "type": "string"
-                },
-                "orderKey": {
-                    "description": "排序字段（如 id/size/created_at）",
-                    "type": "string"
-                },
-                "page": {
-                    "description": "页码",
-                    "type": "integer"
-                },
-                "pageSize": {
-                    "description": "每页大小",
-                    "type": "integer"
-                },
-                "startCreatedAt": {
-                    "description": "创建时间起（含）",
-                    "type": "string"
-                },
-                "tag": {
-                    "description": "文件类型/标签（扩展名，如 jpg/pdf）",
-                    "type": "string"
-                },
-                "userId": {
-                    "description": "上传者ID",
-                    "type": "integer"
                 }
             }
         },
@@ -25857,79 +28856,6 @@ const docTemplate = `{
                 }
             }
         },
-        "request.BlockConfig": {
-            "type": "object",
-            "properties": {
-                "chart": {
-                    "$ref": "#/definitions/github_com_flipped-aurora_gin-vue-admin_server_plugin_report_model_request.ChartConfig"
-                },
-                "chartType": {
-                    "type": "string"
-                },
-                "columns": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/request.ColumnConfig"
-                    }
-                },
-                "content": {
-                    "type": "string"
-                },
-                "datasetCode": {
-                    "type": "string"
-                },
-                "groupBy": {
-                    "type": "array",
-                    "items": {
-                        "type": "string"
-                    }
-                },
-                "height": {
-                    "type": "integer"
-                },
-                "key": {
-                    "type": "string"
-                },
-                "pageBreak": {
-                    "type": "boolean"
-                },
-                "pivot": {
-                    "$ref": "#/definitions/request.PivotConfig"
-                },
-                "query": {
-                    "$ref": "#/definitions/request.ExecuteDataset"
-                },
-                "revision": {
-                    "type": "integer"
-                },
-                "span": {
-                    "type": "integer"
-                },
-                "title": {
-                    "type": "string"
-                },
-                "type": {
-                    "type": "string"
-                }
-            }
-        },
-        "request.BuildSysCliBinaryRequest": {
-            "type": "object",
-            "properties": {
-                "baseUrl": {
-                    "type": "string"
-                },
-                "cliId": {
-                    "type": "integer"
-                },
-                "goarch": {
-                    "type": "string"
-                },
-                "goos": {
-                    "type": "string"
-                }
-            }
-        },
         "request.CasbinInReceive": {
             "type": "object",
             "properties": {
@@ -25971,295 +28897,6 @@ const docTemplate = `{
                 }
             }
         },
-        "request.ChannelInput": {
-            "type": "object",
-            "required": [
-                "code",
-                "name",
-                "type"
-            ],
-            "properties": {
-                "ID": {
-                    "type": "integer"
-                },
-                "accessKeyID": {
-                    "type": "string"
-                },
-                "accessKeySecret": {
-                    "type": "string"
-                },
-                "code": {
-                    "type": "string"
-                },
-                "enabled": {
-                    "type": "boolean"
-                },
-                "endpoint": {
-                    "type": "string"
-                },
-                "isDefault": {
-                    "type": "boolean"
-                },
-                "name": {
-                    "type": "string"
-                },
-                "provider": {
-                    "type": "string"
-                },
-                "rateLimitPerMin": {
-                    "type": "integer"
-                },
-                "region": {
-                    "type": "string"
-                },
-                "remark": {
-                    "type": "string"
-                },
-                "sdkAppID": {
-                    "type": "string"
-                },
-                "secret": {
-                    "type": "string"
-                },
-                "signName": {
-                    "type": "string"
-                },
-                "templateID": {
-                    "type": "string"
-                },
-                "type": {
-                    "type": "string"
-                }
-            }
-        },
-        "request.ChannelTest": {
-            "type": "object",
-            "required": [
-                "code"
-            ],
-            "properties": {
-                "code": {
-                    "type": "string"
-                },
-                "content": {
-                    "type": "string"
-                },
-                "receiver": {
-                    "type": "string"
-                }
-            }
-        },
-        "request.ClaimTask": {
-            "type": "object",
-            "required": [
-                "taskID"
-            ],
-            "properties": {
-                "taskID": {
-                    "type": "integer"
-                }
-            }
-        },
-        "request.ColumnConfig": {
-            "type": "object",
-            "properties": {
-                "aggregate": {
-                    "type": "string"
-                },
-                "align": {
-                    "type": "string"
-                },
-                "field": {
-                    "type": "string"
-                },
-                "format": {
-                    "type": "string"
-                },
-                "label": {
-                    "type": "string"
-                },
-                "width": {
-                    "type": "integer"
-                }
-            }
-        },
-        "request.CommentCC": {
-            "type": "object",
-            "required": [
-                "comment",
-                "taskID"
-            ],
-            "properties": {
-                "comment": {
-                    "type": "string"
-                },
-                "taskID": {
-                    "type": "integer"
-                }
-            }
-        },
-        "request.CompleteTask": {
-            "type": "object",
-            "required": [
-                "action",
-                "taskID"
-            ],
-            "properties": {
-                "action": {
-                    "type": "string"
-                },
-                "attr": {
-                    "type": "object"
-                },
-                "comment": {
-                    "type": "string"
-                },
-                "logic": {
-                    "type": "string"
-                },
-                "taskID": {
-                    "type": "integer"
-                }
-            }
-        },
-        "request.ConfigInput": {
-            "type": "object",
-            "properties": {
-                "defaultQuietEnd": {
-                    "type": "string"
-                },
-                "defaultQuietStart": {
-                    "type": "string"
-                },
-                "defaultTimezone": {
-                    "type": "string"
-                },
-                "deliveryTimeout": {
-                    "type": "integer"
-                },
-                "deliveryWorkerEnabled": {
-                    "type": "boolean"
-                },
-                "inboxRetentionDays": {
-                    "type": "integer"
-                },
-                "leaseSeconds": {
-                    "type": "integer"
-                },
-                "maxAttempts": {
-                    "type": "integer"
-                },
-                "maxReceiversPerMessage": {
-                    "type": "integer"
-                },
-                "suppressWindowMinutes": {
-                    "type": "integer"
-                },
-                "webhookDenyPrivateNetwork": {
-                    "type": "boolean"
-                },
-                "webhookHostWhitelist": {
-                    "type": "string"
-                },
-                "workerConcurrency": {
-                    "type": "integer"
-                }
-            }
-        },
-        "request.CopyReport": {
-            "type": "object",
-            "properties": {
-                "code": {
-                    "type": "string"
-                },
-                "name": {
-                    "type": "string"
-                },
-                "reportID": {
-                    "type": "integer"
-                }
-            }
-        },
-        "request.CreateExport": {
-            "type": "object",
-            "properties": {
-                "format": {
-                    "type": "string"
-                },
-                "idempotencyKey": {
-                    "type": "string"
-                },
-                "parameters": {
-                    "type": "object"
-                },
-                "reportID": {
-                    "type": "integer"
-                }
-            }
-        },
-        "request.CreateSysCliRequest": {
-            "type": "object",
-            "properties": {
-                "command": {
-                    "type": "string"
-                },
-                "description": {
-                    "type": "string"
-                },
-                "displayName": {
-                    "type": "string"
-                },
-                "name": {
-                    "type": "string"
-                },
-                "scenariosJson": {
-                    "type": "string"
-                },
-                "skillDescription": {
-                    "type": "string"
-                },
-                "skillName": {
-                    "type": "string"
-                },
-                "status": {
-                    "type": "string"
-                },
-                "version": {
-                    "type": "string"
-                }
-            }
-        },
-        "request.CreateSysMcpRequest": {
-            "type": "object",
-            "properties": {
-                "description": {
-                    "type": "string"
-                },
-                "displayName": {
-                    "type": "string"
-                },
-                "name": {
-                    "type": "string"
-                },
-                "scenariosJson": {
-                    "type": "string"
-                },
-                "status": {
-                    "type": "string"
-                },
-                "version": {
-                    "type": "string"
-                }
-            }
-        },
-        "request.DashboardLayout": {
-            "type": "object",
-            "properties": {
-                "columns": {
-                    "type": "integer"
-                }
-            }
-        },
         "request.DataSource": {
             "type": "object",
             "properties": {
@@ -26284,148 +28921,6 @@ const docTemplate = `{
                 }
             }
         },
-        "request.Definition": {
-            "type": "object",
-            "properties": {
-                "blocks": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/request.BlockConfig"
-                    }
-                },
-                "footer": {
-                    "type": "string"
-                },
-                "header": {
-                    "type": "string"
-                },
-                "page": {
-                    "$ref": "#/definitions/request.PageConfig"
-                },
-                "parameters": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/github_com_flipped-aurora_gin-vue-admin_server_plugin_report_model_request.ParameterConfig"
-                    }
-                },
-                "schemaVersion": {
-                    "type": "integer"
-                }
-            }
-        },
-        "request.DefinitionInput": {
-            "type": "object",
-            "properties": {
-                "ID": {
-                    "type": "integer"
-                },
-                "code": {
-                    "type": "string"
-                },
-                "description": {
-                    "type": "string"
-                },
-                "name": {
-                    "type": "string"
-                },
-                "options": {
-                    "type": "object"
-                },
-                "revision": {
-                    "type": "integer"
-                },
-                "schema": {
-                    "type": "array",
-                    "items": {
-                        "type": "object"
-                    }
-                }
-            }
-        },
-        "request.DelegationCreate": {
-            "type": "object",
-            "required": [
-                "delegateUserID",
-                "endAt",
-                "startAt"
-            ],
-            "properties": {
-                "delegateUserID": {
-                    "type": "integer"
-                },
-                "enabled": {
-                    "type": "boolean"
-                },
-                "endAt": {
-                    "type": "string"
-                },
-                "flowUUID": {
-                    "type": "string"
-                },
-                "startAt": {
-                    "type": "string"
-                }
-            }
-        },
-        "request.DelegationUpdate": {
-            "type": "object",
-            "required": [
-                "ID",
-                "delegateUserID",
-                "endAt",
-                "startAt"
-            ],
-            "properties": {
-                "ID": {
-                    "type": "integer"
-                },
-                "delegateUserID": {
-                    "type": "integer"
-                },
-                "enabled": {
-                    "type": "boolean"
-                },
-                "endAt": {
-                    "type": "string"
-                },
-                "flowUUID": {
-                    "type": "string"
-                },
-                "startAt": {
-                    "type": "string"
-                }
-            }
-        },
-        "request.DeleteSysCliRequest": {
-            "type": "object",
-            "properties": {
-                "id": {
-                    "type": "integer"
-                }
-            }
-        },
-        "request.DeleteSysMcpRequest": {
-            "type": "object",
-            "properties": {
-                "id": {
-                    "type": "integer"
-                }
-            }
-        },
-        "request.DeliveryResend": {
-            "type": "object",
-            "required": [
-                "IDs"
-            ],
-            "properties": {
-                "IDs": {
-                    "type": "array",
-                    "items": {
-                        "type": "integer"
-                    }
-                }
-            }
-        },
         "request.DownloadOnlineSkillReq": {
             "type": "object",
             "required": [
@@ -26441,65 +28936,6 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "version": {
-                    "type": "string"
-                }
-            }
-        },
-        "request.Empty": {
-            "type": "object"
-        },
-        "request.ExecuteDataset": {
-            "type": "object",
-            "properties": {
-                "datasetCode": {
-                    "type": "string"
-                },
-                "dimensions": {
-                    "type": "array",
-                    "items": {
-                        "type": "string"
-                    }
-                },
-                "fields": {
-                    "type": "array",
-                    "items": {
-                        "type": "string"
-                    }
-                },
-                "filters": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/request.QueryFilter"
-                    }
-                },
-                "measures": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/request.QueryMeasure"
-                    }
-                },
-                "mode": {
-                    "type": "string"
-                },
-                "page": {
-                    "type": "integer"
-                },
-                "pageSize": {
-                    "type": "integer"
-                },
-                "parameters": {
-                    "type": "object"
-                },
-                "revision": {
-                    "type": "integer"
-                },
-                "sort": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/request.QuerySort"
-                    }
-                },
-                "timeGrain": {
                     "type": "string"
                 }
             }
@@ -26546,137 +28982,6 @@ const docTemplate = `{
                 }
             }
         },
-        "request.FieldConfig": {
-            "type": "object",
-            "properties": {
-                "aggregatable": {
-                    "type": "boolean"
-                },
-                "defaultAggregation": {
-                    "type": "string"
-                },
-                "description": {
-                    "type": "string"
-                },
-                "filterable": {
-                    "type": "boolean"
-                },
-                "format": {
-                    "type": "string"
-                },
-                "label": {
-                    "type": "string"
-                },
-                "name": {
-                    "type": "string"
-                },
-                "originalType": {
-                    "type": "string"
-                },
-                "precision": {
-                    "type": "integer"
-                },
-                "role": {
-                    "type": "string"
-                },
-                "sort": {
-                    "type": "integer"
-                },
-                "sortable": {
-                    "type": "boolean"
-                },
-                "sourceAlias": {
-                    "type": "string"
-                },
-                "sourceField": {
-                    "type": "string"
-                },
-                "timeGrain": {
-                    "type": "string"
-                },
-                "type": {
-                    "type": "string"
-                },
-                "unit": {
-                    "type": "string"
-                },
-                "visible": {
-                    "type": "boolean"
-                }
-            }
-        },
-        "request.FileBatchDeleteReq": {
-            "type": "object",
-            "required": [
-                "ids"
-            ],
-            "properties": {
-                "ids": {
-                    "description": "文件记录ID列表",
-                    "type": "array",
-                    "items": {
-                        "type": "integer"
-                    }
-                }
-            }
-        },
-        "request.FindSysCliRequest": {
-            "type": "object",
-            "properties": {
-                "id": {
-                    "type": "integer"
-                }
-            }
-        },
-        "request.FindSysMcpRequest": {
-            "type": "object",
-            "properties": {
-                "id": {
-                    "type": "integer"
-                }
-            }
-        },
-        "request.FlowCreate": {
-            "type": "object",
-            "required": [
-                "name"
-            ],
-            "properties": {
-                "category": {
-                    "type": "string"
-                },
-                "code": {
-                    "type": "string"
-                },
-                "desc": {
-                    "type": "string"
-                },
-                "name": {
-                    "type": "string"
-                },
-                "uuid": {
-                    "type": "string"
-                }
-            }
-        },
-        "request.GetAuthorityId": {
-            "type": "object",
-            "properties": {
-                "authorityId": {
-                    "description": "角色ID",
-                    "type": "integer"
-                }
-            }
-        },
-        "request.GetById": {
-            "type": "object",
-            "properties": {
-                "id": {
-                    "description": "主键ID",
-                    "type": "integer"
-                }
-            }
-        },
         "request.GetUserList": {
             "type": "object",
             "properties": {
@@ -26711,34 +29016,6 @@ const docTemplate = `{
                 },
                 "username": {
                     "type": "string"
-                }
-            }
-        },
-        "request.GrantUpdate": {
-            "type": "object",
-            "required": [
-                "flowUUID"
-            ],
-            "properties": {
-                "flowUUID": {
-                    "type": "string"
-                },
-                "grants": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/model.FlowGrant"
-                    }
-                }
-            }
-        },
-        "request.IdsReq": {
-            "type": "object",
-            "properties": {
-                "ids": {
-                    "type": "array",
-                    "items": {
-                        "type": "integer"
-                    }
                 }
             }
         },
@@ -26791,28 +29068,6 @@ const docTemplate = `{
                 }
             }
         },
-        "request.InboxIDs": {
-            "type": "object",
-            "required": [
-                "IDs"
-            ],
-            "properties": {
-                "IDs": {
-                    "type": "array",
-                    "items": {
-                        "type": "integer"
-                    }
-                }
-            }
-        },
-        "request.InboxMarkAll": {
-            "type": "object",
-            "properties": {
-                "category": {
-                    "type": "string"
-                }
-            }
-        },
         "request.InitDB": {
             "type": "object",
             "required": [
@@ -26857,46 +29112,6 @@ const docTemplate = `{
                 }
             }
         },
-        "request.JoinConfig": {
-            "type": "object",
-            "properties": {
-                "alias": {
-                    "type": "string"
-                },
-                "leftField": {
-                    "type": "string"
-                },
-                "leftSource": {
-                    "type": "string"
-                },
-                "rightField": {
-                    "type": "string"
-                },
-                "tableName": {
-                    "type": "string"
-                },
-                "type": {
-                    "type": "string"
-                }
-            }
-        },
-        "request.ListOssFilesReq": {
-            "type": "object",
-            "properties": {
-                "cursor": {
-                    "description": "分页游标（上次返回的 nextCursor）",
-                    "type": "string"
-                },
-                "limit": {
-                    "description": "每页数量（\u003c=0 默认 100）",
-                    "type": "integer"
-                },
-                "prefix": {
-                    "description": "对象 key 前缀过滤",
-                    "type": "string"
-                }
-            }
-        },
         "request.Login": {
             "type": "object",
             "properties": {
@@ -26914,157 +29129,6 @@ const docTemplate = `{
                 },
                 "username": {
                     "description": "用户名",
-                    "type": "string"
-                }
-            }
-        },
-        "request.MessageRecall": {
-            "type": "object",
-            "required": [
-                "messageID"
-            ],
-            "properties": {
-                "messageID": {
-                    "type": "integer"
-                },
-                "reason": {
-                    "type": "string"
-                }
-            }
-        },
-        "request.PageConfig": {
-            "type": "object",
-            "properties": {
-                "marginBottom": {
-                    "type": "integer"
-                },
-                "marginLeft": {
-                    "type": "integer"
-                },
-                "marginRight": {
-                    "type": "integer"
-                },
-                "marginTop": {
-                    "type": "integer"
-                },
-                "orientation": {
-                    "type": "string"
-                },
-                "size": {
-                    "type": "string"
-                }
-            }
-        },
-        "request.PageInfo": {
-            "type": "object",
-            "properties": {
-                "keyword": {
-                    "description": "关键字",
-                    "type": "string"
-                },
-                "page": {
-                    "description": "页码",
-                    "type": "integer"
-                },
-                "pageSize": {
-                    "description": "每页大小",
-                    "type": "integer"
-                }
-            }
-        },
-        "request.PanelConfig": {
-            "type": "object",
-            "properties": {
-                "ID": {
-                    "type": "integer"
-                },
-                "chart": {
-                    "$ref": "#/definitions/github_com_flipped-aurora_gin-vue-admin_server_plugin_dashboard_model_request.ChartConfig"
-                },
-                "chartType": {
-                    "type": "string"
-                },
-                "datasetCode": {
-                    "type": "string"
-                },
-                "description": {
-                    "type": "string"
-                },
-                "layout": {
-                    "$ref": "#/definitions/request.PanelLayout"
-                },
-                "query": {
-                    "$ref": "#/definitions/request.ExecuteDataset"
-                },
-                "revision": {
-                    "type": "integer"
-                },
-                "sort": {
-                    "type": "integer"
-                },
-                "status": {
-                    "type": "string"
-                },
-                "title": {
-                    "type": "string"
-                }
-            }
-        },
-        "request.PanelLayout": {
-            "type": "object",
-            "properties": {
-                "h": {
-                    "type": "integer"
-                },
-                "height": {
-                    "type": "integer"
-                },
-                "span": {
-                    "type": "integer"
-                },
-                "w": {
-                    "type": "integer"
-                },
-                "x": {
-                    "type": "integer"
-                },
-                "y": {
-                    "type": "integer"
-                }
-            }
-        },
-        "request.ParameterBinding": {
-            "type": "object",
-            "properties": {
-                "blockKey": {
-                    "type": "string"
-                },
-                "parameter": {
-                    "type": "string"
-                }
-            }
-        },
-        "request.ParameterOption": {
-            "type": "object",
-            "properties": {
-                "label": {
-                    "type": "string"
-                },
-                "value": {
-                    "type": "object"
-                }
-            }
-        },
-        "request.ParseSQL": {
-            "type": "object",
-            "properties": {
-                "connectionAlias": {
-                    "type": "string"
-                },
-                "inspect": {
-                    "type": "boolean"
-                },
-                "sql": {
                     "type": "string"
                 }
             }
@@ -27207,172 +29271,6 @@ const docTemplate = `{
                 }
             }
         },
-        "request.PivotConfig": {
-            "type": "object",
-            "properties": {
-                "columnField": {
-                    "type": "string"
-                },
-                "rowFields": {
-                    "type": "array",
-                    "items": {
-                        "type": "string"
-                    }
-                },
-                "valueField": {
-                    "type": "string"
-                }
-            }
-        },
-        "request.PreferenceItem": {
-            "type": "object",
-            "required": [
-                "category",
-                "channel"
-            ],
-            "properties": {
-                "category": {
-                    "type": "string"
-                },
-                "channel": {
-                    "type": "string"
-                },
-                "enabled": {
-                    "type": "boolean"
-                }
-            }
-        },
-        "request.PreferenceUpdate": {
-            "type": "object",
-            "properties": {
-                "items": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/request.PreferenceItem"
-                    }
-                },
-                "quietEnabled": {
-                    "type": "boolean"
-                },
-                "quietEnd": {
-                    "type": "string"
-                },
-                "quietStart": {
-                    "type": "string"
-                },
-                "timezone": {
-                    "type": "string"
-                }
-            }
-        },
-        "request.PreviewApiCommandRequest": {
-            "type": "object",
-            "properties": {
-                "apiId": {
-                    "type": "integer"
-                },
-                "cliId": {
-                    "type": "integer"
-                }
-            }
-        },
-        "request.PreviewPanel": {
-            "type": "object",
-            "properties": {
-                "panel": {
-                    "$ref": "#/definitions/request.PanelConfig"
-                }
-            }
-        },
-        "request.PreviewReport": {
-            "type": "object",
-            "properties": {
-                "definition": {
-                    "$ref": "#/definitions/request.Definition"
-                },
-                "draft": {
-                    "type": "boolean"
-                },
-                "parameters": {
-                    "type": "object"
-                },
-                "reportID": {
-                    "type": "integer"
-                }
-            }
-        },
-        "request.PreviewSysCliManifestRequest": {
-            "type": "object",
-            "properties": {
-                "cliId": {
-                    "type": "integer"
-                }
-            }
-        },
-        "request.PublishReport": {
-            "type": "object",
-            "properties": {
-                "reportID": {
-                    "type": "integer"
-                },
-                "version": {
-                    "type": "integer"
-                }
-            }
-        },
-        "request.PublishVersion": {
-            "type": "object",
-            "required": [
-                "flowUUID"
-            ],
-            "properties": {
-                "flowUUID": {
-                    "type": "string"
-                }
-            }
-        },
-        "request.QueryFilter": {
-            "type": "object",
-            "properties": {
-                "field": {
-                    "type": "string"
-                },
-                "operator": {
-                    "type": "string"
-                },
-                "value": {
-                    "type": "object"
-                }
-            }
-        },
-        "request.QueryMeasure": {
-            "type": "object",
-            "properties": {
-                "aggregation": {
-                    "type": "string"
-                },
-                "alias": {
-                    "type": "string"
-                },
-                "field": {
-                    "type": "string"
-                },
-                "label": {
-                    "type": "string"
-                }
-            }
-        },
-        "request.QuerySort": {
-            "type": "object",
-            "properties": {
-                "direction": {
-                    "type": "string"
-                },
-                "field": {
-                    "type": "string"
-                }
-            }
-        },
         "request.Register": {
             "type": "object",
             "properties": {
@@ -27414,252 +29312,10 @@ const docTemplate = `{
                 }
             }
         },
-        "request.RemoveSysCliApisRequest": {
-            "type": "object",
-            "properties": {
-                "apiIds": {
-                    "type": "array",
-                    "items": {
-                        "type": "integer"
-                    }
-                },
-                "cliId": {
-                    "type": "integer"
-                }
-            }
-        },
-        "request.RemoveSysMcpApisRequest": {
-            "type": "object",
-            "properties": {
-                "apiIds": {
-                    "type": "array",
-                    "items": {
-                        "type": "integer"
-                    }
-                },
-                "mcpId": {
-                    "type": "integer"
-                }
-            }
-        },
-        "request.RetryNotification": {
-            "type": "object",
-            "properties": {
-                "taskID": {
-                    "type": "integer"
-                },
-                "workUUID": {
-                    "type": "string"
-                }
-            }
-        },
-        "request.RevisionRequest": {
-            "type": "object",
-            "properties": {
-                "ID": {
-                    "type": "integer"
-                },
-                "revision": {
-                    "type": "integer"
-                }
-            }
-        },
-        "request.RollbackReport": {
-            "type": "object",
-            "properties": {
-                "reportID": {
-                    "type": "integer"
-                },
-                "revision": {
-                    "type": "integer"
-                },
-                "version": {
-                    "type": "integer"
-                }
-            }
-        },
-        "request.RunDashboard": {
-            "type": "object",
-            "properties": {
-                "dashboardID": {
-                    "type": "integer"
-                },
-                "variables": {
-                    "type": "object"
-                }
-            }
-        },
-        "request.RunPanel": {
-            "type": "object",
-            "properties": {
-                "panelID": {
-                    "type": "integer"
-                },
-                "variables": {
-                    "type": "object"
-                }
-            }
-        },
-        "request.SaveDashboard": {
-            "type": "object",
-            "properties": {
-                "ID": {
-                    "type": "integer"
-                },
-                "code": {
-                    "type": "string"
-                },
-                "description": {
-                    "type": "string"
-                },
-                "grants": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/github_com_flipped-aurora_gin-vue-admin_server_plugin_dashboard_model_request.GrantConfig"
-                    }
-                },
-                "layout": {
-                    "$ref": "#/definitions/request.DashboardLayout"
-                },
-                "name": {
-                    "type": "string"
-                },
-                "panels": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/request.PanelConfig"
-                    }
-                },
-                "refreshInterval": {
-                    "type": "integer"
-                },
-                "status": {
-                    "type": "string"
-                },
-                "variables": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/request.VariableConfig"
-                    }
-                },
-                "version": {
-                    "type": "integer"
-                }
-            }
-        },
-        "request.SaveDataset": {
-            "type": "object",
-            "properties": {
-                "ID": {
-                    "type": "integer"
-                },
-                "code": {
-                    "type": "string"
-                },
-                "description": {
-                    "type": "string"
-                },
-                "fields": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/request.FieldConfig"
-                    }
-                },
-                "grants": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/github_com_flipped-aurora_gin-vue-admin_server_plugin_dataset_model_request.GrantConfig"
-                    }
-                },
-                "name": {
-                    "type": "string"
-                },
-                "parameters": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/github_com_flipped-aurora_gin-vue-admin_server_plugin_dataset_model_request.ParameterConfig"
-                    }
-                },
-                "source": {
-                    "$ref": "#/definitions/request.SourceConfig"
-                },
-                "status": {
-                    "type": "string"
-                },
-                "type": {
-                    "type": "string"
-                }
-            }
-        },
-        "request.SaveReport": {
-            "type": "object",
-            "properties": {
-                "ID": {
-                    "type": "integer"
-                },
-                "code": {
-                    "type": "string"
-                },
-                "definition": {
-                    "$ref": "#/definitions/request.Definition"
-                },
-                "description": {
-                    "type": "string"
-                },
-                "grants": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/github_com_flipped-aurora_gin-vue-admin_server_plugin_report_model_request.GrantConfig"
-                    }
-                },
-                "name": {
-                    "type": "string"
-                },
-                "version": {
-                    "type": "integer"
-                }
-            }
-        },
-        "request.SaveSchedule": {
-            "type": "object",
-            "properties": {
-                "ID": {
-                    "type": "integer"
-                },
-                "enabled": {
-                    "type": "boolean"
-                },
-                "format": {
-                    "type": "string"
-                },
-                "name": {
-                    "type": "string"
-                },
-                "parameters": {
-                    "type": "object"
-                },
-                "recipients": {
-                    "type": "array",
-                    "items": {
-                        "type": "string"
-                    }
-                },
-                "reportID": {
-                    "type": "integer"
-                },
-                "spec": {
-                    "type": "string"
-                },
-                "timezone": {
-                    "type": "string"
-                }
-            }
-        },
         "request.SearchApiParams": {
             "type": "object",
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "apiGroup": {
@@ -27667,7 +29323,6 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "desc": {
@@ -27703,7 +29358,6 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
                 }
             }
@@ -27811,20 +29465,6 @@ const docTemplate = `{
                     "items": {
                         "type": "integer"
                     }
-                }
-            }
-        },
-        "request.SetReportEnabled": {
-            "type": "object",
-            "properties": {
-                "enabled": {
-                    "type": "boolean"
-                },
-                "reportID": {
-                    "type": "integer"
-                },
-                "version": {
-                    "type": "integer"
                 }
             }
         },
@@ -28075,105 +29715,16 @@ const docTemplate = `{
                 }
             }
         },
-        "request.SourceConfig": {
-            "type": "object",
-            "properties": {
-                "cacheEnabled": {
-                    "type": "boolean"
-                },
-                "cacheTTL": {
-                    "type": "integer"
-                },
-                "connectionAlias": {
-                    "type": "string"
-                },
-                "joins": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/request.JoinConfig"
-                    }
-                },
-                "maxRows": {
-                    "type": "integer"
-                },
-                "sql": {
-                    "type": "string"
-                },
-                "tableName": {
-                    "type": "string"
-                },
-                "timeout": {
-                    "type": "integer"
-                }
-            }
-        },
-        "request.StartWork": {
-            "type": "object",
-            "required": [
-                "flowUUID",
-                "operationKey",
-                "title"
-            ],
-            "properties": {
-                "attr": {
-                    "type": "object"
-                },
-                "bizID": {
-                    "type": "string"
-                },
-                "bizType": {
-                    "type": "string"
-                },
-                "flowUUID": {
-                    "type": "string"
-                },
-                "nodeOperators": {
-                    "type": "object"
-                },
-                "operationKey": {
-                    "type": "string"
-                },
-                "title": {
-                    "type": "string"
-                },
-                "urgency": {
-                    "type": "string"
-                },
-                "versionID": {
-                    "type": "integer"
-                },
-                "workType": {
-                    "type": "string"
-                }
-            }
-        },
-        "request.SubmissionInput": {
-            "type": "object",
-            "properties": {
-                "data": {
-                    "type": "object",
-                    "additionalProperties": {}
-                },
-                "formID": {
-                    "type": "integer"
-                },
-                "versionID": {
-                    "type": "integer"
-                }
-            }
-        },
         "request.SysApiTokenSearch": {
             "type": "object",
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "authorityId": {
                     "type": "integer"
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "expiresAt": {
@@ -28201,7 +29752,6 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
                 },
                 "user": {
@@ -28276,58 +29826,6 @@ const docTemplate = `{
                 }
             }
         },
-        "request.SysCliApiBindingItem": {
-            "type": "object",
-            "properties": {
-                "apiBrief": {
-                    "type": "string"
-                },
-                "apiId": {
-                    "type": "integer"
-                },
-                "commandDesc": {
-                    "type": "string"
-                },
-                "commandName": {
-                    "type": "string"
-                },
-                "enabled": {
-                    "type": "boolean"
-                },
-                "paramsOverride": {
-                    "type": "string"
-                },
-                "responseOverride": {
-                    "type": "string"
-                },
-                "sort": {
-                    "type": "integer"
-                }
-            }
-        },
-        "request.SysCliSearch": {
-            "type": "object",
-            "properties": {
-                "keyword": {
-                    "description": "关键字",
-                    "type": "string"
-                },
-                "name": {
-                    "type": "string"
-                },
-                "page": {
-                    "description": "页码",
-                    "type": "integer"
-                },
-                "pageSize": {
-                    "description": "每页大小",
-                    "type": "integer"
-                },
-                "status": {
-                    "type": "string"
-                }
-            }
-        },
         "request.SysDataAccessLogSearch": {
             "type": "object",
             "properties": {
@@ -28362,58 +29860,6 @@ const docTemplate = `{
                 }
             }
         },
-        "request.SysMcpApiBindingItem": {
-            "type": "object",
-            "properties": {
-                "apiBrief": {
-                    "type": "string"
-                },
-                "apiId": {
-                    "type": "integer"
-                },
-                "commandDesc": {
-                    "type": "string"
-                },
-                "commandName": {
-                    "type": "string"
-                },
-                "enabled": {
-                    "type": "boolean"
-                },
-                "paramsOverride": {
-                    "type": "string"
-                },
-                "responseOverride": {
-                    "type": "string"
-                },
-                "sort": {
-                    "type": "integer"
-                }
-            }
-        },
-        "request.SysMcpSearch": {
-            "type": "object",
-            "properties": {
-                "keyword": {
-                    "description": "关键字",
-                    "type": "string"
-                },
-                "name": {
-                    "type": "string"
-                },
-                "page": {
-                    "description": "页码",
-                    "type": "integer"
-                },
-                "pageSize": {
-                    "description": "每页大小",
-                    "type": "integer"
-                },
-                "status": {
-                    "type": "string"
-                }
-            }
-        },
         "request.SysPositionSearch": {
             "type": "object",
             "properties": {
@@ -28443,139 +29889,6 @@ const docTemplate = `{
                 }
             }
         },
-        "request.TableColumnConfig": {
-            "type": "object",
-            "properties": {
-                "field": {
-                    "type": "string"
-                },
-                "fixed": {
-                    "type": "string"
-                },
-                "maxWidth": {
-                    "type": "integer"
-                },
-                "minWidth": {
-                    "type": "integer"
-                }
-            }
-        },
-        "request.TaskID": {
-            "type": "object",
-            "required": [
-                "taskID"
-            ],
-            "properties": {
-                "taskID": {
-                    "type": "integer"
-                }
-            }
-        },
-        "request.TemplateInput": {
-            "type": "object",
-            "required": [
-                "category",
-                "code",
-                "name",
-                "titleTpl"
-            ],
-            "properties": {
-                "ID": {
-                    "type": "integer"
-                },
-                "bodyTpl": {
-                    "type": "string"
-                },
-                "category": {
-                    "type": "string"
-                },
-                "channelOverrides": {
-                    "type": "object"
-                },
-                "channels": {
-                    "type": "array",
-                    "items": {
-                        "type": "string"
-                    }
-                },
-                "code": {
-                    "type": "string"
-                },
-                "description": {
-                    "type": "string"
-                },
-                "enabled": {
-                    "type": "boolean"
-                },
-                "name": {
-                    "type": "string"
-                },
-                "titleTpl": {
-                    "type": "string"
-                },
-                "vars": {
-                    "type": "array",
-                    "items": {
-                        "type": "object"
-                    }
-                },
-                "version": {
-                    "type": "integer"
-                }
-            }
-        },
-        "request.TemplatePreview": {
-            "type": "object",
-            "properties": {
-                "bodyTpl": {
-                    "type": "string"
-                },
-                "channel": {
-                    "type": "string"
-                },
-                "code": {
-                    "type": "string"
-                },
-                "titleTpl": {
-                    "type": "string"
-                },
-                "vars": {
-                    "type": "object"
-                }
-            }
-        },
-        "request.TemplateTest": {
-            "type": "object",
-            "required": [
-                "ID",
-                "channelCode"
-            ],
-            "properties": {
-                "ID": {
-                    "type": "integer"
-                },
-                "channelCode": {
-                    "type": "string"
-                },
-                "receiver": {
-                    "type": "string"
-                },
-                "vars": {
-                    "type": "object"
-                }
-            }
-        },
-        "request.TestDataset": {
-            "type": "object",
-            "properties": {
-                "datasetID": {
-                    "type": "integer"
-                },
-                "query": {
-                    "$ref": "#/definitions/request.ExecuteDataset"
-                }
-            }
-        },
         "request.ToggleTimedTask": {
             "type": "object",
             "required": [
@@ -28590,28 +29903,6 @@ const docTemplate = `{
                 }
             }
         },
-        "request.TransferTask": {
-            "type": "object",
-            "required": [
-                "assigneeID",
-                "operationKey",
-                "taskID"
-            ],
-            "properties": {
-                "assigneeID": {
-                    "type": "integer"
-                },
-                "comment": {
-                    "type": "string"
-                },
-                "operationKey": {
-                    "type": "string"
-                },
-                "taskID": {
-                    "type": "integer"
-                }
-            }
-        },
         "request.TriggerTimedTask": {
             "type": "object",
             "required": [
@@ -28619,305 +29910,6 @@ const docTemplate = `{
             ],
             "properties": {
                 "ID": {
-                    "type": "integer"
-                }
-            }
-        },
-        "request.UpdateDashboardConfig": {
-            "type": "object",
-            "properties": {
-                "dashboardTimeout": {
-                    "type": "integer"
-                },
-                "maxConcurrentQueries": {
-                    "type": "integer"
-                },
-                "maxConcurrentRunsPerUser": {
-                    "type": "integer"
-                },
-                "maxGrants": {
-                    "type": "integer"
-                },
-                "maxPanelConcurrency": {
-                    "type": "integer"
-                },
-                "maxPanelResultRows": {
-                    "type": "integer"
-                },
-                "maxPanels": {
-                    "type": "integer"
-                },
-                "maxVariables": {
-                    "type": "integer"
-                },
-                "minRefreshInterval": {
-                    "type": "integer"
-                },
-                "version": {
-                    "type": "integer"
-                }
-            }
-        },
-        "request.UpdateFields": {
-            "type": "object",
-            "properties": {
-                "datasetID": {
-                    "type": "integer"
-                },
-                "fields": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/request.FieldConfig"
-                    }
-                }
-            }
-        },
-        "request.UpdateGrants": {
-            "type": "object",
-            "properties": {
-                "datasetID": {
-                    "type": "integer"
-                },
-                "grants": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/github_com_flipped-aurora_gin-vue-admin_server_plugin_dataset_model_request.GrantConfig"
-                    }
-                }
-            }
-        },
-        "request.UpdateParameters": {
-            "type": "object",
-            "properties": {
-                "datasetID": {
-                    "type": "integer"
-                },
-                "parameters": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/github_com_flipped-aurora_gin-vue-admin_server_plugin_dataset_model_request.ParameterConfig"
-                    }
-                }
-            }
-        },
-        "request.UpdateReportConfig": {
-            "type": "object",
-            "properties": {
-                "artifactLocalPath": {
-                    "type": "string"
-                },
-                "artifactRetentionDays": {
-                    "type": "integer"
-                },
-                "deliveryWorkerEnabled": {
-                    "type": "boolean"
-                },
-                "exportTimeout": {
-                    "type": "integer"
-                },
-                "exportWorkerEnabled": {
-                    "type": "boolean"
-                },
-                "maxBlocks": {
-                    "type": "integer"
-                },
-                "maxConcurrentExports": {
-                    "type": "integer"
-                },
-                "maxExportRows": {
-                    "type": "integer"
-                },
-                "maxExportsPerUser": {
-                    "type": "integer"
-                },
-                "maxFileSizeMB": {
-                    "type": "integer"
-                },
-                "maxGrants": {
-                    "type": "integer"
-                },
-                "maxPDFRows": {
-                    "type": "integer"
-                },
-                "maxParameters": {
-                    "type": "integer"
-                },
-                "maxQueuedExports": {
-                    "type": "integer"
-                },
-                "maxSchedulesPerReport": {
-                    "type": "integer"
-                },
-                "previewRows": {
-                    "type": "integer"
-                },
-                "version": {
-                    "type": "integer"
-                }
-            }
-        },
-        "request.UpdateSysCliRequest": {
-            "type": "object",
-            "properties": {
-                "command": {
-                    "type": "string"
-                },
-                "description": {
-                    "type": "string"
-                },
-                "displayName": {
-                    "type": "string"
-                },
-                "id": {
-                    "type": "integer"
-                },
-                "name": {
-                    "type": "string"
-                },
-                "scenariosJson": {
-                    "type": "string"
-                },
-                "skillDescription": {
-                    "type": "string"
-                },
-                "skillName": {
-                    "type": "string"
-                },
-                "status": {
-                    "type": "string"
-                },
-                "version": {
-                    "type": "string"
-                }
-            }
-        },
-        "request.UpdateSysMcpRequest": {
-            "type": "object",
-            "properties": {
-                "description": {
-                    "type": "string"
-                },
-                "displayName": {
-                    "type": "string"
-                },
-                "id": {
-                    "type": "integer"
-                },
-                "name": {
-                    "type": "string"
-                },
-                "scenariosJson": {
-                    "type": "string"
-                },
-                "status": {
-                    "type": "string"
-                },
-                "version": {
-                    "type": "string"
-                }
-            }
-        },
-        "request.UploadCompleteReq": {
-            "type": "object",
-            "required": [
-                "uploadId"
-            ],
-            "properties": {
-                "uploadId": {
-                    "type": "integer"
-                }
-            }
-        },
-        "request.UploadInitReq": {
-            "type": "object",
-            "required": [
-                "chunkSize",
-                "chunkTotal",
-                "fileHash",
-                "fileName",
-                "fileSize"
-            ],
-            "properties": {
-                "chunkSize": {
-                    "type": "integer"
-                },
-                "chunkTotal": {
-                    "type": "integer"
-                },
-                "fileHash": {
-                    "type": "string"
-                },
-                "fileName": {
-                    "type": "string"
-                },
-                "fileSize": {
-                    "type": "integer"
-                },
-                "mime": {
-                    "type": "string"
-                }
-            }
-        },
-        "request.VariableConfig": {
-            "type": "object",
-            "properties": {
-                "ID": {
-                    "type": "integer"
-                },
-                "datasetCode": {
-                    "type": "string"
-                },
-                "defaultValue": {
-                    "type": "object"
-                },
-                "label": {
-                    "type": "string"
-                },
-                "name": {
-                    "type": "string"
-                },
-                "options": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/request.VariableOption"
-                    }
-                },
-                "parameter": {
-                    "type": "string"
-                },
-                "required": {
-                    "type": "boolean"
-                },
-                "sort": {
-                    "type": "integer"
-                },
-                "type": {
-                    "type": "string"
-                }
-            }
-        },
-        "request.VariableOption": {
-            "type": "object",
-            "properties": {
-                "label": {
-                    "type": "string"
-                },
-                "value": {
-                    "type": "object"
-                }
-            }
-        },
-        "request.VersionAction": {
-            "type": "object",
-            "required": [
-                "flowUUID",
-                "versionID"
-            ],
-            "properties": {
-                "flowUUID": {
-                    "type": "string"
-                },
-                "versionID": {
                     "type": "integer"
                 }
             }
@@ -28944,49 +29936,6 @@ const docTemplate = `{
                 "name": {
                     "description": "版本名称",
                     "type": "string"
-                }
-            }
-        },
-        "request.VersionStatus": {
-            "type": "object",
-            "required": [
-                "flowUUID",
-                "versionID"
-            ],
-            "properties": {
-                "enabled": {
-                    "type": "boolean"
-                },
-                "flowUUID": {
-                    "type": "string"
-                },
-                "versionID": {
-                    "type": "integer"
-                }
-            }
-        },
-        "request.WorkAction": {
-            "type": "object",
-            "required": [
-                "workUUID"
-            ],
-            "properties": {
-                "comment": {
-                    "type": "string"
-                },
-                "workUUID": {
-                    "type": "string"
-                }
-            }
-        },
-        "response.AllowedAction": {
-            "type": "object",
-            "properties": {
-                "action": {
-                    "type": "string"
-                },
-                "taskID": {
-                    "type": "integer"
                 }
             }
         },
@@ -29078,394 +30027,6 @@ const docTemplate = `{
                 }
             }
         },
-        "response.BlockResult": {
-            "type": "object",
-            "properties": {
-                "chart": {
-                    "$ref": "#/definitions/github_com_flipped-aurora_gin-vue-admin_server_plugin_report_model_request.ChartConfig"
-                },
-                "error": {
-                    "type": "string"
-                },
-                "key": {
-                    "type": "string"
-                },
-                "result": {
-                    "$ref": "#/definitions/response.DatasetResult"
-                },
-                "title": {
-                    "type": "string"
-                },
-                "type": {
-                    "type": "string"
-                }
-            }
-        },
-        "response.Capabilities": {
-            "type": "object",
-            "properties": {
-                "aggregate": {
-                    "type": "boolean"
-                },
-                "filter": {
-                    "type": "boolean"
-                },
-                "pagination": {
-                    "type": "boolean"
-                },
-                "sort": {
-                    "type": "boolean"
-                },
-                "streamExport": {
-                    "type": "boolean"
-                },
-                "timeGrain": {
-                    "type": "boolean"
-                }
-            }
-        },
-        "response.ChannelView": {
-            "type": "object",
-            "properties": {
-                "ID": {
-                    "description": "主键ID",
-                    "type": "integer"
-                },
-                "accessKeyIDMasked": {
-                    "type": "string"
-                },
-                "accessKeySecretMasked": {
-                    "type": "string"
-                },
-                "code": {
-                    "type": "string"
-                },
-                "createdAt": {
-                    "description": "创建时间",
-                    "type": "string"
-                },
-                "enabled": {
-                    "type": "boolean"
-                },
-                "endpoint": {
-                    "type": "string"
-                },
-                "isDefault": {
-                    "type": "boolean"
-                },
-                "lastTestSucceeded": {
-                    "type": "boolean"
-                },
-                "lastTestedAt": {
-                    "type": "string"
-                },
-                "name": {
-                    "type": "string"
-                },
-                "provider": {
-                    "type": "string"
-                },
-                "rateLimitPerMin": {
-                    "type": "integer"
-                },
-                "region": {
-                    "type": "string"
-                },
-                "remark": {
-                    "type": "string"
-                },
-                "sdkAppID": {
-                    "type": "string"
-                },
-                "secretMasked": {
-                    "type": "string"
-                },
-                "signName": {
-                    "type": "string"
-                },
-                "templateID": {
-                    "type": "string"
-                },
-                "type": {
-                    "type": "string"
-                },
-                "updatedAt": {
-                    "description": "更新时间",
-                    "type": "string"
-                }
-            }
-        },
-        "response.CheckupIssue": {
-            "type": "object",
-            "properties": {
-                "flowName": {
-                    "type": "string"
-                },
-                "flowUUID": {
-                    "type": "string"
-                },
-                "id": {
-                    "type": "string"
-                },
-                "level": {
-                    "type": "string"
-                },
-                "link": {
-                    "type": "string"
-                },
-                "message": {
-                    "type": "string"
-                },
-                "nodeID": {
-                    "type": "string"
-                },
-                "retryable": {
-                    "type": "boolean"
-                },
-                "scope": {
-                    "type": "string"
-                },
-                "taskID": {
-                    "type": "integer"
-                },
-                "type": {
-                    "type": "string"
-                },
-                "workUUID": {
-                    "type": "string"
-                }
-            }
-        },
-        "response.ColumnInfo": {
-            "type": "object",
-            "properties": {
-                "comment": {
-                    "type": "string"
-                },
-                "databaseType": {
-                    "type": "string"
-                },
-                "name": {
-                    "type": "string"
-                },
-                "nullable": {
-                    "type": "boolean"
-                }
-            }
-        },
-        "response.DashboardResult": {
-            "type": "object",
-            "properties": {
-                "dashboardID": {
-                    "type": "integer"
-                },
-                "results": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/response.PanelResult"
-                    }
-                }
-            }
-        },
-        "response.DatasetDescription": {
-            "type": "object",
-            "properties": {
-                "capabilities": {
-                    "$ref": "#/definitions/response.Capabilities"
-                },
-                "code": {
-                    "type": "string"
-                },
-                "columns": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/github_com_flipped-aurora_gin-vue-admin_server_plugin_dataset_model_response.Column"
-                    }
-                },
-                "name": {
-                    "type": "string"
-                },
-                "parameters": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/response.Parameter"
-                    }
-                },
-                "revision": {
-                    "type": "integer"
-                },
-                "type": {
-                    "type": "string"
-                }
-            }
-        },
-        "response.DatasetDetail": {
-            "type": "object",
-            "properties": {
-                "dataset": {
-                    "$ref": "#/definitions/model.Dataset"
-                },
-                "grants": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/model.DatasetGrant"
-                    }
-                },
-                "revision": {
-                    "$ref": "#/definitions/model.DatasetRevision"
-                }
-            }
-        },
-        "response.DatasetResult": {
-            "type": "object",
-            "properties": {
-                "columns": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/github_com_flipped-aurora_gin-vue-admin_server_plugin_dataset_model_response.Column"
-                    }
-                },
-                "duration": {
-                    "type": "integer"
-                },
-                "metadata": {
-                    "type": "object"
-                },
-                "page": {
-                    "type": "integer"
-                },
-                "pageSize": {
-                    "type": "integer"
-                },
-                "revision": {
-                    "type": "integer"
-                },
-                "rows": {
-                    "type": "array",
-                    "items": {
-                        "type": "object"
-                    }
-                },
-                "total": {
-                    "type": "integer"
-                },
-                "truncated": {
-                    "type": "boolean"
-                }
-            }
-        },
-        "response.DefinitionSummary": {
-            "type": "object",
-            "properties": {
-                "CreatedAt": {
-                    "type": "string"
-                },
-                "ID": {
-                    "type": "integer"
-                },
-                "UpdatedAt": {
-                    "type": "string"
-                },
-                "code": {
-                    "type": "string"
-                },
-                "currentVersionID": {
-                    "type": "integer"
-                },
-                "currentVersionNumber": {
-                    "type": "integer"
-                },
-                "description": {
-                    "type": "string"
-                },
-                "name": {
-                    "type": "string"
-                },
-                "publishedAt": {
-                    "type": "string"
-                },
-                "publishedRevision": {
-                    "type": "integer"
-                },
-                "revision": {
-                    "type": "integer"
-                },
-                "status": {
-                    "type": "string"
-                }
-            }
-        },
-        "response.DeliveryItem": {
-            "type": "object",
-            "properties": {
-                "ID": {
-                    "description": "主键ID",
-                    "type": "integer"
-                },
-                "attempt": {
-                    "type": "integer"
-                },
-                "category": {
-                    "type": "string"
-                },
-                "channel": {
-                    "type": "string"
-                },
-                "channelCode": {
-                    "type": "string"
-                },
-                "createdAt": {
-                    "description": "创建时间",
-                    "type": "string"
-                },
-                "error": {
-                    "type": "string"
-                },
-                "messageID": {
-                    "type": "integer"
-                },
-                "nextRetryAt": {
-                    "type": "string"
-                },
-                "readAt": {
-                    "type": "string"
-                },
-                "recalledAt": {
-                    "type": "string"
-                },
-                "receiverAddr": {
-                    "type": "string"
-                },
-                "receiverID": {
-                    "type": "integer"
-                },
-                "receiverKey": {
-                    "type": "string"
-                },
-                "receiverName": {
-                    "type": "string"
-                },
-                "receiverType": {
-                    "type": "string"
-                },
-                "sentAt": {
-                    "type": "string"
-                },
-                "status": {
-                    "type": "string"
-                },
-                "templateCode": {
-                    "type": "string"
-                },
-                "title": {
-                    "type": "string"
-                },
-                "updatedAt": {
-                    "description": "更新时间",
-                    "type": "string"
-                }
-            }
-        },
         "response.EffectivePermissions": {
             "type": "object",
             "properties": {
@@ -29508,171 +30069,6 @@ const docTemplate = `{
                 },
                 "to": {
                     "description": "邮件发送给谁",
-                    "type": "string"
-                }
-            }
-        },
-        "response.ExaCustomerResponse": {
-            "type": "object",
-            "properties": {
-                "customer": {
-                    "$ref": "#/definitions/example.ExaCustomer"
-                }
-            }
-        },
-        "response.FileUploadAndDownloadResponse": {
-            "type": "object",
-            "properties": {
-                "file": {
-                    "$ref": "#/definitions/media.FileUploadAndDownload"
-                }
-            }
-        },
-        "response.FlowDefinitionDetail": {
-            "type": "object",
-            "properties": {
-                "permissions": {
-                    "$ref": "#/definitions/response.FlowDefinitionPermissions"
-                },
-                "reflow": {
-                    "$ref": "#/definitions/model.Flow"
-                }
-            }
-        },
-        "response.FlowDefinitionListItem": {
-            "type": "object",
-            "required": [
-                "name"
-            ],
-            "properties": {
-                "ID": {
-                    "description": "主键ID",
-                    "type": "integer"
-                },
-                "activeWorkCount": {
-                    "type": "integer"
-                },
-                "category": {
-                    "type": "string"
-                },
-                "checkupErrorCount": {
-                    "type": "integer"
-                },
-                "checkupWarningCount": {
-                    "type": "integer"
-                },
-                "code": {
-                    "type": "string"
-                },
-                "createdAt": {
-                    "description": "创建时间",
-                    "type": "string"
-                },
-                "currentVersionID": {
-                    "type": "integer"
-                },
-                "desc": {
-                    "type": "string"
-                },
-                "draftVersionID": {
-                    "type": "integer"
-                },
-                "enabled": {
-                    "type": "boolean"
-                },
-                "name": {
-                    "description": "流程名称",
-                    "type": "string"
-                },
-                "permissions": {
-                    "$ref": "#/definitions/response.FlowDefinitionPermissions"
-                },
-                "updatedAt": {
-                    "description": "更新时间",
-                    "type": "string"
-                },
-                "uuid": {
-                    "type": "string"
-                }
-            }
-        },
-        "response.FlowDefinitionPermissions": {
-            "type": "object",
-            "properties": {
-                "canEdit": {
-                    "type": "boolean"
-                },
-                "canManage": {
-                    "type": "boolean"
-                },
-                "canStart": {
-                    "type": "boolean"
-                },
-                "canView": {
-                    "type": "boolean"
-                }
-            }
-        },
-        "response.FlowOption": {
-            "type": "object",
-            "properties": {
-                "category": {
-                    "type": "string"
-                },
-                "code": {
-                    "type": "string"
-                },
-                "name": {
-                    "type": "string"
-                },
-                "uuid": {
-                    "type": "string"
-                }
-            }
-        },
-        "response.InboxItem": {
-            "type": "object",
-            "properties": {
-                "ID": {
-                    "type": "integer"
-                },
-                "bizID": {
-                    "type": "string"
-                },
-                "bizType": {
-                    "type": "string"
-                },
-                "body": {
-                    "type": "string"
-                },
-                "category": {
-                    "type": "string"
-                },
-                "createdAt": {
-                    "type": "string"
-                },
-                "link": {
-                    "type": "string"
-                },
-                "messageID": {
-                    "type": "integer"
-                },
-                "priority": {
-                    "type": "string"
-                },
-                "readAt": {
-                    "type": "string"
-                },
-                "recalledAt": {
-                    "type": "string"
-                },
-                "senderID": {
-                    "type": "integer"
-                },
-                "templateCode": {
-                    "type": "string"
-                },
-                "title": {
                     "type": "string"
                 }
             }
@@ -29782,93 +30178,6 @@ const docTemplate = `{
                 }
             }
         },
-        "response.NotificationRetryResult": {
-            "type": "object",
-            "properties": {
-                "state": {
-                    "type": "string"
-                },
-                "target": {
-                    "type": "string"
-                },
-                "taskID": {
-                    "type": "integer"
-                },
-                "workUUID": {
-                    "type": "string"
-                }
-            }
-        },
-        "response.PageResult": {
-            "type": "object",
-            "properties": {
-                "list": {},
-                "page": {
-                    "type": "integer"
-                },
-                "pageSize": {
-                    "type": "integer"
-                },
-                "total": {
-                    "type": "integer"
-                }
-            }
-        },
-        "response.PanelResult": {
-            "type": "object",
-            "properties": {
-                "chart": {
-                    "$ref": "#/definitions/github_com_flipped-aurora_gin-vue-admin_server_plugin_dashboard_model_request.ChartConfig"
-                },
-                "chartType": {
-                    "type": "string"
-                },
-                "error": {
-                    "type": "string"
-                },
-                "panelID": {
-                    "type": "integer"
-                },
-                "result": {
-                    "$ref": "#/definitions/response.DatasetResult"
-                }
-            }
-        },
-        "response.Parameter": {
-            "type": "object",
-            "properties": {
-                "defaultValue": {
-                    "type": "string"
-                },
-                "description": {
-                    "type": "string"
-                },
-                "field": {
-                    "type": "string"
-                },
-                "label": {
-                    "type": "string"
-                },
-                "name": {
-                    "type": "string"
-                },
-                "operator": {
-                    "type": "string"
-                },
-                "optionsJSON": {
-                    "type": "string"
-                },
-                "required": {
-                    "type": "boolean"
-                },
-                "sort": {
-                    "type": "integer"
-                },
-                "type": {
-                    "type": "string"
-                }
-            }
-        },
         "response.PermissionCatalog": {
             "type": "object",
             "properties": {
@@ -29907,7 +30216,6 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "authorityCount": {
@@ -29923,7 +30231,6 @@ const docTemplate = `{
                     "$ref": "#/definitions/response.PermissionCounts"
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "description": {
@@ -29945,7 +30252,6 @@ const docTemplate = `{
                     "type": "integer"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
                 }
             }
@@ -30130,224 +30436,6 @@ const docTemplate = `{
                 }
             }
         },
-        "response.PreferenceView": {
-            "type": "object",
-            "properties": {
-                "items": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/model.Preference"
-                    }
-                },
-                "quietEnabled": {
-                    "type": "boolean"
-                },
-                "quietEnd": {
-                    "type": "string"
-                },
-                "quietStart": {
-                    "type": "string"
-                },
-                "timezone": {
-                    "type": "string"
-                }
-            }
-        },
-        "response.PreviewResult": {
-            "type": "object",
-            "properties": {
-                "blocks": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/response.BlockResult"
-                    }
-                },
-                "reportID": {
-                    "type": "integer"
-                },
-                "revisionID": {
-                    "type": "integer"
-                }
-            }
-        },
-        "response.RecallResult": {
-            "type": "object",
-            "properties": {
-                "inAppAlreadyRead": {
-                    "type": "integer"
-                },
-                "inAppRecalled": {
-                    "type": "integer"
-                },
-                "messageID": {
-                    "type": "integer"
-                },
-                "outboundSent": {
-                    "type": "integer"
-                },
-                "outboundStopped": {
-                    "type": "integer"
-                }
-            }
-        },
-        "response.RenderedPreview": {
-            "type": "object",
-            "properties": {
-                "body": {
-                    "type": "string"
-                },
-                "title": {
-                    "type": "string"
-                }
-            }
-        },
-        "response.ReportDetail": {
-            "type": "object",
-            "properties": {
-                "definition": {
-                    "$ref": "#/definitions/request.Definition"
-                },
-                "report": {
-                    "$ref": "#/definitions/model.Report"
-                },
-                "revision": {
-                    "$ref": "#/definitions/model.Revision"
-                }
-            }
-        },
-        "response.Response": {
-            "type": "object",
-            "properties": {
-                "code": {
-                    "type": "integer"
-                },
-                "data": {},
-                "msg": {
-                    "type": "string"
-                }
-            }
-        },
-        "response.RevisionSummary": {
-            "type": "object",
-            "properties": {
-                "ID": {
-                    "type": "integer"
-                },
-                "authorUserID": {
-                    "type": "integer"
-                },
-                "contractHash": {
-                    "type": "string"
-                },
-                "createdAt": {
-                    "type": "string"
-                },
-                "publishedAt": {
-                    "type": "string"
-                },
-                "revision": {
-                    "type": "integer"
-                },
-                "schemaVersion": {
-                    "type": "integer"
-                }
-            }
-        },
-        "response.SQLParameters": {
-            "type": "object",
-            "properties": {
-                "columns": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/response.ColumnInfo"
-                    }
-                },
-                "optionalParameters": {
-                    "type": "array",
-                    "items": {
-                        "type": "string"
-                    }
-                },
-                "parameters": {
-                    "type": "array",
-                    "items": {
-                        "type": "string"
-                    }
-                }
-            }
-        },
-        "response.SendResult": {
-            "type": "object",
-            "properties": {
-                "deliveries": {
-                    "type": "integer"
-                },
-                "duplicated": {
-                    "type": "boolean"
-                },
-                "messageID": {
-                    "type": "integer"
-                },
-                "suppressed": {
-                    "type": "integer"
-                }
-            }
-        },
-        "response.StartOperatorNode": {
-            "type": "object",
-            "properties": {
-                "nodeID": {
-                    "type": "string"
-                },
-                "required": {
-                    "type": "boolean"
-                },
-                "title": {
-                    "type": "string"
-                }
-            }
-        },
-        "response.StartableFlow": {
-            "type": "object",
-            "properties": {
-                "category": {
-                    "type": "string"
-                },
-                "code": {
-                    "type": "string"
-                },
-                "defaultTimeoutMinutes": {
-                    "type": "integer"
-                },
-                "description": {
-                    "type": "string"
-                },
-                "name": {
-                    "type": "string"
-                },
-                "operatorNodes": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/response.StartOperatorNode"
-                    }
-                },
-                "publishedAt": {
-                    "type": "string"
-                },
-                "startForm": {
-                    "$ref": "#/definitions/github_com_flipped-aurora_gin-vue-admin_server_plugin_flow_model_response.RuntimeForm"
-                },
-                "uuid": {
-                    "type": "string"
-                },
-                "versionID": {
-                    "type": "integer"
-                },
-                "versionNumber": {
-                    "type": "integer"
-                }
-            }
-        },
         "response.SysAPIListResponse": {
             "type": "object",
             "properties": {
@@ -30461,284 +30549,16 @@ const docTemplate = `{
                 }
             }
         },
-        "response.TableInfo": {
-            "type": "object",
-            "properties": {
-                "name": {
-                    "type": "string"
-                }
-            }
-        },
-        "response.TaskCompleteResult": {
-            "type": "object",
-            "properties": {
-                "advanced": {
-                    "type": "boolean"
-                },
-                "duplicated": {
-                    "type": "boolean"
-                },
-                "step": {
-                    "$ref": "#/definitions/model.TransitionExampleStep"
-                },
-                "task": {
-                    "$ref": "#/definitions/model.FlowTask"
-                },
-                "work": {
-                    "$ref": "#/definitions/model.TransitionExample"
-                }
-            }
-        },
-        "response.TaskCounts": {
-            "type": "object",
-            "properties": {
-                "ccUnread": {
-                    "type": "integer"
-                },
-                "done": {
-                    "type": "integer"
-                },
-                "started": {
-                    "type": "integer"
-                },
-                "todo": {
-                    "type": "integer"
-                }
-            }
-        },
-        "response.TaskListItem": {
-            "type": "object",
-            "properties": {
-                "allowedActions": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/response.AllowedAction"
-                    }
-                },
-                "flowName": {
-                    "type": "string"
-                },
-                "nodeTitle": {
-                    "type": "string"
-                },
-                "task": {
-                    "$ref": "#/definitions/model.FlowTask"
-                },
-                "work": {
-                    "$ref": "#/definitions/model.TransitionExample"
-                }
-            }
-        },
-        "response.TemplateTestChannel": {
-            "type": "object",
-            "properties": {
-                "code": {
-                    "type": "string"
-                },
-                "name": {
-                    "type": "string"
-                },
-                "provider": {
-                    "type": "string"
-                },
-                "type": {
-                    "type": "string"
-                }
-            }
-        },
-        "response.TemplateTestForm": {
-            "type": "object",
-            "properties": {
-                "ID": {
-                    "type": "integer"
-                },
-                "channel": {
-                    "type": "string"
-                },
-                "channelCode": {
-                    "type": "string"
-                },
-                "channels": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/response.TemplateTestChannel"
-                    }
-                },
-                "name": {
-                    "type": "string"
-                },
-                "vars": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/model.TemplateVar"
-                    }
-                }
-            }
-        },
-        "response.TimelineItem": {
-            "type": "object",
-            "properties": {
-                "action": {
-                    "type": "string"
-                },
-                "comment": {
-                    "type": "string"
-                },
-                "createdAt": {
-                    "type": "string"
-                },
-                "id": {
-                    "type": "string"
-                },
-                "kind": {
-                    "type": "string"
-                },
-                "operatorID": {
-                    "type": "integer"
-                },
-                "stepID": {
-                    "type": "integer"
-                },
-                "taskID": {
-                    "type": "integer"
-                },
-                "title": {
-                    "type": "string"
-                }
-            }
-        },
-        "response.UnreadCount": {
-            "type": "object",
-            "properties": {
-                "categories": {
-                    "type": "object",
-                    "additionalProperties": {
-                        "type": "integer",
-                        "format": "int64"
-                    }
-                },
-                "total": {
-                    "type": "integer"
-                }
-            }
-        },
-        "response.UploadCompleteResp": {
-            "type": "object",
-            "properties": {
-                "media": {
-                    "$ref": "#/definitions/media.FileUploadAndDownload"
-                }
-            }
-        },
-        "response.UploadInitResp": {
-            "type": "object",
-            "properties": {
-                "instant": {
-                    "type": "boolean"
-                },
-                "media": {
-                    "$ref": "#/definitions/media.FileUploadAndDownload"
-                },
-                "uploadId": {
-                    "type": "integer"
-                },
-                "uploadedChunks": {
-                    "type": "array",
-                    "items": {
-                        "type": "integer"
-                    }
-                }
-            }
-        },
-        "response.UrgeResult": {
-            "type": "object",
-            "properties": {
-                "taskCount": {
-                    "type": "integer"
-                },
-                "work": {
-                    "$ref": "#/definitions/model.TransitionExample"
-                }
-            }
-        },
-        "response.VersionListItem": {
-            "type": "object",
-            "properties": {
-                "version": {
-                    "$ref": "#/definitions/model.FlowVersion"
-                },
-                "workCount": {
-                    "type": "integer"
-                }
-            }
-        },
-        "response.WorkDetail": {
-            "type": "object",
-            "properties": {
-                "allowedActions": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/response.AllowedAction"
-                    }
-                },
-                "flow": {
-                    "$ref": "#/definitions/model.Flow"
-                },
-                "graph": {
-                    "$ref": "#/definitions/model.Graph"
-                },
-                "runtimeForms": {
-                    "type": "object",
-                    "additionalProperties": {
-                        "$ref": "#/definitions/github_com_flipped-aurora_gin-vue-admin_server_plugin_flow_model_response.RuntimeForm"
-                    }
-                },
-                "steps": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/model.TransitionExampleStep"
-                    }
-                },
-                "tasks": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/model.FlowTask"
-                    }
-                },
-                "work": {
-                    "$ref": "#/definitions/model.TransitionExample"
-                }
-            }
-        },
-        "response.WorkListItem": {
-            "type": "object",
-            "properties": {
-                "allowedActions": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/response.AllowedAction"
-                    }
-                },
-                "flowName": {
-                    "type": "string"
-                },
-                "work": {
-                    "$ref": "#/definitions/model.TransitionExample"
-                }
-            }
-        },
         "system.Condition": {
             "type": "object",
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "column": {
                     "type": "string"
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "from": {
@@ -30751,7 +30571,6 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
                 }
             }
@@ -30760,11 +30579,9 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "joins": {
@@ -30780,7 +30597,6 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
                 }
             }
@@ -30853,7 +30669,6 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "apiGroup": {
@@ -30861,7 +30676,6 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "description": {
@@ -30877,7 +30691,6 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
                 }
             }
@@ -30886,14 +30699,12 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "authorityId": {
                     "type": "integer"
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "expiresAt": {
@@ -30910,7 +30721,6 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
                 },
                 "user": {
@@ -30981,7 +30791,6 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "authoritys": {
@@ -31001,7 +30810,6 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "hidden": {
@@ -31045,7 +30853,6 @@ const docTemplate = `{
                     "type": "integer"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
                 }
             }
@@ -31054,11 +30861,9 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "desc": {
@@ -31071,7 +30876,6 @@ const docTemplate = `{
                     "type": "integer"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
                 }
             }
@@ -31080,11 +30884,9 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "key": {
@@ -31099,7 +30901,6 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
                 },
                 "value": {
@@ -31112,7 +30913,6 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "authorityId": {
@@ -31120,7 +30920,6 @@ const docTemplate = `{
                     "type": "integer"
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "detail": {
@@ -31156,7 +30955,6 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
                 },
                 "userId": {
@@ -31169,7 +30967,6 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "ancestors": {
@@ -31184,7 +30981,6 @@ const docTemplate = `{
                     }
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "leader": {
@@ -31220,7 +31016,6 @@ const docTemplate = `{
                     "type": "boolean"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
                 }
             }
@@ -31229,7 +31024,6 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "children": {
@@ -31240,7 +31034,6 @@ const docTemplate = `{
                     }
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "desc": {
@@ -31270,7 +31063,6 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
                 }
             }
@@ -31279,7 +31071,6 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "children": {
@@ -31290,7 +31081,6 @@ const docTemplate = `{
                     }
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "disabled": {
@@ -31330,7 +31120,6 @@ const docTemplate = `{
                     "type": "integer"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
                 },
                 "value": {
@@ -31346,11 +31135,9 @@ const docTemplate = `{
             ],
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "form": {
@@ -31381,7 +31168,6 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
                 }
             }
@@ -31390,7 +31176,6 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "conditions": {
@@ -31400,7 +31185,6 @@ const docTemplate = `{
                     }
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "dbName": {
@@ -31444,7 +31228,6 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
                 }
             }
@@ -31453,14 +31236,12 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "agent": {
                     "type": "string"
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "errorMessage": {
@@ -31473,7 +31254,6 @@ const docTemplate = `{
                     "type": "boolean"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
                 },
                 "user": {
@@ -31496,7 +31276,6 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "authoritys": {
@@ -31522,7 +31301,6 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "hidden": {
@@ -31569,7 +31347,6 @@ const docTemplate = `{
                     "type": "integer"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
                 }
             }
@@ -31578,7 +31355,6 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "agent": {
@@ -31590,7 +31366,6 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "device_id": {
@@ -31634,7 +31409,6 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
                 },
                 "user": {
@@ -31660,11 +31434,9 @@ const docTemplate = `{
             ],
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "desc": {
@@ -31680,7 +31452,6 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
                 },
                 "value": {
@@ -31693,7 +31464,6 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "code": {
@@ -31701,7 +31471,6 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "name": {
@@ -31721,7 +31490,6 @@ const docTemplate = `{
                     "type": "boolean"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
                 }
             }
@@ -31730,7 +31498,6 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "captchaOpen": {
@@ -31741,7 +31508,6 @@ const docTemplate = `{
                     "type": "integer"
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "forceNewUserChangePassword": {
@@ -31800,7 +31566,6 @@ const docTemplate = `{
                     "type": "boolean"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
                 }
             }
@@ -31809,11 +31574,9 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "description": {
@@ -31853,7 +31616,6 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
                 },
                 "withSeconds": {
@@ -31865,7 +31627,6 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "authorities": {
@@ -31888,7 +31649,6 @@ const docTemplate = `{
                     "type": "integer"
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "departments": {
@@ -31950,7 +31710,6 @@ const docTemplate = `{
                     }
                 },
                 "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
                 },
                 "userName": {
@@ -31971,11 +31730,9 @@ const docTemplate = `{
             ],
             "properties": {
                 "ID": {
-                    "description": "主键ID",
                     "type": "integer"
                 },
                 "createdAt": {
-                    "description": "创建时间",
                     "type": "string"
                 },
                 "description": {
@@ -31983,7 +31740,6 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "updatedAt": {
-                    "description": "更新时间",
                     "type": "string"
                 },
                 "versionCode": {

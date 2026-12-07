@@ -282,7 +282,7 @@ func (s *SystemApiApi) GetAllApis(c *gin.Context) {
 // @Security  ApiKeyAuth
 // @accept    application/json
 // @Produce   application/json
-// @Param     data  body      request.IdsReq                 true  "ID"
+// @Param     data  body      common.IdsReq                 true  "ID"
 // @Success   200   {object}  common.Response{msg=string}  "删除选中Api"
 // @Router    /api/deleteApisByIds [delete]
 func (s *SystemApiApi) DeleteApisByIds(c *gin.Context) {

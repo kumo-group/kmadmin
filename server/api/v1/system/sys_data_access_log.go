@@ -16,7 +16,7 @@ type SysDataAccessLogApi struct{}
 // @accept    application/json
 // @Produce   application/json
 // @Param     data  body      systemReq.SysDataAccessLogSearch                                                        true  "页码, 每页大小, 事件类型, 表名"
-// @Success   200   {object}  response.Response{data=response.PageResult{list=[]system.SysDataAccessLog},msg=string}  "分页获取数据权限审计日志"
+// @Success   200   {object}  common.Response{data=common.PageResult{list=[]system.SysDataAccessLog},msg=string}  "分页获取数据权限审计日志"
 // @Router    /dataAccessLog/getDataAccessLogList [post]
 func (a *SysDataAccessLogApi) GetDataAccessLogList(c *gin.Context) {
 	var search systemReq.SysDataAccessLogSearch
@@ -44,8 +44,8 @@ func (a *SysDataAccessLogApi) GetDataAccessLogList(c *gin.Context) {
 // @Security  ApiKeyAuth
 // @accept    application/json
 // @Produce   application/json
-// @Param     data  body      request.IdsReq                 true  "ID列表"
-// @Success   200   {object}  response.Response{msg=string}  "删除成功"
+// @Param     data  body      common.IdsReq                 true  "ID列表"
+// @Success   200   {object}  common.Response{msg=string}  "删除成功"
 // @Router    /dataAccessLog/deleteDataAccessLogByIds [delete]
 func (a *SysDataAccessLogApi) DeleteDataAccessLogByIds(c *gin.Context) {
 	var req common.IdsReq

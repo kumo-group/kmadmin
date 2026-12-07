@@ -20,7 +20,7 @@ type MediaUploadApi struct{}
 // @Security ApiKeyAuth
 // @Produce  application/json
 // @Param    data body media.UploadInitReq true "初始化参数"
-// @Success  200 {object} response.Response{data=mediaRes.UploadInitResp}
+// @Success  200 {object} common.Response{data=media.UploadInitResp}
 // @Router   /mediaUpload/init [post]
 func (a *MediaUploadApi) Init(c *gin.Context) {
 	var req media.UploadInitReq
@@ -82,7 +82,7 @@ func (a *MediaUploadApi) Chunk(c *gin.Context) {
 // @Security ApiKeyAuth
 // @Produce  application/json
 // @Param    data body media.UploadCompleteReq true "完成参数"
-// @Success  200 {object} response.Response{data=mediaRes.UploadCompleteResp}
+// @Success  200 {object} common.Response{data=media.UploadCompleteResp}
 // @Router   /mediaUpload/complete [post]
 func (a *MediaUploadApi) Complete(c *gin.Context) {
 	var req media.UploadCompleteReq

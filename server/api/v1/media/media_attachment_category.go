@@ -14,7 +14,7 @@ type AttachmentCategoryApi struct{}
 // @Summary   媒体库分类列表
 // @Security  AttachmentCategory
 // @Produce   application/json
-// @Success   200   {object}  response.Response{data=media.AttachmentCategory,msg=string}  "媒体库分类列表"
+// @Success   200   {object}  common.Response{data=media.AttachmentCategory,msg=string}  "媒体库分类列表"
 // @Router    /attachmentCategory/getCategoryList [get]
 func (a *AttachmentCategoryApi) GetCategoryList(c *gin.Context) {
 	res, err := attachmentCategoryService.GetCategoryList(c.Request.Context())
@@ -32,7 +32,7 @@ func (a *AttachmentCategoryApi) GetCategoryList(c *gin.Context) {
 // @Security  AttachmentCategory
 // @accept    application/json
 // @Produce   application/json
-// @Param     data  body      media.AttachmentCategory  true  "媒体库分类数据"// @Success   200   {object}  response.Response{msg=string}   "添加媒体库分类"
+// @Param     data  body      media.AttachmentCategory  true  "媒体库分类数据"// @Success   200   {object}  common.Response{msg=string}   "添加媒体库分类"
 // @Router    /attachmentCategory/addCategory [post]
 func (a *AttachmentCategoryApi) AddCategory(c *gin.Context) {
 	var req media.AttachmentCategory
@@ -57,7 +57,7 @@ func (a *AttachmentCategoryApi) AddCategory(c *gin.Context) {
 // @accept    application/json
 // @Produce   application/json
 // @Param     data  body      common.GetById                true  "分类id"
-// @Success   200   {object}  response.Response{msg=string}  "删除分类"
+// @Success   200   {object}  common.Response{msg=string}  "删除分类"
 // @Router    /attachmentCategory/deleteCategory [post]
 func (a *AttachmentCategoryApi) DeleteCategory(c *gin.Context) {
 	var req common.GetById
