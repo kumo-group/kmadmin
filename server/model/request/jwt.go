@@ -7,9 +7,9 @@ import (
 
 	jwt "github.com/golang-jwt/jwt/v5"
 	"github.com/google/uuid"
+	"github.com/kumo-go/kutils/timeutil"
 	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/model/system"
-	"github.com/kumo-group/kmadmin/pkg/timeutil"
 )
 
 // CustomClaims structure

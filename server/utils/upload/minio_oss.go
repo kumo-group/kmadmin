@@ -12,9 +12,9 @@ import (
 	"strings"
 	"time"
 
+	"github.com/kumo-go/kutils/hashutil"
 	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/core/logger"
-	"github.com/kumo-group/kmadmin/pkg/hashutil"
 	"github.com/minio/minio-go/v7"
 	"github.com/minio/minio-go/v7/pkg/credentials"
 )

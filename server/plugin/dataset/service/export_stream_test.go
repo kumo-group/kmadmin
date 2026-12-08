@@ -4,8 +4,8 @@ import (
 	"context"
 	"testing"
 
-	datasetReq "github.com/kumo-group/kmadmin/plugin/dataset/model/request"
-	datasetRes "github.com/kumo-group/kmadmin/plugin/dataset/model/response"
+	datasetReq "github.com/kumo-group/kmadmin/plugin/dataset/model"
+	datasetRes "github.com/kumo-group/kmadmin/plugin/dataset/model"
 	"github.com/stretchr/testify/require"
 )
 

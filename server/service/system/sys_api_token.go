@@ -6,10 +6,10 @@ import (
 	"time"
 
 	"github.com/golang-jwt/jwt/v5"
+	"github.com/kumo-go/kutils/timeutil"
 	"github.com/kumo-group/kmadmin/core/global"
 	sysReq "github.com/kumo-group/kmadmin/model/request"
 	"github.com/kumo-group/kmadmin/model/system"
-	"github.com/kumo-group/kmadmin/pkg/timeutil"
 )
 
 type ApiTokenService struct{}

@@ -7,8 +7,8 @@ import (
 	"testing"
 
 	"github.com/kumo-group/kmadmin/core/global"
+	"github.com/kumo-group/kmadmin/model/media"
 	model "github.com/kumo-group/kmadmin/model/media"
-	"github.com/kumo-group/kmadmin/model/media/request"
 	"github.com/kumo-group/kmadmin/utils/upload"
 )
 
@@ -48,7 +48,7 @@ func TestUploadFileRejectsActiveContentBeforeStorage(t *testing.T) {
 func TestInitRejectsActiveContentBeforeSessionCreation(t *testing.T) {
 	testDB(t)
 	s := &MediaUploadService{}
-	_, err := s.Init(context.Background(), 1, request.UploadInitReq{
+	_, err := s.Init(context.Background(), 1, media.UploadInitReq{
 		FileName: "payload.svg", FileHash: "hash", FileSize: 10, ChunkSize: 10, ChunkTotal: 1,
 	})
 	if err == nil {

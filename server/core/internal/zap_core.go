@@ -7,10 +7,10 @@ import (
 	"strings"
 	"time"
 
+	"github.com/kumo-go/kutils/stacktrace"
 	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/core/logger"
 	"github.com/kumo-group/kmadmin/model/system"
-	"github.com/kumo-group/kmadmin/pkg/stacktrace"
 	"github.com/kumo-group/kmadmin/service"
 	astutil "github.com/kumo-group/kmadmin/utils/ast"
 	"go.uber.org/zap"

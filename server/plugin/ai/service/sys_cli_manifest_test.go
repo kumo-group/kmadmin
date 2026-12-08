@@ -7,7 +7,7 @@ import (
 	"github.com/kumo-group/kmadmin/core/global"
 	sysModel "github.com/kumo-group/kmadmin/model/system"
 	autoModel "github.com/kumo-group/kmadmin/plugin/ai/model"
-	autoRes "github.com/kumo-group/kmadmin/plugin/ai/model/response"
+	autoRes "github.com/kumo-group/kmadmin/plugin/ai/model"
 )
 
 func TestBuildSysCliManifestUsesEnabledBindingsAndCommandPrecedence(t *testing.T) {

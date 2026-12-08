@@ -3,7 +3,7 @@
 package initialize
 
 import (
-	"github.com/kumo-group/kmadmin/pkg/eventutil"
+	"github.com/kumo-go/kutils/eventutil"
 )
 
 // 初始化全局函数

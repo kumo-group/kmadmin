@@ -1,10 +1,10 @@
 package initialize
 
 import (
+	"github.com/kumo-go/kutils/kma_cache"
+	"github.com/kumo-go/kutils/timeutil"
 	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/core/logger"
-	"github.com/kumo-group/kmadmin/pkg/kma_cache"
-	"github.com/kumo-group/kmadmin/pkg/timeutil"
 )
 
 // InitKmaCache 初始化通用缓存句柄 global.KMA_CACHE。

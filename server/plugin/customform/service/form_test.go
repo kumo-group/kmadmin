@@ -9,7 +9,7 @@ import (
 
 	"github.com/kumo-group/kmadmin/internal/testutil"
 	"github.com/kumo-group/kmadmin/plugin/customform/model"
-	customRequest "github.com/kumo-group/kmadmin/plugin/customform/model/request"
+	customRequest "github.com/kumo-group/kmadmin/plugin/customform/model"
 	"github.com/kumo-group/kmadmin/utils/datascope"
 )
 

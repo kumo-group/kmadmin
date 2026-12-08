@@ -6,9 +6,9 @@ import (
 	"sort"
 	"strings"
 
+	"github.com/kumo-go/kutils/hashutil"
 	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/initialize/internal"
-	"github.com/kumo-group/kmadmin/pkg/hashutil"
 	"github.com/pkg/errors"
 	"github.com/qiniu/qmgo"
 	"github.com/qiniu/qmgo/options"

@@ -5,7 +5,7 @@ import (
 	"testing"
 
 	"github.com/kumo-group/kmadmin/plugin/dataset/model"
-	datasetReq "github.com/kumo-group/kmadmin/plugin/dataset/model/request"
+	datasetReq "github.com/kumo-group/kmadmin/plugin/dataset/model"
 	"github.com/kumo-group/kmadmin/utils/datascope"
 )
 

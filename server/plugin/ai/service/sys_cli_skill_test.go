@@ -8,7 +8,7 @@ import (
 	"testing"
 
 	autoModel "github.com/kumo-group/kmadmin/plugin/ai/model"
-	autoRes "github.com/kumo-group/kmadmin/plugin/ai/model/response"
+	autoRes "github.com/kumo-group/kmadmin/plugin/ai/model"
 )
 
 func TestBuildSkillRenderDataFillsDefaults(t *testing.T) {

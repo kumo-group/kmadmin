@@ -4,8 +4,8 @@ import (
 	"context"
 
 	"github.com/google/uuid"
+	"github.com/kumo-go/kutils/hashutil"
 	sysModel "github.com/kumo-group/kmadmin/model/system"
-	"github.com/kumo-group/kmadmin/pkg/hashutil"
 	"github.com/kumo-group/kmadmin/service/system"
 	"github.com/pkg/errors"
 	"gorm.io/gorm"

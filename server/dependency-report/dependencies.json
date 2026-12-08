@@ -569,8 +569,8 @@
       ],
       "errors": []
     },
-    "github.com/kumo-group/kmadmin/pkg/compress": {
-      "import_path": "github.com/kumo-group/kmadmin/pkg/compress",
+    "github.com/kumo-go/kutilscompress": {
+      "import_path": "github.com/kumo-go/kutilscompress",
       "directory": "pkg/compress",
       "name": "compress",
       "go_files": [
@@ -579,8 +579,8 @@
       "test_files": [],
       "errors": []
     },
-    "github.com/kumo-group/kmadmin/pkg/eventutil": {
-      "import_path": "github.com/kumo-group/kmadmin/pkg/eventutil",
+    "github.com/kumo-go/kutilseventutil": {
+      "import_path": "github.com/kumo-go/kutilseventutil",
       "directory": "pkg/eventutil",
       "name": "eventutil",
       "go_files": [
@@ -589,8 +589,8 @@
       "test_files": [],
       "errors": []
     },
-    "github.com/kumo-group/kmadmin/pkg/fileutil": {
-      "import_path": "github.com/kumo-group/kmadmin/pkg/fileutil",
+    "github.com/kumo-go/kutilsfileutil": {
+      "import_path": "github.com/kumo-go/kutilsfileutil",
       "directory": "pkg/fileutil",
       "name": "fileutil",
       "go_files": [
@@ -609,8 +609,8 @@
       "test_files": [],
       "errors": []
     },
-    "github.com/kumo-group/kmadmin/pkg/hashutil": {
-      "import_path": "github.com/kumo-group/kmadmin/pkg/hashutil",
+    "github.com/kumo-go/kutils/hashutil": {
+      "import_path": "github.com/kumo-go/kutils/hashutil",
       "directory": "pkg/hashutil",
       "name": "hashutil",
       "go_files": [
@@ -619,8 +619,8 @@
       "test_files": [],
       "errors": []
     },
-    "github.com/kumo-group/kmadmin/pkg/jsonutil": {
-      "import_path": "github.com/kumo-group/kmadmin/pkg/jsonutil",
+    "github.com/kumo-go/kutilsjsonutil": {
+      "import_path": "github.com/kumo-go/kutilsjsonutil",
       "directory": "pkg/jsonutil",
       "name": "jsonutil",
       "go_files": [
@@ -631,8 +631,8 @@
       ],
       "errors": []
     },
-    "github.com/kumo-group/kmadmin/pkg/kma_cache": {
-      "import_path": "github.com/kumo-group/kmadmin/pkg/kma_cache",
+    "github.com/kumo-go/kutilskma_cache": {
+      "import_path": "github.com/kumo-go/kutilskma_cache",
       "directory": "pkg/kma_cache",
       "name": "kma_cache",
       "go_files": [
@@ -682,8 +682,8 @@
       ],
       "errors": []
     },
-    "github.com/kumo-group/kmadmin/pkg/stacktrace": {
-      "import_path": "github.com/kumo-group/kmadmin/pkg/stacktrace",
+    "github.com/kumo-go/kutilsstacktrace": {
+      "import_path": "github.com/kumo-go/kutilsstacktrace",
       "directory": "pkg/stacktrace",
       "name": "stacktrace",
       "go_files": [
@@ -692,8 +692,8 @@
       "test_files": [],
       "errors": []
     },
-    "github.com/kumo-group/kmadmin/pkg/timer": {
-      "import_path": "github.com/kumo-group/kmadmin/pkg/timer",
+    "github.com/kumo-go/kutilstimer": {
+      "import_path": "github.com/kumo-go/kutilstimer",
       "directory": "pkg/timer",
       "name": "timer",
       "go_files": [
@@ -704,8 +704,8 @@
       ],
       "errors": []
     },
-    "github.com/kumo-group/kmadmin/pkg/timeutil": {
-      "import_path": "github.com/kumo-group/kmadmin/pkg/timeutil",
+    "github.com/kumo-go/kutilstimeutil": {
+      "import_path": "github.com/kumo-go/kutilstimeutil",
       "directory": "pkg/timeutil",
       "name": "timeutil",
       "go_files": [
@@ -2357,7 +2357,7 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/api/v1/system",
-      "to": "github.com/kumo-group/kmadmin/pkg/eventutil"
+      "to": "github.com/kumo-go/kutilseventutil"
     },
     {
       "from": "github.com/kumo-group/kmadmin/api/v1/system",
@@ -2437,11 +2437,11 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/core/global",
-      "to": "github.com/kumo-group/kmadmin/pkg/kma_cache"
+      "to": "github.com/kumo-go/kutilskma_cache"
     },
     {
       "from": "github.com/kumo-group/kmadmin/core/global",
-      "to": "github.com/kumo-group/kmadmin/pkg/timer"
+      "to": "github.com/kumo-go/kutilstimer"
     },
     {
       "from": "github.com/kumo-group/kmadmin/core/internal",
@@ -2457,7 +2457,7 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/core/internal",
-      "to": "github.com/kumo-group/kmadmin/pkg/stacktrace"
+      "to": "github.com/kumo-go/kutilsstacktrace"
     },
     {
       "from": "github.com/kumo-group/kmadmin/core/internal",
@@ -2513,15 +2513,15 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/initialize",
-      "to": "github.com/kumo-group/kmadmin/pkg/eventutil"
+      "to": "github.com/kumo-go/kutilseventutil"
     },
     {
       "from": "github.com/kumo-group/kmadmin/initialize",
-      "to": "github.com/kumo-group/kmadmin/pkg/hashutil"
+      "to": "github.com/kumo-go/kutils/hashutil"
     },
     {
       "from": "github.com/kumo-group/kmadmin/initialize",
-      "to": "github.com/kumo-group/kmadmin/pkg/kma_cache"
+      "to": "github.com/kumo-go/kutilskma_cache"
     },
     {
       "from": "github.com/kumo-group/kmadmin/initialize",
@@ -2533,7 +2533,7 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/initialize",
-      "to": "github.com/kumo-group/kmadmin/pkg/timeutil"
+      "to": "github.com/kumo-go/kutilstimeutil"
     },
     {
       "from": "github.com/kumo-group/kmadmin/initialize",
@@ -2597,7 +2597,7 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/internal/testutil",
-      "to": "github.com/kumo-group/kmadmin/pkg/kma_cache"
+      "to": "github.com/kumo-go/kutilskma_cache"
     },
     {
       "from": "github.com/kumo-group/kmadmin/internal/testutil",
@@ -2657,7 +2657,7 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/middleware",
-      "to": "github.com/kumo-group/kmadmin/pkg/timeutil"
+      "to": "github.com/kumo-go/kutilstimeutil"
     },
     {
       "from": "github.com/kumo-group/kmadmin/middleware",
@@ -2717,7 +2717,7 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/model/request",
-      "to": "github.com/kumo-group/kmadmin/pkg/timeutil"
+      "to": "github.com/kumo-go/kutilstimeutil"
     },
     {
       "from": "github.com/kumo-group/kmadmin/model/response",
@@ -3845,7 +3845,7 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/service/media",
-      "to": "github.com/kumo-group/kmadmin/pkg/fileutil"
+      "to": "github.com/kumo-go/kutilsfileutil"
     },
     {
       "from": "github.com/kumo-group/kmadmin/service/media",
@@ -3853,7 +3853,7 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/service/media",
-      "to": "github.com/kumo-group/kmadmin/pkg/hashutil"
+      "to": "github.com/kumo-go/kutils/hashutil"
     },
     {
       "from": "github.com/kumo-group/kmadmin/service/media",
@@ -3889,15 +3889,15 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/service/system",
-      "to": "github.com/kumo-group/kmadmin/pkg/compress"
+      "to": "github.com/kumo-go/kutilscompress"
     },
     {
       "from": "github.com/kumo-group/kmadmin/service/system",
-      "to": "github.com/kumo-group/kmadmin/pkg/hashutil"
+      "to": "github.com/kumo-go/kutils/hashutil"
     },
     {
       "from": "github.com/kumo-group/kmadmin/service/system",
-      "to": "github.com/kumo-group/kmadmin/pkg/jsonutil"
+      "to": "github.com/kumo-go/kutilsjsonutil"
     },
     {
       "from": "github.com/kumo-group/kmadmin/service/system",
@@ -3909,7 +3909,7 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/service/system",
-      "to": "github.com/kumo-group/kmadmin/pkg/timeutil"
+      "to": "github.com/kumo-go/kutilstimeutil"
     },
     {
       "from": "github.com/kumo-group/kmadmin/service/system",
@@ -3957,7 +3957,7 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/source/system",
-      "to": "github.com/kumo-group/kmadmin/pkg/hashutil"
+      "to": "github.com/kumo-go/kutils/hashutil"
     },
     {
       "from": "github.com/kumo-group/kmadmin/source/system",
@@ -4005,7 +4005,7 @@
     },
     {
       "from": "github.com/kumo-group/kmadmin/utils/upload",
-      "to": "github.com/kumo-group/kmadmin/pkg/hashutil"
+      "to": "github.com/kumo-go/kutils/hashutil"
     }
   ],
   "directory_graph": {
@@ -4415,7 +4415,7 @@
         "packages": [
           [
             "github.com/kumo-group/kmadmin/api/v1/system",
-            "github.com/kumo-group/kmadmin/pkg/eventutil"
+            "github.com/kumo-go/kutilseventutil"
           ]
         ]
       },
@@ -4615,7 +4615,7 @@
         "packages": [
           [
             "github.com/kumo-group/kmadmin/core/global",
-            "github.com/kumo-group/kmadmin/pkg/kma_cache"
+            "github.com/kumo-go/kutilskma_cache"
           ]
         ]
       },
@@ -4625,7 +4625,7 @@
         "packages": [
           [
             "github.com/kumo-group/kmadmin/core/global",
-            "github.com/kumo-group/kmadmin/pkg/timer"
+            "github.com/kumo-go/kutilstimer"
           ]
         ]
       },
@@ -4665,7 +4665,7 @@
         "packages": [
           [
             "github.com/kumo-group/kmadmin/core/internal",
-            "github.com/kumo-group/kmadmin/pkg/stacktrace"
+            "github.com/kumo-go/kutilsstacktrace"
           ]
         ]
       },
@@ -4805,7 +4805,7 @@
         "packages": [
           [
             "github.com/kumo-group/kmadmin/initialize",
-            "github.com/kumo-group/kmadmin/pkg/eventutil"
+            "github.com/kumo-go/kutilseventutil"
           ]
         ]
       },
@@ -4815,7 +4815,7 @@
         "packages": [
           [
             "github.com/kumo-group/kmadmin/initialize",
-            "github.com/kumo-group/kmadmin/pkg/hashutil"
+            "github.com/kumo-go/kutils/hashutil"
           ]
         ]
       },
@@ -4825,7 +4825,7 @@
         "packages": [
           [
             "github.com/kumo-group/kmadmin/initialize",
-            "github.com/kumo-group/kmadmin/pkg/kma_cache"
+            "github.com/kumo-go/kutilskma_cache"
           ]
         ]
       },
@@ -4855,7 +4855,7 @@
         "packages": [
           [
             "github.com/kumo-group/kmadmin/initialize",
-            "github.com/kumo-group/kmadmin/pkg/timeutil"
+            "github.com/kumo-go/kutilstimeutil"
           ]
         ]
       },
@@ -5015,7 +5015,7 @@
         "packages": [
           [
             "github.com/kumo-group/kmadmin/internal/testutil",
-            "github.com/kumo-group/kmadmin/pkg/kma_cache"
+            "github.com/kumo-go/kutilskma_cache"
           ]
         ]
       },
@@ -5165,7 +5165,7 @@
         "packages": [
           [
             "github.com/kumo-group/kmadmin/middleware",
-            "github.com/kumo-group/kmadmin/pkg/timeutil"
+            "github.com/kumo-go/kutilstimeutil"
           ]
         ]
       },
@@ -5315,7 +5315,7 @@
         "packages": [
           [
             "github.com/kumo-group/kmadmin/model/request",
-            "github.com/kumo-group/kmadmin/pkg/timeutil"
+            "github.com/kumo-go/kutilstimeutil"
           ]
         ]
       },
@@ -8135,7 +8135,7 @@
         "packages": [
           [
             "github.com/kumo-group/kmadmin/service/media",
-            "github.com/kumo-group/kmadmin/pkg/fileutil"
+            "github.com/kumo-go/kutilsfileutil"
           ]
         ]
       },
@@ -8155,7 +8155,7 @@
         "packages": [
           [
             "github.com/kumo-group/kmadmin/service/media",
-            "github.com/kumo-group/kmadmin/pkg/hashutil"
+            "github.com/kumo-go/kutils/hashutil"
           ]
         ]
       },
@@ -8245,7 +8245,7 @@
         "packages": [
           [
             "github.com/kumo-group/kmadmin/service/system",
-            "github.com/kumo-group/kmadmin/pkg/compress"
+            "github.com/kumo-go/kutilscompress"
           ]
         ]
       },
@@ -8255,7 +8255,7 @@
         "packages": [
           [
             "github.com/kumo-group/kmadmin/service/system",
-            "github.com/kumo-group/kmadmin/pkg/hashutil"
+            "github.com/kumo-go/kutils/hashutil"
           ]
         ]
       },
@@ -8265,7 +8265,7 @@
         "packages": [
           [
             "github.com/kumo-group/kmadmin/service/system",
-            "github.com/kumo-group/kmadmin/pkg/jsonutil"
+            "github.com/kumo-go/kutilsjsonutil"
           ]
         ]
       },
@@ -8295,7 +8295,7 @@
         "packages": [
           [
             "github.com/kumo-group/kmadmin/service/system",
-            "github.com/kumo-group/kmadmin/pkg/timeutil"
+            "github.com/kumo-go/kutilstimeutil"
           ]
         ]
       },
@@ -8415,7 +8415,7 @@
         "packages": [
           [
             "github.com/kumo-group/kmadmin/source/system",
-            "github.com/kumo-group/kmadmin/pkg/hashutil"
+            "github.com/kumo-go/kutils/hashutil"
           ]
         ]
       },
@@ -8535,7 +8535,7 @@
         "packages": [
           [
             "github.com/kumo-group/kmadmin/utils/upload",
-            "github.com/kumo-group/kmadmin/pkg/hashutil"
+            "github.com/kumo-go/kutils/hashutil"
           ]
         ]
       }
@@ -8842,7 +8842,7 @@
       "unicode",
       "unicode/utf8"
     ],
-    "github.com/kumo-group/kmadmin/pkg/compress": [
+    "github.com/kumo-go/kutilscompress": [
       "archive/zip",
       "fmt",
       "io",
@@ -8850,10 +8850,10 @@
       "path/filepath",
       "strings"
     ],
-    "github.com/kumo-group/kmadmin/pkg/eventutil": [
+    "github.com/kumo-go/kutilseventutil": [
       "sync"
     ],
-    "github.com/kumo-group/kmadmin/pkg/fileutil": [
+    "github.com/kumo-go/kutilsfileutil": [
       "mime/multipart",
       "net/http",
       "path/filepath",
@@ -8863,18 +8863,18 @@
       "gorm.io/gorm",
       "time"
     ],
-    "github.com/kumo-group/kmadmin/pkg/hashutil": [
+    "github.com/kumo-go/kutils/hashutil": [
       "crypto/md5",
       "encoding/hex",
       "golang.org/x/crypto/bcrypt",
       "io",
       "mime/multipart"
     ],
-    "github.com/kumo-group/kmadmin/pkg/jsonutil": [
+    "github.com/kumo-go/kutilsjsonutil": [
       "encoding/json",
       "strings"
     ],
-    "github.com/kumo-group/kmadmin/pkg/kma_cache": [
+    "github.com/kumo-go/kutilskma_cache": [
       "context",
       "github.com/redis/go-redis/v9",
       "github.com/songzhibin97/gkit/cache/local_cache",
@@ -8900,17 +8900,17 @@
       "sync",
       "time"
     ],
-    "github.com/kumo-group/kmadmin/pkg/stacktrace": [
+    "github.com/kumo-go/kutilsstacktrace": [
       "regexp",
       "strconv",
       "strings"
     ],
-    "github.com/kumo-group/kmadmin/pkg/timer": [
+    "github.com/kumo-go/kutilstimer": [
       "github.com/robfig/cron/v3",
       "sync",
       "time"
     ],
-    "github.com/kumo-group/kmadmin/pkg/timeutil": [
+    "github.com/kumo-go/kutilstimeutil": [
       "strconv",
       "strings",
       "time"

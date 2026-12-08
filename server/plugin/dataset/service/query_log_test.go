@@ -4,9 +4,9 @@ import (
 	"context"
 	"testing"
 
-	commonReq "github.com/kumo-group/kmadmin/model/common/request"
+	commonReq "github.com/kumo-group/kmadmin/model/common"
 	"github.com/kumo-group/kmadmin/plugin/dataset/model"
-	datasetReq "github.com/kumo-group/kmadmin/plugin/dataset/model/request"
+	datasetReq "github.com/kumo-group/kmadmin/plugin/dataset/model"
 	"github.com/kumo-group/kmadmin/utils/datascope"
 )
 

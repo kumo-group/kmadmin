@@ -2,11 +2,11 @@ package system
 
 import (
 	"github.com/gin-gonic/gin"
+	"github.com/kumo-go/kutils/eventutil"
 	"github.com/kumo-group/kmadmin/core/logger"
 	"github.com/kumo-group/kmadmin/model/common"
 	systemRes "github.com/kumo-group/kmadmin/model/response"
 	"github.com/kumo-group/kmadmin/model/system"
-	"github.com/kumo-group/kmadmin/pkg/eventutil"
 )
 
 type SystemApi struct{}

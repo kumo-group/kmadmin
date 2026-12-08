@@ -16,10 +16,10 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/kumo-go/kutils/compress"
 	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/model/request"
 	"github.com/kumo-group/kmadmin/model/system"
-	"github.com/kumo-group/kmadmin/pkg/compress"
 	"github.com/kumo-group/kmadmin/pkg/plugin"
 	pluginUtils "github.com/kumo-group/kmadmin/plugin/plugin-tool/utils"
 	ast "github.com/kumo-group/kmadmin/utils/ast"

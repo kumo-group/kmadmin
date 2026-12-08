@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	datasetReq "github.com/kumo-group/kmadmin/plugin/dataset/model/request"
+	datasetReq "github.com/kumo-group/kmadmin/plugin/dataset/model"
 )
 
 const dynamicFilterSQL = `SELECT id, username, status

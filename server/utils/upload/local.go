@@ -12,9 +12,9 @@ import (
 	"sync"
 	"time"
 
+	"github.com/kumo-go/kutils/hashutil"
 	"github.com/kumo-group/kmadmin/core/global"
 	"github.com/kumo-group/kmadmin/core/logger"
-	"github.com/kumo-group/kmadmin/pkg/hashutil"
 )
 
 var mu sync.Mutex

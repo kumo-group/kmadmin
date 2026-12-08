@@ -6,7 +6,7 @@ import (
 
 	"github.com/kumo-group/kmadmin/internal/testutil"
 	"github.com/kumo-group/kmadmin/plugin/dashboard/model"
-	dashboardReq "github.com/kumo-group/kmadmin/plugin/dashboard/model/request"
+	dashboardReq "github.com/kumo-group/kmadmin/plugin/dashboard/model"
 	"github.com/kumo-group/kmadmin/plugin/dashboard/plugin"
 	"github.com/stretchr/testify/require"
 )

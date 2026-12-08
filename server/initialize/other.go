@@ -5,8 +5,8 @@ import (
 	"os"
 	"strings"
 
+	"github.com/kumo-go/kutils/timeutil"
 	"github.com/kumo-group/kmadmin/core/global"
-	"github.com/kumo-group/kmadmin/pkg/timeutil"
 )
 
 func OtherInit() {
